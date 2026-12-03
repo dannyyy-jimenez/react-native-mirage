@@ -26,7 +26,7 @@ function summarize(values) {
 function validateScenario(scenario) {
   const {
     name, argv, samples, concurrency = 1, timeoutMs = 120_000, expectedOutput,
-    requiredPhases = [], warmupInvocations = 0, cwd,
+    requiredPhases = [], warmupInvocations = 0, cwd, expectedPngSize,
   } = scenario;
   if (
     typeof name !== 'string' || !name.trim() ||
@@ -40,6 +40,9 @@ function validateScenario(scenario) {
     (cwd !== undefined && (typeof cwd !== 'string' || !cwd.trim())) ||
     !['png', 'none'].includes(expectedOutput) ||
     (expectedOutput === 'png' && !argv.some(arg => arg.includes('{output}'))) ||
+    (expectedPngSize !== undefined && (expectedOutput !== 'png' ||
+      !Array.isArray(expectedPngSize) || expectedPngSize.length !== 2 ||
+      expectedPngSize.some(size => !Number.isSafeInteger(size) || size < 1 || size > 0x7fffffff))) ||
     !['cold', 'warm', 'mixed'].includes(scenario.cacheState) ||
     typeof scenario.cacheDetails !== 'string' || !scenario.cacheDetails.trim() ||
     typeof scenario.buildConfiguration !== 'string' || !scenario.buildConfiguration.trim()
@@ -62,6 +65,8 @@ async function execute(binary, scenario, index, temporaryRoot) {
   let timedOut = false;
   let usage = null;
   let pngSha256 = null;
+  let pngSize = null;
+  let pngBytes = null;
   const start = performance.now();
   const child = spawn(binary, [usagePath, ...argv], {
     cwd, detached: true, stdio: ['ignore', stdout.fd, stderrFile.fd],
@@ -128,7 +133,12 @@ async function execute(binary, scenario, index, temporaryRoot) {
       if (png.length < 45 || !png.subarray(0, 8).equals(pngSignature) || png.toString('ascii', 12, 16) !== 'IHDR') {
         throw new Error('invalid PNG header');
       }
+      pngSize = [png.readUInt32BE(16), png.readUInt32BE(20)];
+      pngBytes = png.length;
       pngSha256 = createHash('sha256').update(png).digest('hex');
+      if (scenario.expectedPngSize?.some((size, axis) => size !== pngSize[axis])) {
+        errors.push(`PNG size ${pngSize.join('×')} differs from expected ${scenario.expectedPngSize.join('×')}`);
+      }
     } catch (error) {
       errors.push(`PNG unavailable: ${error.message}`);
     }
@@ -137,7 +147,7 @@ async function execute(binary, scenario, index, temporaryRoot) {
   return {
     index, status: errors.length ? 'failed' : 'passed', ...result, errors, stderr, phases, wallMs,
     ...usage, cpuPercentOfOneCore: usage ? (usage.userCpuMs + usage.systemCpuMs) / wallMs * 100 : null,
-    pngSha256,
+    pngSize, pngBytes, pngSha256,
   };
 }
 

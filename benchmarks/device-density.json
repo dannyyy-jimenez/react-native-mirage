@@ -1,0 +1,163 @@
+{
+  "scenarios": [
+    {
+      "name": "iPhone 16 Pro profile at 1x, fresh process",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_PIXEL_DENSITY=1",
+        "MIRAGE_WARM_RENDERS=1",
+        "./scripts/render.sh",
+        "{output}",
+        "device"
+      ],
+      "samples": 5,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        402,
+        874
+      ],
+      "cacheState": "mixed",
+      "cacheDetails": "Fresh Fantom runtime and Metro server per capture. Metro disk and filesystem caches persist across invocations.",
+      "buildConfiguration": "Pinned upstream Debug Fantom tester with Mirage device-density changes; Metro dev bundle"
+    },
+    {
+      "name": "iPhone 16 Pro profile at 2x, fresh process",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_PIXEL_DENSITY=2",
+        "MIRAGE_WARM_RENDERS=1",
+        "./scripts/render.sh",
+        "{output}",
+        "device"
+      ],
+      "samples": 5,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        804,
+        1748
+      ],
+      "cacheState": "mixed",
+      "cacheDetails": "Fresh Fantom runtime and Metro server per capture. Metro disk and filesystem caches persist across invocations.",
+      "buildConfiguration": "Pinned upstream Debug Fantom tester with Mirage device-density changes; Metro dev bundle"
+    },
+    {
+      "name": "iPhone 16 Pro profile at 3x, fresh process",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_PIXEL_DENSITY=3",
+        "MIRAGE_WARM_RENDERS=1",
+        "./scripts/render.sh",
+        "{output}",
+        "device"
+      ],
+      "samples": 5,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        1206,
+        2622
+      ],
+      "cacheState": "mixed",
+      "cacheDetails": "Fresh Fantom runtime and Metro server per capture. Metro disk and filesystem caches persist across invocations.",
+      "buildConfiguration": "Pinned upstream Debug Fantom tester with Mirage device-density changes; Metro dev bundle"
+    },
+    {
+      "name": "iPhone 16 Pro profile at 1x, retained runtime",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_PIXEL_DENSITY=1",
+        "MIRAGE_WARM_RENDERS=31",
+        "./scripts/render.sh",
+        "{output}",
+        "device"
+      ],
+      "samples": 3,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        402,
+        874
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "One untimed first render and 30 timed captures per retained Fantom runtime. Metro disk and filesystem caches persist across invocations.",
+      "buildConfiguration": "Pinned upstream Debug Fantom tester with Mirage device-density changes; Metro dev bundle",
+      "requiredPhases": [
+        "warm_end_to_end"
+      ]
+    },
+    {
+      "name": "iPhone 16 Pro profile at 2x, retained runtime",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_PIXEL_DENSITY=2",
+        "MIRAGE_WARM_RENDERS=31",
+        "./scripts/render.sh",
+        "{output}",
+        "device"
+      ],
+      "samples": 3,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        804,
+        1748
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "One untimed first render and 30 timed captures per retained Fantom runtime. Metro disk and filesystem caches persist across invocations.",
+      "buildConfiguration": "Pinned upstream Debug Fantom tester with Mirage device-density changes; Metro dev bundle",
+      "requiredPhases": [
+        "warm_end_to_end"
+      ]
+    },
+    {
+      "name": "iPhone 16 Pro profile at 3x, retained runtime",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_PIXEL_DENSITY=3",
+        "MIRAGE_WARM_RENDERS=31",
+        "./scripts/render.sh",
+        "{output}",
+        "device"
+      ],
+      "samples": 3,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        1206,
+        2622
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "One untimed first render and 30 timed captures per retained Fantom runtime. Metro disk and filesystem caches persist across invocations.",
+      "buildConfiguration": "Pinned upstream Debug Fantom tester with Mirage device-density changes; Metro dev bundle",
+      "requiredPhases": [
+        "warm_end_to_end"
+      ]
+    }
+  ]
+}
