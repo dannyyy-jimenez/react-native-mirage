@@ -99,3 +99,42 @@ use the original decoded channels.
 - **Determinism** uses SHA-256 over big-endian width and height followed by
   decoded row-major RGBA. Every independently repeated capture must match.
   File bytes and PNG encoder metadata are excluded from this hash.
+
+## Public regional suite
+
+The three [shared React Native sheets](fixtures/fidelity/Sheet.js) exercise
+30 named cases covering view structure and layout, typography, and composed
+components. The sheets use synthetic text and an original 8 × 16 PNG.
+The components sheet contains a static read-only text input and loading
+skeleton. It does not exercise keyboard or animation behavior.
+
+With the pinned Fantom runtime staged, render the sheets and compare them at
+1206 × 2622. Provide an iOS capture directory containing `structure.png`,
+`typography.png` and `components.png` to enable native comparisons.
+
+```sh
+python3 benchmarks/fidelity/suite.py results/fidelity-captures --ios /path/to/native-captures
+python3 benchmarks/fidelity/compare.py results/fidelity-captures/captures.json results/fidelity-suite
+```
+
+For iOS, use the [iPhone 16 Pro reference settings](IOS_REFERENCE_CAPTURE.md)
+and copy [FidelityApp.js](reference/ios/FidelityApp.js) as the app entry.
+Copy `Sheet.js`, `suite.json` and `asset.js` from `fixtures/fidelity/`
+alongside it. Capture the structure page, tap **Next page** for typography
+and then components, and save the original PNGs. Record the device, OS,
+density, Expo and RN versions with the capture set.
+
+Manifests can declare fixture-level `regions` with an `id`, `kind` and a
+shared `rectPx` of `[x, y, width, height]` in whole screenshot pixels.
+`content` regions isolate named samples below the case title.
+`system-chrome` regions cover the profile's top and bottom safe-area strips.
+These strips include app background beneath the native system indicators.
+The report keeps full-frame, content, and system-chrome summaries, each
+with an explicit sample count. Region comparisons require equal frame
+dimensions and an in-bounds rectangle. They apply no resizing or alignment.
+
+A capture can declare per-region `failed`, `unsupported` or `unmeasured`
+statuses and reasons via its `regions` map. The suite reports native Switch,
+RTL script shaping and text decorations as unsupported on Mirage.
+Whole-frame scores include fallback pixels. Unsupported regions remain in
+the content denominator and receive no individual similarity score.
