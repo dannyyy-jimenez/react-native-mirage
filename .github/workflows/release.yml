@@ -1,0 +1,97 @@
+name: Prepare Linux runtime release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Existing version tag on main, such as v0.1.0'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  resolve:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-22.04
+    outputs:
+      commit: ${{ steps.tag.outputs.commit }}
+      timestamp: ${{ steps.tag.outputs.timestamp }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: tag
+        name: Verify release tag is on main
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9]+([.-][a-zA-Z0-9]+)*)?$ ]]
+          commit=$(git rev-parse --verify "refs/tags/${VERSION}^{commit}")
+          git merge-base --is-ancestor "$commit" HEAD
+          printf 'commit=%s\ntimestamp=%s\n' "$commit" "$(git show -s --format=%ct "$commit")" >> "$GITHUB_OUTPUT"
+
+  runtime:
+    needs: resolve
+    uses: ./.github/workflows/build-runtime.yml
+    with:
+      configuration: Release
+      ref: ${{ needs.resolve.outputs.commit }}
+
+  package:
+    needs: [resolve, runtime]
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.resolve.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: fantom-runtime-Release
+          path: distribution
+      - name: Verify and package the native runtime
+        env:
+          VERSION: ${{ inputs.version }}
+          SOURCE_DATE_EPOCH: ${{ needs.resolve.outputs.timestamp }}
+        run: |
+          set -euo pipefail
+          (cd distribution && sha256sum --strict -c SHA256SUMS)
+          install -m 644 LICENSE THIRD_PARTY_NOTICES distribution/
+          chmod 755 distribution/fantom_tester
+          archive="mirage-runtime-${VERSION}-linux-x86_64.tar.gz"
+          tar --sort=name --mtime="@${SOURCE_DATE_EPOCH}" --owner=0 --group=0 \
+            --numeric-owner -C distribution -cf - . | gzip -n > "$archive"
+          sha256sum "$archive" > "${archive}.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-package-linux-x86_64
+          path: |
+            mirage-runtime-*-linux-x86_64.tar.gz
+            mirage-runtime-*-linux-x86_64.tar.gz.sha256
+          if-no-files-found: error
+
+  draft:
+    needs: package
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-package-linux-x86_64
+      - name: Stage release assets for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          archive="mirage-runtime-${VERSION}-linux-x86_64.tar.gz"
+          sha256sum --strict -c "${archive}.sha256"
+          gh release create "$VERSION" "$archive" "${archive}.sha256" \
+            --verify-tag --draft --title "Mirage runtime ${VERSION}" \
+            --notes 'Linux x86-64 Fantom Release runtime. Review bundled upstream notices and linked-library requirements before publication.'

@@ -6,6 +6,8 @@ Public synthetic primitives and authorized private external production suites. P
 ## Speed
 Measure cold bundle, incremental bundle, runtime startup, reconciliation, Fabric commit, Yoga layout, mounting, rasterization, PNG encoding and end-to-end latency where instrumentation permits. Report p50/p95/p99, sample counts, warmups, hardware, OS, toolchain, build mode, cache state, peak RSS, CPU and concurrency. Avoid double-counting nested spans. Record failures and timeouts.
 
+For retained workers measure at least 100 host-to-PNG requests per scenario at each target density and configuration. Use larger samples to characterize p99. Record host dispatch separately from in-runtime spans and track resource growth during sustained requests. Preserve the small-canvas baseline separately.
+
 Initial aspirational targets: simple warm render p50 <=100 ms; complex warm render p95 <=500 ms; startup <=3 s excluding bundling; simple throughput >=10/s. Establish baseline first; these are not results.
 
 ## Fidelity
@@ -19,4 +21,4 @@ Initial supported-primitive targets: SSIM >=0.98, geometry and baseline deviatio
 Unmodified Fantom, Mirage, React Native Web/Playwright and rn-quick-render where feasible; native iOS/Android are ground truth. Compare equivalent scope and document differences.
 
 ## Results
-Machine-readable JSON plus human-readable report: revision, environment, fixture ID, backend, input configuration, status, timings, memory, fidelity metrics, warnings and artifact references. Public reports contain only approved non-sensitive material. No measured results exist yet.
+Machine-readable JSON plus human-readable report: revision, environment, fixture ID, backend, input configuration, status, timings, memory, fidelity metrics, warnings and artifact references. Public reports contain only approved non-sensitive material. See [current baseline](../BENCHMARKS.md) and [fidelity results](../FIDELITY.md).
