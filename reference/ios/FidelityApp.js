@@ -9,7 +9,11 @@ export default function FidelityApp() {
   return (
     <SafeAreaProvider>
       <StatusBar barStyle="dark-content" />
-      <Sheet pageIndex={page} captureNativeSwitch onNext={() => setPage((page + 1) % suite.length)} />
+      <Sheet
+        pageIndex={page}
+        captureNativeSwitch
+        onNext={() => setPage((page + 1) % suite.length)}
+      />
     </SafeAreaProvider>
   );
 }
