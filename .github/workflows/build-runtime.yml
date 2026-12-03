@@ -61,6 +61,8 @@ jobs:
         configuration: ${{ fromJSON(needs.configuration.outputs.matrix) }}
     env:
       MIRAGE_RN_ROOT: ${{ github.workspace }}/.build/react-native
+      ANDROID_HOME: ${{ github.workspace }}/.build/android-sdk
+      ANDROID_SDK_ROOT: ${{ github.workspace }}/.build/android-sdk
       MIRAGE_BUILD_JOBS: '2'
       REACT_NATIVE_DOWNLOADS_DIR: ${{ github.workspace }}/.build/native-downloads
       CCACHE_DIR: ${{ github.workspace }}/.build/ccache
@@ -92,9 +94,6 @@ jobs:
         run: |
           df -h "$GITHUB_WORKSPACE"
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android/sdk/system-images
-          if [[ -n "${ANDROID_HOME:-}" ]]; then
-            sudo rm -rf "$ANDROID_HOME/system-images"
-          fi
           sudo docker image prune -af
           df -h "$GITHUB_WORKSPACE"
           available=$(df -PB1 "$GITHUB_WORKSPACE" | awk 'NR == 2 { print $4 }')
@@ -113,14 +112,26 @@ jobs:
         if: steps.runtime-cache.outputs.cache-hit != 'true'
         run: |
           source scripts/fantom.env
-          mkdir -p "$REACT_NATIVE_DOWNLOADS_DIR"
-          # sdkmanager may exit before reading every line. Check its own status.
+          set -euo pipefail
+          mkdir -p "$REACT_NATIVE_DOWNLOADS_DIR" "$ANDROID_HOME/cmdline-tools"
+          archive="$RUNNER_TEMP/android-commandline-tools.zip"
+          curl --fail --silent --show-error --location --retry 3 \
+            'https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip' -o "$archive"
+          printf '%s  %s\n' 'd313adb7aedccf6cf0cfca51ec180f0059f5f8f8' "$archive" | sha1sum --strict -c
+          unzip -q "$archive" -d "$RUNNER_TEMP/android-tools-unpack"
+          mv "$RUNNER_TEMP/android-tools-unpack/cmdline-tools" "$ANDROID_HOME/cmdline-tools/pinned"
+          rm "$archive"
+          sdkmanager="$ANDROID_HOME/cmdline-tools/pinned/bin/sdkmanager"
+          "$sdkmanager" --version
+          # Ignore SIGPIPE from yes when the license reader has finished.
           set +o pipefail
-          yes | sdkmanager --licenses > "$RUNNER_TEMP/android-sdk-licenses.log"
+          yes | "$sdkmanager" --sdk_root="$ANDROID_HOME" --licenses 2>&1 | tee "$RUNNER_TEMP/android-sdk-licenses.log"
+          license_status=${PIPESTATUS[1]}
           set -o pipefail
-          sdkmanager "platforms;android-${FANTOM_ANDROID_PLATFORM}" \
+          (( license_status == 0 ))
+          "$sdkmanager" --sdk_root="$ANDROID_HOME" "platforms;android-${FANTOM_ANDROID_PLATFORM}" \
             "build-tools;${FANTOM_ANDROID_BUILD_TOOLS}" \
-            "ndk;${FANTOM_ANDROID_NDK}" "cmake;${FANTOM_CMAKE_VERSION}"
+            "ndk;${FANTOM_ANDROID_NDK}" "cmake;${FANTOM_CMAKE_VERSION}" 2>&1 | tee "$RUNNER_TEMP/android-sdk-install.log"
       - name: Restore build caches
         if: ${{ !inputs.clean && steps.runtime-cache.outputs.cache-hit != 'true' }}
         uses: actions/cache@v4
@@ -175,6 +186,7 @@ jobs:
             .build/react-native/private/react-native-fantom/build/reports
             .build/react-native/packages/react-native/ReactAndroid/hermes-engine/build/*.log
             ${{ runner.temp }}/android-sdk-licenses.log
+            ${{ runner.temp }}/android-sdk-install.log
             ${{ runner.temp }}/native-disk.tsv
           if-no-files-found: ignore
       - name: Report final disk and cache usage
