@@ -172,6 +172,18 @@ line metrics for the wrap, line-height, and ellipsis cases. The fixture
 runner reads Fantom events and can ingest an iOS `typography.log` alongside
 the native PNG. It preserves exact line strings and computes a viewport
 baseline from the text origin and the reported line `y + ascender`.
-The checked-in comparison currently records Mirage geometry only. Native
-geometry and LPIPS remain unmeasured in the local report. The hosted CPU
-fidelity workflow can measure LPIPS and record the model checksum.
+The instrumented native typography screenshot matched the original PNG
+byte for byte. The wrapped samples occupied three lines on iOS and four
+on Mirage. The largest text bounding-edge differences were 14.33 dp for
+wrapping, 22.00 dp for explicit line height, and 1.33 dp for ellipsis.
+Among line indices present on both platforms, reported baseline differences
+were at most 0.53 dp. Matching line indices can contain different words.
+The ellipsis callbacks reported different strings. The iOS callback emits
+the full source string even though the screenshot shows truncation.
+The separate native structure repeat changed 532 RGB pixels in the rotated
+swatch after navigating back to the first page. Native typography and
+component rechecks matched their originals byte for byte.
+
+LPIPS remains unmeasured in the local report. The hosted CPU fidelity
+workflow measures it and records the model checksum.
+[Native callback evidence](artifacts/fidelity-suite/captures/ios-typography-metrics.json)

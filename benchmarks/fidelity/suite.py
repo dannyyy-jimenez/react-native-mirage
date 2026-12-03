@@ -2,6 +2,7 @@
 """Render the public iPhone 16 Pro fidelity sheets and assemble a capture manifest."""
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -23,16 +24,20 @@ def card_origin(index, phone):
     return (10, 205)[index % 2], phone["safeAreaInsets"]["top"] + 36 + (index // 2) * 140
 
 
-def read_geometry(log, cases, phone):
-    events = {}
+def read_events(log):
     for line in log.read_text().splitlines():
         _, marker, payload = line.partition("MIRAGE_FIDELITY ")
         if marker:
-            event = json.JSONDecoder().raw_decode(payload)[0]
-            events.setdefault(event["name"], {})[event["kind"]] = event["value"]
+            yield json.JSONDecoder().raw_decode(payload)[0]
+
+
+def geometry_from_events(events, cases, phone):
+    grouped = {}
+    for event in events:
+        grouped.setdefault(event["name"], {})[event["kind"]] = event["value"]
 
     geometry = {"boundsDp": {}, "baselineDp": {}, "lines": {}}
-    for name, values in events.items():
+    for name, values in grouped.items():
         if name not in cases:
             continue
         lines = values.get("lines")
@@ -113,7 +118,7 @@ def main():
             mirage = {"status": "failed", "reason": f"Render exited {exit_code}; see {log.name}."}
         else:
             mirage = {"status": "captured", "png": png.name}
-            if geometry := read_geometry(log, page["cases"], phone):
+            if geometry := geometry_from_events(read_events(log), page["cases"], phone):
                 mirage["geometry"] = geometry
             diagnostics = {
                 case: {"status": "unsupported", "reason": UNSUPPORTED[case]}
@@ -127,8 +132,17 @@ def main():
             shutil.copyfile(source, native)
             ios = {"status": "captured", "png": native.name}
             if (native_log := args.ios / f"{name}.log").is_file():
-                if geometry := read_geometry(native_log, page["cases"], phone):
-                    ios["geometry"] = geometry
+                events = read_events(native_log)
+            elif name == "typography" and (sidecar := args.ios / "typography-metrics.json").is_file():
+                metadata = json.loads(sidecar.read_text())
+                expected = metadata["evidence"]["typographyPngSha256"]
+                if hashlib.sha256(native.read_bytes()).hexdigest() != expected:
+                    raise ValueError("iOS typography PNG does not match its metrics sidecar.")
+                events = metadata["events"]
+            else:
+                events = []
+            if geometry := geometry_from_events(events, page["cases"], phone):
+                ios["geometry"] = geometry
         fixtures.append({
             "id": name,
             "regions": make_regions(page["cases"], phone["pixelDensity"], phone),

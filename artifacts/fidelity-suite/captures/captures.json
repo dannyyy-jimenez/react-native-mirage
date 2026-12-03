@@ -135,7 +135,10 @@
         },
         "ios": {
           "status": "captured",
-          "png": "ios-structure.png"
+          "png": "ios-structure.png",
+          "repeats": [
+            "ios-structure-repeat.png"
+          ]
         }
       }
     },
@@ -333,7 +336,53 @@
         },
         "ios": {
           "status": "captured",
-          "png": "ios-typography.png"
+          "png": "ios-typography.png",
+          "geometry": {
+            "boundsDp": {
+              "line-wrap": [
+                216,
+                134,
+                324,
+                184.3333282470703
+              ],
+              "line-height": [
+                21,
+                274,
+                129,
+                343
+              ],
+              "text-ellipsis": [
+                216,
+                554,
+                324,
+                571
+              ]
+            },
+            "baselineDp": {
+              "line-wrap/0": 147.330078125,
+              "line-wrap/1": 164.037109375,
+              "line-wrap/2": 180.744140625,
+              "line-height/0": 290.4765625,
+              "line-height/1": 313.4765625,
+              "line-height/2": 336.4765625,
+              "text-ellipsis/0": 567.330078125
+            },
+            "lines": {
+              "line-wrap": [
+                "Walk north past ",
+                "track four and ",
+                "take the ramp."
+              ],
+              "line-height": [
+                "Walk north past ",
+                "track four and ",
+                "take the ramp."
+              ],
+              "text-ellipsis": [
+                "Walk north past track four and take the ramp."
+              ]
+            }
+          }
         }
       }
     },
