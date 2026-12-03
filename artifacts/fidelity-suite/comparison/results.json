@@ -814,10 +814,10 @@
       "referenceStatus": "captured",
       "rendererStatus": "captured",
       "status": "measured",
-      "ssim": 0.9545757232987682,
+      "ssim": 0.9545757232987683,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.08034297078847885
       },
       "changedPixels": 107829,
       "totalPixels": 3162132,
@@ -848,10 +848,10 @@
       "referenceStatus": "captured",
       "rendererStatus": "captured",
       "status": "measured",
-      "ssim": 0.979070841981396,
+      "ssim": 0.9790708419813962,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.032905034720897675
       },
       "changedPixels": 1344,
       "totalPixels": 150300,
@@ -884,8 +884,8 @@
       "status": "measured",
       "ssim": 0.9756913388393311,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.02347864769399166
       },
       "changedPixels": 2484,
       "totalPixels": 150300,
@@ -916,10 +916,10 @@
       "referenceStatus": "captured",
       "rendererStatus": "captured",
       "status": "measured",
-      "ssim": 0.9749642350481855,
+      "ssim": 0.9749642350481854,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.035737428814172745
       },
       "changedPixels": 1932,
       "totalPixels": 150300,
@@ -952,8 +952,8 @@
       "status": "measured",
       "ssim": 0.9893448348758127,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.014836150221526623
       },
       "changedPixels": 756,
       "totalPixels": 150300,
@@ -986,8 +986,8 @@
       "status": "measured",
       "ssim": 0.9756913388548379,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.02696436643600464
       },
       "changedPixels": 2484,
       "totalPixels": 150300,
@@ -1020,8 +1020,8 @@
       "status": "measured",
       "ssim": 0.9688899548080963,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.05097760632634163
       },
       "changedPixels": 2304,
       "totalPixels": 150300,
@@ -1054,8 +1054,8 @@
       "status": "measured",
       "ssim": 0.9632499561103534,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.021013323217630386
       },
       "changedPixels": 3034,
       "totalPixels": 150300,
@@ -1086,10 +1086,10 @@
       "referenceStatus": "captured",
       "rendererStatus": "captured",
       "status": "measured",
-      "ssim": 0.9787049940592728,
+      "ssim": 0.9787049940592727,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.036572229117155075
       },
       "changedPixels": 2128,
       "totalPixels": 150300,
@@ -1120,10 +1120,10 @@
       "referenceStatus": "captured",
       "rendererStatus": "captured",
       "status": "measured",
-      "ssim": 0.9620021000562637,
+      "ssim": 0.9620021000562636,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.04306000843644142
       },
       "changedPixels": 2988,
       "totalPixels": 150300,
@@ -1156,8 +1156,8 @@
       "status": "measured",
       "ssim": 0.9887896911312104,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.02544884756207466
       },
       "changedPixels": 846,
       "totalPixels": 150300,
@@ -1188,10 +1188,10 @@
       "referenceStatus": "captured",
       "rendererStatus": "captured",
       "status": "measured",
-      "ssim": 0.9582669550823645,
+      "ssim": 0.9582669550823646,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.23956181108951569
       },
       "changedPixels": 7492,
       "totalPixels": 224316,
@@ -1224,8 +1224,8 @@
       "status": "measured",
       "ssim": 1.0,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.0
       },
       "changedPixels": 0,
       "totalPixels": 123012,
@@ -3443,10 +3443,10 @@
       "referenceStatus": "captured",
       "rendererStatus": "captured",
       "status": "measured",
-      "ssim": 0.928690564401721,
+      "ssim": 0.9286905644017207,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.11382393538951874
       },
       "changedPixels": 173711,
       "totalPixels": 3162132,
@@ -3540,8 +3540,8 @@
       "status": "measured",
       "ssim": 0.9118854301894621,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.09729966521263123
       },
       "changedPixels": 9909,
       "totalPixels": 150300,
@@ -3574,8 +3574,8 @@
       "status": "measured",
       "ssim": 0.8567174097821255,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.18603476881980896
       },
       "changedPixels": 14331,
       "totalPixels": 150300,
@@ -3634,8 +3634,8 @@
       "status": "measured",
       "ssim": 0.8664176777315993,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.20911386609077454
       },
       "changedPixels": 13929,
       "totalPixels": 150300,
@@ -3694,8 +3694,8 @@
       "status": "measured",
       "ssim": 0.9393636325893785,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.08755405992269516
       },
       "changedPixels": 6525,
       "totalPixels": 150300,
@@ -3728,8 +3728,8 @@
       "status": "measured",
       "ssim": 0.9412759650332043,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.03097989782691002
       },
       "changedPixels": 7110,
       "totalPixels": 150300,
@@ -3762,8 +3762,8 @@
       "status": "measured",
       "ssim": 0.940760307957815,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.04436172544956207
       },
       "changedPixels": 7117,
       "totalPixels": 150300,
@@ -3796,8 +3796,8 @@
       "status": "measured",
       "ssim": 0.9066105709983971,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.1932884305715561
       },
       "changedPixels": 9466,
       "totalPixels": 150300,
@@ -3828,10 +3828,10 @@
       "referenceStatus": "captured",
       "rendererStatus": "captured",
       "status": "measured",
-      "ssim": 0.9596647269181279,
+      "ssim": 0.959664726918128,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.06108265370130539
       },
       "changedPixels": 4138,
       "totalPixels": 150300,
@@ -3911,10 +3911,10 @@
       "referenceStatus": "captured",
       "rendererStatus": "captured",
       "status": "measured",
-      "ssim": 0.9582669550823645,
+      "ssim": 0.9582669550823646,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.23956181108951569
       },
       "changedPixels": 7492,
       "totalPixels": 224316,
@@ -3947,8 +3947,8 @@
       "status": "measured",
       "ssim": 1.0,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.0
       },
       "changedPixels": 0,
       "totalPixels": 123012,
@@ -6172,8 +6172,8 @@
       "status": "measured",
       "ssim": 0.9347910125402393,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.09781680256128311
       },
       "changedPixels": 184403,
       "totalPixels": 3162132,
@@ -6206,8 +6206,8 @@
       "status": "measured",
       "ssim": 0.9885475554870454,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.02094549685716629
       },
       "changedPixels": 13562,
       "totalPixels": 150300,
@@ -6238,10 +6238,10 @@
       "referenceStatus": "captured",
       "rendererStatus": "captured",
       "status": "measured",
-      "ssim": 0.9850651974766131,
+      "ssim": 0.985065197476613,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.012513302266597748
       },
       "changedPixels": 4336,
       "totalPixels": 150300,
@@ -6274,8 +6274,8 @@
       "status": "measured",
       "ssim": 0.9134801671163897,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.0968015193939209
       },
       "changedPixels": 14334,
       "totalPixels": 150300,
@@ -6306,10 +6306,10 @@
       "referenceStatus": "captured",
       "rendererStatus": "captured",
       "status": "measured",
-      "ssim": 0.8480754712775944,
+      "ssim": 0.8480754712775943,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.16085852682590485
       },
       "changedPixels": 16088,
       "totalPixels": 150300,
@@ -6342,8 +6342,8 @@
       "status": "measured",
       "ssim": 0.9175979662832799,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.06081222742795944
       },
       "changedPixels": 9756,
       "totalPixels": 150300,
@@ -6376,8 +6376,8 @@
       "status": "measured",
       "ssim": 0.8716973881101966,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.12622526288032532
       },
       "changedPixels": 15025,
       "totalPixels": 150300,
@@ -6410,8 +6410,8 @@
       "status": "measured",
       "ssim": 0.9819832117727944,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.011726448312401772
       },
       "changedPixels": 2446,
       "totalPixels": 150300,
@@ -6444,8 +6444,8 @@
       "status": "measured",
       "ssim": 0.9222632075731868,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.07611466944217682
       },
       "changedPixels": 8975,
       "totalPixels": 150300,
@@ -6478,8 +6478,8 @@
       "status": "measured",
       "ssim": 0.9448399006161518,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.0776609256863594
       },
       "changedPixels": 3768,
       "totalPixels": 150300,
@@ -6527,10 +6527,10 @@
       "referenceStatus": "captured",
       "rendererStatus": "captured",
       "status": "measured",
-      "ssim": 0.9582669550823645,
+      "ssim": 0.9582669550823646,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.23956181108951569
       },
       "changedPixels": 7492,
       "totalPixels": 224316,
@@ -6563,8 +6563,8 @@
       "status": "measured",
       "ssim": 1.0,
       "lpips": {
-        "status": "unmeasured",
-        "reason": "LPIPS disabled"
+        "status": "measured",
+        "value": 0.0
       },
       "changedPixels": 0,
       "totalPixels": 123012,
@@ -8195,8 +8195,8 @@
         "measured": 3
       },
       "meanSSIM": 0.9393524334135761,
-      "lpipsCount": 0,
-      "meanLPIPS": null,
+      "lpipsCount": 3,
+      "meanLPIPS": 0.09732790291309357,
       "comparedPixels": 9486396,
       "changedPixelFraction": 0.04911696707579991
     },
@@ -8361,8 +8361,8 @@
         "unsupported": 3
       },
       "meanSSIM": 0.9426905582473379,
-      "lpipsCount": 0,
-      "meanLPIPS": null,
+      "lpipsCount": 27,
+      "meanLPIPS": 0.06905063293460342,
       "comparedPixels": 4058100,
       "changedPixelFraction": 0.04463049210221532
     },
@@ -8527,9 +8527,9 @@
       "statusCounts": {
         "measured": 6
       },
-      "meanSSIM": 0.9791334775411822,
-      "lpipsCount": 0,
-      "meanLPIPS": null,
+      "meanSSIM": 0.9791334775411823,
+      "lpipsCount": 6,
+      "meanLPIPS": 0.11978090554475784,
       "comparedPixels": 1041984,
       "changedPixelFraction": 0.021570388796756955
     },
