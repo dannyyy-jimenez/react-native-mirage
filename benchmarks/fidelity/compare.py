@@ -208,52 +208,102 @@ def run(manifest_path, output, scorer):
             captures.append({"fixture": fixture_id, "source": source, **report})
             available[source] = (report, pixels)
 
+        regions = fixture.get("regions", [])
+        region_ids = set()
+        for region in regions:
+            region_id = region["id"]
+            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", region_id) or region_id in region_ids:
+                raise ValueError(f"invalid or duplicate region id {region_id!r} in {fixture_id}")
+            region_ids.add(region_id)
+            if region["kind"] not in ("content", "system-chrome"):
+                raise ValueError(f"invalid region kind in {fixture_id}/{region_id}")
+            x, y, width, height = region["rectPx"]
+            if any(type(value) is not int for value in (x, y, width, height)) or min(x, y) < 0 or min(width, height) <= 0:
+                raise ValueError(f"invalid region rectangle in {fixture_id}/{region_id}")
+        for entry in entries.values():
+            for region_id, diagnostic in entry.get("regions", {}).items():
+                if region_id not in region_ids or diagnostic["status"] not in ("unsupported", "failed", "unmeasured") or not diagnostic["reason"]:
+                    raise ValueError(f"invalid diagnostic for {fixture_id}/{region_id}")
+
         for reference_source in references:
             for renderer in RENDERERS:
                 if renderer == reference_source:
                     continue
                 baseline, reference = available[reference_source]
                 render, candidate = available[renderer]
-                row = {
-                    "fixture": fixture_id,
-                    "referenceSource": reference_source,
-                    "renderer": renderer,
-                    "referenceStatus": baseline["status"],
-                    "rendererStatus": render["status"],
-                }
-                if render["status"] in ("failed", "unsupported"):
-                    row["status"] = render["status"]
-                elif reference is None or candidate is None:
-                    row["status"] = "unmeasured"
-                else:
-                    row.update(compare_pair(reference, candidate, output,
-                                            f"{fixture_id}-{reference_source}-{renderer}", scorer))
-                    row["geometry"] = metadata_comparison(
-                        entries[reference_source].get("geometry", {}), entries[renderer].get("geometry", {})
-                    )
-                rows.append(row)
+                for region in [None, *regions]:
+                    reference_status = baseline
+                    renderer_status = render
+                    label = f"{fixture_id}-{reference_source}-{renderer}"
+                    row = {
+                        "fixture": fixture_id,
+                        "referenceSource": reference_source,
+                        "renderer": renderer,
+                    }
+                    if region:
+                        region_id = region["id"]
+                        label += f"-region-{region_id}"
+                        row.update(region=region_id, regionKind=region["kind"], rectPx=region["rectPx"])
+                        if baseline["status"] == "captured":
+                            reference_status = entries[reference_source].get("regions", {}).get(region_id, baseline)
+                        if render["status"] == "captured":
+                            renderer_status = entries[renderer].get("regions", {}).get(region_id, render)
+                    row["referenceStatus"] = reference_status["status"]
+                    row["rendererStatus"] = renderer_status["status"]
+                    if "reason" in reference_status:
+                        row["referenceReason"] = reference_status["reason"]
+                    if "reason" in renderer_status:
+                        row["rendererReason"] = renderer_status["reason"]
+
+                    if renderer_status["status"] in ("failed", "unsupported"):
+                        row["status"] = renderer_status["status"]
+                    elif reference_status["status"] != "captured" or renderer_status["status"] != "captured":
+                        row["status"] = "unmeasured"
+                    elif not region:
+                        row.update(compare_pair(reference, candidate, output, label, scorer))
+                        row["geometry"] = metadata_comparison(
+                            entries[reference_source].get("geometry", {}), entries[renderer].get("geometry", {})
+                        )
+                    elif reference.shape != candidate.shape:
+                        row["status"] = "dimension-mismatch"
+                    else:
+                        x, y, width, height = region["rectPx"]
+                        if x + width > reference.shape[1] or y + height > reference.shape[0]:
+                            row["status"] = "invalid-region"
+                        else:
+                            selection = np.s_[y:y + height, x:x + width]
+                            row.update(compare_pair(reference[selection], candidate[selection], output, label, scorer))
+                    rows.append(row)
 
     summaries = []
-    for reference_source in references:
-        for renderer in RENDERERS:
-            if renderer == reference_source:
-                continue
-            group = [row for row in rows
-                     if row["referenceSource"] == reference_source and row["renderer"] == renderer]
-            measured = [row for row in group if row["status"] == "measured"]
-            lpips_scores = [row["lpips"]["value"] for row in measured if row["lpips"]["status"] == "measured"]
-            total_pixels = sum(row["totalPixels"] for row in measured)
-            summaries.append({
-                "referenceSource": reference_source,
-                "renderer": renderer,
-                "fixtureCount": len(group),
-                "statusCounts": dict(Counter(row["status"] for row in group)),
-                "meanSSIM": float(np.mean([row["ssim"] for row in measured])) if measured else None,
-                "lpipsCount": len(lpips_scores),
-                "meanLPIPS": float(np.mean(lpips_scores)) if lpips_scores else None,
-                "comparedPixels": total_pixels,
-                "changedPixelFraction": sum(row["changedPixels"] for row in measured) / total_pixels if total_pixels else None,
-            })
+    groups = [("full-frame", [row for row in rows if "region" not in row])]
+    for kind in ("content", "system-chrome"):
+        group = [row for row in rows if row.get("regionKind") == kind]
+        if group:
+            groups.append((kind, group))
+    for kind, group in groups:
+        for reference_source in references:
+            for renderer in RENDERERS:
+                if renderer == reference_source:
+                    continue
+                samples = [row for row in group
+                           if row["referenceSource"] == reference_source and row["renderer"] == renderer]
+                measured = [row for row in samples if row["status"] == "measured"]
+                lpips_scores = [row["lpips"]["value"] for row in measured if row["lpips"]["status"] == "measured"]
+                total_pixels = sum(row["totalPixels"] for row in measured)
+                summaries.append({
+                    "referenceSource": reference_source,
+                    "renderer": renderer,
+                    "fixtureCount": len({row["fixture"] for row in samples}),
+                    "regionKind": kind,
+                    "sampleCount": len(samples),
+                    "statusCounts": dict(Counter(row["status"] for row in samples)),
+                    "meanSSIM": float(np.mean([row["ssim"] for row in measured])) if measured else None,
+                    "lpipsCount": len(lpips_scores),
+                    "meanLPIPS": float(np.mean(lpips_scores)) if lpips_scores else None,
+                    "comparedPixels": total_pixels,
+                    "changedPixelFraction": sum(row["changedPixels"] for row in measured) / total_pixels if total_pixels else None,
+                })
 
     report = {
         "schemaVersion": 1,
