@@ -18,11 +18,12 @@
       "status": "captured",
       "pixelHash": "c4e9c2402feac0033ccda5b9e587bccd30774de17b883cc7c76236093b9a2361",
       "determinism": {
-        "status": "unmeasured",
+        "status": "measured",
         "hashes": [
-          "c4e9c2402feac0033ccda5b9e587bccd30774de17b883cc7c76236093b9a2361"
+          "c4e9c2402feac0033ccda5b9e587bccd30774de17b883cc7c76236093b9a2361",
+          "8704515675d31b82423ef7e43eaaf06ca579dc4fc6832649c73b1e10d615a9ec"
         ],
-        "identical": null
+        "identical": false
       }
     },
     {
@@ -3456,53 +3457,66 @@
       "geometry": {
         "boundsDp": {
           "line-height": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": 22
           },
           "line-wrap": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": 14.333335876464844
           },
           "text-ellipsis": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": 1.333333969116211
           }
         },
         "baselineDp": {
           "line-height/0": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": 0.52099609375
           },
           "line-height/1": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": 0.52099609375
           },
           "line-height/2": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": 0.52099609375
           },
           "line-height/3": {
             "status": "unmeasured"
           },
           "line-wrap/0": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": 0.31591796875
           },
           "line-wrap/1": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": 0.09423828125
           },
           "line-wrap/2": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": 0.50439453125
           },
           "line-wrap/3": {
             "status": "unmeasured"
           },
           "text-ellipsis/0": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": 0.31591796875
           }
         },
         "lines": {
           "line-height": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": false
           },
           "line-wrap": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": false
           },
           "text-ellipsis": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": false
           }
         },
         "cropSourcePx": {},
@@ -3572,18 +3586,22 @@
       "geometry": {
         "boundsDp": {
           "line-wrap": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": 14.333335876464844
           }
         },
         "baselineDp": {
           "line-wrap/0": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": 0.31591796875
           },
           "line-wrap/1": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": 0.09423828125
           },
           "line-wrap/2": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": 0.50439453125
           },
           "line-wrap/3": {
             "status": "unmeasured"
@@ -3591,7 +3609,8 @@
         },
         "lines": {
           "line-wrap": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": false
           }
         },
         "cropSourcePx": {},
@@ -3627,18 +3646,22 @@
       "geometry": {
         "boundsDp": {
           "line-height": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": 22
           }
         },
         "baselineDp": {
           "line-height/0": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": 0.52099609375
           },
           "line-height/1": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": 0.52099609375
           },
           "line-height/2": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": 0.52099609375
           },
           "line-height/3": {
             "status": "unmeasured"
@@ -3646,7 +3669,8 @@
         },
         "lines": {
           "line-height": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": false
           }
         },
         "cropSourcePx": {},
@@ -3818,17 +3842,20 @@
       "geometry": {
         "boundsDp": {
           "text-ellipsis": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": 1.333333969116211
           }
         },
         "baselineDp": {
           "text-ellipsis/0": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": 0.31591796875
           }
         },
         "lines": {
           "text-ellipsis": {
-            "status": "unmeasured"
+            "status": "measured",
+            "value": false
           }
         },
         "cropSourcePx": {},
