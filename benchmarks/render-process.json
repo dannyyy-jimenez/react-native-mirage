@@ -1,0 +1,26 @@
+{
+  "scenarios": [
+    {
+      "name": "simple process render",
+      "argv": ["./scripts/render.sh", "{output}", "simple"],
+      "samples": 10,
+      "concurrency": 1,
+      "timeoutMs": 300000,
+      "expectedOutput": "png",
+      "cacheState": "mixed",
+      "cacheDetails": "Fresh Fantom runtime and Metro server per sample. Metro disk transform caches and filesystem caches retain their local state.",
+      "buildConfiguration": "Locally built pinned Fantom through the Mirage Linux render script"
+    },
+    {
+      "name": "primitives process render",
+      "argv": ["./scripts/render.sh", "{output}", "primitives"],
+      "samples": 10,
+      "concurrency": 1,
+      "timeoutMs": 300000,
+      "expectedOutput": "png",
+      "cacheState": "mixed",
+      "cacheDetails": "Fresh Fantom runtime and Metro server per sample. Metro disk transform caches and filesystem caches retain their local state.",
+      "buildConfiguration": "Locally built pinned Fantom through the Mirage Linux render script"
+    }
+  ]
+}

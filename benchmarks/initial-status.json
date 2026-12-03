@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "status": "unmeasured",
+  "reason": "A Linux Fantom render was not available for benchmark execution.",
+  "renderSamples": 0,
+  "results": []
+}
