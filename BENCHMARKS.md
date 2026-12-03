@@ -38,6 +38,47 @@ phase distributions include the first render for phases emitted by the
 fixture. The `warm_end_to_end` distribution excludes that warmup.
 [Retained-runtime samples](artifacts/render-warm.json)
 
+## Device profile density
+
+The public `device` fixture used the iPhone 16 Pro portrait profile with a
+402 × 874 logical viewport and density overrides of 1x, 2x, and 3x. These
+are Linux CPU-rendering measurements using the upstream CI Debug tester
+and the Mirage fixture platform transform. The run used Debian 13,
+Node 24.22.3, and the AMD EPYC runner described above. CPU affinity was
+0–3 and Metro used a loopback-only network namespace.
+
+| Density | PNG pixels | Fresh processes passed / attempted | p50 ms | p95 ms | p99 ms | p95 peak RSS KiB | p95 CPU (% of one core) | Successful process renders/s |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1x | 402 × 874 | 5 / 5 | 5,542 | 7,158 | 7,158 | 420,868 | 108.0 | 0.165 |
+| 2x | 804 × 1,748 | 5 / 5 | 7,133 | 7,594 | 7,594 | 431,256 | 108.9 | 0.142 |
+| 3x | 1,206 × 2,622 | 5 / 5 | 5,375 | 6,738 | 6,738 | 432,736 | 105.8 | 0.176 |
+
+Each fresh sample starts Metro and Fantom with existing disk caches.
+At five samples, p95 and p99 both select the sample maximum. These
+process-level timings include startup and bundling and vary across runs.
+
+| Density | Retained processes passed / attempted | Timed requests | p50 ms | p95 ms | p99 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1x | 3 / 3 | 90 | 22.55 | 30.18 | 40.31 |
+| 2x | 3 / 3 | 90 | 59.20 | 75.31 | 102.71 |
+| 3x | 3 / 3 | 90 | 116.70 | 138.22 | 188.40 |
+
+Each retained runtime completed one warmup and 30 timed requests. Each
+request creates and mounts a surface, rasterizes it, encodes and writes
+the PNG, then destroys the surface. The retained p50 at 3x was 5.18 times
+the 1x p50. These timings exclude Metro, runtime startup, and host request
+dispatch. Individual rasterization and PNG encoding times were unmeasured
+for this fixture.
+
+All eight final PNGs per density matched byte for byte across fresh and
+retained processes. Encoded sizes were 31,373 bytes at 1x, 64,310 bytes at
+2x, and 97,373 bytes at 3x. The 3x hash also matched the checked-in capture.
+[Raw samples](artifacts/device-density.json) · [3x capture](artifacts/iphone-16-pro.png)
+
+```sh
+node benchmarks/run.mjs benchmarks/device-density.json /tmp/mirage-device-density.json
+```
+
 ## Run
 
 Build Fantom and the public fixtures using the repository setup instructions. From the repository root, run this command with Node.js 22 or later and a Linux C++17 compiler.
@@ -48,7 +89,7 @@ node benchmarks/run.mjs benchmarks/render-process.json /tmp/mirage-process-resul
 
 The checked-in config invokes the renderer for the simple and primitives fixtures. It runs ten attempts per scenario as an initial smoke baseline. Increase the sample count to at least 100 per scenario for tail analysis and record the build flags, upstream revision, machine or container limits, and cache state. Every invocation receives a fresh temporary path. Only the JSON report and PNG file hashes are retained by the runner. Run private fixtures from their authorized external workspace and keep their configuration, reports, and outputs there.
 
-Each scenario declares its command as an `argv` array and sets `expectedOutput` to `png` or `none`. The runner substitutes `{output}` with the temporary PNG path and `{index}` with the sample index. It also accepts `cwd`, `timeoutMs`, `concurrency`, `warmupInvocations`, and `requiredPhases`. Warmups run before timed attempts and are retained separately. A failure exits nonzero after report creation. A PNG pass checks the file signature and IHDR header. The fidelity harness separately decodes pixels and tests image equality.
+Each scenario declares its command as an `argv` array and sets `expectedOutput` to `png` or `none`. The runner substitutes `{output}` with the temporary PNG path and `{index}` with the sample index. It also accepts `cwd`, `timeoutMs`, `concurrency`, `warmupInvocations`, and `requiredPhases`. Warmups run before timed attempts and are retained separately. A failure exits nonzero after report creation. A PNG pass checks the file signature and IHDR header. Set `expectedPngSize` to `[width, height]` to require those pixel dimensions. The fidelity harness separately decodes pixels and tests image equality.
 
 ## Measured quantities
 

@@ -1,0 +1,2287 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-03T08:44:48.563Z",
+  "hardware": {
+    "architecture": "x64",
+    "kernel": "6.18.64",
+    "cpuModels": [
+      "AMD EPYC 9V74 80-Core Processor"
+    ],
+    "logicalCpus": 5,
+    "availableParallelism": 4,
+    "totalMemoryBytes": 18882637824,
+    "cpuAffinity": "0-3"
+  },
+  "nodeVersion": "v24.22.3",
+  "supervisorCompiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "results": [
+    {
+      "scenario": {
+        "name": "iPhone 16 Pro profile at 1x, fresh process",
+        "argv": [
+          "env",
+          "-u",
+          "MIRAGE_DEVICE_PROFILE",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_PIXEL_DENSITY=1",
+          "MIRAGE_WARM_RENDERS=1",
+          "./scripts/render.sh",
+          "{output}",
+          "device"
+        ],
+        "samples": 5,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          402,
+          874
+        ],
+        "cacheState": "mixed",
+        "cacheDetails": "Fresh Fantom runtime and Metro server per capture. Metro disk and filesystem caches persist across invocations.",
+        "buildConfiguration": "Pinned upstream CI Debug CPU Fantom tester (Clang 14.0.0); Mirage device profile and Metro fixture transforms"
+      },
+      "attempted": 5,
+      "passed": 5,
+      "failed": 0,
+      "successfulInvocationsPerSecond": 0.16495330793990115,
+      "batchWallMs": 30311.607948,
+      "wallMs": {
+        "count": 5,
+        "p50": 5542.153972000002,
+        "p95": 7157.6590590000005,
+        "p99": 7157.6590590000005
+      },
+      "peakRssKiB": {
+        "count": 5,
+        "p50": 408568,
+        "p95": 420868,
+        "p99": 420868
+      },
+      "cpuPercentOfOneCore": {
+        "count": 5,
+        "p50": 100.17859230521513,
+        "p95": 108.04156705590708,
+        "p99": 108.04156705590708
+      },
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        }
+      },
+      "warmups": [],
+      "samples": [
+        {
+          "index": 0,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [],
+          "wallMs": 7157.6590590000005,
+          "userCpuMs": 4209.86,
+          "systemCpuMs": 2779.72,
+          "peakRssKiB": 400904,
+          "cpuPercentOfOneCore": 97.65175935854812,
+          "pngSize": [
+            402,
+            874
+          ],
+          "pngBytes": 31373,
+          "pngSha256": "72c63cc398952f0e2737b5348fc72249cee7ac3378a4643d8a288bf84339c6f2"
+        },
+        {
+          "index": 1,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [],
+          "wallMs": 6543.035221000001,
+          "userCpuMs": 3946.81,
+          "systemCpuMs": 2318.9,
+          "peakRssKiB": 418768,
+          "cpuPercentOfOneCore": 95.76152027869391,
+          "pngSize": [
+            402,
+            874
+          ],
+          "pngBytes": 31373,
+          "pngSha256": "72c63cc398952f0e2737b5348fc72249cee7ac3378a4643d8a288bf84339c6f2"
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [],
+          "wallMs": 5542.153972000002,
+          "userCpuMs": 3855.61,
+          "systemCpuMs": 2132.22,
+          "peakRssKiB": 420868,
+          "cpuPercentOfOneCore": 108.04156705590708,
+          "pngSize": [
+            402,
+            874
+          ],
+          "pngBytes": 31373,
+          "pngSha256": "72c63cc398952f0e2737b5348fc72249cee7ac3378a4643d8a288bf84339c6f2"
+        },
+        {
+          "index": 3,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [],
+          "wallMs": 5529.444837000003,
+          "userCpuMs": 3285.01,
+          "systemCpuMs": 2254.31,
+          "peakRssKiB": 408568,
+          "cpuPercentOfOneCore": 100.17859230521513,
+          "pngSize": [
+            402,
+            874
+          ],
+          "pngBytes": 31373,
+          "pngSha256": "72c63cc398952f0e2737b5348fc72249cee7ac3378a4643d8a288bf84339c6f2"
+        },
+        {
+          "index": 4,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [],
+          "wallMs": 5505.647407999997,
+          "userCpuMs": 3573.95,
+          "systemCpuMs": 2207.41,
+          "peakRssKiB": 402620,
+          "cpuPercentOfOneCore": 105.00781418729026,
+          "pngSize": [
+            402,
+            874
+          ],
+          "pngBytes": 31373,
+          "pngSha256": "72c63cc398952f0e2737b5348fc72249cee7ac3378a4643d8a288bf84339c6f2"
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "name": "iPhone 16 Pro profile at 2x, fresh process",
+        "argv": [
+          "env",
+          "-u",
+          "MIRAGE_DEVICE_PROFILE",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_PIXEL_DENSITY=2",
+          "MIRAGE_WARM_RENDERS=1",
+          "./scripts/render.sh",
+          "{output}",
+          "device"
+        ],
+        "samples": 5,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          804,
+          1748
+        ],
+        "cacheState": "mixed",
+        "cacheDetails": "Fresh Fantom runtime and Metro server per capture. Metro disk and filesystem caches persist across invocations.",
+        "buildConfiguration": "Pinned upstream CI Debug CPU Fantom tester (Clang 14.0.0); Mirage device profile and Metro fixture transforms"
+      },
+      "attempted": 5,
+      "passed": 5,
+      "failed": 0,
+      "successfulInvocationsPerSecond": 0.14210404436994906,
+      "batchWallMs": 35185.486959,
+      "wallMs": {
+        "count": 5,
+        "p50": 7133.219355000001,
+        "p95": 7594.380741000001,
+        "p99": 7594.380741000001
+      },
+      "peakRssKiB": {
+        "count": 5,
+        "p50": 415528,
+        "p95": 431256,
+        "p99": 431256
+      },
+      "cpuPercentOfOneCore": {
+        "count": 5,
+        "p50": 106.1021749972031,
+        "p95": 108.94850540992802,
+        "p99": 108.94850540992802
+      },
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        }
+      },
+      "warmups": [],
+      "samples": [
+        {
+          "index": 0,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [],
+          "wallMs": 7158.071113000002,
+          "userCpuMs": 4695.41,
+          "systemCpuMs": 2906.01,
+          "peakRssKiB": 403112,
+          "cpuPercentOfOneCore": 106.19369212740592,
+          "pngSize": [
+            804,
+            1748
+          ],
+          "pngBytes": 64310,
+          "pngSha256": "f4c33c2d8a6ba78bf33d228bc74e2e7e2f9cfc3a90a5cdd819ecb5d2fcc939ca"
+        },
+        {
+          "index": 1,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [],
+          "wallMs": 7133.219355000001,
+          "userCpuMs": 4469.55,
+          "systemCpuMs": 2638.51,
+          "peakRssKiB": 394960,
+          "cpuPercentOfOneCore": 99.6472931260362,
+          "pngSize": [
+            804,
+            1748
+          ],
+          "pngBytes": 64310,
+          "pngSha256": "f4c33c2d8a6ba78bf33d228bc74e2e7e2f9cfc3a90a5cdd819ecb5d2fcc939ca"
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [],
+          "wallMs": 7594.380741000001,
+          "userCpuMs": 4987.09,
+          "systemCpuMs": 2864.78,
+          "peakRssKiB": 415528,
+          "cpuPercentOfOneCore": 103.39052343807158,
+          "pngSize": [
+            804,
+            1748
+          ],
+          "pngBytes": 64310,
+          "pngSha256": "f4c33c2d8a6ba78bf33d228bc74e2e7e2f9cfc3a90a5cdd819ecb5d2fcc939ca"
+        },
+        {
+          "index": 3,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [],
+          "wallMs": 6706.412945999997,
+          "userCpuMs": 4550.58,
+          "systemCpuMs": 2565.07,
+          "peakRssKiB": 431256,
+          "cpuPercentOfOneCore": 106.1021749972031,
+          "pngSize": [
+            804,
+            1748
+          ],
+          "pngBytes": 64310,
+          "pngSha256": "f4c33c2d8a6ba78bf33d228bc74e2e7e2f9cfc3a90a5cdd819ecb5d2fcc939ca"
+        },
+        {
+          "index": 4,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [],
+          "wallMs": 6578.6951120000085,
+          "userCpuMs": 4359.25,
+          "systemCpuMs": 2808.14,
+          "peakRssKiB": 419864,
+          "cpuPercentOfOneCore": 108.94850540992802,
+          "pngSize": [
+            804,
+            1748
+          ],
+          "pngBytes": 64310,
+          "pngSha256": "f4c33c2d8a6ba78bf33d228bc74e2e7e2f9cfc3a90a5cdd819ecb5d2fcc939ca"
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "name": "iPhone 16 Pro profile at 3x, fresh process",
+        "argv": [
+          "env",
+          "-u",
+          "MIRAGE_DEVICE_PROFILE",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_PIXEL_DENSITY=3",
+          "MIRAGE_WARM_RENDERS=1",
+          "./scripts/render.sh",
+          "{output}",
+          "device"
+        ],
+        "samples": 5,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          1206,
+          2622
+        ],
+        "cacheState": "mixed",
+        "cacheDetails": "Fresh Fantom runtime and Metro server per capture. Metro disk and filesystem caches persist across invocations.",
+        "buildConfiguration": "Pinned upstream CI Debug CPU Fantom tester (Clang 14.0.0); Mirage device profile and Metro fixture transforms"
+      },
+      "attempted": 5,
+      "passed": 5,
+      "failed": 0,
+      "successfulInvocationsPerSecond": 0.17587909450823472,
+      "batchWallMs": 28428.620319999987,
+      "wallMs": {
+        "count": 5,
+        "p50": 5375.440543000004,
+        "p95": 6738.084589999999,
+        "p99": 6738.084589999999
+      },
+      "peakRssKiB": {
+        "count": 5,
+        "p50": 423228,
+        "p95": 432736,
+        "p99": 432736
+      },
+      "cpuPercentOfOneCore": {
+        "count": 5,
+        "p50": 104.13688024995204,
+        "p95": 105.83660541429923,
+        "p99": 105.83660541429923
+      },
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        }
+      },
+      "warmups": [],
+      "samples": [
+        {
+          "index": 0,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [],
+          "wallMs": 6738.084589999999,
+          "userCpuMs": 4230.83,
+          "systemCpuMs": 2900.53,
+          "peakRssKiB": 405024,
+          "cpuPercentOfOneCore": 105.83660541429923,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 97373,
+          "pngSha256": "a2f0401179e8c514b1604a41094cf43c7011d19e75ffc22e5e7a14ad95d69b6e"
+        },
+        {
+          "index": 1,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [],
+          "wallMs": 5375.440543000004,
+          "userCpuMs": 3434.45,
+          "systemCpuMs": 2044.1,
+          "peakRssKiB": 423940,
+          "cpuPercentOfOneCore": 101.91815826396342,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 97373,
+          "pngSha256": "a2f0401179e8c514b1604a41094cf43c7011d19e75ffc22e5e7a14ad95d69b6e"
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [],
+          "wallMs": 4971.414583999998,
+          "userCpuMs": 3052.59,
+          "systemCpuMs": 2160.99,
+          "peakRssKiB": 400768,
+          "cpuPercentOfOneCore": 104.87115713059592,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 97373,
+          "pngSha256": "a2f0401179e8c514b1604a41094cf43c7011d19e75ffc22e5e7a14ad95d69b6e"
+        },
+        {
+          "index": 3,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [],
+          "wallMs": 6064.614174000002,
+          "userCpuMs": 3831.46,
+          "systemCpuMs": 2484.04,
+          "peakRssKiB": 423228,
+          "cpuPercentOfOneCore": 104.13688024995204,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 97373,
+          "pngSha256": "a2f0401179e8c514b1604a41094cf43c7011d19e75ffc22e5e7a14ad95d69b6e"
+        },
+        {
+          "index": 4,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [],
+          "wallMs": 5269.1994089999935,
+          "userCpuMs": 3358.08,
+          "systemCpuMs": 2041.91,
+          "peakRssKiB": 432736,
+          "cpuPercentOfOneCore": 102.48217197429672,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 97373,
+          "pngSha256": "a2f0401179e8c514b1604a41094cf43c7011d19e75ffc22e5e7a14ad95d69b6e"
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "name": "iPhone 16 Pro profile at 1x, retained runtime",
+        "argv": [
+          "env",
+          "-u",
+          "MIRAGE_DEVICE_PROFILE",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_PIXEL_DENSITY=1",
+          "MIRAGE_WARM_RENDERS=31",
+          "./scripts/render.sh",
+          "{output}",
+          "device"
+        ],
+        "samples": 3,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          402,
+          874
+        ],
+        "cacheState": "warm",
+        "cacheDetails": "One untimed first render and 30 timed captures per retained Fantom runtime. Metro disk and filesystem caches persist across invocations.",
+        "buildConfiguration": "Pinned upstream CI Debug CPU Fantom tester (Clang 14.0.0); Mirage device profile and Metro fixture transforms",
+        "requiredPhases": [
+          "warm_end_to_end"
+        ]
+      },
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "successfulInvocationsPerSecond": 0.14910649665985137,
+      "batchWallMs": 20119.847674000004,
+      "wallMs": {
+        "count": 3,
+        "p50": 6686.228395000013,
+        "p95": 7099.428966000007,
+        "p99": 7099.428966000007
+      },
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 415120,
+        "p95": 431472,
+        "p99": 431472
+      },
+      "cpuPercentOfOneCore": {
+        "count": 3,
+        "p50": 94.03615462556617,
+        "p95": 95.06772039383571,
+        "p99": 95.06772039383571
+      },
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 90,
+          "p50": 22.545158999972045,
+          "p95": 30.1848389999941,
+          "p99": 40.31025000009686
+        }
+      },
+      "warmups": [],
+      "samples": [
+        {
+          "index": 0,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.51234999997541
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.959917000029236
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.528655000030994
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 32.41214600019157
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.350436999928206
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.36524900002405
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 23.362490999978036
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.407966000027955
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.869973000138998
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.31328500015661
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.4979469999671
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.80750899994746
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 23.16694899974391
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.47103999974206
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 26.47865500021726
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 25.338041000068188
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.436148000415415
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.495296000037342
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 26.731599000282586
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 24.037489000242203
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 25.543247999623418
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 24.156578000169247
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 24.141334999818355
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 28.559096000157297
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 25.532096000388265
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 25.2980820001103
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 31.46099100029096
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 23.109533000271767
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.84894399996847
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 23.15780600020662
+            }
+          ],
+          "wallMs": 7099.428966000007,
+          "userCpuMs": 3989.37,
+          "systemCpuMs": 2686.66,
+          "peakRssKiB": 431472,
+          "cpuPercentOfOneCore": 94.03615462556617,
+          "pngSize": [
+            402,
+            874
+          ],
+          "pngBytes": 31373,
+          "pngSha256": "72c63cc398952f0e2737b5348fc72249cee7ac3378a4643d8a288bf84339c6f2"
+        },
+        {
+          "index": 1,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 40.31025000009686
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.650958000216633
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.90715999994427
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 30.1848389999941
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 25.78584500029683
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 27.087732000276446
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 23.516871000174433
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 24.147221999708563
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 23.3447829997167
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 23.112777000293136
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.023611000273377
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.80151200015098
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 23.731751000043005
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 23.24554600007832
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.75622499966994
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.602795999962837
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 28.416253000032157
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.2588720000349
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.201396000105888
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.912914999760687
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.482255999930203
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 23.215139999985695
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 23.39121300028637
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.25279300007969
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.711604999843985
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.64224399998784
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 23.057034000288695
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.890966000035405
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.201145999599248
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.916351000312716
+            }
+          ],
+          "wallMs": 6686.228395000013,
+          "userCpuMs": 3543.77,
+          "systemCpuMs": 2567.35,
+          "peakRssKiB": 415120,
+          "cpuPercentOfOneCore": 91.39861277502753,
+          "pngSize": [
+            402,
+            874
+          ],
+          "pngBytes": 31373,
+          "pngSha256": "72c63cc398952f0e2737b5348fc72249cee7ac3378a4643d8a288bf84339c6f2"
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 24.32888300018385
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.819359000306576
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 23.771632000338286
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.011491999961436
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.91426800005138
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.963259999640286
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.769410999957472
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.20623299991712
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.985683999955654
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.481169999577105
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.960357000119984
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.545158999972045
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.594493000302464
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 23.087249000091106
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.266537999734282
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.12089700018987
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.521403999999166
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.03780199959874
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.741379000246525
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.620548999868333
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.960957000032067
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.68046800000593
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.78375199995935
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.87003199988976
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.22962799994275
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.155897999648005
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.244770999997854
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 22.661834000144154
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.858374000061303
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 21.846485999878496
+            }
+          ],
+          "wallMs": 6326.616410999995,
+          "userCpuMs": 3550.07,
+          "systemCpuMs": 2464.5,
+          "peakRssKiB": 411324,
+          "cpuPercentOfOneCore": 95.06772039383571,
+          "pngSize": [
+            402,
+            874
+          ],
+          "pngBytes": 31373,
+          "pngSha256": "72c63cc398952f0e2737b5348fc72249cee7ac3378a4643d8a288bf84339c6f2"
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "name": "iPhone 16 Pro profile at 2x, retained runtime",
+        "argv": [
+          "env",
+          "-u",
+          "MIRAGE_DEVICE_PROFILE",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_PIXEL_DENSITY=2",
+          "MIRAGE_WARM_RENDERS=31",
+          "./scripts/render.sh",
+          "{output}",
+          "device"
+        ],
+        "samples": 3,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          804,
+          1748
+        ],
+        "cacheState": "warm",
+        "cacheDetails": "One untimed first render and 30 timed captures per retained Fantom runtime. Metro disk and filesystem caches persist across invocations.",
+        "buildConfiguration": "Pinned upstream CI Debug CPU Fantom tester (Clang 14.0.0); Mirage device profile and Metro fixture transforms",
+        "requiredPhases": [
+          "warm_end_to_end"
+        ]
+      },
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "successfulInvocationsPerSecond": 0.1295838586845821,
+      "batchWallMs": 23151.031544000012,
+      "wallMs": {
+        "count": 3,
+        "p50": 7734.855276000002,
+        "p95": 8048.836448999995,
+        "p99": 8048.836448999995
+      },
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 434908,
+        "p95": 435664,
+        "p99": 435664
+      },
+      "cpuPercentOfOneCore": {
+        "count": 3,
+        "p50": 77.33641789731657,
+        "p95": 81.05432432796603,
+        "p99": 81.05432432796603
+      },
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 90,
+          "p50": 59.19822399970144,
+          "p95": 75.30991999991238,
+          "p99": 102.71253700042143
+        }
+      },
+      "warmups": [],
+      "samples": [
+        {
+          "index": 0,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 75.30991999991238
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 62.853356999810785
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 61.031016000080854
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 63.60329699981958
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 59.12675700010732
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 61.34076900035143
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 68.30434899963439
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 60.464941000100225
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 79.16629900038242
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 78.06519499979913
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 58.162733000237495
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 57.4748949999921
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 57.87508299993351
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 57.20835699979216
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 57.690086000133306
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 57.24947899999097
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 57.68542899983004
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 57.777787999715656
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 57.38721500011161
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 60.99107600003481
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 60.01283599995077
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 58.58696600003168
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 58.95584699977189
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 59.49839700013399
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 59.52207299973816
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 58.61594900023192
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 57.93800699990243
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 58.61093100020662
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 58.25123600009829
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 59.446349000092596
+            }
+          ],
+          "wallMs": 8048.836448999995,
+          "userCpuMs": 3684.08,
+          "systemCpuMs": 2839.85,
+          "peakRssKiB": 392224,
+          "cpuPercentOfOneCore": 81.05432432796603,
+          "pngSize": [
+            804,
+            1748
+          ],
+          "pngBytes": 64310,
+          "pngSha256": "f4c33c2d8a6ba78bf33d228bc74e2e7e2f9cfc3a90a5cdd819ecb5d2fcc939ca"
+        },
+        {
+          "index": 1,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 70.379255999811
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 56.82992199994624
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 58.85433499980718
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 66.19519799994305
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 62.19601499987766
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 64.66651399992406
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 62.800789000000805
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 70.27017300017178
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 57.3906390001066
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 56.909620999824256
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 67.30883600004017
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 57.84605900011957
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 57.67750700004399
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 57.087817000225186
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 57.701511999592185
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 58.36418299982324
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 57.83287899987772
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 58.03366900002584
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 61.89935199962929
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 64.63823199970648
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 68.90140900015831
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 71.90342199988663
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 62.091510000173
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 67.19941300014034
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 73.51147399982437
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 63.97917800024152
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 58.9604629999958
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 61.52711600018665
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 65.16187500022352
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 60.765579000115395
+            }
+          ],
+          "wallMs": 7734.855276000002,
+          "userCpuMs": 3704.65,
+          "systemCpuMs": 2277.21,
+          "peakRssKiB": 435664,
+          "cpuPercentOfOneCore": 77.33641789731657,
+          "pngSize": [
+            804,
+            1748
+          ],
+          "pngBytes": 64310,
+          "pngSha256": "f4c33c2d8a6ba78bf33d228bc74e2e7e2f9cfc3a90a5cdd819ecb5d2fcc939ca"
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 75.48159100022167
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 59.12014800030738
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 58.081575999967754
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 57.71431900002062
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 59.30848899995908
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 57.75027299998328
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 59.19822399970144
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 58.63302000006661
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 57.39813600014895
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 59.590148999821395
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 59.76384899998084
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 60.348050999920815
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 69.68569599976763
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 62.29365599993616
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 68.73418499995023
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 69.80933099985123
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 102.71253700042143
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 62.46575400000438
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 59.27778499992564
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 58.264072000049055
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 59.08556900033727
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 59.44010899960995
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 58.10576599976048
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 58.536519000306726
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 58.86614099983126
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 58.37183300033212
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 58.26023599971086
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 58.52533299988136
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 58.47903299983591
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 58.266464999876916
+            }
+          ],
+          "wallMs": 7360.388146999991,
+          "userCpuMs": 3646.57,
+          "systemCpuMs": 2038.79,
+          "peakRssKiB": 434908,
+          "cpuPercentOfOneCore": 77.24266555585506,
+          "pngSize": [
+            804,
+            1748
+          ],
+          "pngBytes": 64310,
+          "pngSha256": "f4c33c2d8a6ba78bf33d228bc74e2e7e2f9cfc3a90a5cdd819ecb5d2fcc939ca"
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "name": "iPhone 16 Pro profile at 3x, retained runtime",
+        "argv": [
+          "env",
+          "-u",
+          "MIRAGE_DEVICE_PROFILE",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_PIXEL_DENSITY=3",
+          "MIRAGE_WARM_RENDERS=31",
+          "./scripts/render.sh",
+          "{output}",
+          "device"
+        ],
+        "samples": 3,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          1206,
+          2622
+        ],
+        "cacheState": "warm",
+        "cacheDetails": "One untimed first render and 30 timed captures per retained Fantom runtime. Metro disk and filesystem caches persist across invocations.",
+        "buildConfiguration": "Pinned upstream CI Debug CPU Fantom tester (Clang 14.0.0); Mirage device profile and Metro fixture transforms",
+        "requiredPhases": [
+          "warm_end_to_end"
+        ]
+      },
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "successfulInvocationsPerSecond": 0.10270544445896279,
+      "batchWallMs": 29209.746530999982,
+      "wallMs": {
+        "count": 3,
+        "p50": 9487.366427,
+        "p95": 10270.927159999992,
+        "p99": 10270.927159999992
+      },
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 421664,
+        "p95": 430656,
+        "p99": 430656
+      },
+      "cpuPercentOfOneCore": {
+        "count": 3,
+        "p50": 66.57587862788431,
+        "p95": 67.9863693318025,
+        "p99": 67.9863693318025
+      },
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 90,
+          "p50": 116.69725800026208,
+          "p95": 138.21914100041613,
+          "p99": 188.39845500001684
+        }
+      },
+      "warmups": [],
+      "samples": [
+        {
+          "index": 0,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 150.08251899993047
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 123.30953400023282
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 117.35216700006276
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 113.63118100026622
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 118.4718499998562
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 115.14460100000724
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 119.8934230003506
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 113.60216799983755
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 133.07647099997848
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 124.67042700015008
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 129.57911800034344
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 118.7768349996768
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 114.33270800020546
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 111.97855200013146
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 114.74276999989524
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 138.21914100041613
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 118.69595399964601
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 113.95627600001171
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 114.67627200018615
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 117.5423010000959
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 113.68034399999306
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 113.80376800009981
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 112.91304800007492
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 114.24229299975559
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 115.57109700003639
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 115.64437799993902
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 114.35195700032637
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 115.82008899981156
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 113.07486900035292
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 115.01079600024968
+            }
+          ],
+          "wallMs": 9487.366427,
+          "userCpuMs": 3702.09,
+          "systemCpuMs": 2453.03,
+          "peakRssKiB": 421664,
+          "cpuPercentOfOneCore": 64.87701352488301,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 97373,
+          "pngSha256": "a2f0401179e8c514b1604a41094cf43c7011d19e75ffc22e5e7a14ad95d69b6e"
+        },
+        {
+          "index": 1,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 153.66958299977705
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 121.5654279999435
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 118.20322699984536
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 118.31256499979645
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 113.92012999998406
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 188.39845500001684
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 117.13774600019678
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 116.60541099961847
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 114.54815899999812
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 119.14831899991259
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 114.87734699994326
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 116.55196199985221
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 117.00852399971336
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 118.71560300001875
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 120.0284450002946
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 123.16445799963549
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 129.30947700003162
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 121.25420499965549
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 115.68504700018093
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 121.04861800000072
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 112.8279900001362
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 113.75829999987036
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 159.9053290002048
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 111.85489600012079
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 111.55631999997422
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 116.91446299990639
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 112.47746600024402
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 135.14725599996746
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 115.60073100030422
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 115.85574200004339
+            }
+          ],
+          "wallMs": 10270.927159999992,
+          "userCpuMs": 4391.13,
+          "systemCpuMs": 2446.83,
+          "peakRssKiB": 430656,
+          "cpuPercentOfOneCore": 66.57587862788431,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 97373,
+          "pngSha256": "a2f0401179e8c514b1604a41094cf43c7011d19e75ffc22e5e7a14ad95d69b6e"
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 119.25372499972582
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 119.19115199986845
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 116.69725800026208
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 117.15185599960387
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 119.94875300023705
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 115.1541420002468
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 116.70563999982551
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 113.91796599980444
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 114.70612300001085
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 112.68526499997824
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 113.32462000008672
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 115.13948999997228
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 114.26755900029093
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 117.83250400004908
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 116.6802509999834
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 127.32909200014547
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 115.13684700010344
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 116.34824599977583
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 118.71744400030002
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 124.33510499959812
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 125.36372100003064
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 126.7533170003444
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 124.01406600000337
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 118.95292600011453
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 118.26402699993923
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 121.48756100004539
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 119.16812299983576
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 113.90636900020763
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 114.07752399984747
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 114.27196099981666
+            }
+          ],
+          "wallMs": 9443.878329,
+          "userCpuMs": 3792.49,
+          "systemCpuMs": 2628.06,
+          "peakRssKiB": 406344,
+          "cpuPercentOfOneCore": 67.9863693318025,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 97373,
+          "pngSha256": "a2f0401179e8c514b1604a41094cf43c7011d19e75ffc22e5e7a14ad95d69b6e"
+        }
+      ]
+    }
+  ]
+}

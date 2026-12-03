@@ -23,7 +23,7 @@
       ],
       "cacheState": "mixed",
       "cacheDetails": "Fresh Fantom runtime and Metro server per capture. Metro disk and filesystem caches persist across invocations.",
-      "buildConfiguration": "Pinned upstream Debug Fantom tester with Mirage device-density changes; Metro dev bundle"
+      "buildConfiguration": "Pinned upstream CI Debug CPU Fantom tester (Clang 14.0.0); Mirage device profile and Metro fixture transforms"
     },
     {
       "name": "iPhone 16 Pro profile at 2x, fresh process",
@@ -48,7 +48,7 @@
       ],
       "cacheState": "mixed",
       "cacheDetails": "Fresh Fantom runtime and Metro server per capture. Metro disk and filesystem caches persist across invocations.",
-      "buildConfiguration": "Pinned upstream Debug Fantom tester with Mirage device-density changes; Metro dev bundle"
+      "buildConfiguration": "Pinned upstream CI Debug CPU Fantom tester (Clang 14.0.0); Mirage device profile and Metro fixture transforms"
     },
     {
       "name": "iPhone 16 Pro profile at 3x, fresh process",
@@ -73,7 +73,7 @@
       ],
       "cacheState": "mixed",
       "cacheDetails": "Fresh Fantom runtime and Metro server per capture. Metro disk and filesystem caches persist across invocations.",
-      "buildConfiguration": "Pinned upstream Debug Fantom tester with Mirage device-density changes; Metro dev bundle"
+      "buildConfiguration": "Pinned upstream CI Debug CPU Fantom tester (Clang 14.0.0); Mirage device profile and Metro fixture transforms"
     },
     {
       "name": "iPhone 16 Pro profile at 1x, retained runtime",
@@ -98,7 +98,7 @@
       ],
       "cacheState": "warm",
       "cacheDetails": "One untimed first render and 30 timed captures per retained Fantom runtime. Metro disk and filesystem caches persist across invocations.",
-      "buildConfiguration": "Pinned upstream Debug Fantom tester with Mirage device-density changes; Metro dev bundle",
+      "buildConfiguration": "Pinned upstream CI Debug CPU Fantom tester (Clang 14.0.0); Mirage device profile and Metro fixture transforms",
       "requiredPhases": [
         "warm_end_to_end"
       ]
@@ -126,7 +126,7 @@
       ],
       "cacheState": "warm",
       "cacheDetails": "One untimed first render and 30 timed captures per retained Fantom runtime. Metro disk and filesystem caches persist across invocations.",
-      "buildConfiguration": "Pinned upstream Debug Fantom tester with Mirage device-density changes; Metro dev bundle",
+      "buildConfiguration": "Pinned upstream CI Debug CPU Fantom tester (Clang 14.0.0); Mirage device profile and Metro fixture transforms",
       "requiredPhases": [
         "warm_end_to_end"
       ]
@@ -154,7 +154,7 @@
       ],
       "cacheState": "warm",
       "cacheDetails": "One untimed first render and 30 timed captures per retained Fantom runtime. Metro disk and filesystem caches persist across invocations.",
-      "buildConfiguration": "Pinned upstream Debug Fantom tester with Mirage device-density changes; Metro dev bundle",
+      "buildConfiguration": "Pinned upstream CI Debug CPU Fantom tester (Clang 14.0.0); Mirage device profile and Metro fixture transforms",
       "requiredPhases": [
         "warm_end_to_end"
       ]
