@@ -14,7 +14,7 @@ Mirage is an experimental Linux-native React Native visual rendering project for
 
 The Milestone 0 experiment renders React Native components into PNGs on Linux
 using upstream Fantom, Hermes, Fabric, Yoga and CPU Skia. It includes a
-private, pinned production fixture and measured performance. A public iPhone 16 Pro fixture has a full-resolution native comparison. The standalone source build still needs verification.
+private, pinned production fixture and measured performance. A public iPhone 16 Pro fixture has a full-resolution native comparison. The pinned source built successfully in GitHub Actions on a standard Ubuntu runner.
 
 [iPhone 16 Pro viewport at 3×](artifacts/iphone-16-pro.png) · [Native reference](artifacts/iphone-16-pro-native-ios27.png) · [Device profiles and render modes](DEVICE_PROFILES.md)
 
@@ -78,8 +78,8 @@ gh api repos/react/react-native/actions/artifacts/15689092005/zip > /tmp/fantom-
 
 Run external fixture code in the isolated container or in an equivalent network-denied worker.
 
-The local source-build recipe still needs a clean end-to-end run. Its initial
-Docker attempt exhausted the Cloud workspace's disk quota. The upstream CI
-binary ran the unchanged production fixture on Debian 13 and in an offline
+The initial local Docker source build exhausted the Cloud workspace's disk
+quota. GitHub Actions has since completed clean Debug and Release source builds
+on standard Ubuntu. The original upstream CI binary ran the unchanged production fixture on Debian 13 and in an offline
 Ubuntu 24.04 container. Independent captures matched byte for byte.
 [Upstream Ubuntu CI run](https://github.com/react/react-native/actions/runs/47040398688)

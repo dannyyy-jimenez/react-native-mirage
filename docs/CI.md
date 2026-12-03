@@ -44,3 +44,22 @@ Use the recorded GitHub Actions run, configuration, cache state, compiler
 metadata, disk report, and artifact checksum when reviewing build success.
 A successful render with a previous CI binary establishes runtime behavior.
 A clean build of the pinned sources is tracked separately.
+
+The clean builds ran on standard Ubuntu 22.04 x86-64 with Ubuntu Clang
+14.0.0 and GCC 11.4.0 headers. GitHub reported cache misses for the native
+packages. The compile interval includes the checkout, JavaScript
+dependency setup and Gradle build. The disk samples cover the filesystem
+that hosts the source checkout.
+
+| Configuration | Compile step | Disk samples | Peak used | Minimum free |
+| --- | ---: | ---: | ---: | ---: |
+| Debug | 27m 20s | 165 | 62.04 GiB | 83.14 GiB |
+| Release | 28m 29s | 172 | 61.21 GiB | 83.96 GiB |
+
+Both artifacts verified the executable, shared libraries, metadata and
+notices against SHA-256 manifests. The downloads below are workflow
+artifacts. The versioned GitHub Release workflow stages a draft when
+dispatched with a version tag.
+[Clean run](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47118815099)
+· [Debug](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47118815099/artifacts/15731008551)
+· [Release](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47118815099/artifacts/15732425534)

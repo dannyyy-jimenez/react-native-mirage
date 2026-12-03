@@ -1,6 +1,6 @@
 # Roadmap
 
-The Linux render proof and the public iOS viewport comparison are available in the Milestone 0 draft. A clean hosted source build and the privacy review are Milestone 0 gates.
+The Linux render proof and the public iOS viewport comparison are available in the Milestone 0 draft. Clean Debug and Release source builds passed on standard hosted Ubuntu. The public draft omits private fixture metadata and is ready for review after hosted validation.
 
 ## M0 — Feasibility
 - Audit Fantom source, screenshot support, dependencies and licenses; pin revision and toolchain.
