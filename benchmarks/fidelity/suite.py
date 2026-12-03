@@ -19,19 +19,47 @@ UNSUPPORTED = {
 }
 
 
+def card_origin(index, phone):
+    return (10, 205)[index % 2], phone["safeAreaInsets"]["top"] + 36 + (index // 2) * 140
+
+
+def read_geometry(log, cases, phone):
+    events = {}
+    for line in log.read_text().splitlines():
+        _, marker, payload = line.partition("MIRAGE_FIDELITY ")
+        if marker:
+            event = json.JSONDecoder().raw_decode(payload)[0]
+            events.setdefault(event["name"], {})[event["kind"]] = event["value"]
+
+    geometry = {"boundsDp": {}, "baselineDp": {}, "lines": {}}
+    for name, values in events.items():
+        if name not in cases:
+            continue
+        lines = values.get("lines")
+        if lines is not None:
+            geometry["lines"][name] = [line["text"] for line in lines]
+        layout = values.get("layout")
+        if layout is None:
+            continue
+        left, top = card_origin(cases.index(name), phone)
+        x, y = left + layout["x"], top + layout["y"]
+        geometry["boundsDp"][name] = [x, y, x + layout["width"], y + layout["height"]]
+        for index, line in enumerate(lines or []):
+            geometry["baselineDp"][f"{name}/{index}"] = y + line["y"] + line["ascender"]
+    return {field: values for field, values in geometry.items() if values}
+
+
 def make_regions(cases, scale, phone):
     safe = phone["safeAreaInsets"]
     screen = phone["screen"]
-    regions = [
-        {
+    regions = []
+    for index, name in enumerate(cases):
+        left, top = card_origin(index, phone)
+        regions.append({
             "id": name,
             "kind": "content",
-            "rectPx": [value * scale for value in (
-                (20, 215)[index % 2], safe["top"] + 68 + (index // 2) * 140, 167, 100,
-            )],
-        }
-        for index, name in enumerate(cases)
-    ]
+            "rectPx": [value * scale for value in (left + 10, top + 32, 167, 100)],
+        })
     for position, top, height in (
         ("top", 0, safe["top"]),
         ("bottom", screen["height"] - safe["bottom"], safe["bottom"]),
@@ -46,7 +74,8 @@ def make_regions(cases, scale, phone):
 
 def render(page_index, target, log):
     env = dict(os.environ, MIRAGE_RENDER_MODE="device", MIRAGE_PIXEL_DENSITY="3",
-               MIRAGE_WARM_RENDERS="1", MIRAGE_DEVICE_PROFILE=str(PROFILE))
+               MIRAGE_WARM_RENDERS="1", MIRAGE_DEVICE_PROFILE=str(PROFILE),
+               MIRAGE_FLUSH_NATIVE_EVENTS="1")
     with tempfile.TemporaryDirectory(prefix="mirage-fidelity-sheet-") as directory:
         fixture = Path(directory)
         for name in ("Sheet.js", "suite.json", "asset.js"):
@@ -84,6 +113,8 @@ def main():
             mirage = {"status": "failed", "reason": f"Render exited {exit_code}; see {log.name}."}
         else:
             mirage = {"status": "captured", "png": png.name}
+            if geometry := read_geometry(log, page["cases"], phone):
+                mirage["geometry"] = geometry
             diagnostics = {
                 case: {"status": "unsupported", "reason": UNSUPPORTED[case]}
                 for case in page["cases"] if case in UNSUPPORTED
@@ -95,6 +126,9 @@ def main():
             native = output / f"ios-{name}.png"
             shutil.copyfile(source, native)
             ios = {"status": "captured", "png": native.name}
+            if (native_log := args.ios / f"{name}.log").is_file():
+                if geometry := read_geometry(native_log, page["cases"], phone):
+                    ios["geometry"] = geometry
         fixtures.append({
             "id": name,
             "regions": make_regions(page["cases"], phone["pixelDensity"], phone),
