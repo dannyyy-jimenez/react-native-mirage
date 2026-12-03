@@ -1,0 +1,9 @@
+# Third-party notices
+
+This is a preliminary inventory, not a completed license audit.
+
+Candidate upstream: React Native (including Fantom), https://github.com/facebook/react-native, MIT; preserve applicable upstream copyright and license notices when incorporating source.
+
+Candidate dependencies: Hermes, Yoga, Skia, Metro and their transitive dependencies. Exact versions, licenses, copyright notices and redistribution obligations must be audited at the pinned revision before distribution.
+
+No upstream source or binaries are incorporated by this documentation commit. Do not redistribute proprietary Apple fonts/frameworks or private application assets without authorization. Update this file and include required license texts when dependencies are incorporated.
