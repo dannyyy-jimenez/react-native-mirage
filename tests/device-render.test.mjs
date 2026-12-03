@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {execFile} from 'node:child_process';
-import {mkdtemp, readFile, rm} from 'node:fs/promises';
+import {mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {test} from 'node:test';
@@ -48,12 +48,9 @@ async function render(density, platform, output) {
   delete env.MIRAGE_DEVICE_PROFILE;
   if (platform === 'android') {
     const profile = JSON.parse(await readFile(portraitProfile, 'utf8'));
-    env.MIRAGE_DEVICE_PROFILE = JSON.stringify({
-      ...profile,
-      platform,
-      osVersion: '15',
-      androidApiLevel: 35,
-    });
+    const androidProfile = join(output, '..', 'android.json');
+    await writeFile(androidProfile, JSON.stringify({...profile, platform, osVersion: '15', androidApiLevel: 35}));
+    env.MIRAGE_DEVICE_PROFILE = androidProfile;
   }
   await run(join(project, 'scripts', 'render.sh'), [output, 'device'], {
     cwd: project,
@@ -107,3 +104,55 @@ for (const [platform, density] of [['ios', 1], ['ios', 2], ['ios', 3], ['android
     checkGeometry(image, density, platform);
   });
 }
+
+test('all modes preserve profile metrics and resolve fixture platform files', async (context) => {
+  const directory = await mkdtemp(join(tmpdir(), 'mirage-device-modes-'));
+  context.after(() => rm(directory, {recursive: true, force: true}));
+  const fixture = join(directory, 'fixture');
+  await mkdir(fixture);
+  await writeFile(join(fixture, 'branch.ios.js'), "module.exports = 'ios';");
+  await writeFile(join(fixture, 'branch.android.js'), "module.exports = 'android';");
+  await writeFile(join(fixture, 'index.js'), `
+    const React = require('react');
+    const {Dimensions, PixelRatio, Platform, View, useWindowDimensions, useColorScheme} = require('react-native');
+    const {useSafeAreaInsets} = require('react-native-safe-area-context');
+    if (Dimensions.get('window').width !== 380 || Dimensions.get('screen').width !== 402 ||
+        PixelRatio.get() !== 2 || PixelRatio.getFontScale() !== 1.2 || Platform.OS !== 'ios' ||
+        Platform.Version !== '18.0' || Platform.select({ios:1, android:2}) !== 1 ||
+        require('./branch') !== 'ios') throw new Error('Profile not available before fixture import.');
+    exports.default = function Fixture({renderMode}) {
+      const window = useWindowDimensions();
+      const insets = useSafeAreaInsets();
+      if (window.width !== 380 || window.height !== 820 || window.scale !== 2 ||
+          window.fontScale !== 1.2 || insets.top !== (renderMode === 'component' ? 0 : 62) ||
+          useColorScheme() !== 'dark') {
+        throw new Error('Mismatched hook metrics.');
+      }
+      return React.createElement(View, {style:{flex:1, width:'50%', backgroundColor:'#417BCD'}});
+    };
+  `);
+  const profile = JSON.parse(await readFile(portraitProfile, 'utf8'));
+  const filename = join(directory, 'profile.json');
+  await writeFile(filename, JSON.stringify({...profile, appearance: 'dark', fontScale: 1.2,
+    window: {x: 11, y: 24, width: 380, height: 820}}));
+  for (const [mode, width, height, left, top, filledWidth] of [
+    ['component', 246, 160, 0, 0, 123],
+    ['screen', 760, 1640, 0, 0, 380],
+    ['device', 804, 1748, 22, 48, 380],
+  ]) {
+    const png = join(directory, mode + '.png');
+    await run(join(project, 'scripts', 'render.sh'), [png, fixture], {
+      cwd: project,
+      env: {...process.env, MIRAGE_RENDER_MODE: mode, MIRAGE_PIXEL_DENSITY: '2',
+        MIRAGE_DEVICE_PROFILE: filename, MIRAGE_COMPONENT_SIZE: '123x80', MIRAGE_WARM_RENDERS: '1'},
+    });
+    const {stdout} = await run(process.env.MIRAGE_PYTHON || 'python3',
+      ['-c', decode, png], {encoding: 'buffer', maxBuffer: 16 * 1024 * 1024});
+    assert.deepEqual([stdout.readUInt32BE(0), stdout.readUInt32BE(4)], [width, height]);
+    const alpha = (x, y) => stdout[8 + (y * width + x) * 4 + 3];
+    assert.equal(alpha(left, top), 255);
+    assert.equal(alpha(left + filledWidth - 1, top), 255);
+    assert.equal(alpha(left + filledWidth, top), 0);
+    if (top) assert.equal(alpha(left, top - 1), 0);
+  }
+});

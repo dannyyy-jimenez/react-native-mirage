@@ -6,7 +6,7 @@ const {SafeAreaProvider} = require('./mirage-safe-area');
 const zeroInsets = {top: 0, right: 0, bottom: 0, left: 0};
 
 function configure(profile) {
-  const {Platform, Appearance, I18nManager, StatusBar} = RN;
+  const {Platform, Appearance, I18nManager} = RN;
   const {platform, osVersion, locale, layoutDirection} = profile;
   const version = platform === 'ios' ? osVersion : profile.androidApiLevel;
   Platform.OS = platform;
@@ -20,7 +20,6 @@ function configure(profile) {
   const constants = {...I18nManager.getConstants(), isRTL: layoutDirection === 'rtl', localeIdentifier: locale};
   I18nManager.getConstants = () => constants;
   I18nManager.isRTL = constants.isRTL;
-  StatusBar.currentHeight = platform === 'android' && profile.statusBar.visible ? profile.statusBar.height : undefined;
 
   globalThis.__MIRAGE_DEVICE_PROFILE__ = profile;
   globalThis.__MIRAGE_INITIAL_WINDOW_METRICS__ = {

@@ -17,7 +17,7 @@ using upstream Fantom, Hermes, Fabric, Yoga and CPU Skia. It includes a
 private, pinned production fixture and measured performance. Native fidelity
 and the standalone source build still need verification.
 
-![Public primitives rendered in Fantom on Linux](artifacts/primitives.png)
+[iPhone 16 Pro viewport at 3×](artifacts/iphone-16-pro.png) · [Device profiles and render modes](DEVICE_PROFILES.md)
 
 ## First milestone
 

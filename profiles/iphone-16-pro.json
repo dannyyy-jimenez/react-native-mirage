@@ -12,7 +12,7 @@
   "appearance": "light",
   "locale": "en-US",
   "layoutDirection": "ltr",
-  "statusBar": {"visible": true, "height": 62, "style": "dark-content"},
+  "statusBar": {"visible": true, "height": 54, "style": "dark-content"},
   "systemChrome": {"rendering": "transparent"},
   "provenance": "Published iPhone 16 Pro geometry. Local Expo Simulator capture pending."
 }
