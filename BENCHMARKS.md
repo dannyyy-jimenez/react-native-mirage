@@ -126,9 +126,49 @@ The supported protocol names are `metro_cold_bundling`, `metro_incremental_bundl
 | Runtime startup ≤ 3 s, excluding bundling | Unmeasured. Fresh invocations include Metro and startup. |
 | Simple throughput ≥ 10 renders/s | Fresh-process concurrency of two measured 0.335 renders/s. Retained-worker throughput including host dispatch remains unmeasured. |
 
-The public fixtures emit a synchronous React-to-mount span, a screenshot
+The Milestone 0 public fixtures emit a synchronous React-to-mount span, a screenshot
 capture span, and a combined PNG encode/write span. The React-to-mount span
 includes reconciliation, Yoga and the Fabric transaction. Independent native
-timings for those stages, incremental Metro bundling, and pure encode and
-runtime startup still require instrumentation. Prioritize a retained worker
-request path and native startup instrumentation before optimizing rasterization.
+timings for those stages, incremental Metro bundling, and pure encoding still
+require instrumentation. The persistent experiment below measures host requests
+and startup through the native configure acknowledgement.
+
+## Persistent host requests
+
+An external Node client sent newline JSON requests to the persistent session.
+The clock starts before the client writes a request and ends on its response,
+after the PNG is atomically published. The previous retained-runtime results
+time an in-runtime loop. The host timings below include transport and file
+publication. Each cell used three independent sessions, one first capture
+per session, and 35 timed warm requests per session. All 18 sessions passed.
+[Protocol and timing boundaries](docs/PERSISTENT_RENDERING.md)
+
+| Build | Density | Warm requests | Host p50 ms | Host p95 ms | Host p99 ms | Native startup p50 ms | Full ready p50 ms | Peak RSS p95 KiB | CPU p95 (% of one core) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Debug | 1x | 105 | 25.99 | 30.51 | 34.32 | 113.32 | 5,577 | 438,132 | 115.1 |
+| Debug | 2x | 105 | 62.15 | 75.05 | 85.28 | 126.95 | 5,299 | 410,104 | 110.1 |
+| Debug | 3x | 105 | 143.64 | 233.31 | 293.11 | 114.94 | 6,002 | 422,028 | 102.2 |
+| Release | 1x | 105 | 20.05 | 36.23 | 40.84 | 180.26 | 6,456 | 438,056 | 109.7 |
+| Release | 2x | 105 | 59.39 | 88.41 | 111.56 | 122.12 | 5,547 | 405,016 | 112.0 |
+| Release | 3x | 105 | 121.97 | 166.77 | 214.84 | 159.35 | 5,454 | 428,760 | 112.2 |
+
+The measurements use the clean Ubuntu 22.04 Debug and Release builds
+compiled with Clang 14.0.0. They ran on the Debian 13 Cloud worker, AMD
+EPYC 9V74, Linux 6.18.64, Node 24.22.3, with affinity 0–3, a four-CPU
+quota, 16 GiB memory limit, and loopback-only networking. Metro disk and
+OS page caches persist between sessions. Full readiness starts at host
+process launch and includes both Metro bundles. Native startup covers the
+tester spawn, evaluation of the warmup bundle, and configure acknowledgement.
+Peak RSS and CPU describe the complete session, including startup and all
+requests. Per-phase values and first-capture samples are in the raw report.
+All final captures matched the earlier device density PNG hashes.
+[Build provenance](docs/CI.md#build-evidence) · [Raw samples](artifacts/persistent-device.json)
+
+With the pinned JavaScript checkout and native runtime archives prepared,
+set `MIRAGE_FANTOM_DEBUG_DIR` and `MIRAGE_FANTOM_RELEASE_DIR` to the
+unpacked artifact directories. Run within a network-isolated worker and
+provide the ICU 70 runtime libraries on the loader path if needed.
+
+```sh
+node benchmarks/run.mjs benchmarks/persistent-device.json /tmp/mirage-persistent-device.json
+```
