@@ -172,3 +172,25 @@ provide the ICU 70 runtime libraries on the loader path if needed.
 ```sh
 node benchmarks/run.mjs benchmarks/persistent-device.json /tmp/mirage-persistent-device.json
 ```
+
+### Two independent workers
+
+A matched 3x Release test scheduled two sessions sequentially, then scheduled
+two sessions in parallel on the same four-CPU worker. Each session used a
+separate Metro server, tester, and output directory. The batch rate counts
+all 72 PNGs, including both first captures, divided by the batch wall time.
+Batch time includes worker startup, fixture loading, all captures, and exit.
+
+| Concurrent workers | Sessions passed / attempted | Warm requests | Host p50 ms | Host p95 ms | Host p99 ms | Batch seconds | Captures/s |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 2 / 2 | 70 | 117.49 | 151.15 | 169.65 | 19.81 | 3.63 |
+| 2 | 2 / 2 | 70 | 141.47 | 184.45 | 212.84 | 12.14 | 5.93 |
+
+The two-worker batch finished faster and individual requests took longer.
+These are smoke tests with two sessions per cell. An idle pool, queueing
+under sustained arrivals, and aggregate concurrent memory remain unmeasured.
+All final PNG hashes matched the serial matrix. [Raw samples](artifacts/persistent-concurrency.json)
+
+```sh
+node benchmarks/run.mjs benchmarks/persistent-concurrency.json /tmp/mirage-persistent-concurrency.json
+```

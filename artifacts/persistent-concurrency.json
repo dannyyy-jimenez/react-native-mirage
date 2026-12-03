@@ -1,0 +1,2249 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-03T14:29:22.450Z",
+  "hardware": {
+    "architecture": "x64",
+    "kernel": "6.18.64",
+    "cpuModels": [
+      "AMD EPYC 9V74 80-Core Processor"
+    ],
+    "logicalCpus": 5,
+    "availableParallelism": 4,
+    "totalMemoryBytes": 18882637824,
+    "cpuAffinity": "0-3"
+  },
+  "nodeVersion": "v24.22.3",
+  "supervisorCompiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "results": [
+    {
+      "scenario": {
+        "name": "iPhone 16 Pro profile at 3x, persistent Release with 1 worker",
+        "argv": [
+          "env",
+          "-u",
+          "MIRAGE_DEVICE_PROFILE",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_PIXEL_DENSITY=3",
+          "node",
+          "benchmarks/session.cjs",
+          "{output}",
+          "device",
+          "35",
+          "release"
+        ],
+        "samples": 2,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          1206,
+          2622
+        ],
+        "cacheState": "warm",
+        "cacheDetails": "Two independent sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+        "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+        "requiredPhases": [
+          "session_host_startup",
+          "session_first_host_to_png",
+          "session_host_to_png",
+          "runtime_initialization"
+        ]
+      },
+      "attempted": 2,
+      "passed": 2,
+      "failed": 0,
+      "successfulInvocationsPerSecond": 0.1009425892706918,
+      "batchWallMs": 19813.242502,
+      "wallMs": {
+        "count": 2,
+        "p50": 9635.651494999998,
+        "p95": 10167.800157,
+        "p99": 10167.800157
+      },
+      "peakRssKiB": {
+        "count": 2,
+        "p50": 396820,
+        "p95": 432668,
+        "p99": 432668
+      },
+      "cpuPercentOfOneCore": {
+        "count": 2,
+        "p50": 107.55858081187277,
+        "p95": 110.84157660436598,
+        "p99": 110.84157660436598
+      },
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 2,
+          "p50": 95.69522199999983,
+          "p95": 131.50462900000002,
+          "p99": 131.50462900000002
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "session_host_startup": {
+          "count": 2,
+          "p50": 4989.972495999999,
+          "p95": 5429.102361,
+          "p99": 5429.102361
+        },
+        "metro_server_startup": {
+          "count": 2,
+          "p50": 2393.654103,
+          "p95": 2539.6529119999996,
+          "p99": 2539.6529119999996
+        },
+        "metro_warmup_bundle": {
+          "count": 2,
+          "p50": 575.484821,
+          "p95": 591.3822089999999,
+          "p99": 591.3822089999999
+        },
+        "metro_fixture_bundle": {
+          "count": 2,
+          "p50": 1200.4833159999998,
+          "p95": 1263.5965180000003,
+          "p99": 1263.5965180000003
+        },
+        "session_fixture_load": {
+          "count": 2,
+          "p50": 134.2134160000005,
+          "p95": 162.93792800000028,
+          "p99": 162.93792800000028
+        },
+        "session_first_host_to_png": {
+          "count": 2,
+          "p50": 231.98566500000015,
+          "p95": 257.4403569999995,
+          "p99": 257.4403569999995
+        },
+        "session_host_to_png": {
+          "count": 70,
+          "p50": 117.48961299999974,
+          "p95": 151.15340300000025,
+          "p99": 169.64874599999985
+        },
+        "session_frame_round_trip": {
+          "count": 70,
+          "p50": 116.16059600000062,
+          "p95": 149.42078700000002,
+          "p99": 167.72641000000021
+        },
+        "session_host_render": {
+          "count": 70,
+          "p50": 116.99111500000072,
+          "p95": 150.50288100000034,
+          "p99": 168.87105799999972
+        }
+      },
+      "warmups": [],
+      "samples": [
+        {
+          "index": 0,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "session_host_startup",
+              "durationMs": 5429.102361
+            },
+            {
+              "phase": "metro_server_startup",
+              "durationMs": 2539.6529119999996
+            },
+            {
+              "phase": "metro_warmup_bundle",
+              "durationMs": 591.3822089999999
+            },
+            {
+              "phase": "runtime_initialization",
+              "durationMs": 131.50462900000002
+            },
+            {
+              "phase": "metro_fixture_bundle",
+              "durationMs": 1200.4833159999998
+            },
+            {
+              "phase": "session_fixture_load",
+              "durationMs": 162.93792800000028
+            },
+            {
+              "phase": "session_first_host_to_png",
+              "durationMs": 257.4403569999995
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 148.64650000000074
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 146.50532500000008
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 147.93169699999999
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 154.43293600000015
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 152.83944400000019
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 153.8232110000008
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 169.64874599999985
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 167.72641000000021
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 168.87105799999972
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 143.8522839999996
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 140.92584999999963
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 142.42419900000004
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 149.94345199999952
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 147.83156099999997
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 149.1607870000007
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 151.15340300000025
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 149.42078700000002
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 150.50288100000034
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 117.3715629999997
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 115.34674399999949
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 116.72262899999987
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 118.26077900000018
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 116.29058600000008
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 117.42189899999994
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 148.6247370000001
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 146.89283799999976
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 148.07728600000064
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 111.15781599999991
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 109.69888100000026
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 110.72415999999976
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 110.2131989999998
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 108.62091299999975
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 109.70486600000004
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 116.83604000000014
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 115.22651399999995
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 116.2877269999999
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 114.18627199999992
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 112.71108300000014
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 113.63146400000005
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 126.79859899999974
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 124.2617309999996
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 126.14386600000034
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 123.47826999999961
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 121.75496399999975
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 122.75213100000019
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 118.08090300000003
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 116.16059600000062
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 117.35717199999999
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 124.78714799999943
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 121.71365100000003
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 124.2811929999998
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 130.12009300000045
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 126.98848099999941
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 129.58684900000026
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 108.71252400000049
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 107.21392500000002
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 108.19995500000005
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 109.70503800000006
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 108.33810699999958
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 109.26270399999976
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 113.59773300000052
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 112.17869400000018
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 113.14969199999905
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 111.07384099999945
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 109.4532450000006
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 110.6007269999991
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 115.35406899999907
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 113.8320760000006
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 114.88717799999904
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 112.01263499999914
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 110.76435200000014
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 111.55847899999935
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 128.96485099999882
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 127.81685900000048
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 128.49829099999988
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 124.64399299999968
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 123.15632599999844
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 124.20572999999968
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 120.37039000000004
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 118.75980900000104
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 119.86944399999993
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 114.97488499999963
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 113.33564999999908
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 114.48605700000007
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 122.06941499999994
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 120.90853300000163
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 121.57621499999914
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 111.98294100000021
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 110.72960099999909
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 111.39222399999926
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 110.98142799999914
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 109.62524300000041
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 110.4876179999992
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 116.73051400000077
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 115.14443000000028
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 115.95490600000085
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 117.48961299999974
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 116.24309200000062
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 116.99111500000072
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 121.18400699999984
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 118.30745999999999
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 119.59292900000037
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 118.80787100000089
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 117.24557699999968
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 118.10768000000098
+            }
+          ],
+          "wallMs": 10167.800157,
+          "userCpuMs": 8224.67,
+          "systemCpuMs": 3045.48,
+          "peakRssKiB": 396820,
+          "cpuPercentOfOneCore": 110.84157660436598,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 97373,
+          "pngSha256": "a2f0401179e8c514b1604a41094cf43c7011d19e75ffc22e5e7a14ad95d69b6e"
+        },
+        {
+          "index": 1,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "session_host_startup",
+              "durationMs": 4989.972495999999
+            },
+            {
+              "phase": "metro_server_startup",
+              "durationMs": 2393.654103
+            },
+            {
+              "phase": "metro_warmup_bundle",
+              "durationMs": 575.484821
+            },
+            {
+              "phase": "runtime_initialization",
+              "durationMs": 95.69522199999983
+            },
+            {
+              "phase": "metro_fixture_bundle",
+              "durationMs": 1263.5965180000003
+            },
+            {
+              "phase": "session_fixture_load",
+              "durationMs": 134.2134160000005
+            },
+            {
+              "phase": "session_first_host_to_png",
+              "durationMs": 231.98566500000015
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 142.56037000000015
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 140.9246750000002
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 141.97803600000043
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 148.3152740000005
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 145.27119700000003
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 146.20474700000068
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 147.07412300000033
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 145.50617800000055
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 146.52265999999963
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 142.37700499999937
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 140.49557000000004
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 141.53358500000013
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 139.25196200000028
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 137.98285700000088
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 138.7348320000001
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 117.32583100000011
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 115.54465400000026
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 116.48715900000025
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 109.13867500000015
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 107.86863799999992
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 108.52006600000004
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 111.13858900000014
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 109.59637300000031
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 110.65869399999974
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 118.84391400000004
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 117.19528100000025
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 118.08913399999983
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 115.9928830000008
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 114.02974799999993
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 115.21211500000027
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 148.00408999999945
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 146.32481199999984
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 147.46087199999965
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 130.6832940000004
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 129.10868000000028
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 130.1833489999999
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 144.56677899999977
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 143.23588300000029
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 144.09381400000075
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 137.27762499999972
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 135.66408299999966
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 136.82049300000017
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 111.20136100000036
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 109.19493199999943
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 110.45230999999967
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 111.11957199999961
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 109.47624600000017
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 110.59530100000029
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 116.6547959999998
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 115.0110709999999
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 116.05112999999983
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 116.09559399999944
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 114.44478400000025
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 115.62546399999974
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 111.90855900000042
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 110.08610700000008
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 111.40027499999997
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 112.94662100000005
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 111.27023300000019
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 112.4567960000004
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 116.02762999999959
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 114.32183299999997
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 115.51998900000035
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 117.44740900000033
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 114.77053100000012
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 116.76789499999995
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 127.57251700000052
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 126.05622399999993
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 127.08895199999915
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 125.25998199999958
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 121.39098099999956
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 122.64463100000012
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 113.50664199999846
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 112.07803000000058
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 113.03409399999964
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 122.5276959999992
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 120.93030100000033
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 122.06202800000028
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 160.90918500000043
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 158.33986799999911
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 160.45492899999954
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 119.48481900000115
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 117.67837200000031
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 118.70726900000045
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 111.56778499999928
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 110.11096700000053
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 111.1148919999996
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 113.96861999999965
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 112.48759299999983
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 113.48258499999974
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 108.17421300000024
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 106.68721000000005
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 107.65206100000069
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 118.80064299999867
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 117.43628800000079
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 118.29542600000059
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 113.41081899999881
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 111.87183100000038
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 112.84288800000104
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 110.09853199999998
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 107.83612999999968
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 109.48031100000117
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 113.14778399999886
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 111.37247800000114
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 112.49811500000033
+            }
+          ],
+          "wallMs": 9635.651494999998,
+          "userCpuMs": 7823.95,
+          "systemCpuMs": 2540.02,
+          "peakRssKiB": 432668,
+          "cpuPercentOfOneCore": 107.55858081187277,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 97373,
+          "pngSha256": "a2f0401179e8c514b1604a41094cf43c7011d19e75ffc22e5e7a14ad95d69b6e"
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "name": "iPhone 16 Pro profile at 3x, persistent Release with 2 workers",
+        "argv": [
+          "env",
+          "-u",
+          "MIRAGE_DEVICE_PROFILE",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_PIXEL_DENSITY=3",
+          "node",
+          "benchmarks/session.cjs",
+          "{output}",
+          "device",
+          "35",
+          "release"
+        ],
+        "samples": 2,
+        "concurrency": 2,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          1206,
+          2622
+        ],
+        "cacheState": "warm",
+        "cacheDetails": "Two independent sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+        "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+        "requiredPhases": [
+          "session_host_startup",
+          "session_first_host_to_png",
+          "session_host_to_png",
+          "runtime_initialization"
+        ]
+      },
+      "attempted": 2,
+      "passed": 2,
+      "failed": 0,
+      "successfulInvocationsPerSecond": 0.16473516454396306,
+      "batchWallMs": 12140.698711999998,
+      "wallMs": {
+        "count": 2,
+        "p50": 12029.125894,
+        "p95": 12134.295526000002,
+        "p99": 12134.295526000002
+      },
+      "peakRssKiB": {
+        "count": 2,
+        "p50": 417988,
+        "p95": 421844,
+        "p99": 421844
+      },
+      "cpuPercentOfOneCore": {
+        "count": 2,
+        "p50": 96.4483213679466,
+        "p95": 99.04060746047794,
+        "p99": 99.04060746047794
+      },
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 2,
+          "p50": 203.2762790000006,
+          "p95": 224.88753599999973,
+          "p99": 224.88753599999973
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "session_host_startup": {
+          "count": 2,
+          "p50": 6581.066290000001,
+          "p95": 6619.268837,
+          "p99": 6619.268837
+        },
+        "metro_server_startup": {
+          "count": 2,
+          "p50": 2120.4074979999996,
+          "p95": 2203.166972,
+          "p99": 2203.166972
+        },
+        "metro_warmup_bundle": {
+          "count": 2,
+          "p50": 1063.4819739999998,
+          "p95": 1302.9682400000002,
+          "p99": 1302.9682400000002
+        },
+        "metro_fixture_bundle": {
+          "count": 2,
+          "p50": 1861.0678829999997,
+          "p95": 2027.6094000000003,
+          "p99": 2027.6094000000003
+        },
+        "session_fixture_load": {
+          "count": 2,
+          "p50": 132.6162119999999,
+          "p95": 207.37099099999978,
+          "p99": 207.37099099999978
+        },
+        "session_first_host_to_png": {
+          "count": 2,
+          "p50": 222.65499199999977,
+          "p95": 305.65760299999965,
+          "p99": 305.65760299999965
+        },
+        "session_host_to_png": {
+          "count": 70,
+          "p50": 141.46572100000049,
+          "p95": 184.4462939999994,
+          "p99": 212.83652799999982
+        },
+        "session_frame_round_trip": {
+          "count": 70,
+          "p50": 136.61793800000123,
+          "p95": 181.69466099999954,
+          "p99": 210.5646340000003
+        },
+        "session_host_render": {
+          "count": 70,
+          "p50": 140.76441599999998,
+          "p95": 183.52398200000061,
+          "p99": 212.1747689999993
+        }
+      },
+      "warmups": [],
+      "samples": [
+        {
+          "index": 0,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "session_host_startup",
+              "durationMs": 6581.066290000001
+            },
+            {
+              "phase": "metro_server_startup",
+              "durationMs": 2120.4074979999996
+            },
+            {
+              "phase": "metro_warmup_bundle",
+              "durationMs": 1063.4819739999998
+            },
+            {
+              "phase": "runtime_initialization",
+              "durationMs": 224.88753599999973
+            },
+            {
+              "phase": "metro_fixture_bundle",
+              "durationMs": 2027.6094000000003
+            },
+            {
+              "phase": "session_fixture_load",
+              "durationMs": 207.37099099999978
+            },
+            {
+              "phase": "session_first_host_to_png",
+              "durationMs": 305.65760299999965
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 148.23646499999995
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 146.01949799999966
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 147.3243590000002
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 194.2248150000005
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 187.03518000000076
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 191.99726099999953
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 122.8174740000004
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 120.31581300000016
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 121.8461500000003
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 120.77274200000011
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 114.34215700000004
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 120.04516100000001
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 115.21287299999949
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 113.30517499999951
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 114.56632999999965
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 162.05623299999934
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 151.47733100000005
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 161.30372799999986
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 109.41681000000062
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 107.59502499999962
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 108.65226800000073
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 114.74837099999968
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 112.8490069999998
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 114.19202399999995
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 111.33472399999937
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 109.54059400000006
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 110.79959700000018
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 109.15542099999948
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 107.38727600000038
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 108.50978599999962
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 139.79105799999888
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 138.10868599999958
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 139.1845310000008
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 162.30385000000024
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 159.5072909999999
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 161.69981599999846
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 140.05463100000088
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 132.11763099999916
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 138.79946100000052
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 184.4462939999994
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 182.20802999999978
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 183.52398200000061
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 164.86425100000088
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 162.97188600000118
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 164.19811299999856
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 175.68982499999947
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 174.1501279999993
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 175.142976000001
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 143.5628230000002
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 141.67491800000062
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 142.984821
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 182.2234329999992
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 180.16779900000074
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 181.6342199999999
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 145.48963999999978
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 143.1893680000012
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 144.43881000000147
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 164.3103570000003
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 161.02340699999877
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 163.11698400000023
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 143.32316399999945
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 131.37252500000068
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 142.34452200000123
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 132.0183280000001
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 127.02470600000015
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 131.1797009999991
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 136.78530899999896
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 130.6291459999993
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 135.7656819999993
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 148.45845700000064
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 142.50301500000023
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 146.9337429999996
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 161.20047700000032
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 156.36187699999937
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 160.20351300000038
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 141.46572100000049
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 133.69671600000038
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 140.76441599999998
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 151.52683400000024
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 146.45806999999877
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 150.99113100000068
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 117.52047700000003
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 115.29850799999986
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 116.65454999999929
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 119.4815350000008
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 114.74413800000002
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 118.47247299999981
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 128.78695499999958
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 124.33688900000016
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 127.97167400000035
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 121.15041100000053
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 118.60589299999992
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 120.39068700000098
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 145.13960100000077
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 139.49056100000053
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 144.1777940000011
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 166.09695799999827
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 162.40964800000074
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 165.43756500000018
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 139.45015200000125
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 134.10178899999846
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 138.76782900000035
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 117.67245899999944
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 114.8440619999983
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 116.83403299999918
+            }
+          ],
+          "wallMs": 12029.125894,
+          "userCpuMs": 8793.55,
+          "systemCpuMs": 2808.34,
+          "peakRssKiB": 421844,
+          "cpuPercentOfOneCore": 96.4483213679466,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 97373,
+          "pngSha256": "a2f0401179e8c514b1604a41094cf43c7011d19e75ffc22e5e7a14ad95d69b6e"
+        },
+        {
+          "index": 1,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "session_host_startup",
+              "durationMs": 6619.268837
+            },
+            {
+              "phase": "metro_server_startup",
+              "durationMs": 2203.166972
+            },
+            {
+              "phase": "metro_warmup_bundle",
+              "durationMs": 1302.9682400000002
+            },
+            {
+              "phase": "runtime_initialization",
+              "durationMs": 203.2762790000006
+            },
+            {
+              "phase": "metro_fixture_bundle",
+              "durationMs": 1861.0678829999997
+            },
+            {
+              "phase": "session_fixture_load",
+              "durationMs": 132.6162119999999
+            },
+            {
+              "phase": "session_first_host_to_png",
+              "durationMs": 222.65499199999977
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 145.982352
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 143.16470000000027
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 145.06113199999982
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 177.19727599999987
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 166.33284400000048
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 173.32953300000008
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 155.5606200000002
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 152.03326300000026
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 154.3577610000002
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 147.18676500000038
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 144.01178100000016
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 146.39610900000025
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 146.71740599999976
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 142.10185099999944
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 146.14949100000013
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 124.49178900000061
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 121.56558200000018
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 122.51731800000016
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 134.19005600000037
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 132.2340319999994
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 133.45490699999937
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 123.90556300000026
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 121.0574859999997
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 123.29119900000023
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 134.14579099999992
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 132.41064499999993
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 133.63142099999914
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 112.05539500000032
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 109.70313499999975
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 111.07849200000055
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 212.83652799999982
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 210.5646340000003
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 212.1747689999993
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 180.25925599999937
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 178.2060990000009
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 179.62803900000108
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 138.4650759999986
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 136.61793800000123
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 137.9521969999987
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 127.33111500000086
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 125.59202499999992
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 126.57144199999857
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 171.47730300000148
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 169.5773969999991
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 170.8334589999995
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 167.8922620000012
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 163.0236129999994
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 167.23089100000107
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 139.93035100000088
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 135.33836599999995
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 139.41866000000118
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 131.3899760000004
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 128.5079229999992
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 129.45339000000058
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 131.0541119999998
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 128.59069700000146
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 130.4870579999988
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 172.50728699999854
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 166.92258000000038
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 171.62316299999839
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 160.75633200000084
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 158.6838719999996
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 159.98191700000098
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 169.858377999999
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 163.03851199999917
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 168.05344500000137
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 131.16936500000156
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 124.79189100000076
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 129.96559200000047
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 168.62863599999946
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 163.6627950000002
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 167.67524700000104
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 119.14302800000041
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 113.46022400000038
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 118.40474099999847
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 122.7704020000001
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 118.86222199999975
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 122.29961100000037
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 117.27664100000038
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 113.51310299999932
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 116.68305200000032
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 166.55089300000145
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 159.6051979999993
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 165.41916700000002
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 188.02879500000017
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 181.69466099999954
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 186.94848199999979
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 174.70954600000005
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 170.14527800000178
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 174.04350899999918
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 148.60650999999962
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 146.53848199999993
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 147.64441799999986
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 115.98845599999913
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 110.9040530000002
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 115.08466699999917
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 132.3682170000011
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 123.9806950000002
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 129.30676500000118
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 123.63223800000014
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 117.12555000000066
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 122.60877400000027
+            },
+            {
+              "phase": "session_host_to_png",
+              "durationMs": 164.86110499999995
+            },
+            {
+              "phase": "session_frame_round_trip",
+              "durationMs": 157.6401019999994
+            },
+            {
+              "phase": "session_host_render",
+              "durationMs": 164.0752420000008
+            }
+          ],
+          "wallMs": 12134.295526000002,
+          "userCpuMs": 9242.57,
+          "systemCpuMs": 2775.31,
+          "peakRssKiB": 417988,
+          "cpuPercentOfOneCore": 99.04060746047794,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 97373,
+          "pngSha256": "a2f0401179e8c514b1604a41094cf43c7011d19e75ffc22e5e7a14ad95d69b6e"
+        }
+      ]
+    }
+  ]
+}
