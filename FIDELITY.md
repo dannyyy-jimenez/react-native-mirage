@@ -141,11 +141,11 @@ the content denominator and receive no individual similarity score.
 
 ### Initial iPhone 16 Pro results
 
-| Scope | Measured / declared | Mean SSIM | Changed pixels |
-| --- | ---: | ---: | ---: |
-| Full frame | 3 / 3 | 0.9394 | 4.91% |
-| Named content regions | 27 / 30 | 0.9427 | 4.46% |
-| System-chrome strips | 6 / 6 | 0.9791 | 2.16% |
+| Scope | Measured / declared | Mean SSIM | Mean LPIPS | Changed pixels |
+| --- | ---: | ---: | ---: | ---: |
+| Full frame | 3 / 3 | 0.9394 | 0.0973 | 4.91% |
+| Named content regions | 27 / 30 | 0.9427 | 0.0691 | 4.46% |
+| System-chrome strips | 6 / 6 | 0.9791 | 0.1198 | 2.16% |
 
 The captures are full-resolution PNGs from an iPhone 16 Pro Simulator
 running iOS 27.0 (24A434) with Xcode 27.1 (27A9275), Expo Go 2.33.17,
@@ -184,6 +184,9 @@ The separate native structure repeat changed 532 RGB pixels in the rotated
 swatch after navigating back to the first page. Native typography and
 component rechecks matched their originals byte for byte.
 
-LPIPS remains unmeasured in the local report. The hosted CPU fidelity
-workflow measures it and records the model checksum.
-[Native callback evidence](artifacts/fidelity-suite/captures/ios-typography-metrics.json)
+The hosted workflow measured LPIPS with AlexNet on CPU using LPIPS 0.1.4,
+PyTorch 2.7.1+cpu and TorchVision 0.22.1+cpu. The uploaded report's pixel
+counts and SSIM matched the local comparison.
+[Native callback evidence](artifacts/fidelity-suite/captures/ios-typography-metrics.json) ·
+[CPU workflow run](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47127526468) ·
+[AlexNet checksum](artifacts/fidelity-suite/comparison/lpips-model-sha256.txt)
