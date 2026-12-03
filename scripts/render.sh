@@ -53,7 +53,7 @@ const resolved = process.env.MIRAGE_METRO_JOB != null
   : null;
 const setup = resolved == null
   ? "require('./fixture').default"
-  : `require('./mirage-device').createCapture(${JSON.stringify(resolved)}, () => require('./fixture').default)`;
+  : `require('./mirage-device').createCapture(${JSON.stringify(resolved)}, () => require('./fixture').default, ${process.env.MIRAGE_FLUSH_NATIVE_EVENTS === '1'})`;
 if (resolved) fs.writeFileSync(path.join(job, 'platform'), resolved.profile.platform);
 fs.writeFileSync(path.join(job, 'entry.js'), `
   const capture = ${setup};

@@ -25,9 +25,26 @@ function Block({style}) {
   return <View style={[tile, style]} />;
 }
 
-function Label({children, style, lines}) {
+function report(kind, name, value) {
+  console.log('MIRAGE_FIDELITY ' + JSON.stringify({kind, name, value}));
+}
+
+function Label({children, style, lines, measure}) {
   return (
-    <Text numberOfLines={lines} style={[text, style]}>
+    <Text
+      numberOfLines={lines}
+      style={[text, style]}
+      onLayout={
+        measure
+          ? (event) => report('layout', measure, event.nativeEvent.layout)
+          : undefined
+      }
+      onTextLayout={
+        measure
+          ? (event) => report('lines', measure, event.nativeEvent.lines)
+          : undefined
+      }
+    >
       {children}
     </Text>
   );
@@ -126,9 +143,17 @@ function Content({name}) {
         </>
       );
     case 'line-wrap':
-      return <Label style={{width: 108}}>{sample}</Label>;
+      return (
+        <Label measure={name} style={{width: 108}}>
+          {sample}
+        </Label>
+      );
     case 'line-height':
-      return <Label style={{lineHeight: 23, width: 108}}>{sample}</Label>;
+      return (
+        <Label measure={name} style={{lineHeight: 23, width: 108}}>
+          {sample}
+        </Label>
+      );
     case 'letter-spacing':
       return (
         <Label style={{letterSpacing: 2.4, fontSize: 17}}>PLATFORM 4</Label>
@@ -154,7 +179,7 @@ function Content({name}) {
       );
     case 'text-ellipsis':
       return (
-        <Label lines={1} style={{width: 108}}>
+        <Label measure={name} lines={1} style={{width: 108}}>
           {sample}
         </Label>
       );

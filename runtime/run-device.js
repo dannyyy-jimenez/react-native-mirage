@@ -35,7 +35,7 @@ function setDimensions(profile) {
   });
 }
 
-exports.createCapture = function createCapture({profile, mode, viewport}, getFixture) {
+exports.createCapture = function createCapture({profile, mode, viewport}, getFixture, flushNativeEvents = false) {
   configure(profile);
   setDimensions(profile);
   const Fixture = getFixture();
@@ -56,6 +56,7 @@ exports.createCapture = function createCapture({profile, mode, viewport}, getFix
           React.createElement(RN.View, {style: [windowStyle, {direction: profile.layoutDirection}]},
             React.createElement(SafeAreaProvider, {initialMetrics: {insets, frame: modeFrame}},
               React.createElement(Fixture, {deviceProfile: profile, renderMode: mode}))))));
+      if (flushNativeEvents) Fantom.flushAllNativeEvents();
       root.takeScreenshot().saveToFile(output);
     } finally {
       root.destroy();

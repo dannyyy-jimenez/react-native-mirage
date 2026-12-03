@@ -87,7 +87,10 @@ def lpips_scorer():
     return score
 
 
-def metadata_comparison(reference, candidate):
+def metadata_comparison(reference, candidate, region=None):
+    def included(key):
+        return region is None or key == region or key.startswith(region + "/")
+
     def deviation(left, right):
         if len(left) != len(right):
             raise ValueError("coordinate counts differ")
@@ -106,7 +109,7 @@ def metadata_comparison(reference, candidate):
         result[name] = {
             key: {"status": "measured", "value": compare(left[key], right[key])}
             if key in left and key in right else {"status": "unmeasured"}
-            for key in sorted(left.keys() | right.keys())
+            for key in sorted(left.keys() | right.keys()) if included(key)
         }
     return result
 
@@ -273,6 +276,11 @@ def run(manifest_path, output, scorer):
                         else:
                             selection = np.s_[y:y + height, x:x + width]
                             row.update(compare_pair(reference[selection], candidate[selection], output, label, scorer))
+                            row["geometry"] = metadata_comparison(
+                                entries[reference_source].get("geometry", {}),
+                                entries[renderer].get("geometry", {}),
+                                region_id,
+                            )
                     rows.append(row)
 
     summaries = []
