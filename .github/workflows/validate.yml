@@ -32,7 +32,7 @@ jobs:
     timeout-minutes: 25
     env:
       MIRAGE_RN_ROOT: ${{ github.workspace }}/.build/react-native
-      MIRAGE_VALIDATION_ROOT: ${{ github.workspace }}/.build/validation
+      MIRAGE_VALIDATION_ROOT: ${{ github.workspace }}/ci-validation
     steps:
       - name: Check out Mirage
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2

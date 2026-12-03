@@ -63,7 +63,7 @@ jobs:
       MIRAGE_RN_ROOT: ${{ github.workspace }}/.build/react-native
       ANDROID_HOME: ${{ github.workspace }}/.build/android-sdk
       ANDROID_SDK_ROOT: ${{ github.workspace }}/.build/android-sdk
-      MIRAGE_BUILD_JOBS: '2'
+      MIRAGE_BUILD_JOBS: '4'
       REACT_NATIVE_DOWNLOADS_DIR: ${{ github.workspace }}/.build/native-downloads
       CCACHE_DIR: ${{ github.workspace }}/.build/ccache
       CMAKE_C_COMPILER_LAUNCHER: ccache
@@ -79,7 +79,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/fantom-runtime
-          key: runtime-ubuntu22.04-x64-clang14.0.0-1ubuntu1.1-${{ matrix.configuration }}-${{ hashFiles('.github/workflows/build-runtime.yml', 'scripts/fantom.env', 'scripts/build-linux.sh', 'scripts/package-runtime.sh', 'scripts/patches/*.patch', 'THIRD_PARTY_NOTICES') }}
+          key: runtime-ubuntu22.04-x64-clang14.0.0-1ubuntu1.1-gcc11-${{ matrix.configuration }}-${{ hashFiles('.github/workflows/build-runtime.yml', 'scripts/fantom.env', 'scripts/build-linux.sh', 'scripts/package-runtime.sh', 'scripts/patches/*.patch', 'THIRD_PARTY_NOTICES') }}
       - uses: actions/setup-node@v6
         if: steps.runtime-cache.outputs.cache-hit != 'true'
         with:
@@ -105,7 +105,7 @@ jobs:
         if: steps.runtime-cache.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends clang-14=1:14.0.0-1ubuntu1.1 ccache libicu-dev libssl-dev
+          sudo apt-get install -y --no-install-recommends clang-14=1:14.0.0-1ubuntu1.1 g++-11 ccache libicu-dev libssl-dev
           corepack enable
           ccache --set-config=max_size=1.5G
       - name: Install pinned Android SDK components
@@ -143,7 +143,7 @@ jobs:
             ~/.cache/yarn
             .build/native-downloads
             .build/ccache
-          key: fantom-${{ runner.os }}-22.04-x64-clang14-${{ matrix.configuration }}-${{ hashFiles('scripts/fantom.env', 'scripts/build-linux.sh', 'scripts/patches/*.patch') }}
+          key: fantom-${{ runner.os }}-22.04-x64-clang14-gcc11-${{ matrix.configuration }}-${{ hashFiles('scripts/fantom.env', 'scripts/build-linux.sh', 'scripts/patches/*.patch') }}
       - name: Build from pinned Fantom source
         if: steps.runtime-cache.outputs.cache-hit != 'true'
         env:
@@ -163,6 +163,15 @@ jobs:
           export ANDROID_NDK="$ANDROID_HOME/ndk/$FANTOM_ANDROID_NDK"
           export ANDROID_NDK_HOME="$ANDROID_NDK" ANDROID_NDK_ROOT="$ANDROID_NDK"
           export ANDROID_NDK_VERSION="$FANTOM_ANDROID_NDK"
+          # Match the libstdc++ headers selected by the pinned upstream Ubuntu build.
+          gcc_prefix="$RUNNER_TEMP/mirage-gcc11"
+          mkdir -p "$gcc_prefix/lib/gcc/x86_64-linux-gnu"
+          ln -s /usr/lib/gcc/x86_64-linux-gnu/11 "$gcc_prefix/lib/gcc/x86_64-linux-gnu/11"
+          ln -s /usr/include "$gcc_prefix/include"
+          ln -s /usr/lib/x86_64-linux-gnu "$gcc_prefix/lib/x86_64-linux-gnu"
+          export CFLAGS="--gcc-toolchain=$gcc_prefix" CXXFLAGS="--gcc-toolchain=$gcc_prefix"
+          clang++-14 "$CXXFLAGS" -v -E -x c++ /dev/null > /dev/null 2> "$RUNNER_TEMP/clang-toolchain.log"
+          grep -F "Selected GCC installation: $gcc_prefix/lib/gcc/x86_64-linux-gnu/11" "$RUNNER_TEMP/clang-toolchain.log"
           scripts/build-linux.sh --configuration "$CONFIGURATION"
       - name: Package the runtime and notices
         if: steps.runtime-cache.outputs.cache-hit != 'true'
@@ -192,6 +201,7 @@ jobs:
             ${{ runner.temp }}/android-sdk-licenses.log
             ${{ runner.temp }}/android-sdk-install.log
             ${{ runner.temp }}/native-disk.tsv
+            ${{ runner.temp }}/clang-toolchain.log
           if-no-files-found: ignore
       - name: Report final disk and cache usage
         if: ${{ always() }}
