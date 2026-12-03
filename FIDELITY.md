@@ -138,3 +138,40 @@ statuses and reasons via its `regions` map. The suite reports native Switch,
 RTL script shaping and text decorations as unsupported on Mirage.
 Whole-frame scores include fallback pixels. Unsupported regions remain in
 the content denominator and receive no individual similarity score.
+
+### Initial iPhone 16 Pro results
+
+| Scope | Measured / declared | Mean SSIM | Changed pixels |
+| --- | ---: | ---: | ---: |
+| Full frame | 3 / 3 | 0.9394 | 4.91% |
+| Named content regions | 27 / 30 | 0.9427 | 4.46% |
+| System-chrome strips | 6 / 6 | 0.9791 | 2.16% |
+
+The captures are full-resolution PNGs from an iPhone 16 Pro Simulator
+running iOS 27.0 (24A434) with Xcode 27.1 (27A9275), Expo Go 2.33.17,
+Expo SDK 53.0.27, React Native 0.79.6, and safe-area-context 5.4.0.
+The simulator was in portrait and light appearance. The reference PNGs
+came directly from `simctl` and the local files matched their remote
+SHA-256 digests. The Mirage captures use the pinned Debug Fantom tester
+and the Mirage iPhone 16 Pro profile. Each of the three repeat pairs
+matched its decoded RGBA hash. The comparison covers a single iOS profile
+and mixes framework-version, font, layout, and raster differences.
+
+The full-frame values for structure, typography, and components were
+0.9546, 0.9287, and 0.9348 respectively. The structure blocks largely agree
+in shape. Font differences visibly change letter widths, line wrapping,
+and the vertical position of samples below headings. The high system-chrome
+score includes large areas of matching app background. Mirage does not paint
+the native status glyphs.
+
+[PNG captures and manifest](artifacts/fidelity-suite/captures/) · [Per-region
+results and visual diffs](artifacts/fidelity-suite/comparison/)
+
+The typography sheet logs native `onLayout` bounds and `onTextLayout`
+line metrics for the wrap, line-height, and ellipsis cases. The fixture
+runner reads Fantom events and can ingest an iOS `typography.log` alongside
+the native PNG. It preserves exact line strings and computes a viewport
+baseline from the text origin and the reported line `y + ascender`.
+The checked-in comparison currently records Mirage geometry only. Native
+geometry and LPIPS remain unmeasured in the local report. The hosted CPU
+fidelity workflow can measure LPIPS and record the model checksum.
