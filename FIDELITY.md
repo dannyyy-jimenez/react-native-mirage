@@ -1,12 +1,19 @@
 # Fidelity
 
-Native fidelity is **unmeasured**. No independently captured iOS or Android
-reference PNGs are available for this milestone. The public primitives fixture produced identical decoded RGBA hashes across
-two independent Mirage renders. A separate invocation of the upstream
-Fantom REPL produced SSIM 1.0 with zero pixels changed against Mirage.
-Both paths share the same native backend. React Native Web, rn-quick-render,
-native geometry and LPIPS remain unmeasured.
-[Comparison JSON](artifacts/fidelity/results.json) · [Side by side](artifacts/fidelity/primitives-fantom-mirage-side-by-side.png) · [Difference heatmap](artifacts/fidelity/primitives-fantom-mirage-heatmap.png)
+The 1206 × 2622 iPhone 16 Pro fixture has an unscaled iOS 27.0 reference.
+The full-screen Linux comparison measured SSIM **0.9504**, with 124,157 out of
+3,162,132 pixels changed (3.93%). The comparison includes the native status
+bar and differences between the Expo SDK 53 React Native runtime and the
+pinned Fantom runtime. This is one synthetic device fixture.
+[Native capture and provenance](IOS_REFERENCE_CAPTURE.md) · [Full-screen result](artifacts/device-fidelity/results.json)
+
+The original small-canvas primitives fixture has no device reference.
+It produced identical decoded RGBA hashes across two independent Mirage
+renders. A separate direct Fantom REPL invocation produced SSIM 1.0 with
+zero changed pixels against the wrapper. Both paths share the same
+native backend. Android, React Native Web, rn-quick-render, native geometry
+scores and LPIPS remain unmeasured.
+[Small-canvas results](artifacts/fidelity/results.json)
 
 ## Compare captured fixtures
 

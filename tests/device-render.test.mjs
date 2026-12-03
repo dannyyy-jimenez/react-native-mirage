@@ -118,7 +118,7 @@ test('all modes preserve profile metrics and resolve fixture platform files', as
     const {useSafeAreaInsets} = require('react-native-safe-area-context');
     if (Dimensions.get('window').width !== 380 || Dimensions.get('screen').width !== 402 ||
         PixelRatio.get() !== 2 || PixelRatio.getFontScale() !== 1.2 || Platform.OS !== 'ios' ||
-        Platform.Version !== '18.0' || Platform.select({ios:1, android:2}) !== 1 ||
+        Platform.Version !== '27.0' || Platform.select({ios:1, android:2}) !== 1 ||
         require('./branch') !== 'ios') throw new Error('Profile not available before fixture import.');
     exports.default = function Fixture({renderMode}) {
       const window = useWindowDimensions();

@@ -72,7 +72,7 @@ for this fixture.
 
 All eight final PNGs per density matched byte for byte across fresh and
 retained processes. Encoded sizes were 31,373 bytes at 1x, 64,310 bytes at
-2x, and 97,373 bytes at 3x. The 3x hash also matched the checked-in capture.
+2x, and 97,373 bytes at 3x. The 3x hash also matched the checked-in capture. The density timing run used the initial iOS 18.0 version label. Updating that label to the measured simulator iOS 27.0 left the fixture PNG byte-identical.
 [Raw samples](artifacts/device-density.json) · [3x capture](artifacts/iphone-16-pro.png)
 
 ```sh

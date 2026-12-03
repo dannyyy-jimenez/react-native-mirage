@@ -7,8 +7,13 @@
     "coldMetro": "../artifacts/metro-cold.json",
     "freshProcesses": "../artifacts/render-process.json",
     "retainedRuntime": "../artifacts/render-warm.json",
-    "concurrentProcesses": "../artifacts/render-concurrent.json"
+    "concurrentProcesses": "../artifacts/render-concurrent.json",
+    "deviceDensity": "../artifacts/device-density.json"
   },
-  "nativeFidelity": "unmeasured",
+  "nativeFidelity": {
+    "smallCanvas": "unmeasured",
+    "deviceIos": "../artifacts/device-fidelity/results.json",
+    "deviceAndroid": "unmeasured"
+  },
   "localSourceBuild": "unverified"
 }

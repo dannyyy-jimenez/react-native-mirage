@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "iphone-16-pro-portrait",
   "platform": "ios",
-  "osVersion": "18.0",
+  "osVersion": "27.0",
   "screen": {"width": 402, "height": 874},
   "window": {"x": 0, "y": 0, "width": 402, "height": 874},
   "pixelDensity": 3,
@@ -12,7 +12,7 @@
   "appearance": "light",
   "locale": "en-US",
   "layoutDirection": "ltr",
-  "statusBar": {"visible": true, "height": 54, "style": "dark-content"},
+  "statusBar": {"visible": true, "height": 54, "style": "light-content"},
   "systemChrome": {"rendering": "transparent"},
-  "provenance": "Published iPhone 16 Pro geometry. Local Expo Simulator capture pending."
+  "provenance": "Measured in Expo Go SDK 53 on iPhone 16 Pro, iOS 27.0, in an Expo macOS sandbox."
 }

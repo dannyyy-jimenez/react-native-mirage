@@ -116,3 +116,14 @@ Upstream source at the audited revision includes the
 [Fantom tree](https://github.com/react/react-native/tree/d1204acd5c8fce70bcb53c76dbf304a78fd22887/private/react-native-fantom),
 [rendering documentation](https://github.com/react/react-native/blob/d1204acd5c8fce70bcb53c76dbf304a78fd22887/private/react-native-fantom/__docs__/rendering.md),
 and [Linux CI build action](https://github.com/react/react-native/blob/d1204acd5c8fce70bcb53c76dbf304a78fd22887/.github/actions/build-fantom-runner/action.yml).
+
+## Device profile boundary
+
+The versioned [device profile](DEVICE_PROFILES.md) supplies a logical window
+and screen separately. Mirage stages the fixture and sets its JavaScript
+device metrics before import. Metro resolves and transforms staged fixture
+files for the selected platform. Fantom internals keep their Android host
+configuration and native modules. The wrapper passes logical constraints,
+density and font scale to Fantom, which uses them for Fabric, Yoga and native
+pixel capture. The reference app and CPU renderer share the fixture
+source. [Native reference](IOS_REFERENCE_CAPTURE.md)

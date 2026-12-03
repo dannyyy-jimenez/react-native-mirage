@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "fixtureCount": 1,
+  "comparisonCount": 11,
+  "statusCounts": {
+    "unmeasured": 10,
+    "measured": 1
+  },
+  "captureStatusCounts": {
+    "captured": 2,
+    "unmeasured": 4
+  },
+  "captures": [
+    {
+      "fixture": "iphone-16-pro-full",
+      "source": "ios",
+      "status": "captured",
+      "pixelHash": "6a5f96ec7fdf004573b4f38b2e66d7cdfc81bcb06e05172a0f8f7385afe36190",
+      "determinism": {
+        "status": "unmeasured",
+        "hashes": [
+          "6a5f96ec7fdf004573b4f38b2e66d7cdfc81bcb06e05172a0f8f7385afe36190"
+        ],
+        "identical": null
+      }
+    },
+    {
+      "fixture": "iphone-16-pro-full",
+      "source": "android",
+      "status": "unmeasured",
+      "reason": "Matching Android device capture unavailable"
+    },
+    {
+      "fixture": "iphone-16-pro-full",
+      "source": "fantom",
+      "status": "unmeasured",
+      "reason": "capture absent"
+    },
+    {
+      "fixture": "iphone-16-pro-full",
+      "source": "react-native-web",
+      "status": "unmeasured",
+      "reason": "capture absent"
+    },
+    {
+      "fixture": "iphone-16-pro-full",
+      "source": "rn-quick-render",
+      "status": "unmeasured",
+      "reason": "capture absent"
+    },
+    {
+      "fixture": "iphone-16-pro-full",
+      "source": "mirage",
+      "status": "captured",
+      "pixelHash": "84a78659f8656a0465db5e62fa4f2776f892e2a1288c4833bc1e79c3079943b2",
+      "determinism": {
+        "status": "unmeasured",
+        "hashes": [
+          "84a78659f8656a0465db5e62fa4f2776f892e2a1288c4833bc1e79c3079943b2"
+        ],
+        "identical": null
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "fixture": "iphone-16-pro-full",
+      "referenceSource": "ios",
+      "renderer": "fantom",
+      "referenceStatus": "captured",
+      "rendererStatus": "unmeasured",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "iphone-16-pro-full",
+      "referenceSource": "ios",
+      "renderer": "react-native-web",
+      "referenceStatus": "captured",
+      "rendererStatus": "unmeasured",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "iphone-16-pro-full",
+      "referenceSource": "ios",
+      "renderer": "rn-quick-render",
+      "referenceStatus": "captured",
+      "rendererStatus": "unmeasured",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "iphone-16-pro-full",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "referenceStatus": "captured",
+      "rendererStatus": "captured",
+      "status": "measured",
+      "ssim": 0.9504247517091862,
+      "lpips": {
+        "status": "unmeasured",
+        "reason": "LPIPS disabled"
+      },
+      "changedPixels": 124157,
+      "totalPixels": 3162132,
+      "meanAbsoluteChannelError": 4.2214494050216755,
+      "maxAbsoluteChannelError": 239,
+      "sideBySide": "iphone-16-pro-full-ios-mirage-side-by-side.png",
+      "heatmap": "iphone-16-pro-full-ios-mirage-heatmap.png",
+      "geometry": {
+        "boundsDp": {},
+        "baselineDp": {},
+        "lines": {},
+        "cropSourcePx": {},
+        "solidRGBA": {}
+      }
+    },
+    {
+      "fixture": "iphone-16-pro-full",
+      "referenceSource": "android",
+      "renderer": "fantom",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "iphone-16-pro-full",
+      "referenceSource": "android",
+      "renderer": "react-native-web",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "iphone-16-pro-full",
+      "referenceSource": "android",
+      "renderer": "rn-quick-render",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "iphone-16-pro-full",
+      "referenceSource": "android",
+      "renderer": "mirage",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "iphone-16-pro-full",
+      "referenceSource": "fantom",
+      "renderer": "react-native-web",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "iphone-16-pro-full",
+      "referenceSource": "fantom",
+      "renderer": "rn-quick-render",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "iphone-16-pro-full",
+      "referenceSource": "fantom",
+      "renderer": "mirage",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "status": "unmeasured"
+    }
+  ],
+  "summaries": [
+    {
+      "referenceSource": "ios",
+      "renderer": "fantom",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "ios",
+      "renderer": "react-native-web",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "ios",
+      "renderer": "rn-quick-render",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "measured": 1
+      },
+      "meanSSIM": 0.9504247517091862,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 3162132,
+      "changedPixelFraction": 0.03926369930161043
+    },
+    {
+      "referenceSource": "android",
+      "renderer": "fantom",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "android",
+      "renderer": "react-native-web",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "android",
+      "renderer": "rn-quick-render",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "android",
+      "renderer": "mirage",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "fantom",
+      "renderer": "react-native-web",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "fantom",
+      "renderer": "rn-quick-render",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "fantom",
+      "renderer": "mirage",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    }
+  ]
+}
