@@ -3,8 +3,7 @@
 This is a source investigation at React Native commit
 `d1204acd5c8fce70bcb53c76dbf304a78fd22887`. The upstream baseline is Fantom's
 Android JavaScript target running on Linux with Fabric, Yoga and CPU Skia.
-Fidelity against iOS is **unmeasured**. The adapter below is a design for
-future experiments.
+The current DeviceProfile adapter covers fixture-side JavaScript and logical geometry. The public full-screen iOS comparison is recorded in [the native reference report](IOS_REFERENCE_CAPTURE.md).
 
 ## Differences that affect previews
 
@@ -19,7 +18,47 @@ future experiments.
 | 3 | Shadows | Fantom's renderer documents platform shadows as unsupported. iOS handles layer-shadow paths based on view geometry and has separate Core Animation layers for `boxShadow`. Report the specific unsupported effect and leave any Skia approximation marked as such. [Fantom rendering][rendering], [iOS layer shadows][shadow], [iOS box shadows][boxshadow] |
 | 3 | Native controls | Fantom's text-input stub measures supported values and placeholders using its own text layout. UIKit controls introduce separate native behavior and styling, for example `Switch` uses `UISwitch`. A component descriptor or JS module can be present while its UIKit appearance remains unsupported. [Fantom text input][input], [iOS switch][switch] |
 
-## Proposed adapter
+## Current adapter boundary
+
+The Metro preload applies the target platform to resolution and platform
+inlining for origins inside the staged fixture. React Native core, the
+Fantom warm-up bundle and native providers retain the Android host target.
+The JS wrapper sets display metrics, public `Platform`, appearance and
+safe-area contexts before evaluating fixture modules. The native surface
+receives fixed viewport constraints, font scale and point scale.
+[DeviceProfile contract](DEVICE_PROFILES.md)
+
+A 1× public 64 × 64 probe with the iOS 27.0 profile, `ar-EG` and RTL
+observed the following on Linux with the pinned upstream Debug tester.
+
+| Input or API | Observed value |
+| --- | --- |
+| JS `Platform.OS` / `Platform.Version` | `ios` / `27.0` |
+| Direct Platform import in the pinned fixture resolver | Same object as the public Platform export |
+| Raw `PlatformConstants` TurboModule | Android API level 33 and no `osVersion` |
+| JS I18nManager | RTL true, locale identifier `ar-EG` |
+| Native I18nManager constants | No RTL value available |
+| JavaScript `Intl.DateTimeFormat` | Unavailable in this tester |
+| Native `StatusBarManager` | Unavailable |
+| Fabric | Active |
+| Yoga visual probe | A 16-point flex-start marker painted at the right edge |
+
+The native surface starts with LTR in Fantom. The Mirage window wrapper sets
+the direction for its React subtree, which is enough for the marker case.
+Native edge swapping, locale services and status bar drawing require
+separate support. Platform-specific native modules can still see host
+constants and receive host-specific defaults. Capture-time diagnostics
+should identify a missing contract instead of replacing the relevant
+control with a silent placeholder.
+[Fantom surface creation][surface]
+
+```sh
+jq '.locale = "ar-EG" | .layoutDirection = "rtl"' profiles/iphone-16-pro.json > /tmp/mirage-rtl.json
+MIRAGE_RENDER_MODE=component MIRAGE_COMPONENT_SIZE=64x64 MIRAGE_PIXEL_DENSITY=1 \
+  MIRAGE_DEVICE_PROFILE=/tmp/mirage-rtl.json scripts/render.sh results/platform-probe.png tests/fixtures/platform-host-probe
+```
+
+## Native adapter direction
 
 Keep a versioned profile for each target. The profile travels with the fixture
 to the bundler and the C++ host and is persisted with render diagnostics. It
