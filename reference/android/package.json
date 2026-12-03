@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "name": "mirage-android-public-reference",
+  "version": "0.0.1",
+  "main": "index.js",
+  "dependencies": {
+    "expo": "53.0.27",
+    "react": "19.0.0",
+    "react-native": "0.79.6",
+    "react-native-safe-area-context": "5.4.0"
+  }
+}
