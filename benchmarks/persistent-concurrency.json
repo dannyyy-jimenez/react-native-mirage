@@ -1,0 +1,70 @@
+{
+  "scenarios": [
+    {
+      "name": "iPhone 16 Pro profile at 3x, persistent Release with 1 worker",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_PIXEL_DENSITY=3",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "release"
+      ],
+      "samples": 2,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        1206,
+        2622
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "Two independent sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+      "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+      "requiredPhases": [
+        "session_host_startup",
+        "session_first_host_to_png",
+        "session_host_to_png",
+        "runtime_initialization"
+      ]
+    },
+    {
+      "name": "iPhone 16 Pro profile at 3x, persistent Release with 2 workers",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_PIXEL_DENSITY=3",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "release"
+      ],
+      "samples": 2,
+      "concurrency": 2,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        1206,
+        2622
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "Two independent sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+      "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+      "requiredPhases": [
+        "session_host_startup",
+        "session_first_host_to_png",
+        "session_host_to_png",
+        "runtime_initialization"
+      ]
+    }
+  ]
+}
