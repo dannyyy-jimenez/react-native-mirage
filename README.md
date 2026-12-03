@@ -61,6 +61,8 @@ See [feature coverage](SUPPORTED_FEATURES.md), [performance](BENCHMARKS.md),
 For the clean GitHub-hosted build, validation artifacts, and draft package
 workflow, see the [CI procedure](docs/CI.md).
 
+For repeated captures of a single fixture, [run a persistent Fantom session](docs/PERSISTENT_RENDERING.md).
+
 ### Run the exact upstream CI build
 
 The initial captures and timings use the Debug runner produced by React Native's
