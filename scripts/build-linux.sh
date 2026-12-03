@@ -1,10 +1,23 @@
 #!/usr/bin/env bash
 set -euo pipefail
-[[ $# -eq 0 || ( $# -eq 1 && $1 == --deps-only ) ]] || {
-  echo 'Usage: scripts/build-linux.sh [--deps-only]' >&2
-  exit 2
-}
-source "$(dirname "$(realpath "$0")")/fantom.env"
+configuration=Debug
+deps_only=false
+while (( $# )); do
+  case "$1" in
+    --configuration)
+      configuration=${2:-}
+      [[ "$configuration" == Debug || "$configuration" == Release ]] || {
+        echo 'Expected Debug or Release after --configuration.' >&2; exit 2
+      }
+      shift
+      ;;
+    --deps-only) deps_only=true ;;
+    *) echo 'Usage: scripts/build-linux.sh [--configuration Debug|Release] [--deps-only]' >&2; exit 2 ;;
+  esac
+  shift
+done
+script_dir=$(dirname "$(realpath "$0")")
+source "$script_dir/fantom.env"
 [[ $(uname -s) == Linux ]] || { echo 'Linux is required.' >&2; exit 1; }
 upstream=$(realpath -m "${MIRAGE_RN_ROOT:-.build/react-native}")
 if [[ ! -e "$upstream/.git" ]]; then
@@ -19,10 +32,23 @@ export LC_ALL=C.UTF-8 TZ=UTC
 # The REPL executes source bundles on Hermes. Gradle builds the pinned host VM
 # separately. Skip the upstream preinstall hook that selects a floating npm tag.
 corepack yarn install --ignore-scripts --frozen-lockfile --non-interactive
-[[ ${1:-} != --deps-only ]] || exit 0
+[[ "$deps_only" == false ]] || exit 0
+
+patch="$script_dir/patches/fantom-build-type.patch"
+if git apply --check "$patch"; then
+  git apply "$patch"
+elif ! git apply --reverse --check "$patch"; then
+  echo 'The Fantom source-build patch does not match the pinned checkout.' >&2
+  exit 1
+fi
+export MIRAGE_FANTOM_BUILD_TYPE="$configuration"
+export MIRAGE_BUILD_JOBS=${MIRAGE_BUILD_JOBS:-4}
+[[ "$MIRAGE_BUILD_JOBS" =~ ^[1-9][0-9]*$ ]] || {
+  echo 'MIRAGE_BUILD_JOBS must be a positive integer.' >&2; exit 2
+}
 
 export CC=clang-14 CXX=clang++-14 CMAKE_VERSION="$FANTOM_CMAKE_VERSION"
-export JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:+$JAVA_TOOL_OPTIONS }-XX:ActiveProcessorCount=${MIRAGE_BUILD_JOBS:-4}"
+export JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:+$JAVA_TOOL_OPTIONS }-XX:ActiveProcessorCount=${MIRAGE_BUILD_JOBS}"
 compiler_version=$("$CC" --version)
 [[ "$compiler_version" == *'clang version 14.0.0'* ]] || {
   echo "Expected Clang 14.0.0 (found $compiler_version)." >&2
@@ -36,7 +62,10 @@ if ! command -v yarn >/dev/null; then
   corepack enable --install-directory "$shims" yarn
   export PATH="$shims:$PATH"
 fi
-./gradlew --no-daemon :private:react-native-fantom:buildFantomTester
+./gradlew --no-daemon --max-workers="${MIRAGE_BUILD_JOBS}" \
+  -Preact.internal.useHermesNightly=false :private:react-native-fantom:buildFantomTester
+tester=private/react-native-fantom/build/tester
+grep -Fxq "CMAKE_BUILD_TYPE:STRING=$configuration" "$tester/CMakeCache.txt"
 install -m 755 packages/react-native/ReactAndroid/hermes-engine/build/hermes/lib/libhermesvm.so \
   private/react-native-fantom/build/tester/libhermesvm.so
 install -m 755 private/react-native-fantom/build/tester/ReactCommon/jsi/libjsi.so \
