@@ -159,6 +159,10 @@ jobs:
           (while sleep 10; do sample_disk >> "$disk_log"; done) &
           sampler=$!
           trap 'kill "$sampler" 2>/dev/null || true; sample_disk >> "$disk_log"' EXIT
+          source scripts/fantom.env
+          export ANDROID_NDK="$ANDROID_HOME/ndk/$FANTOM_ANDROID_NDK"
+          export ANDROID_NDK_HOME="$ANDROID_NDK" ANDROID_NDK_ROOT="$ANDROID_NDK"
+          export ANDROID_NDK_VERSION="$FANTOM_ANDROID_NDK"
           scripts/build-linux.sh --configuration "$CONFIGURATION"
       - name: Package the runtime and notices
         if: steps.runtime-cache.outputs.cache-hit != 'true'
