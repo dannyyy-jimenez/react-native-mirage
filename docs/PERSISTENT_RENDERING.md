@@ -56,3 +56,10 @@ and the host sends an internally constructed native frame. Dynamic props,
 incremental source edits, concurrent requests in one worker,
 independent native paint/encode timings, and long-running memory behavior
 remain open. See the [benchmark results](../BENCHMARKS.md#persistent-host-requests).
+
+Run the protocol regression with a prepared Fantom build inside the same
+network-isolated worker.
+
+```sh
+node --test tests/persistent-session.test.mjs
+```
