@@ -28,6 +28,12 @@ def label(node):
     return (node.get("text", "") + " " + node.get("content-desc", "")).strip()
 
 
+def advance(nodes):
+    button = next(node for node in nodes if "Next fidelity page" in label(node)
+                  or label(node) == "Next page")
+    tap(button)
+
+
 def tap(node):
     left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds", "")))
     adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
@@ -51,11 +57,14 @@ def capture(page, output):
             if background == (243, 246, 251):
                 (output / f"{page}.png").write_bytes(raw)
                 if page != PAGES[-1]:
-                    tap(next(node for node in nodes if "Next fidelity page" in label(node)
-                             or label(node) == "Next page"))
+                    advance(nodes)
                 return {"file": f"{page}.png", "sha256": hashlib.sha256(raw).hexdigest()}
             # Expo's translucent developer overlay dims the fixture background.
             adb("shell", "input", "tap", "590", "275")
+        elif page != PAGES[0] and any(
+            "Fidelity / " + PAGES[PAGES.index(page) - 1] in label(node) for node in nodes
+        ):
+            advance(nodes)
         else:
             consent = next((node for node in nodes if label(node) in {"Continue", "Got it", "Allow"}), None)
             if consent is not None:
