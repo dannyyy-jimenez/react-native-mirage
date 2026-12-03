@@ -39,7 +39,7 @@ exports.createCapture = function createCapture({profile, mode, viewport}, getFix
   configure(profile);
   setDimensions(profile);
   const Fixture = getFixture();
-  return output => {
+  return (output, reportLayout = false) => {
     const root = Fantom.createRoot({viewportWidth: viewport.width, viewportHeight: viewport.height,
       devicePixelRatio: profile.pixelDensity, fontScale: profile.fontScale});
     try {
@@ -57,6 +57,10 @@ exports.createCapture = function createCapture({profile, mode, viewport}, getFix
             React.createElement(SafeAreaProvider, {initialMetrics: {insets, frame: modeFrame}},
               React.createElement(Fixture, {deviceProfile: profile, renderMode: mode}))))));
       root.takeScreenshot().saveToFile(output);
+      if (reportLayout) {
+        const tree = root.getRenderedOutput({includeRoot: true, includeLayoutMetrics: true}).toJSON();
+        console.log('MIRAGE_LAYOUT ' + JSON.stringify(tree));
+      }
     } finally {
       root.destroy();
     }

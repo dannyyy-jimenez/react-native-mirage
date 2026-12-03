@@ -12,8 +12,8 @@ case "${2:-primitives}" in
   *) fixture=$(realpath -- "$2"); [[ -f "$fixture/index.js" ]] || usage ;;
 esac
 [[ $(git -C "$upstream" rev-parse HEAD) == "$FANTOM_REVISION" ]] || { echo 'Unexpected Fantom revision.' >&2; exit 1; }
-tester="$upstream/private/react-native-fantom/build/tester"
-[[ -x "$tester/fantom_tester" && -f "$tester/libhermesvm.so" ]] || { echo 'Run scripts/build-linux.sh first.' >&2; exit 1; }
+tester=$(realpath -m -- "${MIRAGE_RUNTIME_ROOT:-$upstream/private/react-native-fantom/build/tester}")
+[[ -x "$tester/fantom_tester" && -f "$tester/libhermesvm.so" ]] || { echo 'Fantom runtime is missing. Install the precompiled runtime or run scripts/build-linux.sh.' >&2; exit 1; }
 mkdir -p -- "$(dirname "$output")"
 job=$(mktemp -d "$upstream/mirage-job-XXXXXXXX")
 publish=''
@@ -58,7 +58,7 @@ if (resolved) fs.writeFileSync(path.join(job, 'platform'), resolved.profile.plat
 fs.writeFileSync(path.join(job, 'entry.js'), `
   const capture = ${setup};
   const output = ${JSON.stringify(path.join(job, 'capture.png'))};
-  capture(output);
+  capture(output, ${process.env.MIRAGE_REPORT_LAYOUT === '1'});
   for (let i = 1; i < ${repetitions}; i++) {
     const start = performance.now();
     capture(output);
@@ -69,7 +69,10 @@ fs.writeFileSync(path.join(job, 'entry.js'), `
 NODE
 cd "$upstream"
 export FANTOM_FORCE_OSS_BUILD=1 LC_ALL=C.UTF-8 TZ=UTC
-export LD_LIBRARY_PATH="$tester"
+export LD_LIBRARY_PATH="$tester${MIRAGE_RUNTIME_LIBRARY_PATH:+:$MIRAGE_RUNTIME_LIBRARY_PATH}"
+if [[ -n ${MIRAGE_RUNTIME_ROOT:-} ]]; then
+  export MIRAGE_FANTOM_EXECUTABLE="$tester/fantom_tester"
+fi
 preload=()
 if [[ -f "$job/platform" ]]; then
   export MIRAGE_METRO_PLATFORM=$(cat "$job/platform")
