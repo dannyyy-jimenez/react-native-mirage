@@ -20,6 +20,12 @@ jobs:
       configuration: Debug
       clean: ${{ inputs.clean || false }}
 
+  release-build:
+    uses: ./.github/workflows/build-runtime.yml
+    with:
+      configuration: Release
+      clean: ${{ inputs.clean || false }}
+
   validate:
     needs: build
     runs-on: ubuntu-22.04

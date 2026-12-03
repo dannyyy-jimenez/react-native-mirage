@@ -135,7 +135,20 @@ jobs:
           key: fantom-${{ runner.os }}-22.04-x64-clang14-${{ matrix.configuration }}-${{ hashFiles('scripts/fantom.env', 'scripts/build-linux.sh', 'scripts/patches/*.patch') }}
       - name: Build from pinned Fantom source
         if: steps.runtime-cache.outputs.cache-hit != 'true'
-        run: scripts/build-linux.sh --configuration "${{ matrix.configuration }}"
+        env:
+          CONFIGURATION: ${{ matrix.configuration }}
+        run: |
+          disk_log="$RUNNER_TEMP/native-disk.tsv"
+          sample_disk() {
+            printf '%s\t' "$(date -u +%FT%TZ)"
+            df -PB1 "$GITHUB_WORKSPACE" | awk 'NR == 2 { print $3 "\t" $4 }'
+          }
+          printf 'timestamp\tbytes_used\tbytes_available\n' > "$disk_log"
+          sample_disk >> "$disk_log"
+          (while sleep 10; do sample_disk >> "$disk_log"; done) &
+          sampler=$!
+          trap 'kill "$sampler" 2>/dev/null || true; sample_disk >> "$disk_log"' EXIT
+          scripts/build-linux.sh --configuration "$CONFIGURATION"
       - name: Package the runtime and notices
         if: steps.runtime-cache.outputs.cache-hit != 'true'
         run: scripts/package-runtime.sh "${{ runner.temp }}/fantom-runtime"
@@ -162,6 +175,7 @@ jobs:
             .build/react-native/private/react-native-fantom/build/reports
             .build/react-native/packages/react-native/ReactAndroid/hermes-engine/build/*.log
             ${{ runner.temp }}/android-sdk-licenses.log
+            ${{ runner.temp }}/native-disk.tsv
           if-no-files-found: ignore
       - name: Report final disk and cache usage
         if: ${{ always() }}
