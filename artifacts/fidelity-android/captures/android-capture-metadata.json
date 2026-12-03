@@ -1,0 +1,19 @@
+{
+  "androidRelease": "15",
+  "displaySize": "Physical size: 1080x2400\nOverride size: 1206x2622",
+  "displayDensity": "Physical density: 420\nOverride density: 480",
+  "captures": [
+    {
+      "file": "structure.png",
+      "sha256": "6b4969a6fd7faa18075141ba4994ad4ac2914e88c790f6dade35f6cbccf73c6f"
+    },
+    {
+      "file": "typography.png",
+      "sha256": "c7cab1f5e743d49e2b316d1acb28f51cef2ef78bb0794561ffb5455d3968c451"
+    },
+    {
+      "file": "components.png",
+      "sha256": "a929e05dd6b020a1ec527bc0164fea33dbb31ae9cf7355dacce9ac1c8163cae7"
+    }
+  ]
+}

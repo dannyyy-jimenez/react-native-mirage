@@ -7,6 +7,7 @@ on:
       - '.github/workflows/fidelity-metrics.yml'
       - 'benchmarks/fidelity/**'
       - 'artifacts/fidelity-suite/**'
+      - 'artifacts/fidelity-android/**'
   workflow_dispatch:
 
 permissions:
@@ -33,6 +34,10 @@ jobs:
         run: |
           mkdir -p fidelity-metrics
           python benchmarks/fidelity/compare.py artifacts/fidelity-suite/captures/captures.json fidelity-metrics --lpips
+          if [[ -f artifacts/fidelity-android/captures/captures.json ]]; then
+            python benchmarks/fidelity/compare.py artifacts/fidelity-android/captures/captures.json fidelity-metrics/android --lpips
+            jq -e 'any(.comparisons[]; .lpips.status == "measured")' fidelity-metrics/android/results.json >/dev/null
+          fi
           python -m pip freeze > fidelity-metrics/python-packages.txt
           find "$TORCH_HOME/hub/checkpoints" -type f -name '*.pth' -exec sha256sum {} + > fidelity-metrics/model-sha256.txt
           jq -e 'any(.comparisons[]; .lpips.status == "measured")' fidelity-metrics/results.json >/dev/null

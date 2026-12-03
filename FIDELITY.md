@@ -206,3 +206,24 @@ profile with `--profile` and the raw capture directory with `--android` to
 `benchmarks/fidelity/suite.py`. The region manifest accounts for the
 window's origin on the full device framebuffer. The comparator reports
 Android and iOS separately.
+
+The initial run captured three sheets from Expo SDK 53 with React Native
+0.79.6 and Fabric active. The measured profile has a full-window 402 × 874 dp
+viewport and 24 dp top and bottom insets. The Linux output uses the same
+profile and 3× raster scale.
+
+| Scope | Measured / declared | Mean SSIM | Changed pixels |
+| --- | ---: | ---: | ---: |
+| Full frame | 3 / 3 | 0.9314 | 7.43% |
+| Named content regions | 27 / 30 | 0.9169 | 9.98% |
+| System-chrome strips | 6 / 6 | 0.9458 | 4.74% |
+
+The native wrap case used three lines, and Mirage used four. The native
+ellipsis callback reports all source lines although the visible text is limited
+to one line. Three unsupported content samples remain in the denominator.
+The captured PNGs, native text callbacks, raw crop measurements and comparison
+images are available alongside the report.
+
+[Device profile](profiles/android-15-reference.json) ·
+[Verified native capture run](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47129533683) ·
+[Frames and comparison reports](artifacts/fidelity-android/)
