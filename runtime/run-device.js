@@ -39,7 +39,7 @@ exports.createCapture = function createCapture({profile, mode, viewport}, getFix
   configure(profile);
   setDimensions(profile);
   const Fixture = getFixture();
-  return (output, record) => {
+  return (output, record, reportLayout = false) => {
     let started = record ? performance.now() : 0;
     const root = Fantom.createRoot({viewportWidth: viewport.width, viewportHeight: viewport.height,
       devicePixelRatio: profile.pixelDensity, fontScale: profile.fontScale});
@@ -70,6 +70,10 @@ exports.createCapture = function createCapture({profile, mode, viewport}, getFix
       }
       screenshot.saveToFile(output);
       if (record) record('png_encode_and_write', performance.now() - started);
+      if (reportLayout) {
+        const tree = root.getRenderedOutput({includeRoot: true, includeLayoutMetrics: true}).toJSON();
+        console.log('MIRAGE_LAYOUT ' + JSON.stringify(tree));
+      }
     } finally {
       if (record) started = performance.now();
       root.destroy();

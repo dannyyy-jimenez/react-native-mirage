@@ -62,6 +62,42 @@ For the clean GitHub-hosted build, validation artifacts, and draft package
 workflow, see the [CI procedure](docs/CI.md).
 
 For repeated captures of a single fixture, [run a persistent Fantom session](docs/PERSISTENT_RENDERING.md).
+### Developer CLI with a precompiled runtime
+
+On Linux x86-64, use Node 22.14.0 with Corepack, Git, Python 3, and Ubuntu
+22.04's `libicu70` and `libstdc++6` runtime libraries. Installation prepares
+the pinned Fantom JavaScript checkout and verifies the release archive SHA-256
+and its internal file manifest. Native compilation, the JDK, and Android SDK
+are unnecessary for this workflow.
+
+```sh
+# After a reviewed version is published, substitute its release tag.
+./scripts/mirage.mjs install --version v0.1.0
+
+# Or install a trusted archive and its accompanying SHA-256 file.
+./scripts/mirage.mjs install --archive /path/to/mirage-runtime-linux-x86_64.tar.gz \
+  --checksum /path/to/mirage-runtime-linux-x86_64.tar.gz.sha256
+
+./scripts/mirage.mjs render --fixture device --output results/device.png \
+  --layout results/device.json
+
+./scripts/mirage.mjs render --fixture /path/to/fixture --output results/component.png \
+  --profile profiles/iphone-16-pro.json --mode component --size 320x240
+```
+
+The fixture directory contains an `index.js` that default-exports a React
+component. It may import app source copied into the fixture directory and use
+explicit providers or native module adapters. `--layout` writes Fantom's
+mounted Fabric tree and reports a missing layout if its metrics are unavailable.
+The CLI reports Fantom's missing or unsupported image errors and lists the
+coverage limits on successful captures. See [device profiles](DEVICE_PROFILES.md)
+and [supported features](SUPPORTED_FEATURES.md).
+
+The default paths are `.build/react-native` for the pinned checkout and
+`.build/runtimes` for verified packages. Set `MIRAGE_RN_ROOT` to reuse a pinned
+checkout and `MIRAGE_RUNTIME_HOME` to share an installed runtime between
+Mirage clones. Rendering private or untrusted fixture code still requires an
+isolated environment with loopback available for Metro.
 
 ### Run the exact upstream CI build
 
