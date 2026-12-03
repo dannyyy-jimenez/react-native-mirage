@@ -8,4 +8,6 @@ ENV MIRAGE_RN_ROOT=/mirage/.build/react-native
 WORKDIR /mirage
 COPY scripts/ scripts/
 COPY fixtures/ fixtures/
+COPY profiles/ profiles/
+COPY runtime/ runtime/
 RUN scripts/build-linux.sh
