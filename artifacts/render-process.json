@@ -1,0 +1,813 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-03T08:10:41.823Z",
+  "hardware": {
+    "architecture": "x64",
+    "kernel": "6.18.64",
+    "cpuModels": [
+      "AMD EPYC 9V74 80-Core Processor"
+    ],
+    "logicalCpus": 5,
+    "availableParallelism": 4,
+    "totalMemoryBytes": 18882637824,
+    "cpuAffinity": "0-3"
+  },
+  "nodeVersion": "v24.22.3",
+  "supervisorCompiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "results": [
+    {
+      "scenario": {
+        "name": "simple process render",
+        "argv": [
+          "./scripts/render.sh",
+          "{output}",
+          "simple"
+        ],
+        "samples": 10,
+        "concurrency": 1,
+        "timeoutMs": 300000,
+        "expectedOutput": "png",
+        "cacheState": "mixed",
+        "cacheDetails": "Fresh Fantom runtime and Metro server per sample. Metro disk transform caches and filesystem caches retain their local state.",
+        "buildConfiguration": "Upstream CI Debug Fantom tester built with Clang 14.0.0; Metro Android dev bundle"
+      },
+      "attempted": 10,
+      "passed": 10,
+      "failed": 0,
+      "successfulInvocationsPerSecond": 0.19154764015641526,
+      "batchWallMs": 52206.333588,
+      "wallMs": {
+        "count": 10,
+        "p50": 5115.898763999998,
+        "p95": 5927.78816,
+        "p99": 5927.78816
+      },
+      "peakRssKiB": {
+        "count": 10,
+        "p50": 417828,
+        "p95": 453712,
+        "p99": 453712
+      },
+      "cpuPercentOfOneCore": {
+        "count": 10,
+        "p50": 107.48273514965143,
+        "p95": 113.50347568873049,
+        "p99": 113.50347568873049
+      },
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 10,
+          "p50": 0.47802899999078363,
+          "p95": 1.2952079999959096,
+          "p99": 1.2952079999959096
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "sync_render_and_mount": {
+          "count": 10,
+          "p50": 92.93796999996994,
+          "p95": 153.46074199990835,
+          "p99": 153.46074199990835
+        },
+        "png_encode_and_write": {
+          "count": 10,
+          "p50": 1.5178239999804646,
+          "p95": 4.209666000097059,
+          "p99": 4.209666000097059
+        }
+      },
+      "warmups": [],
+      "samples": [
+        {
+          "index": 0,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 110.86860899999738
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.5142080000368878
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.4430360000114888
+            }
+          ],
+          "wallMs": 5927.78816,
+          "userCpuMs": 4123.81,
+          "systemCpuMs": 2354.03,
+          "peakRssKiB": 415668,
+          "cpuPercentOfOneCore": 109.27920879007931,
+          "pngSha256": "4769b8121ef12005ea53d312498ada49a03acfca5d1f4643640048a87b24d202"
+        },
+        {
+          "index": 1,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 98.86863100004848
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.44531500001903623
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.5337109999964014
+            }
+          ],
+          "wallMs": 5146.351453,
+          "userCpuMs": 3482.18,
+          "systemCpuMs": 1925.1,
+          "peakRssKiB": 416776,
+          "cpuPercentOfOneCore": 105.0701657160996,
+          "pngSha256": "4769b8121ef12005ea53d312498ada49a03acfca5d1f4643640048a87b24d202"
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 81.66666300001089
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.6001069999765605
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.2032590000890195
+            }
+          ],
+          "wallMs": 4716.895203,
+          "userCpuMs": 3442.17,
+          "systemCpuMs": 1911.67,
+          "peakRssKiB": 410340,
+          "cpuPercentOfOneCore": 113.50347568873049,
+          "pngSha256": "4769b8121ef12005ea53d312498ada49a03acfca5d1f4643640048a87b24d202"
+        },
+        {
+          "index": 3,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 93.60874699999113
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.47802899999078363
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.5178239999804646
+            }
+          ],
+          "wallMs": 5028.085072,
+          "userCpuMs": 3290.66,
+          "systemCpuMs": 2195.52,
+          "peakRssKiB": 453712,
+          "cpuPercentOfOneCore": 109.11072349493453,
+          "pngSha256": "4769b8121ef12005ea53d312498ada49a03acfca5d1f4643640048a87b24d202"
+        },
+        {
+          "index": 4,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 69.88105700002052
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.4563159999670461
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 2.970168999978341
+            }
+          ],
+          "wallMs": 5534.736904000001,
+          "userCpuMs": 3733.86,
+          "systemCpuMs": 2436.82,
+          "peakRssKiB": 441972,
+          "cpuPercentOfOneCore": 111.49003298676037,
+          "pngSha256": "4769b8121ef12005ea53d312498ada49a03acfca5d1f4643640048a87b24d202"
+        },
+        {
+          "index": 5,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 99.00740600004792
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.518210000009276
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.2689409999875352
+            }
+          ],
+          "wallMs": 4950.221888,
+          "userCpuMs": 3236.54,
+          "systemCpuMs": 1878.38,
+          "peakRssKiB": 426448,
+          "cpuPercentOfOneCore": 103.32708544639686,
+          "pngSha256": "4769b8121ef12005ea53d312498ada49a03acfca5d1f4643640048a87b24d202"
+        },
+        {
+          "index": 6,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 92.93796999996994
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.5313849999802187
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.5988619999261573
+            }
+          ],
+          "wallMs": 5115.898763999998,
+          "userCpuMs": 3406.2,
+          "systemCpuMs": 2164.27,
+          "peakRssKiB": 437720,
+          "cpuPercentOfOneCore": 108.88546190942574,
+          "pngSha256": "4769b8121ef12005ea53d312498ada49a03acfca5d1f4643640048a87b24d202"
+        },
+        {
+          "index": 7,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 71.0121630000649
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.46047799999359995
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.2130919999908656
+            }
+          ],
+          "wallMs": 5088.072432000001,
+          "userCpuMs": 3067.12,
+          "systemCpuMs": 2384.04,
+          "peakRssKiB": 412700,
+          "cpuPercentOfOneCore": 107.13605344366684,
+          "pngSha256": "4769b8121ef12005ea53d312498ada49a03acfca5d1f4643640048a87b24d202"
+        },
+        {
+          "index": 8,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 153.46074199990835
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 1.2952079999959096
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.209666000097059
+            }
+          ],
+          "wallMs": 5331.420187999996,
+          "userCpuMs": 3336.81,
+          "systemCpuMs": 2079.09,
+          "peakRssKiB": 417828,
+          "cpuPercentOfOneCore": 101.5845648817955,
+          "pngSha256": "4769b8121ef12005ea53d312498ada49a03acfca5d1f4643640048a87b24d202"
+        },
+        {
+          "index": 9,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 69.169991999981
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.4154000000562519
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.662923000054434
+            }
+          ],
+          "wallMs": 5312.313639999993,
+          "userCpuMs": 3302.27,
+          "systemCpuMs": 2407.55,
+          "peakRssKiB": 445108,
+          "cpuPercentOfOneCore": 107.48273514965143,
+          "pngSha256": "4769b8121ef12005ea53d312498ada49a03acfca5d1f4643640048a87b24d202"
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "name": "primitives process render",
+        "argv": [
+          "./scripts/render.sh",
+          "{output}",
+          "primitives"
+        ],
+        "samples": 10,
+        "concurrency": 1,
+        "timeoutMs": 300000,
+        "expectedOutput": "png",
+        "cacheState": "mixed",
+        "cacheDetails": "Fresh Fantom runtime and Metro server per sample. Metro disk transform caches and filesystem caches retain their local state.",
+        "buildConfiguration": "Upstream CI Debug Fantom tester built with Clang 14.0.0; Metro Android dev bundle"
+      },
+      "attempted": 10,
+      "passed": 10,
+      "failed": 0,
+      "successfulInvocationsPerSecond": 0.17443696972218073,
+      "batchWallMs": 57327.297166000004,
+      "wallMs": {
+        "count": 10,
+        "p50": 5757.041335999995,
+        "p95": 6385.619336000003,
+        "p99": 6385.619336000003
+      },
+      "peakRssKiB": {
+        "count": 10,
+        "p50": 431756,
+        "p95": 445468,
+        "p99": 445468
+      },
+      "cpuPercentOfOneCore": {
+        "count": 10,
+        "p50": 108.79789868508955,
+        "p95": 112.55066408292917,
+        "p99": 112.55066408292917
+      },
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 10,
+          "p50": 2.007657999987714,
+          "p95": 2.9230049999896437,
+          "p99": 2.9230049999896437
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "sync_render_and_mount": {
+          "count": 10,
+          "p50": 113.31814900005702,
+          "p95": 156.98038399999496,
+          "p99": 156.98038399999496
+        },
+        "png_encode_and_write": {
+          "count": 10,
+          "p50": 4.868163000093773,
+          "p95": 7.4252700000070035,
+          "p99": 7.4252700000070035
+        }
+      },
+      "warmups": [],
+      "samples": [
+        {
+          "index": 0,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 103.67759400000796
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 1.8836499999742955
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.5726740000536665
+            }
+          ],
+          "wallMs": 5257.126315000001,
+          "userCpuMs": 3357.42,
+          "systemCpuMs": 2143.45,
+          "peakRssKiB": 436456,
+          "cpuPercentOfOneCore": 104.63644337980871,
+          "pngSha256": "3bd1feeaa872855af7d9cd2757d9ee8218643abaf98a08e1951666096d1a711a"
+        },
+        {
+          "index": 1,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 156.98038399999496
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 2.5521350000053644
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 7.4252700000070035
+            }
+          ],
+          "wallMs": 4922.382640000003,
+          "userCpuMs": 3348.11,
+          "systemCpuMs": 1916.3,
+          "peakRssKiB": 445468,
+          "cpuPercentOfOneCore": 106.94841065829851,
+          "pngSha256": "3bd1feeaa872855af7d9cd2757d9ee8218643abaf98a08e1951666096d1a711a"
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 76.12545799999498
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 1.5640229999553412
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.347463999991305
+            }
+          ],
+          "wallMs": 5325.391337000008,
+          "userCpuMs": 3334,
+          "systemCpuMs": 2197.91,
+          "peakRssKiB": 420624,
+          "cpuPercentOfOneCore": 103.87799975496883,
+          "pngSha256": "3bd1feeaa872855af7d9cd2757d9ee8218643abaf98a08e1951666096d1a711a"
+        },
+        {
+          "index": 3,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 85.97156800003722
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 1.4001980000175536
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.754119000048377
+            }
+          ],
+          "wallMs": 6385.619336000003,
+          "userCpuMs": 4309.61,
+          "systemCpuMs": 2667.53,
+          "peakRssKiB": 422008,
+          "cpuPercentOfOneCore": 109.26332486913523,
+          "pngSha256": "3bd1feeaa872855af7d9cd2757d9ee8218643abaf98a08e1951666096d1a711a"
+        },
+        {
+          "index": 4,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 124.2117150000995
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 2.2015990000218153
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 5.402770999935456
+            }
+          ],
+          "wallMs": 6184.716951000009,
+          "userCpuMs": 4316.74,
+          "systemCpuMs": 2644.2,
+          "peakRssKiB": 434752,
+          "cpuPercentOfOneCore": 112.55066408292917,
+          "pngSha256": "3bd1feeaa872855af7d9cd2757d9ee8218643abaf98a08e1951666096d1a711a"
+        },
+        {
+          "index": 5,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 134.73963299999014
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 2.1909920000471175
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.868163000093773
+            }
+          ],
+          "wallMs": 5757.041335999995,
+          "userCpuMs": 3902.72,
+          "systemCpuMs": 2360.82,
+          "peakRssKiB": 436244,
+          "cpuPercentOfOneCore": 108.79789868508955,
+          "pngSha256": "3bd1feeaa872855af7d9cd2757d9ee8218643abaf98a08e1951666096d1a711a"
+        },
+        {
+          "index": 6,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 118.02602099999785
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 2.1963570000370964
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 5.585243000066839
+            }
+          ],
+          "wallMs": 5983.744196999993,
+          "userCpuMs": 3688.01,
+          "systemCpuMs": 2388.97,
+          "peakRssKiB": 431756,
+          "cpuPercentOfOneCore": 101.5581515507757,
+          "pngSha256": "3bd1feeaa872855af7d9cd2757d9ee8218643abaf98a08e1951666096d1a711a"
+        },
+        {
+          "index": 7,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 112.7243619998917
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 2.9230049999896437
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 5.703157000010833
+            }
+          ],
+          "wallMs": 6013.057120000012,
+          "userCpuMs": 4195.08,
+          "systemCpuMs": 2533.3,
+          "peakRssKiB": 432040,
+          "cpuPercentOfOneCore": 111.89615973579818,
+          "pngSha256": "3bd1feeaa872855af7d9cd2757d9ee8218643abaf98a08e1951666096d1a711a"
+        },
+        {
+          "index": 8,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 113.31814900005702
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 2.007657999987714
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.79792699997779
+            }
+          ],
+          "wallMs": 5778.282401000004,
+          "userCpuMs": 3975.16,
+          "systemCpuMs": 2430.21,
+          "peakRssKiB": 431664,
+          "cpuPercentOfOneCore": 110.85249137168287,
+          "pngSha256": "3bd1feeaa872855af7d9cd2757d9ee8218643abaf98a08e1951666096d1a711a"
+        },
+        {
+          "index": 9,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 113.49443600000814
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 1.6749529999215156
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 5.0712369999382645
+            }
+          ],
+          "wallMs": 5681.319886999991,
+          "userCpuMs": 3734.4,
+          "systemCpuMs": 2521.77,
+          "peakRssKiB": 431088,
+          "cpuPercentOfOneCore": 110.11824935813566,
+          "pngSha256": "3bd1feeaa872855af7d9cd2757d9ee8218643abaf98a08e1951666096d1a711a"
+        }
+      ]
+    }
+  ]
+}

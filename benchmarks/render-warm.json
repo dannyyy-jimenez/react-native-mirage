@@ -1,0 +1,28 @@
+{
+  "scenarios": [
+    {
+      "name": "simple retained Fantom runtime",
+      "argv": ["env", "MIRAGE_WARM_RENDERS=31", "./scripts/render.sh", "{output}", "simple"],
+      "samples": 3,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "cacheState": "warm",
+      "cacheDetails": "Per invocation, one untimed render warms Hermes and Metro. Then 30 timed captures reuse the runtime and bundle. Each capture creates and destroys a surface. Process latency includes initial startup.",
+      "buildConfiguration": "Pinned Fantom upstream Debug CPU tester; Metro Android dev bundle",
+      "requiredPhases": ["warm_end_to_end"]
+    },
+    {
+      "name": "primitives retained Fantom runtime",
+      "argv": ["env", "MIRAGE_WARM_RENDERS=31", "./scripts/render.sh", "{output}", "primitives"],
+      "samples": 3,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "cacheState": "warm",
+      "cacheDetails": "One warmup and 30 captures per retained runtime. Includes in-memory repeat screenshot and before-mount font registration. Process latency includes initial startup.",
+      "buildConfiguration": "Pinned Fantom upstream Debug CPU tester; Metro Android dev bundle",
+      "requiredPhases": ["warm_end_to_end"]
+    }
+  ]
+}

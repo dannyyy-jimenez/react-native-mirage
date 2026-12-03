@@ -2,25 +2,33 @@
   "scenarios": [
     {
       "name": "simple process render",
-      "argv": ["./scripts/render.sh", "{output}", "simple"],
+      "argv": [
+        "./scripts/render.sh",
+        "{output}",
+        "simple"
+      ],
       "samples": 10,
       "concurrency": 1,
       "timeoutMs": 300000,
       "expectedOutput": "png",
       "cacheState": "mixed",
       "cacheDetails": "Fresh Fantom runtime and Metro server per sample. Metro disk transform caches and filesystem caches retain their local state.",
-      "buildConfiguration": "Locally built pinned Fantom through the Mirage Linux render script"
+      "buildConfiguration": "Upstream CI Debug Fantom tester built with Clang 14.0.0; Metro Android dev bundle"
     },
     {
       "name": "primitives process render",
-      "argv": ["./scripts/render.sh", "{output}", "primitives"],
+      "argv": [
+        "./scripts/render.sh",
+        "{output}",
+        "primitives"
+      ],
       "samples": 10,
       "concurrency": 1,
       "timeoutMs": 300000,
       "expectedOutput": "png",
       "cacheState": "mixed",
       "cacheDetails": "Fresh Fantom runtime and Metro server per sample. Metro disk transform caches and filesystem caches retain their local state.",
-      "buildConfiguration": "Locally built pinned Fantom through the Mirage Linux render script"
+      "buildConfiguration": "Upstream CI Debug Fantom tester built with Clang 14.0.0; Metro Android dev bundle"
     }
   ]
 }

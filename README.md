@@ -12,7 +12,12 @@ Mirage is an experimental Linux-native React Native visual rendering project for
 
 ## Status
 
-Pre-POC. Fantom is the candidate foundation; no working renderer or benchmark results are claimed yet. Reuse upstream Hermes, Fabric, Yoga and CPU Skia wherever feasible. Metro is allowed. C++ is the initial integration language; Rust or Go may be introduced when justified.
+The Milestone 0 experiment renders React Native components into PNGs on Linux
+using upstream Fantom, Hermes, Fabric, Yoga and CPU Skia. It includes a
+private, pinned production fixture and measured performance. Native fidelity
+and the standalone source build still need verification.
+
+![Public primitives rendered in Fantom on Linux](artifacts/primitives.png)
 
 ## First milestone
 
@@ -23,3 +28,56 @@ See [roadmap](ROADMAP.md), [architecture](docs/ARCHITECTURE.md), [benchmark spec
 ## License
 
 MIT for original Mirage code; upstream and third-party terms remain applicable. Private benchmark code, assets and data must never be committed here.
+
+## Linux experiment
+
+The Milestone 0 branch uses unmodified Fantom at
+`d1204acd5c8fce70bcb53c76dbf304a78fd22887`. Fantom provides the host runtime,
+CPU Skia rasterizer, PNG encoder, and Metro REPL. Mirage stages fixtures and
+orchestrates capture through that REPL.
+
+Build on Linux x86-64 using Docker, or use `scripts/build-linux.sh` directly
+with Node 22.14.0, Corepack/Yarn 1.22.22, Clang 14.0.0, OpenJDK 17, the Android SDK
+and NDK versions listed in [architecture](ARCHITECTURE.md), and the usual
+C++ build utilities. Android SDK components supply the build tools.
+
+```sh
+docker build --platform linux/amd64 -t mirage-fantom-m0 .
+mkdir -p results
+docker run --rm --network none --cap-drop ALL --pids-limit 128 --cpus 4 --memory 6g \
+  --mount "type=bind,source=$PWD/results,target=/results" \
+  mirage-fantom-m0 ./scripts/render.sh /results/primitives.png primitives
+```
+
+An external fixture directory must export a default synchronous
+`capture(outputPath)` function from `index.js`. It can import original app
+source, set up providers and explicit adapters, and save a Fantom screenshot.
+Mount private input read-only and send output to a separate private mount. The
+render wrapper stages the fixture in the Fantom workspace so Metro can resolve
+it. Use a single-job container for untrusted fixture code and pass no secrets.
+
+See [feature coverage](SUPPORTED_FEATURES.md), [performance](BENCHMARKS.md),
+[fidelity](FIDELITY.md), and [production fixture coverage](PRODUCTION_FIXTURES.md).
+
+### Run the exact upstream CI build
+
+The initial captures and timings use the Debug runner produced by React Native's
+Ubuntu CI. Prepare the pinned checkout and JS dependencies, then stage the
+`fantom-runner-binary` ZIP. The staging script verifies its SHA-256 and extracts
+the tester, Hermes and JSI. This binary needs the Ubuntu 22.04 ICU 70 runtime
+(`libicu70`) and standard C++ runtime libraries.
+
+```sh
+./scripts/build-linux.sh --deps-only
+gh api repos/react/react-native/actions/artifacts/15689092005/zip > /tmp/fantom-runner-binary.zip
+./scripts/stage-ci-binary.sh /tmp/fantom-runner-binary.zip
+./scripts/render.sh results/primitives.png primitives
+```
+
+Run external fixture code in the isolated container or in an equivalent network-denied worker.
+
+The local source-build recipe still needs a clean end-to-end run. Its initial
+Docker attempt exhausted the Cloud workspace's disk quota. The upstream CI
+binary ran the unchanged production fixture on Debian 13 and in an offline
+Ubuntu 24.04 container. Independent captures matched byte for byte.
+[Upstream Ubuntu CI run](https://github.com/react/react-native/actions/runs/47040398688)

@@ -1,0 +1,3311 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-03T08:10:00.687Z",
+  "hardware": {
+    "architecture": "x64",
+    "kernel": "6.18.64",
+    "cpuModels": [
+      "AMD EPYC 9V74 80-Core Processor"
+    ],
+    "logicalCpus": 5,
+    "availableParallelism": 4,
+    "totalMemoryBytes": 18882637824,
+    "cpuAffinity": "0-3"
+  },
+  "nodeVersion": "v24.22.3",
+  "supervisorCompiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "results": [
+    {
+      "scenario": {
+        "name": "simple retained Fantom runtime",
+        "argv": [
+          "env",
+          "MIRAGE_WARM_RENDERS=31",
+          "./scripts/render.sh",
+          "{output}",
+          "simple"
+        ],
+        "samples": 3,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "cacheState": "warm",
+        "cacheDetails": "Per invocation, one untimed render warms Hermes and Metro. Then 30 timed captures reuse the runtime and bundle. Each capture creates and destroys a surface. Process latency includes initial startup.",
+        "buildConfiguration": "Pinned Fantom upstream Debug CPU tester; Metro Android dev bundle",
+        "requiredPhases": [
+          "warm_end_to_end"
+        ]
+      },
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "successfulInvocationsPerSecond": 0.13301982159395095,
+      "batchWallMs": 22553.029797000003,
+      "wallMs": {
+        "count": 3,
+        "p50": 6769.729300000001,
+        "p95": 9098.943625,
+        "p99": 9098.943625
+      },
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 417456,
+        "p95": 430640,
+        "p99": 430640
+      },
+      "cpuPercentOfOneCore": {
+        "count": 3,
+        "p50": 106.12847378752717,
+        "p95": 107.21109650155533,
+        "p99": 107.21109650155533
+      },
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 93,
+          "p50": 0.11539200006518513,
+          "p95": 0.15576300001703203,
+          "p99": 1.3105770000256598
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 90,
+          "p50": 5.250946000101976,
+          "p95": 6.930404999991879,
+          "p99": 14.381637000013143
+        },
+        "sync_render_and_mount": {
+          "count": 93,
+          "p50": 0.8703700000187382,
+          "p95": 1.4778759999899194,
+          "p99": 122.68838399997912
+        },
+        "png_encode_and_write": {
+          "count": 93,
+          "p50": 1.0431979999411851,
+          "p95": 1.4881109999259934,
+          "p99": 4.265146999969147
+        }
+      },
+      "warmups": [],
+      "samples": [
+        {
+          "index": 0,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 122.68838399997912
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 1.3105770000256598
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.265146999969147
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 1.4778759999899194
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11001399997621775
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.4881109999259934
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 14.381637000013143
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.9313810000894591
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11539200006518513
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.4343809999991208
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.542152999900281
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7840709999436513
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.10096099996007979
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0618849999736995
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.000594999990426
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7823080000234768
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.09859700000379235
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.9518800000660121
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 4.88683500001207
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8013770000543445
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.10490600008051842
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.9952259999699891
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.013425000011921
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.9263019999489188
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.1028829999268055
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0222360000479966
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 6.930404999991879
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 1.05236099998001
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11916799994651228
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0023470000596717
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.402483999961987
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8400649999966845
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.104695999994874
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.9318839999614283
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 6.70222500001546
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 1.0149449999444187
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11746600002516061
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0704080000286922
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.693804000038654
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8988810000009835
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.1070899999467656
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.9769079999532551
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 6.260695999953896
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.9660930000245571
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11520200001541525
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0143240001052618
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.515342999948189
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7882570000365376
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.09661399992182851
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.952422000002116
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 4.918291999958456
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7876349999569356
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.1000800000037998
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.9371990000363439
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.068015000084415
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8064440001035109
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.09394000004976988
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.001604999997653
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.147834999952465
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7606060000834987
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.09965799993369728
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.939371999935247
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.000484999967739
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7655619999859482
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.09491099999286234
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.9208439999492839
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.110248000011779
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7697589999297634
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.0992979999864474
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.9997029999503866
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.027233999921009
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8300390000222251
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.09472100005950779
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.9333430000115186
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.043438000022434
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7832490000873804
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.09818600001744926
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.9421369999181479
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 4.959341999958269
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8008960000006482
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.0951019999338314
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0680839999113232
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.301283999928273
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8720619999803603
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11091599997598678
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.1115589999826625
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.695622999919578
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.9441390000283718
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.10510600009001791
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.006072000018321
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.692276999936439
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7504200000548735
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.1190669999923557
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.177187000052072
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.417416999931447
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 1.0193720000097528
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.10425600002054125
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.9880750000011176
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.5992179999593645
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8740339999785647
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.10502699995413423
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.9597930000163615
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.063268000027165
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7960780001012608
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.09603300003800541
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.9720710000256076
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 4.922577999997884
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8254019999876618
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.09509199997410178
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.2170759999426082
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.310536999953911
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8781510000117123
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.0974250000435859
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0071139999199659
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.451897999970242
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8252420000499114
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.10436499991919845
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.1018749999348074
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.631607000017539
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 1.045791000011377
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11244799999985844
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.399167999974452
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 7.206277000019327
+            }
+          ],
+          "wallMs": 9098.943625,
+          "userCpuMs": 5286.65,
+          "systemCpuMs": 4369.92,
+          "peakRssKiB": 413216,
+          "cpuPercentOfOneCore": 106.12847378752717,
+          "pngSha256": "4769b8121ef12005ea53d312498ada49a03acfca5d1f4643640048a87b24d202"
+        },
+        {
+          "index": 1,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 110.71707200002857
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.5169609999284148
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.087770999991335
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 1.639506999985315
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.10590799991041422
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.2740520000224933
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 14.021426000050269
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.9324210000922903
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.1379559999331832
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.3829239999176934
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 6.043369999970309
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8793420000001788
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11556299997027963
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0478330000769347
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.135975999990478
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.816188000026159
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11814599996432662
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.9799720000009984
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.056015999987721
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.9657110000262037
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.18422499997541308
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.2383380000246689
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 6.3210840000538155
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.9318709999788553
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11143599997740239
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.1121900000143796
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.708119999966584
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.9033279999857768
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.10907300002872944
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.1363159999018535
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.28576899995096
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7962280000792816
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.10907299991231412
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.024479000014253
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 4.961074999999255
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8484869999811053
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11095600004773587
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0291869998909533
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.000743999960832
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8254720000550151
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11743500002194196
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.076867000083439
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.453968999907374
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8486669999547303
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.12474599992856383
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.115064000012353
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.236215000040829
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8885260000824928
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11829700006637722
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0430369999958202
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.7646330000134185
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.936928000068292
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.12417500000447035
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.2072109999135137
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.897622999968007
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.9409039999591187
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.14280300005339086
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.1614040000131354
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.625364999985322
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8593119999859482
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.1252470000181347
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.411617000005208
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.718483999953605
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8813050000462681
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.1190679999999702
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0764170000329614
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.191487999982201
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8919610000448301
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.12085100007243454
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.996506999945268
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.099069999996573
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7916310000000522
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.15576300001703203
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.049096000031568
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.250946000101976
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.9707890000427142
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.13408999994862825
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0501870000734925
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.889979999978095
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8976590000092983
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.1250369999324903
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0478139999322593
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.42419599997811
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.9606040000217035
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.12631900003179908
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0788799999281764
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.387080000014976
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8501679999753833
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.12086999998427927
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0184200000949204
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.107181999948807
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.9050509999506176
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11366000003181398
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.01685700006783
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.1725599999772385
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8288670000620186
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11340999999083579
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.2070920000551268
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.235123999998905
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8982710000127554
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.1192779999691993
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.1348139999900013
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.719545999891125
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 1.0464719999581575
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.12260300002526492
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.4344709999859333
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 6.076750000007451
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.9879739999305457
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.1264290000544861
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.1024250000482425
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.440470000030473
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8225079999538139
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11741499998606741
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0090159999672323
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.389532999950461
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.9288870000746101
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.1162140000378713
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0482949999859557
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.243686000001617
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7718319999985397
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11570299998857081
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0129609999712557
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.058089000056498
+            }
+          ],
+          "wallMs": 6769.729300000001,
+          "userCpuMs": 4497.72,
+          "systemCpuMs": 2543.61,
+          "peakRssKiB": 417456,
+          "cpuPercentOfOneCore": 104.01198759897237,
+          "pngSha256": "4769b8121ef12005ea53d312498ada49a03acfca5d1f4643640048a87b24d202"
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 113.73634900001343
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.8875860000262037
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.6210819999687374
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 1.440212000044994
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11148700001649559
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.3583590000635013
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 10.491030999924988
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8953279999550432
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.12215200008358806
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.1159870000556111
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.366625000024214
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.856199000030756
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11059500009287149
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.9908500000601634
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.1229619999649
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8696289999643341
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.13363000005483627
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0431979999411851
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.265545999980532
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.9332639999920502
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11475099995732307
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.1013749999692664
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.377223000046797
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 1.09087900002487
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.13922800007276237
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0009649998974055
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.4087990000844
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8428790000034496
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.1151720000198111
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.1035879999399185
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.172095000045374
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7800950000528246
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.0985779999755323
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.9590420000022277
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 4.761071000015363
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7982329999795184
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.09565300005488098
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.9366290000034496
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 4.903354000067338
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7346870000474155
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.09460099996067584
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.9555969999637455
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.085355999995954
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.9328130000503734
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.1132089999737218
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0691970000043511
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.199055999983102
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 1.1190920000663027
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.14391499990597367
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.008436999982223
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.694585999939591
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7622990000527352
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.09441100002732128
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0462330000009388
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.17506899998989
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8773209999781102
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.12907299993094057
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0394830000586808
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.376860999967903
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8388330000452697
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.13404999999329448
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0073150000534952
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.135982000036165
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7680470000486821
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11848699999973178
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.1314899999415502
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.2155710000079125
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7979119999799877
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11541299999225885
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0709700000006706
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.055231000063941
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8945769999409094
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11289900005795062
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.1065830000443384
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.16943100001663
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8703700000187382
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.1163739999756217
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0081459999782965
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.193857999984175
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7608460000483319
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.09734500001650304
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.9199840000364929
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.059428000007756
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7389539999421686
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.1164740000385791
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.9625780000351369
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.636888999957591
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.9797729999991134
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.10325399995781481
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.1854199999943376
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.848725999938324
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8464639999438077
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.13137600000482053
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0306789999594912
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.1474689999595284
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7970109999878332
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11941799998749048
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.9929830000037327
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 4.979337999946438
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7748180000344291
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11894700000993907
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 0.9914509999798611
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.060929000028409
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7688980000093579
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.14445600006729364
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.01277300005313
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 4.960619000019506
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.7640409999294207
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.1369140000315383
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0397530000191182
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.322599999955855
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 1.129977999953553
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11886699998285621
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.026873999973759
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.508979000034742
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.8842510000104085
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.11634399998001754
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0313799999421462
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.206046000006609
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 0.843349999981001
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.1110760000301525
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 1.0843500000191852
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 5.188780999975279
+            }
+          ],
+          "wallMs": 6647.399599999997,
+          "userCpuMs": 4559.38,
+          "systemCpuMs": 2567.37,
+          "peakRssKiB": 430640,
+          "cpuPercentOfOneCore": 107.21109650155533,
+          "pngSha256": "4769b8121ef12005ea53d312498ada49a03acfca5d1f4643640048a87b24d202"
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "name": "primitives retained Fantom runtime",
+        "argv": [
+          "env",
+          "MIRAGE_WARM_RENDERS=31",
+          "./scripts/render.sh",
+          "{output}",
+          "primitives"
+        ],
+        "samples": 3,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "cacheState": "warm",
+        "cacheDetails": "One warmup and 30 captures per retained runtime. Includes in-memory repeat screenshot and before-mount font registration. Process latency includes initial startup.",
+        "buildConfiguration": "Pinned Fantom upstream Debug CPU tester; Metro Android dev bundle",
+        "requiredPhases": [
+          "warm_end_to_end"
+        ]
+      },
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "successfulInvocationsPerSecond": 0.16455066360010542,
+      "batchWallMs": 18231.467041,
+      "wallMs": {
+        "count": 3,
+        "p50": 6172.568648,
+        "p95": 6300.955095000001,
+        "p99": 6300.955095000001
+      },
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 437012,
+        "p95": 452208,
+        "p99": 452208
+      },
+      "cpuPercentOfOneCore": {
+        "count": 3,
+        "p50": 101.17813759792793,
+        "p95": 108.30135903388785,
+        "p99": 108.30135903388785
+      },
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 93,
+          "p50": 0.775207000086084,
+          "p95": 1.1829760000109673,
+          "p99": 2.3509130000602454
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 90,
+          "p50": 11.872712000040337,
+          "p95": 16.08106300001964,
+          "p99": 19.008436999982223
+        },
+        "sync_render_and_mount": {
+          "count": 93,
+          "p50": 2.3095579999499023,
+          "p95": 3.505994000006467,
+          "p99": 131.80652900005225
+        },
+        "png_encode_and_write": {
+          "count": 93,
+          "p50": 4.236348999897018,
+          "p95": 5.327179000014439,
+          "p99": 6.559961999999359
+        }
+      },
+      "warmups": [],
+      "samples": [
+        {
+          "index": 0,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 131.80652900005225
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 1.8241830000188202
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 5.372629999998026
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 3.305303999921307
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 1.0315799999516457
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 5.0682850000448525
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 17.797385000041686
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.875651999958791
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 1.1829760000109673
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.2844150000019
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 13.535533000016585
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.5030059999553487
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.8941249999916181
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.182802999974228
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.872712000040337
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 5.136997999972664
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7624280001036823
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 5.694841000018641
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 16.322934999945574
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.974169999943115
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7878349999664351
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.607497000019066
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 14.38967799989041
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.795503000030294
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 1.1802710000192747
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 6.559961999999359
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 16.08106300001964
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.762724000029266
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 1.0138730000471696
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.393367000040598
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.904150999966078
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.2815450000343844
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7281970001058653
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.278495999984443
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.896767999976873
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.2409650000045076
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7197150000138208
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.520576999988407
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.024377999943681
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.506961999926716
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7420879999408498
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.561509000021033
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.562672000029124
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.3869330000597984
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7373500000685453
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.238856999902055
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.45857400004752
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.2514309999532998
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.775207000086084
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.147370000020601
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.861364000011235
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.5527000000001863
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7220179999712855
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.2249370000790805
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.922958999988623
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.357689000084065
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7662329999729991
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.528349000029266
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.578885999973863
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.5366070000454783
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7712309999624267
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.518082999973558
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.437394000007771
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.1968189999461174
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7165490000043064
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.125828000018373
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.155320999911055
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.10473199991975
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7386730000143871
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.450001999968663
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.72666299995035
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.1820070000831038
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7671249998966232
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.132729000062682
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.258125000051223
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.281565000070259
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7412669999757782
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.108852999983355
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.278795000049286
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.0949369999580085
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7234499999321997
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.097557000000961
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.214108999934979
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.325241000042297
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7038399999728426
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.7176710000494495
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.176333999959752
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.151261000079103
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 1.8069670000113547
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.4283610000275075
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.897621999960393
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.7132699999492615
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7594329999992624
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.466707999934442
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.561159000033513
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.3236079999478534
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7525340000865981
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.264504999970086
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.887323000002652
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.3631080000195652
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.8079760000109673
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.99853099999018
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 13.311838999972679
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.3376390000339597
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7376110000768676
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.283734000055119
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.822967999964021
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.2506490000523627
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7459539999254048
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.285265999962576
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.917068000067957
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.207725000102073
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7284579999977723
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.223053999943659
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.444934000028297
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.133743999991566
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7471049999585375
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.160329999984242
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.356871000025421
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.76574800000526
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7800950000528246
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.1599989999085665
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.304225999978371
+            }
+          ],
+          "wallMs": 6172.568648,
+          "userCpuMs": 3777.71,
+          "systemCpuMs": 2467.58,
+          "peakRssKiB": 416252,
+          "cpuPercentOfOneCore": 101.17813759792793,
+          "pngSha256": "3bd1feeaa872855af7d9cd2757d9ee8218643abaf98a08e1951666096d1a711a"
+        },
+        {
+          "index": 1,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 105.86910999997053
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 1.6269189999438822
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 5.108295999933034
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 3.505994000006467
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 1.0507989999605343
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.914156000013463
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 19.008436999982223
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.40796500002034
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.9192120000952855
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.147942999959923
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.903810999938287
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.31614799995441
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7215369999175891
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.110116000054404
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.32784099993296
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.1272559999488294
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7174210000084713
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.080140999983996
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.028073000023142
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.092454000026919
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7167300001019612
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.136124000069685
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.058478999999352
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.1512419999344274
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7474860000656918
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.146459999959916
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.124947999953292
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.124011000036262
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7700900000054389
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.107753000105731
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.576181000098586
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.19618900003843
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7367089999606833
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.104707999969833
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.396193000022322
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.2155079999938607
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.6926540000131354
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.0634960000170395
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.23656399990432
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.110119999968447
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.6894999999785796
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.056374999927357
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.161882999935187
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.199523000046611
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7953470000065863
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.122695000027306
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.546166999964043
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.262648000032641
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7282070000655949
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.0730299999704584
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.829770000069402
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.5499269999563694
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7766289999708533
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.4194070000667125
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.42083299998194
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.522655999986455
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.8950760000152513
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.112979999976233
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.258600999950431
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.192524000070989
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.9696769999573007
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.144857000093907
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.597383000073023
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.8430650000227615
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.8085570000112057
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.518255000002682
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 13.365833999938332
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.2415360000450164
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7717219999758527
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.252518999972381
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.745285000069998
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.2682959999656305
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7223579999990761
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.110435999929905
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.611645000055432
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.741602999973111
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.8275750000029802
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.621869999915361
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.833768999902532
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.145613000029698
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.701206999947317
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.087231999961659
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.405086999991909
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.3095579999499023
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7207860000198707
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 5.098701999988407
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.413661000085995
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.7984680000226945
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.8294379999861121
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.137937999912538
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.15592699998524
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.2352060000412166
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7383220000192523
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.299748999997973
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.5494320000289
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.3182299999753013
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7897589999483898
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.594780000043102
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.662223000079393
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.477939000003971
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7148869999218732
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.082113999989815
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.484764999942854
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.3460220000706613
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7194840000011027
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.248191999970004
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.543453000020236
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.5720100000035018
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7842710000695661
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.725574000040069
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.968710999935865
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.521634000004269
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.8027589999837801
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.436063000001013
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.160745000001043
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.229447999969125
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7082379999337718
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.5848549999063835
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.939663999946788
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.1997640000190586
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7963989999843761
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.258257000008598
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.808097999892198
+            }
+          ],
+          "wallMs": 6300.955095000001,
+          "userCpuMs": 4284.47,
+          "systemCpuMs": 2539.55,
+          "peakRssKiB": 452208,
+          "cpuPercentOfOneCore": 108.30135903388785,
+          "pngSha256": "3bd1feeaa872855af7d9cd2757d9ee8218643abaf98a08e1951666096d1a711a"
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 113.2321140000131
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 2.3509130000602454
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 5.327179000014439
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 3.3942710000555962
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 1.1368490000022575
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.4581200000829995
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 18.348431000020355
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 3.0065969999413937
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.9229190000332892
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.236348999897018
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 13.146565999952145
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.231052999966778
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.8079470000229776
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.134347000042908
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.605778999975882
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.1603480000048876
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7935050000669435
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.376908000092953
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.148207999998704
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.175029000034556
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7740970000158995
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.364019999979064
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.55485299997963
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.2139980000210926
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7253539999946952
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.143110000062734
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.981830000062473
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.3441420000744984
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.747105999966152
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.672009999980219
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.224552999949083
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.1046039999928325
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.8217879999428988
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.192173000075854
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.592979999957606
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.18471399997361
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7657240000553429
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.224431000067852
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.734762000036426
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.3315130000701174
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.810931000043638
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.1399149999488145
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.902150999987498
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.201809999998659
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.811513000051491
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.183870000066236
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.679177999962121
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.237472000066191
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7609569999622181
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.15344499994535
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.647420999943279
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.3590540000004694
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.8016869999701157
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.171071000047959
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.675192999886349
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.3088490000227466
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7900000000372529
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.1413269999902695
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.768911999999546
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.2047940000193194
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.807336000027135
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.330179000040516
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.096621999982744
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.7679549999302253
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.9034899999387562
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.545921000069939
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 13.0434060000116
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.1735869999974966
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.697732999920845
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.149658999987878
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.636024000006728
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.316220000036992
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 1.1812549999449402
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.793772000004537
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 13.128303000004962
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.2615489999298006
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7490589999360964
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.053095999988727
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.488083000062034
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.75936200004071
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7788329999893904
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 5.545574999996461
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 14.123839000007138
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.4819580001058057
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.8350680000148714
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.146254000021145
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.11983700003475
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.2786149999592453
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.802438999991864
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.134036000003107
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.851576000102796
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.33809299999848
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7947380000259727
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.275757999974303
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.918696000007913
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.2155100000090897
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7864549999358132
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.1660130000673234
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.518859000061639
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.1410880000330508
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7331450000638142
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.196570000029169
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.731586000067182
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.172575999982655
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.803360000019893
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.17033100000117
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.529343999922276
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.3635009999852628
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7987639999482781
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.132033000001684
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.721902000019327
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.47352600004524
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.8063750000437722
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.164922000025399
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.901249999995343
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.1758310000877827
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7412470000563189
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.115948999999091
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 11.44404700002633
+            },
+            {
+              "phase": "sync_render_and_mount",
+              "durationMs": 2.166996999992989
+            },
+            {
+              "phase": "rasterization",
+              "durationMs": 0.7811369999544695
+            },
+            {
+              "phase": "png_encode_and_write",
+              "durationMs": 4.428486000047997
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 12.33777199999895
+            }
+          ],
+          "wallMs": 5736.616748,
+          "userCpuMs": 3601.56,
+          "systemCpuMs": 2171.52,
+          "peakRssKiB": 437012,
+          "cpuPercentOfOneCore": 100.63562293947408,
+          "pngSha256": "3bd1feeaa872855af7d9cd2757d9ee8218643abaf98a08e1951666096d1a711a"
+        }
+      ]
+    }
+  ]
+}
