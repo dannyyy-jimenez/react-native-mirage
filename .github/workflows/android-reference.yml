@@ -19,6 +19,7 @@ jobs:
     env:
       ANDROID_HOME: ${{ github.workspace }}/.build/reference-sdk
       ANDROID_SDK_ROOT: ${{ github.workspace }}/.build/reference-sdk
+      ANDROID_AVD_HOME: ${{ github.workspace }}/.build/reference-avd
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -36,7 +37,7 @@ jobs:
           test -c /dev/kvm
           sudo chgrp "$(id -gn)" /dev/kvm
           sudo chmod g+rw /dev/kvm
-          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          mkdir -p "$ANDROID_HOME/cmdline-tools" "$ANDROID_AVD_HOME"
           curl -fsSL --retry 3 'https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip' -o "$RUNNER_TEMP/sdk-tools.zip"
           printf '%s  %s\n' d313adb7aedccf6cf0cfca51ec180f0059f5f8f8 "$RUNNER_TEMP/sdk-tools.zip" | sha1sum -c
           unzip -q "$RUNNER_TEMP/sdk-tools.zip" -d "$ANDROID_HOME/cmdline-tools"
@@ -48,6 +49,8 @@ jobs:
           image='system-images;android-35;google_apis;x86_64'
           "$bin/sdkmanager" platform-tools emulator "$image"
           printf 'no\n' | "$bin/avdmanager" create avd -n mirage-reference -k "$image" -d pixel_6
+          test -f "$ANDROID_AVD_HOME/mirage-reference.ini"
+          "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx mirage-reference
           printf '%s\n' "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
       - name: Prepare the shared SDK 53 public fixture
         run: |

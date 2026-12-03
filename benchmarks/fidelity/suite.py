@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the public iPhone 16 Pro fidelity sheets and assemble a capture manifest."""
+"""Render the public device fidelity sheets and assemble a capture manifest."""
 
 import argparse
 import hashlib
@@ -21,7 +21,9 @@ UNSUPPORTED = {
 
 
 def card_origin(index, phone):
-    return (10, 205)[index % 2], phone["safeAreaInsets"]["top"] + 36 + (index // 2) * 140
+    window = phone["window"]
+    safe = phone["safeAreaInsets"]
+    return window["x"] + safe["left"] + (10, 205)[index % 2], window["y"] + safe["top"] + 36 + (index // 2) * 140
 
 
 def read_events(log):
@@ -57,29 +59,33 @@ def geometry_from_events(events, cases, phone):
 def make_regions(cases, scale, phone):
     safe = phone["safeAreaInsets"]
     screen = phone["screen"]
+    window = phone["window"]
     regions = []
     for index, name in enumerate(cases):
         left, top = card_origin(index, phone)
         regions.append({
             "id": name,
             "kind": "content",
-            "rectPx": [value * scale for value in (left + 10, top + 32, 167, 100)],
+            "rectPx": [round(value * scale) for value in (left + 10, top + 32, 167, 100)],
         })
+    content_end = window["y"] + window["height"] - safe["bottom"]
     for position, top, height in (
-        ("top", 0, safe["top"]),
-        ("bottom", screen["height"] - safe["bottom"], safe["bottom"]),
+        ("top", 0, window["y"] + safe["top"]),
+        ("bottom", content_end, screen["height"] - content_end),
     ):
+        if height <= 0:
+            continue
         regions.append({
             "id": f"system-{position}",
             "kind": "system-chrome",
-            "rectPx": [value * scale for value in (0, top, screen["width"], height)],
+            "rectPx": [round(value * scale) for value in (0, top, screen["width"], height)],
         })
     return regions
 
 
-def render(page_index, target, log):
-    env = dict(os.environ, MIRAGE_RENDER_MODE="device", MIRAGE_PIXEL_DENSITY="3",
-               MIRAGE_WARM_RENDERS="1", MIRAGE_DEVICE_PROFILE=str(PROFILE),
+def render(page_index, target, log, profile, density):
+    env = dict(os.environ, MIRAGE_RENDER_MODE="device", MIRAGE_PIXEL_DENSITY=str(density),
+               MIRAGE_WARM_RENDERS="1", MIRAGE_DEVICE_PROFILE=str(profile),
                MIRAGE_FLUSH_NATIVE_EVENTS="1")
     with tempfile.TemporaryDirectory(prefix="mirage-fidelity-sheet-") as directory:
         fixture = Path(directory)
@@ -101,18 +107,26 @@ def render(page_index, target, log):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--ios", type=Path, help="directory with native structure.png, typography.png and components.png")
+    parser.add_argument("--profile", default=PROFILE, type=Path)
+    sources = parser.add_mutually_exclusive_group()
+    sources.add_argument("--ios", type=Path, help="directory containing native iOS sheet PNGs")
+    sources.add_argument("--android", type=Path, help="directory containing native Android sheet PNGs")
     args = parser.parse_args()
+    profile = args.profile.resolve()
+    phone = json.loads(profile.read_text())
+    platform = phone["platform"]
+    native_source = args.ios or args.android
+    if (args.ios and platform != "ios") or (args.android and platform != "android"):
+        parser.error("Native captures must match the device profile platform.")
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    phone = json.loads(PROFILE.read_text())
     fixtures = []
     failed = False
     for page_index, page in enumerate(json.loads((SHEETS / "suite.json").read_text())):
         name = page["id"]
         png = output / f"mirage-{name}.png"
         log = output / f"{name}.log"
-        exit_code = render(page_index, png, log)
+        exit_code = render(page_index, png, log, profile, phone["pixelDensity"])
         if exit_code or not png.is_file():
             failed = True
             mirage = {"status": "failed", "reason": f"Render exited {exit_code}; see {log.name}."}
@@ -126,14 +140,14 @@ def main():
             }
             if diagnostics:
                 mirage["regions"] = diagnostics
-        ios = {"status": "unmeasured", "reason": "No native capture supplied for this sheet."}
-        if args.ios and (source := args.ios / f"{name}.png").is_file():
-            native = output / f"ios-{name}.png"
+        native_capture = {"status": "unmeasured", "reason": "No native capture supplied for this sheet."}
+        if native_source and (source := native_source / f"{name}.png").is_file():
+            native = output / f"{platform}-{name}.png"
             shutil.copyfile(source, native)
-            ios = {"status": "captured", "png": native.name}
-            if (native_log := args.ios / f"{name}.log").is_file():
+            native_capture = {"status": "captured", "png": native.name}
+            if (native_log := native_source / f"{name}.log").is_file():
                 events = read_events(native_log)
-            elif name == "typography" and (sidecar := args.ios / "typography-metrics.json").is_file():
+            elif platform == "ios" and name == "typography" and (sidecar := native_source / "typography-metrics.json").is_file():
                 metadata = json.loads(sidecar.read_text())
                 expected = metadata["evidence"]["typographyPngSha256"]
                 if hashlib.sha256(native.read_bytes()).hexdigest() != expected:
@@ -142,11 +156,11 @@ def main():
             else:
                 events = []
             if geometry := geometry_from_events(events, page["cases"], phone):
-                ios["geometry"] = geometry
+                native_capture["geometry"] = geometry
         fixtures.append({
             "id": name,
             "regions": make_regions(page["cases"], phone["pixelDensity"], phone),
-            "captures": {"mirage": mirage, "ios": ios},
+            "captures": {"mirage": mirage, platform: native_capture},
         })
     (output / "captures.json").write_text(json.dumps({"schemaVersion": 1, "fixtures": fixtures}, indent=2) + "\n")
     return int(failed)
