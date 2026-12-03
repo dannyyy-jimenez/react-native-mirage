@@ -23,7 +23,9 @@ UNSUPPORTED = {
 def card_origin(index, phone):
     window = phone["window"]
     safe = phone["safeAreaInsets"]
-    return window["x"] + safe["left"] + (10, 205)[index % 2], window["y"] + safe["top"] + 36 + (index // 2) * 140
+    left = window["x"] + (10, 205)[index % 2]
+    top = window["y"] + safe["top"] + 36 + (index // 2) * 140
+    return left, top
 
 
 def read_events(log):
@@ -153,6 +155,8 @@ def main():
                 if hashlib.sha256(native.read_bytes()).hexdigest() != expected:
                     raise ValueError("iOS typography PNG does not match its metrics sidecar.")
                 events = metadata["events"]
+            elif platform == "android" and (metro_log := native_source / "metro.log").is_file():
+                events = read_events(metro_log)
             else:
                 events = []
             if geometry := geometry_from_events(events, page["cases"], phone):

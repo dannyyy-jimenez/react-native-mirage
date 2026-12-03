@@ -11,8 +11,8 @@ The original small-canvas primitives fixture has no device reference.
 It produced identical decoded RGBA hashes across two independent Mirage
 renders. A separate direct Fantom REPL invocation produced SSIM 1.0 with
 zero changed pixels against the wrapper. Both paths share the same
-native backend. Android, React Native Web, rn-quick-render, native geometry
-scores and LPIPS remain unmeasured.
+native backend. This small-canvas comparison uses pixel metrics only.
+React Native Web and rn-quick-render remain unmeasured.
 [Small-canvas results](artifacts/fidelity/results.json)
 
 ## Compare captured fixtures
@@ -190,3 +190,19 @@ counts and SSIM matched the local comparison.
 [Native callback evidence](artifacts/fidelity-suite/captures/ios-typography-metrics.json) ·
 [CPU workflow run](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47127526468) ·
 [AlexNet checksum](artifacts/fidelity-suite/comparison/lpips-model-sha256.txt)
+
+### Android reference capture
+
+The [public Android capture workflow](.github/workflows/android-reference.yml)
+boots a KVM-backed Android 15 emulator on a standard Linux runner. Expo Go
+SDK 53 runs the same public fixture sheet at a 1206 × 2622 framebuffer and
+480 dpi. The workflow saves the raw framebuffer PNGs, app logs, package
+versions, and SHA-256 digests. The capture step checks the fixture label and
+unobstructed background before accepting a screenshot.
+
+To compare the captures, build an Android DeviceProfile from the measured
+app window, display, and safe-area values in the capture logs. Pass that
+profile with `--profile` and the raw capture directory with `--android` to
+`benchmarks/fidelity/suite.py`. The region manifest accounts for the
+window's origin on the full device framebuffer. The comparator reports
+Android and iOS separately.
