@@ -1,0 +1,485 @@
+{
+  "schemaVersion": 1,
+  "fixtures": [
+    {
+      "id": "structure",
+      "regions": [
+        {
+          "id": "solid-fill",
+          "kind": "content",
+          "rectPx": [
+            60,
+            390,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "nested-view",
+          "kind": "content",
+          "rectPx": [
+            645,
+            390,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "row-flex",
+          "kind": "content",
+          "rectPx": [
+            60,
+            810,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "column-flex",
+          "kind": "content",
+          "rectPx": [
+            645,
+            810,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "absolute-offset",
+          "kind": "content",
+          "rectPx": [
+            60,
+            1230,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "uniform-border",
+          "kind": "content",
+          "rectPx": [
+            645,
+            1230,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "rounded-border",
+          "kind": "content",
+          "rectPx": [
+            60,
+            1650,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "overflow-hidden",
+          "kind": "content",
+          "rectPx": [
+            645,
+            1650,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "opacity-group",
+          "kind": "content",
+          "rectPx": [
+            60,
+            2070,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "transform-rotate",
+          "kind": "content",
+          "rectPx": [
+            645,
+            2070,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "system-top",
+          "kind": "system-chrome",
+          "rectPx": [
+            0,
+            0,
+            1206,
+            186
+          ]
+        },
+        {
+          "id": "system-bottom",
+          "kind": "system-chrome",
+          "rectPx": [
+            0,
+            2520,
+            1206,
+            102
+          ]
+        }
+      ],
+      "captures": {
+        "mirage": {
+          "status": "captured",
+          "png": "mirage-structure.png",
+          "repeats": [
+            "mirage-structure-repeat.png"
+          ]
+        },
+        "ios": {
+          "status": "captured",
+          "png": "ios-structure.png"
+        }
+      }
+    },
+    {
+      "id": "typography",
+      "regions": [
+        {
+          "id": "font-weight",
+          "kind": "content",
+          "rectPx": [
+            60,
+            390,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "line-wrap",
+          "kind": "content",
+          "rectPx": [
+            645,
+            390,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "line-height",
+          "kind": "content",
+          "rectPx": [
+            60,
+            810,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "letter-spacing",
+          "kind": "content",
+          "rectPx": [
+            645,
+            810,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "center-alignment",
+          "kind": "content",
+          "rectPx": [
+            60,
+            1230,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "right-alignment",
+          "kind": "content",
+          "rectPx": [
+            645,
+            1230,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "nested-text",
+          "kind": "content",
+          "rectPx": [
+            60,
+            1650,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "text-ellipsis",
+          "kind": "content",
+          "rectPx": [
+            645,
+            1650,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "rtl-text",
+          "kind": "content",
+          "rectPx": [
+            60,
+            2070,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "text-decoration",
+          "kind": "content",
+          "rectPx": [
+            645,
+            2070,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "system-top",
+          "kind": "system-chrome",
+          "rectPx": [
+            0,
+            0,
+            1206,
+            186
+          ]
+        },
+        {
+          "id": "system-bottom",
+          "kind": "system-chrome",
+          "rectPx": [
+            0,
+            2520,
+            1206,
+            102
+          ]
+        }
+      ],
+      "captures": {
+        "mirage": {
+          "status": "captured",
+          "png": "mirage-typography.png",
+          "geometry": {
+            "boundsDp": {
+              "line-wrap": [
+                216,
+                133,
+                324,
+                198.66666412353516
+              ],
+              "line-height": [
+                21,
+                273,
+                129,
+                365
+              ],
+              "text-ellipsis": [
+                216,
+                553,
+                324,
+                569.6666660308838
+              ]
+            },
+            "baselineDp": {
+              "line-wrap/0": 147.64599609375,
+              "line-wrap/1": 163.94287109375,
+              "line-wrap/2": 180.23974609375,
+              "line-wrap/3": 196.53662109375,
+              "line-height/0": 290.99755859375,
+              "line-height/1": 313.99755859375,
+              "line-height/2": 336.99755859375,
+              "line-height/3": 359.99755859375,
+              "text-ellipsis/0": 567.64599609375
+            },
+            "lines": {
+              "line-wrap": [
+                "Walk north ",
+                "past track four ",
+                "and take the ",
+                "ramp."
+              ],
+              "line-height": [
+                "Walk north ",
+                "past track four ",
+                "and take the ",
+                "ramp."
+              ],
+              "text-ellipsis": [
+                "Walk north \u2026"
+              ]
+            }
+          },
+          "regions": {
+            "rtl-text": {
+              "status": "unsupported",
+              "reason": "Upstream Fantom does not implement general bidirectional script shaping."
+            },
+            "text-decoration": {
+              "status": "unsupported",
+              "reason": "Upstream Fantom does not paint these text decorations."
+            }
+          },
+          "repeats": [
+            "mirage-typography-repeat.png"
+          ]
+        },
+        "ios": {
+          "status": "captured",
+          "png": "ios-typography.png"
+        }
+      }
+    },
+    {
+      "id": "components",
+      "regions": [
+        {
+          "id": "image-cover",
+          "kind": "content",
+          "rectPx": [
+            60,
+            390,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "image-contain",
+          "kind": "content",
+          "rectPx": [
+            645,
+            390,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "product-card",
+          "kind": "content",
+          "rectPx": [
+            60,
+            810,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "form-field",
+          "kind": "content",
+          "rectPx": [
+            645,
+            810,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "list-row",
+          "kind": "content",
+          "rectPx": [
+            60,
+            1230,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "error-state",
+          "kind": "content",
+          "rectPx": [
+            645,
+            1230,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "loading-state",
+          "kind": "content",
+          "rectPx": [
+            60,
+            1650,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "segmented-control",
+          "kind": "content",
+          "rectPx": [
+            645,
+            1650,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "complex-grid",
+          "kind": "content",
+          "rectPx": [
+            60,
+            2070,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "native-switch",
+          "kind": "content",
+          "rectPx": [
+            645,
+            2070,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "system-top",
+          "kind": "system-chrome",
+          "rectPx": [
+            0,
+            0,
+            1206,
+            186
+          ]
+        },
+        {
+          "id": "system-bottom",
+          "kind": "system-chrome",
+          "rectPx": [
+            0,
+            2520,
+            1206,
+            102
+          ]
+        }
+      ],
+      "captures": {
+        "mirage": {
+          "status": "captured",
+          "png": "mirage-components.png",
+          "regions": {
+            "native-switch": {
+              "status": "unsupported",
+              "reason": "Mirage does not register a native Switch capture adapter."
+            }
+          },
+          "repeats": [
+            "mirage-components-repeat.png"
+          ]
+        },
+        "ios": {
+          "status": "captured",
+          "png": "ios-components.png"
+        }
+      }
+    }
+  ]
+}
