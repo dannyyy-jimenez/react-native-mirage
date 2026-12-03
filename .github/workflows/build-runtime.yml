@@ -119,9 +119,9 @@ jobs:
             'https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip' -o "$archive"
           printf '%s  %s\n' 'd313adb7aedccf6cf0cfca51ec180f0059f5f8f8' "$archive" | sha1sum --strict -c
           unzip -q "$archive" -d "$RUNNER_TEMP/android-tools-unpack"
-          mv "$RUNNER_TEMP/android-tools-unpack/cmdline-tools" "$ANDROID_HOME/cmdline-tools/pinned"
+          mv "$RUNNER_TEMP/android-tools-unpack/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
           rm "$archive"
-          sdkmanager="$ANDROID_HOME/cmdline-tools/pinned/bin/sdkmanager"
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           "$sdkmanager" --version
           # Ignore SIGPIPE from yes when the license reader has finished.
           set +o pipefail

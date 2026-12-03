@@ -7,7 +7,7 @@ JSI shared libraries, a build record, and SHA-256 checksums.
 
 ## Build and validate
 
-- **Build Linux runtime** supports Debug, Release, or both. Select the clean
+- **Build Fantom runtime** supports Debug, Release, or both. Select the clean
   input for a source build that bypasses the CI native output cache. Cache keys
   include the pinned source and build inputs, compiler, architecture and
   configuration. A cache hit stages the native binaries for downstream jobs.
@@ -20,6 +20,19 @@ JSI shared libraries, a build record, and SHA-256 checksums.
   checksums, and stages a versioned archive in a draft GitHub release.
   Review the upstream notices, linked-library requirements, and validation
   results before publishing the draft.
+
+Once the workflows are available on the default branch, a maintainer
+can request an uncached build or stage assets for an existing version tag.
+
+```sh
+gh workflow run build-runtime.yml --ref main -f configuration=both -f clean=true
+gh workflow run release.yml --ref main -f version=v0.1.0
+```
+
+The source workflows pin the Android command-line tools and install only the
+required platform, Build Tools, NDK and CMake into a job-specific SDK
+directory. The compiler step samples disk usage every ten seconds. The
+diagnostics artifact retains those samples and available native build logs.
 
 The precompiled archive supplies the native runtime. The renderer still uses
 the matching React Native checkout and locked Metro dependencies. The release

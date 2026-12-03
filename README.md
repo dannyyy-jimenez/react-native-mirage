@@ -58,6 +58,9 @@ it. Use a single-job container for untrusted fixture code and pass no secrets.
 See [feature coverage](SUPPORTED_FEATURES.md), [performance](BENCHMARKS.md),
 [fidelity](FIDELITY.md), and [production fixture coverage](PRODUCTION_FIXTURES.md).
 
+For the clean GitHub-hosted build, validation artifacts, and draft package
+workflow, see the [CI procedure](docs/CI.md).
+
 ### Run the exact upstream CI build
 
 The initial captures and timings use the Debug runner produced by React Native's
