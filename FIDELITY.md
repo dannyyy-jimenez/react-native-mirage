@@ -208,6 +208,10 @@ counts and SSIM matched the local comparison.
 [CPU workflow run](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47127526468) ·
 [AlexNet checksum](artifacts/fidelity-suite/comparison/lpips-model-sha256.txt)
 
+The [native raster probe](NATIVE_RASTER_PARITY.md) compares fixed non-text
+swatches across two iOS React Native releases and Mirage, with system chrome
+outside the scored content.
+
 ### Android reference capture
 
 The [public Android capture workflow](.github/workflows/android-reference.yml)

@@ -1,0 +1,1 @@
+export const checker = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAIAAACk6KkqAAAAOklEQVR4nGP8usGRAQYMZkfC2UwMOADpEoyq3rPgnFtbUmlix////+Gc487mNLHjmJMZnKOfx00LOwAUyQxIk9RveQAAAABJRU5ErkJggg==';
