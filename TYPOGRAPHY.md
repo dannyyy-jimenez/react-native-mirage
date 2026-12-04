@@ -330,26 +330,32 @@ Fantom fallback and differed. The bad-hash manifest failed before capture.
 [Existing fallback](artifacts/typography/open-fonts/fallback.png)
 
 Authorized app fonts are the closest control when the same bytes are
-available on device and Linux. For distributable alternatives, Noto Sans,
-Noto Sans Arabic and Liberation Sans are available under OFL 1.1. Preserve
-their original notices. The probe used the Debian packages
-`fonts-noto-core 20201225-2` and `fonts-liberation 2.1.5-3`.
-These are candidate font selections. They do not constitute metric
-equivalence to the Apple or Android system faces.
+available on device and Linux. The experiment measured OFL 1.1 Noto Sans,
+Noto Sans Arabic, Liberation Sans, Inter and Roboto. Preserve the original
+notices when redistributing. The inputs came from the Debian packages
+`fonts-noto-core 20201225-2` and `fonts-liberation 2.1.5-3`, plus the pinned
+Google Fonts revision. Inter used its default optical size 14 and weight
+400. Roboto used default width 100 and weight 400. The font manifest does
+not select variable axes. These candidates provide no guarantee of metric
+equivalence to the device system faces.
 
 | 14 dp shaped advance for `Walk north past ` | dp |
 | --- | ---: |
 | Native iOS system font from the frozen reference | 104.986 |
+| Native Android system font from the frozen reference | 100.784 |
+| Inter | 107.386 |
+| Roboto | 101.104 |
 | Noto Sans | 107.436 |
 | Liberation Sans | 100.632 |
 | DejaVu Sans | 114.680 |
 
-Both Latin alternatives produced missing-glyph IDs for the Arabic sample.
+Each tested Latin alternative produced missing-glyph IDs for the Arabic sample.
 Noto Sans Arabic covered the same string, with an observed shaped advance
 of 87.752 dp against 95.122 dp for DejaVu Sans and the matched-font iOS
 reference. Choose preferred families and fallback by script and measure
 the complete fixture before changing profile defaults.
 [Open-font results and byte hashes](artifacts/typography/open-fonts/) ·
+[Inter and Roboto source and licenses](artifacts/typography/open-fonts/source-pin.json) ·
 [Noto licensing](https://notofonts.github.io/) · [Liberation licensing](https://github.com/liberationfonts/liberation-fonts/blob/main/LICENSE)
 
 ## Shaping and Unicode boundaries
