@@ -32,6 +32,11 @@ if [[ $session == 1 ]]; then
   tester=$(realpath -m -- "${MIRAGE_FANTOM_TESTER_DIR:-$tester}")
 fi
 [[ -x "$tester/fantom_tester" && -f "$tester/libhermesvm.so" ]] || { echo 'Fantom runtime is missing. Install the precompiled runtime or run scripts/build-linux.sh.' >&2; exit 1; }
+if [[ ${MIRAGE_TEST_TEXT_POLICY:-0} == 1 ]] &&
+   ! grep -aFq MIRAGE_TEST_TEXT_POLICY "$tester/fantom_tester"; then
+  echo 'The staged Fantom runtime does not include the experimental platform text policy.' >&2
+  exit 1
+fi
 if [[ $session == 1 ]]; then mkdir -p -- "$output"; else mkdir -p -- "$(dirname "$output")"; fi
 job=$(mktemp -d "$upstream/mirage-job-XXXXXXXX")
 publish=''
