@@ -13,8 +13,10 @@ JSI shared libraries, a build record, and SHA-256 checksums.
   configuration. A cache hit stages the native binaries for downstream jobs.
 - **Validate** runs for PRs targeting main and uses the reusable runtime build.
   It uploads the public synthetic renders, viewport and determinism checks,
-  benchmark data, and comparison diagnostics. Private suites run separately
-  in authorized storage.
+  Debug and Release persistent performance reports, and comparison diagnostics.
+  An explicit dispatch can reuse a prior run's Debug and Release artifacts,
+  after verifying their manifests, pinned React Native revision and build modes.
+  Private suites run separately in authorized storage.
 - **Prepare Linux runtime release** is dispatched from main with an existing
   version tag on main. It verifies the tag, reuses the Release build, verifies
   checksums, and stages a versioned archive in a draft GitHub release.
@@ -27,6 +29,8 @@ can request an uncached build or stage assets for an existing version tag.
 ```sh
 gh workflow run build-runtime.yml --ref main -f configuration=both -f clean=true
 gh workflow run release.yml --ref main -f version=v0.1.0
+# Validate with the recorded clean builds when native inputs are unchanged.
+gh workflow run validate.yml --ref main -f runtime_run_id=47118815099
 ```
 
 The source workflows pin the Android command-line tools and install only the

@@ -1,0 +1,1213 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-04T01:54:23.068Z",
+  "hardware": {
+    "architecture": "x64",
+    "kernel": "6.18.64",
+    "cpuModels": [
+      "AMD EPYC 9V74 80-Core Processor"
+    ],
+    "logicalCpus": 5,
+    "availableParallelism": 4,
+    "totalMemoryBytes": 18882637824,
+    "cpuAffinity": "0-3"
+  },
+  "nodeVersion": "v24.22.3",
+  "supervisorCompiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "results": [
+    {
+      "scenario": {
+        "name": "iPhone 16 Pro at 3x, Release pool with 1 worker(s)",
+        "argv": [
+          "env",
+          "-u",
+          "MIRAGE_DEVICE_PROFILE",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_PIXEL_DENSITY=3",
+          "node",
+          "benchmarks/session-pool.cjs",
+          "{output}",
+          "1",
+          "50"
+        ],
+        "samples": 2,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          1206,
+          2622
+        ],
+        "cacheState": "warm",
+        "cacheDetails": "Two fresh broker runs per settings cell. The broker warms each worker once and receives 50 timed requests. Metro disk and filesystem caches persist.",
+        "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+        "requiredPhases": [
+          "pool_host_startup",
+          "pool_host_to_png",
+          "pool_warm_batch"
+        ]
+      },
+      "attempted": 2,
+      "passed": 2,
+      "failed": 0,
+      "successfulInvocationsPerSecond": 0.09044763343519516,
+      "batchWallMs": 22112.242455,
+      "wallMs": {
+        "count": 2,
+        "p50": 10838.382542,
+        "p95": 11263.449418,
+        "p99": 11263.449418
+      },
+      "peakRssKiB": {
+        "count": 2,
+        "p50": 402668,
+        "p95": 407136,
+        "p99": 407136
+      },
+      "cpuPercentOfOneCore": {
+        "count": 2,
+        "p50": 107.71376591258168,
+        "p95": 108.07159998913932,
+        "p99": 108.07159998913932
+      },
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "pool_host_startup": {
+          "count": 2,
+          "p50": 4603.747357,
+          "p95": 4985.199011000001,
+          "p99": 4985.199011000001
+        },
+        "pool_host_to_png": {
+          "count": 100,
+          "p50": 116.26349799999844,
+          "p95": 135.81029000000035,
+          "p99": 147.20033700000022
+        },
+        "pool_warm_batch": {
+          "count": 2,
+          "p50": 5911.375075000001,
+          "p95": 5964.413253000001,
+          "p99": 5964.413253000001
+        }
+      },
+      "warmups": [],
+      "samples": [
+        {
+          "index": 0,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "pool_host_startup",
+              "durationMs": 4985.199011000001
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 128.94267499999933
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 122.39328099999966
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 118.73747800000001
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 115.03220099999999
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 131.837219
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 118.05595799999992
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 117.95365500000025
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 121.372163
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 115.7212129999998
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 140.19776300000012
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 147.20033700000022
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 123.72639700000036
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 118.58896600000026
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 115.63778999999977
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 117.83134299999983
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 114.62798100000055
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 113.73534800000016
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 120.94330100000025
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 117.18672200000037
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 117.56957299999976
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 115.93807500000003
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 135.81029000000035
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 120.74641799999972
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 118.4627759999994
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 123.85291799999959
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 117.84283399999913
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 119.34745300000031
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 116.43073799999911
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 116.34733699999924
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 118.79353899999842
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 116.64902699999948
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 114.99566199999936
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 116.43363599999975
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 109.03653600000143
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 112.21090999999979
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 114.26894700000048
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 116.49392099999932
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 115.32441699999981
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 130.78195899999992
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 115.97451600000022
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 121.11415399999896
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 112.03384600000027
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 110.00593200000003
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 112.58890399999837
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 120.00593200000003
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 116.56143599999996
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 121.79129300000022
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 114.9003389999998
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 112.36146399999961
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 115.56292699999904
+            },
+            {
+              "phase": "pool_warm_batch",
+              "durationMs": 5964.413253000001
+            }
+          ],
+          "wallMs": 11263.449418,
+          "userCpuMs": 9760.22,
+          "systemCpuMs": 2412.37,
+          "peakRssKiB": 407136,
+          "cpuPercentOfOneCore": 108.07159998913932,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 97373,
+          "pngSha256": "a2f0401179e8c514b1604a41094cf43c7011d19e75ffc22e5e7a14ad95d69b6e"
+        },
+        {
+          "index": 1,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "pool_host_startup",
+              "durationMs": 4603.747357
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 143.12021300000015
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 190.17978399999993
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 126.13495299999977
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 113.00323200000003
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 117.94396600000073
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 112.94137000000046
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 115.79187400000046
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 116.16288900000018
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 124.21427099999983
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 114.71194199999991
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 119.9990940000007
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 123.86840000000029
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 110.67663400000038
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 112.60473199999979
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 109.31706500000018
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 108.02553599999919
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 117.79457000000002
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 114.22990300000038
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 133.8353130000005
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 113.28173799999968
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 124.09538900000007
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 116.46516899999915
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 108.22784899999988
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 108.24296699999923
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 108.4815209999997
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 107.60034700000051
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 107.5410179999999
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 109.94358499999998
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 112.08259699999962
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 112.66790100000071
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 106.33971999999994
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 118.61132800000087
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 116.06975899999998
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 111.40364399999999
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 123.71229700000004
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 142.0002260000001
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 108.61925800000063
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 112.29412299999967
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 118.66791799999919
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 114.21143500000107
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 116.14351899999929
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 116.26349799999844
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 114.74122199999874
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 117.21779799999968
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 128.58318300000064
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 115.0166569999983
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 116.19039899999916
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 115.39073599999938
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 114.9016900000006
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 127.20885099999941
+            },
+            {
+              "phase": "pool_warm_batch",
+              "durationMs": 5911.375075000001
+            }
+          ],
+          "wallMs": 10838.382542,
+          "userCpuMs": 9546.03,
+          "systemCpuMs": 2128.4,
+          "peakRssKiB": 402668,
+          "cpuPercentOfOneCore": 107.71376591258168,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 97373,
+          "pngSha256": "a2f0401179e8c514b1604a41094cf43c7011d19e75ffc22e5e7a14ad95d69b6e"
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "name": "iPhone 16 Pro at 3x, Release pool with 2 worker(s)",
+        "argv": [
+          "env",
+          "-u",
+          "MIRAGE_DEVICE_PROFILE",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_PIXEL_DENSITY=3",
+          "node",
+          "benchmarks/session-pool.cjs",
+          "{output}",
+          "2",
+          "50"
+        ],
+        "samples": 2,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          1206,
+          2622
+        ],
+        "cacheState": "warm",
+        "cacheDetails": "Two fresh broker runs per settings cell. The broker warms each worker once and receives 50 timed requests. Metro disk and filesystem caches persist.",
+        "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+        "requiredPhases": [
+          "pool_host_startup",
+          "pool_host_to_png",
+          "pool_warm_batch"
+        ]
+      },
+      "attempted": 2,
+      "passed": 2,
+      "failed": 0,
+      "successfulInvocationsPerSecond": 0.10628773436943983,
+      "batchWallMs": 18816.846665,
+      "wallMs": {
+        "count": 2,
+        "p50": 8950.428822999998,
+        "p95": 9860.855623000003,
+        "p99": 9860.855623000003
+      },
+      "peakRssKiB": {
+        "count": 2,
+        "p50": 419452,
+        "p95": 440344,
+        "p99": 440344
+      },
+      "cpuPercentOfOneCore": {
+        "count": 2,
+        "p50": 190.86619579036093,
+        "p95": 195.76927928830708,
+        "p99": 195.76927928830708
+      },
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "pool_host_startup": {
+          "count": 2,
+          "p50": 5516.059926,
+          "p95": 6475.348509,
+          "p99": 6475.348509
+        },
+        "pool_host_to_png": {
+          "count": 100,
+          "p50": 117.19771299999957,
+          "p95": 145.72781699999996,
+          "p99": 170.1534959999999
+        },
+        "pool_warm_batch": {
+          "count": 2,
+          "p50": 3047.215375999999,
+          "p95": 3081.8915450000004,
+          "p99": 3081.8915450000004
+        }
+      },
+      "warmups": [],
+      "samples": [
+        {
+          "index": 0,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "pool_host_startup",
+              "durationMs": 6475.348509
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 116.13018400000055
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 116.46476199999961
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 117.39664900000025
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 121.83942600000046
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 117.58835500000077
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 117.79706600000009
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 119.26456599999983
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 114.6303340000004
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 170.1032809999997
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 170.1534959999999
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 112.66792600000008
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 117.21324599999934
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 111.81920000000082
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 117.78194299999996
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 129.7566910000005
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 135.5206479999997
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 126.49382800000058
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 134.81251599999996
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 145.72781699999996
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 141.7953319999997
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 108.36021000000073
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 112.34071799999947
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 111.21330599999965
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 114.2259239999994
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 114.05621099999917
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 112.56423200000063
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 121.40138300000035
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 116.98060700000133
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 125.3955449999994
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 113.09624999999869
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 114.69253600000047
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 112.66187200000059
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 108.58267800000067
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 119.28406499999983
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 108.84842899999967
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 118.74265099999866
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 110.53850500000044
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 118.46698699999979
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 112.46742999999879
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 118.02761199999986
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 156.70003799999904
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 154.84681100000125
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 109.55558999999994
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 108.98162000000048
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 113.83314900000005
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 110.80556299999989
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 112.70587100000012
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 111.27070800000001
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 111.41508700000122
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 115.02486399999907
+            },
+            {
+              "phase": "pool_warm_batch",
+              "durationMs": 3047.215375999999
+            }
+          ],
+          "wallMs": 9860.855623000003,
+          "userCpuMs": 14400,
+          "systemCpuMs": 4421.04,
+          "peakRssKiB": 419452,
+          "cpuPercentOfOneCore": 190.86619579036093,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 97373,
+          "pngSha256": "a2f0401179e8c514b1604a41094cf43c7011d19e75ffc22e5e7a14ad95d69b6e"
+        },
+        {
+          "index": 1,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "pool_host_startup",
+              "durationMs": 5516.059926
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 117.77438900000016
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 126.85764800000015
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 113.46196700000019
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 114.51259699999991
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 114.53754400000071
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 117.04530100000011
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 113.75924200000009
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 120.89555199999995
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 117.19771299999957
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 126.797278
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 111.95959399999992
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 121.44974000000002
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 112.14907200000016
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 110.0458749999998
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 116.95934699999998
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 115.26715899999999
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 121.65224200000011
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 136.11119000000053
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 124.20959200000016
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 117.72383900000023
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 117.55848400000013
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 118.58854299999985
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 118.01717499999995
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 123.7669990000004
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 108.18748400000004
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 115.30973399999948
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 120.04861100000016
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 134.22254499999963
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 125.81287599999996
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 109.3837080000003
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 171.2769669999998
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 108.4957029999996
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 122.26074400000016
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 116.1671180000003
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 118.45136299999922
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 128.0930760000001
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 138.89270900000065
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 137.23231600000054
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 126.08286299999963
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 112.18651500000033
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 111.11175600000024
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 111.73090100000081
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 123.63841800000046
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 135.90314600000056
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 126.76544300000023
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 113.43762400000014
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 142.48561399999926
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 113.40724899999987
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 114.75098700000126
+            },
+            {
+              "phase": "pool_host_to_png",
+              "durationMs": 115.45325600000069
+            },
+            {
+              "phase": "pool_warm_batch",
+              "durationMs": 3081.8915450000004
+            }
+          ],
+          "wallMs": 8950.428822999998,
+          "userCpuMs": 13486.7,
+          "systemCpuMs": 4035.49,
+          "peakRssKiB": 440344,
+          "cpuPercentOfOneCore": 195.76927928830708,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 97373,
+          "pngSha256": "a2f0401179e8c514b1604a41094cf43c7011d19e75ffc22e5e7a14ad95d69b6e"
+        }
+      ]
+    }
+  ]
+}
