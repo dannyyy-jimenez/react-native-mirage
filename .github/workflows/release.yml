@@ -39,6 +39,7 @@ jobs:
     uses: ./.github/workflows/build-runtime.yml
     with:
       configuration: Release
+      native_png_experiment: true
       ref: ${{ needs.resolve.outputs.commit }}
 
   package:

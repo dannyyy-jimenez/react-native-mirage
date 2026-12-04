@@ -85,7 +85,7 @@ def make_regions(cases, scale, phone):
     return regions
 
 
-def render(page_index, target, log, profile, density):
+def render(page_index, target, log, profile, density, persistent=False):
     env = dict(os.environ, MIRAGE_RENDER_MODE="device", MIRAGE_PIXEL_DENSITY=str(density),
                MIRAGE_WARM_RENDERS="1", MIRAGE_DEVICE_PROFILE=str(profile),
                MIRAGE_FLUSH_NATIVE_EVENTS="1")
@@ -98,6 +98,22 @@ def render(page_index, target, log, profile, density):
             "import Sheet from './Sheet';\n"
             f"export default function Screen() {{ return <Sheet pageIndex={{{page_index}}} />; }}\n"
         )
+        if persistent:
+            requests = "".join(json.dumps({"id": path.stem}) + "\n" for path in (
+                target, target.with_stem(target.stem + "-repeat"),
+            ))
+            with log.open("w") as stream:
+                result = subprocess.run(
+                    [str(ROOT / "scripts/render.sh"), "--session", str(target.parent), str(fixture)],
+                    cwd=ROOT, env=env, input=requests, text=True, stdout=subprocess.PIPE,
+                    stderr=stream, check=False,
+                )
+            replies = [json.loads(line) for line in result.stdout.splitlines()]
+            if result.returncode == 0 and sum(reply["type"] == "rendered" for reply in replies) != 2:
+                with log.open("a") as stream:
+                    stream.write(result.stdout)
+                return 1
+            return result.returncode
         with log.open("w") as stream:
             result = subprocess.run(
                 [str(ROOT / "scripts/render.sh"), str(target), str(fixture)],
@@ -109,6 +125,7 @@ def render(page_index, target, log, profile, density):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--persistent", action="store_true")
     parser.add_argument("--profile", default=PROFILE, type=Path)
     sources = parser.add_mutually_exclusive_group()
     sources.add_argument("--ios", type=Path, help="directory containing native iOS sheet PNGs")
@@ -128,12 +145,14 @@ def main():
         name = page["id"]
         png = output / f"mirage-{name}.png"
         log = output / f"{name}.log"
-        exit_code = render(page_index, png, log, profile, phone["pixelDensity"])
+        exit_code = render(page_index, png, log, profile, phone["pixelDensity"], args.persistent)
         if exit_code or not png.is_file():
             failed = True
             mirage = {"status": "failed", "reason": f"Render exited {exit_code}; see {log.name}."}
         else:
             mirage = {"status": "captured", "png": png.name}
+            if args.persistent:
+                mirage["repeats"] = [png.with_stem(png.stem + "-repeat").name]
             if geometry := geometry_from_events(read_events(log), page["cases"], phone):
                 mirage["geometry"] = geometry
             diagnostics = {

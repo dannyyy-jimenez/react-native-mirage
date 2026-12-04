@@ -128,3 +128,22 @@ quota. GitHub Actions has since completed clean Debug and Release source builds
 on standard Ubuntu. The original upstream CI binary ran the unchanged production fixture on Debian 13 and in an offline
 Ubuntu 24.04 container. Independent captures matched byte for byte.
 [Upstream Ubuntu CI run](https://github.com/react/react-native/actions/runs/47040398688)
+
+## Integrated preview draft
+
+The combined runtime includes the installable CLI and retained Fantom
+worker, with the frozen native-fidelity suite as a regression check.
+
+```sh
+printf '%s\n' '{"id":"first"}' '{"id":"second"}' | \
+  mirage session --fixture ./my-fixture --output ./preview-pngs
+```
+
+The command uses the installed Linux runtime and emits one JSON-lines
+response per request. Use `mirage render` for one-shot PNG, Fabric layout
+metadata, and diagnostics.
+
+[Consolidated offline fidelity report](artifacts/integrated-fidelity/report.html)
+contains native, previous, current, and diff images for declared cases on both
+platforms. Download and open it locally. Its two JSON documents preserve
+unsupported rows and flag LPIPS inherited from matching decoded pixels.

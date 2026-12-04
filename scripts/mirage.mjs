@@ -21,6 +21,8 @@ const revision = /^FANTOM_REVISION=([0-9a-f]{40})$/m.exec(
 const usage = `Usage:
   mirage.mjs install --version vX.Y.Z
   mirage.mjs install --archive PATH --checksum PATH
+  mirage.mjs session --fixture device|DIRECTORY --output DIRECTORY
+    [--profile PATH.json] [--mode device|screen|component] [--size WIDTHxHEIGHT] [--density SCALE]
   mirage.mjs render --fixture device|DIRECTORY --output PATH.png
     [--profile PATH.json] [--mode device|screen|component] [--size WIDTHxHEIGHT]
     [--density SCALE] [--layout PATH.json] [--diagnostics PATH.json]`;
@@ -164,13 +166,7 @@ async function writeJson(path, value) {
   await writeFile(path, `${JSON.stringify(value, null, 2)}\n`);
 }
 
-async function renderFixture({fixture, output, profile, mode = 'device', size, density, layout}, report, result) {
-  if (!fixture || !output?.endsWith('.png') ||
-      !['device', 'screen', 'component'].includes(mode) ||
-      (mode === 'component' ? !size : size !== undefined) ||
-      (layout && !layout.endsWith('.json'))) {
-    throw new Error('Expected a fixture, PNG output, valid mode and component size where applicable.');
-  }
+async function deviceEnvironment({fixture, profile, mode, size, density}) {
   if (fixture !== 'device') {
     await access(join(resolve(fixture), 'index.js'), constants.R_OK).catch(() => {
       throw new Error('Fixture entry is missing. Supply a directory with a readable index.js.');
@@ -189,8 +185,29 @@ async function renderFixture({fixture, output, profile, mode = 'device', size, d
     MIRAGE_WARM_RENDERS: '1',
   };
   delete env.MIRAGE_PIXEL_DENSITY;
-  delete env.MIRAGE_REPORT_LAYOUT;
   if (density !== undefined) env.MIRAGE_PIXEL_DENSITY = density;
+  return env;
+}
+
+async function session({fixture, output, profile, mode = 'device', size, density}) {
+  if (!fixture || !output || !['device', 'screen', 'component'].includes(mode) ||
+      (mode === 'component' ? !size : size !== undefined)) {
+    throw new Error('Expected a fixture, output directory, valid mode and component size where applicable.');
+  }
+  const env = await deviceEnvironment({fixture, profile, mode, size, density});
+  const status = await run(join(project, 'scripts/render.sh'), ['--session', output, fixture], env);
+  if (status !== 0) throw new Error('Persistent Fantom session failed.');
+}
+
+async function renderFixture({fixture, output, profile, mode = 'device', size, density, layout}, report, result) {
+  if (!fixture || !output?.endsWith('.png') ||
+      !['device', 'screen', 'component'].includes(mode) ||
+      (mode === 'component' ? !size : size !== undefined) ||
+      (layout && !layout.endsWith('.json'))) {
+    throw new Error('Expected a fixture, PNG output, valid mode and component size where applicable.');
+  }
+  const env = await deviceEnvironment({fixture, profile, mode, size, density});
+  delete env.MIRAGE_REPORT_LAYOUT;
   if (layout !== undefined) env.MIRAGE_REPORT_LAYOUT = '1';
   let layoutJson;
   const status = await run(join(project, 'scripts/render.sh'), [output, fixture], env, line => {
@@ -227,20 +244,22 @@ async function renderFixture({fixture, output, profile, mode = 'device', size, d
 }
 
 const [subcommand, ...args] = process.argv.slice(2);
+const handlers = {install, render, session};
 const flags = {
   install: ['version', 'archive', 'checksum'],
+  session: ['fixture', 'output', 'profile', 'mode', 'size', 'density'],
   render: ['fixture', 'output', 'profile', 'mode', 'size', 'density', 'layout', 'diagnostics'],
 };
 try {
   if (!subcommand || subcommand === '--help') {
     console.log(usage);
-  } else if (subcommand === 'install' || subcommand === 'render') {
+  } else if (Object.hasOwn(handlers, subcommand)) {
     if (args.length === 1 && args[0] === '--help') {
       console.log(usage);
     } else {
       const options = Object.fromEntries(flags[subcommand].map(name => [name, {type: 'string'}]));
       const {values} = parseArgs({args, options});
-      await (subcommand === 'install' ? install : render)(values);
+      await handlers[subcommand](values);
     }
   } else {
     throw new Error(`Unknown command: ${subcommand}\n${usage}`);

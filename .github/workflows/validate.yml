@@ -13,6 +13,10 @@ on:
         description: Optional prior run ID for verified Debug and Release runtime artifacts
         type: string
         default: ''
+      optimized_runtime_run_id:
+        description: Optional run ID for the verified instrumented Release artifact
+        type: string
+        default: ''
 
 permissions:
   actions: read
@@ -31,6 +35,7 @@ jobs:
     uses: ./.github/workflows/build-runtime.yml
     with:
       configuration: Release
+      native_png_experiment: true
       clean: ${{ inputs.clean || false }}
 
   validate:
@@ -72,8 +77,8 @@ jobs:
         with:
           name: fantom-runtime-Release
           path: ${{ env.MIRAGE_FANTOM_RELEASE_DIR }}
-          github-token: ${{ inputs.runtime_run_id && github.token || '' }}
-          run-id: ${{ inputs.runtime_run_id || github.run_id }}
+          github-token: ${{ (inputs.optimized_runtime_run_id || inputs.runtime_run_id) && github.token || '' }}
+          run-id: ${{ inputs.optimized_runtime_run_id || inputs.runtime_run_id || github.run_id }}
       - name: Stage runtime and record build metadata
         run: |
           sudo apt-get update
@@ -95,6 +100,10 @@ jobs:
               exit 1
             fi
           done
+      - name: Verify optimized Release runtime identity
+        run: |
+          patch_digest=$(sha256sum scripts/patches/fantom-native-png-experiment.patch | cut -d' ' -f1)
+          grep -Fxq "native_png_patch_sha256=$patch_digest" "$MIRAGE_FANTOM_RELEASE_DIR/build-metadata.txt"
       - name: Validate in a loopback-only network namespace
         run: |
           sudo env -i "PATH=$PATH" "HOME=$HOME" "MIRAGE_RN_ROOT=$MIRAGE_RN_ROOT" \
@@ -104,6 +113,16 @@ jobs:
               ip link set lo up
               exec setpriv --reuid "$1" --regid "$2" --init-groups --no-new-privs \
                 bash .github/scripts/validate-linux.sh "$3"
+            ' bash "$(id -u)" "$(id -g)" "$MIRAGE_VALIDATION_ROOT"
+      - name: Render the consolidated full fidelity suite
+        if: ${{ !cancelled() }}
+        run: |
+          sudo env -i "PATH=$PATH" "HOME=$HOME" "MIRAGE_RN_ROOT=$MIRAGE_RN_ROOT" \
+            "MIRAGE_RUNTIME_ROOT=$MIRAGE_FANTOM_RELEASE_DIR" MIRAGE_PNG_LEVEL=1 MIRAGE_PNG_FILTER=none \
+            unshare --net bash -eu -c '
+              ip link set lo up
+              exec setpriv --reuid "$1" --regid "$2" --init-groups --no-new-privs \
+                python benchmarks/fidelity/integrated.py "$3/integrated-fidelity"
             ' bash "$(id -u)" "$(id -g)" "$MIRAGE_VALIDATION_ROOT"
       - name: Upload validation outputs
         if: always()

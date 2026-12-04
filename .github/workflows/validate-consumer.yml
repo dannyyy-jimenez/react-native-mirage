@@ -32,6 +32,7 @@ jobs:
     uses: ./.github/workflows/build-runtime.yml
     with:
       configuration: Release
+      native_png_experiment: true
 
   consumer:
     runs-on: ubuntu-22.04
@@ -54,7 +55,7 @@ jobs:
       - name: Package the CLI and runtime
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libicu70
+          sudo apt-get install -y --no-install-recommends libicu70 python3-pil
           npm pack --pack-destination "$RUNNER_TEMP"
           distribution="$RUNNER_TEMP/distribution"
           (cd "$distribution" && sha256sum --strict -c SHA256SUMS)
@@ -92,6 +93,21 @@ jobs:
               done
             "
           ' bash "$(id -u)" "$(id -g)"
+          printf '%s\n' '{"id":"first"}' '{"id":"repeat"}' | \
+            sudo env -i "PATH=$PATH" "HOME=$HOME" unshare --net bash -eu -c '
+              ip link set lo up
+              exec setpriv --reuid "$1" --regid "$2" --init-groups --no-new-privs \
+                ./node_modules/.bin/mirage session --fixture fixture --profile profile.json \
+                  --mode component --size 160x80 --density 2 --output results/session
+            ' bash "$(id -u)" "$(id -g)" > results/session.jsonl
+          jq -s -e 'map(.type) == ["ready", "rendered", "rendered"]' results/session.jsonl >/dev/null
+          cmp results/session/first.png results/session/repeat.png
+          python3 - <<'PYTHON'
+          from PIL import Image
+          with Image.open("results/first.png") as one, Image.open("results/session/first.png") as session:
+              assert one.size == session.size
+              assert one.convert("RGBA").tobytes() == session.convert("RGBA").tobytes()
+          PYTHON
           cmp results/first.png results/repeat.png
           cmp results/first.layout.json results/repeat.layout.json
           sha256sum results/*.png results/*.layout.json > results/SHA256SUMS
