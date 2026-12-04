@@ -1,0 +1,86 @@
+name: Native PNG performance experiment
+
+on:
+  pull_request:
+    branches: [m1-a/performance]
+    paths:
+      - '.github/workflows/png-performance.yml'
+      - '.github/workflows/build-runtime.yml'
+      - 'benchmarks/**'
+      - 'runtime/session.cjs'
+      - 'scripts/build-linux.sh'
+      - 'scripts/package-runtime.sh'
+      - 'scripts/patches/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-build:
+    uses: ./.github/workflows/build-runtime.yml
+    with:
+      configuration: Release
+      native_png_experiment: true
+
+  preview-benchmarks:
+    needs: release-build
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    env:
+      MIRAGE_RN_ROOT: ${{ github.workspace }}/.build/react-native
+      MIRAGE_FANTOM_RELEASE_DIR: ${{ github.workspace }}/.build/native-png-release
+      MIRAGE_NATIVE_PNG_EVIDENCE: ${{ github.workspace }}/native-png-evidence
+    steps:
+      - name: Check out Mirage
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22.14.0'
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11.14'
+      - name: Install pinned JavaScript and PNG dependencies
+        run: |
+          bash scripts/build-linux.sh --deps-only
+          python -m pip install -r benchmarks/fidelity/requirements.txt
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libicu70
+      - name: Download the experimental Release build
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: fantom-runtime-Release
+          path: ${{ env.MIRAGE_FANTOM_RELEASE_DIR }}
+      - name: Verify runtime and patch identity
+        run: |
+          source scripts/fantom.env
+          tester="$MIRAGE_FANTOM_RELEASE_DIR"
+          (cd "$tester" && sha256sum --strict -c SHA256SUMS)
+          grep -Fxq "react_native_revision=$FANTOM_REVISION" "$tester/build-metadata.txt"
+          grep -Fxq "configuration=Release" "$tester/build-metadata.txt"
+          patch_digest=$(sha256sum scripts/patches/fantom-native-png-experiment.patch | cut -d' ' -f1)
+          grep -Fxq "native_png_patch_sha256=$patch_digest" "$tester/build-metadata.txt"
+          chmod +x "$tester/fantom_tester"
+          mkdir -p "$MIRAGE_NATIVE_PNG_EVIDENCE"
+          cp "$tester/build-metadata.txt" "$MIRAGE_NATIVE_PNG_EVIDENCE/"
+      - name: Measure and validate in a loopback-only network namespace
+        run: |
+          sudo env -i "PATH=$PATH" "HOME=$HOME" "MIRAGE_RN_ROOT=$MIRAGE_RN_ROOT" \
+            "MIRAGE_FANTOM_RELEASE_DIR=$MIRAGE_FANTOM_RELEASE_DIR" \
+            unshare --net bash -eu -c '
+              ip link set lo up
+              exec setpriv --reuid "$1" --regid "$2" --init-groups --no-new-privs \
+                bash .github/scripts/validate-native-png.sh "$3"
+            ' bash "$(id -u)" "$(id -g)" "$MIRAGE_NATIVE_PNG_EVIDENCE"
+      - name: Upload benchmark, deterministic PNGs, and decoded-pixel proof
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mirage-native-png-performance
+          path: ${{ env.MIRAGE_NATIVE_PNG_EVIDENCE }}
+          if-no-files-found: warn
+          retention-days: 14
