@@ -54,7 +54,14 @@ const resolved = process.env.MIRAGE_METRO_JOB != null
 const setup = resolved == null
   ? "require('./fixture').default"
   : `require('./mirage-device').createCapture(${JSON.stringify(resolved)}, () => require('./fixture').default, ${process.env.MIRAGE_FLUSH_NATIVE_EVENTS === '1'})`;
-if (resolved) fs.writeFileSync(path.join(job, 'platform'), resolved.profile.platform);
+if (resolved) {
+  fs.writeFileSync(path.join(job, 'platform'), resolved.profile.platform);
+  if (process.env.MIRAGE_TEST_TEXT_POLICY === '1') {
+    fs.writeFileSync(path.join(job, 'text-scale'), String(resolved.profile.pixelDensity));
+  }
+} else if (process.env.MIRAGE_TEST_TEXT_POLICY === '1') {
+  throw new Error('The experimental text policy requires a device profile.');
+}
 fs.writeFileSync(path.join(job, 'entry.js'), `
   const capture = ${setup};
   const output = ${JSON.stringify(path.join(job, 'capture.png'))};
@@ -73,6 +80,10 @@ export LD_LIBRARY_PATH="$tester"
 preload=()
 if [[ -f "$job/platform" ]]; then
   export MIRAGE_METRO_PLATFORM=$(cat "$job/platform")
+  if [[ -f "$job/text-scale" ]]; then
+    export MIRAGE_TEST_TEXT_PLATFORM="$MIRAGE_METRO_PLATFORM"
+    export MIRAGE_TEST_TEXT_SCALE=$(cat "$job/text-scale")
+  fi
   preload=(--require "$project/runtime/metro-device.cjs")
 fi
 timeout --kill-after=5s "${MIRAGE_TIMEOUT:-180s}" node "${preload[@]}" private/react-native-fantom/repl/index.js "$job/entry.js"
