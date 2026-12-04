@@ -1,0 +1,252 @@
+{
+  "scenarios": [
+    {
+      "name": "3x Release native PNG default",
+      "pngExperiment": {
+        "id": "default",
+        "level": 6,
+        "filter": "adaptive"
+      },
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "-u",
+        "MIRAGE_PNG_LEVEL",
+        "-u",
+        "MIRAGE_PNG_FILTER",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_PIXEL_DENSITY=3",
+        "MIRAGE_NATIVE_TIMING=1",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "release"
+      ],
+      "samples": 3,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        1206,
+        2622
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "One warmup and 35 timed captures per retained runtime across three independent sessions. Metro caches and the OS page cache persist.",
+      "buildConfiguration": "Pinned Release Fantom with isolated native PNG experiment (Clang 14.0.0); public iPhone 16 Pro profile, 3x",
+      "requiredPhases": [
+        "session_host_to_png",
+        "native_bitmap_allocate_clear",
+        "native_cpu_rasterization",
+        "native_png_encoding",
+        "native_compressed_stream_materialization",
+        "native_compressed_vector_copy",
+        "native_png_file_io",
+        "host_png_read_io",
+        "host_png_publish_io"
+      ]
+    },
+    {
+      "name": "3x Release native PNG level1-adaptive",
+      "pngExperiment": {
+        "id": "level1-adaptive",
+        "level": 1,
+        "filter": "adaptive"
+      },
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "-u",
+        "MIRAGE_PNG_LEVEL",
+        "-u",
+        "MIRAGE_PNG_FILTER",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_PIXEL_DENSITY=3",
+        "MIRAGE_NATIVE_TIMING=1",
+        "MIRAGE_PNG_LEVEL=1",
+        "MIRAGE_PNG_FILTER=adaptive",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "release"
+      ],
+      "samples": 3,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        1206,
+        2622
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "One warmup and 35 timed captures per retained runtime across three independent sessions. Metro caches and the OS page cache persist.",
+      "buildConfiguration": "Pinned Release Fantom with isolated native PNG experiment (Clang 14.0.0); public iPhone 16 Pro profile, 3x",
+      "requiredPhases": [
+        "session_host_to_png",
+        "native_bitmap_allocate_clear",
+        "native_cpu_rasterization",
+        "native_png_encoding",
+        "native_compressed_stream_materialization",
+        "native_compressed_vector_copy",
+        "native_png_file_io",
+        "host_png_read_io",
+        "host_png_publish_io"
+      ]
+    },
+    {
+      "name": "3x Release native PNG level1-sub",
+      "pngExperiment": {
+        "id": "level1-sub",
+        "level": 1,
+        "filter": "sub"
+      },
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "-u",
+        "MIRAGE_PNG_LEVEL",
+        "-u",
+        "MIRAGE_PNG_FILTER",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_PIXEL_DENSITY=3",
+        "MIRAGE_NATIVE_TIMING=1",
+        "MIRAGE_PNG_LEVEL=1",
+        "MIRAGE_PNG_FILTER=sub",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "release"
+      ],
+      "samples": 3,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        1206,
+        2622
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "One warmup and 35 timed captures per retained runtime across three independent sessions. Metro caches and the OS page cache persist.",
+      "buildConfiguration": "Pinned Release Fantom with isolated native PNG experiment (Clang 14.0.0); public iPhone 16 Pro profile, 3x",
+      "requiredPhases": [
+        "session_host_to_png",
+        "native_bitmap_allocate_clear",
+        "native_cpu_rasterization",
+        "native_png_encoding",
+        "native_compressed_stream_materialization",
+        "native_compressed_vector_copy",
+        "native_png_file_io",
+        "host_png_read_io",
+        "host_png_publish_io"
+      ]
+    },
+    {
+      "name": "3x Release native PNG level1-none",
+      "pngExperiment": {
+        "id": "level1-none",
+        "level": 1,
+        "filter": "none"
+      },
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "-u",
+        "MIRAGE_PNG_LEVEL",
+        "-u",
+        "MIRAGE_PNG_FILTER",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_PIXEL_DENSITY=3",
+        "MIRAGE_NATIVE_TIMING=1",
+        "MIRAGE_PNG_LEVEL=1",
+        "MIRAGE_PNG_FILTER=none",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "release"
+      ],
+      "samples": 3,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        1206,
+        2622
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "One warmup and 35 timed captures per retained runtime across three independent sessions. Metro caches and the OS page cache persist.",
+      "buildConfiguration": "Pinned Release Fantom with isolated native PNG experiment (Clang 14.0.0); public iPhone 16 Pro profile, 3x",
+      "requiredPhases": [
+        "session_host_to_png",
+        "native_bitmap_allocate_clear",
+        "native_cpu_rasterization",
+        "native_png_encoding",
+        "native_compressed_stream_materialization",
+        "native_compressed_vector_copy",
+        "native_png_file_io",
+        "host_png_read_io",
+        "host_png_publish_io"
+      ]
+    },
+    {
+      "name": "3x Release native PNG level0-none",
+      "pngExperiment": {
+        "id": "level0-none",
+        "level": 0,
+        "filter": "none"
+      },
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "-u",
+        "MIRAGE_PNG_LEVEL",
+        "-u",
+        "MIRAGE_PNG_FILTER",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_PIXEL_DENSITY=3",
+        "MIRAGE_NATIVE_TIMING=1",
+        "MIRAGE_PNG_LEVEL=0",
+        "MIRAGE_PNG_FILTER=none",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "release"
+      ],
+      "samples": 3,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        1206,
+        2622
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "One warmup and 35 timed captures per retained runtime across three independent sessions. Metro caches and the OS page cache persist.",
+      "buildConfiguration": "Pinned Release Fantom with isolated native PNG experiment (Clang 14.0.0); public iPhone 16 Pro profile, 3x",
+      "requiredPhases": [
+        "session_host_to_png",
+        "native_bitmap_allocate_clear",
+        "native_cpu_rasterization",
+        "native_png_encoding",
+        "native_compressed_stream_materialization",
+        "native_compressed_vector_copy",
+        "native_png_file_io",
+        "host_png_read_io",
+        "host_png_publish_io"
+      ]
+    }
+  ]
+}

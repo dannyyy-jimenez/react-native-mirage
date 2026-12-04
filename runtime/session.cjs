@@ -14,6 +14,8 @@ const {startMetroServer, stopMetroServer} = require(path.join(fantom, 'repl/repl
 const {isCI, isOSS} = require(path.join(fantom, 'runner/EnvironmentOptions'));
 const {default: getHostPlatform} = require(path.join(fantom, 'runner/getHostPlatform'));
 const {fixtureSource, stageSource, fixtureBundle} = require('./session-metro.cjs');
+const nativePhasePrefix = 'MIRAGE_NATIVE_PHASE ';
+const nativeTiming = process.env.MIRAGE_NATIVE_TIMING === '1';
 
 function openTester(executable, bundle, timeoutMs) {
   // Fantom's --interactive tester accepts UTF-8 source frames prefixed with
@@ -45,6 +47,20 @@ function openTester(executable, bundle, timeoutMs) {
   child.stdin.on('error', fail);
 
   readline.createInterface({input: child.stdout}).on('line', line => {
+    if (pending && line.startsWith(nativePhasePrefix)) {
+      try {
+        const {phase, durationMs} = JSON.parse(line.slice(nativePhasePrefix.length));
+        if (typeof phase !== 'string' || !/^native_[a-z_]+$/.test(phase) ||
+            !Number.isFinite(durationMs) || durationMs < 0) {
+          throw new Error('Invalid native capture phase');
+        }
+        pending.phases ??= {};
+        pending.phases[phase] = (pending.phases[phase] ?? 0) + durationMs;
+      } catch (error) {
+        pending.error = error;
+      }
+      return;
+    }
     let message;
     try {
       message = JSON.parse(line);
@@ -55,7 +71,7 @@ function openTester(executable, bundle, timeoutMs) {
     switch (message?.type) {
       case 'console-log':
         if (pending && message.message.startsWith(phasePrefix)) {
-          pending.phases = JSON.parse(message.message.slice(phasePrefix.length));
+          pending.phases = {...pending.phases, ...JSON.parse(message.message.slice(phasePrefix.length))};
         } else {
           process.stderr.write(message.message + '\n');
         }
@@ -133,16 +149,23 @@ async function render(tester, job, outputDirectory, id) {
   await fs.rm(temporary, {force: true});
   try {
     const frameStart = performance.now();
-    const phases = await tester.capture(temporary);
+    let phases = await tester.capture(temporary);
     const frameMs = performance.now() - frameStart;
+    const readStart = nativeTiming ? performance.now() : 0;
     const png = await fs.readFile(temporary);
+    if (nativeTiming) {
+      phases ??= {};
+      phases.host_png_read_io = performance.now() - readStart;
+    }
     if (png.length < 45 || png.readBigUInt64BE() !== 0x89504e470d0a1a0an ||
         png.toString('ascii', 12, 16) !== 'IHDR') {
       throw new Error('Fantom did not produce a PNG');
     }
+    const publishStart = nativeTiming ? performance.now() : 0;
     await fs.writeFile(staged, png, {flag: 'wx'});
     // Publish atomically and preserve any pre-existing output.
     await fs.link(staged, output);
+    if (nativeTiming) phases.host_png_publish_io = performance.now() - publishStart;
     return {
       type: 'rendered', id, output, pngSize: [png.readUInt32BE(16), png.readUInt32BE(20)],
       pngBytes: png.length, frameMs, renderMs: performance.now() - start, phases,
