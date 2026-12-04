@@ -16,6 +16,7 @@ check() {
 }
 
 check viewport-tests node --test tests/device-render.test.mjs
+check persistent-protocol node --test tests/persistent-session.test.mjs
 for fixture in simple primitives device; do
   check "$fixture-first" scripts/render.sh "$out/$fixture.png" "$fixture"
   check "$fixture-repeat" scripts/render.sh "$out/$fixture-repeat.png" "$fixture"
@@ -97,5 +98,10 @@ const scenarios = files.flatMap(file => {
 fs.writeFileSync(process.argv[2], JSON.stringify({scenarios}, null, 2) + '\n');
 NODE
 check benchmarks node benchmarks/run.mjs "$out/benchmark-config.json" "$out/benchmark-results.json"
+check persistent-device node benchmarks/run.mjs benchmarks/persistent-device.json "$out/persistent-device.json"
+check persistent-reload-recovery env MIRAGE_VERIFY_RELOAD_FAILURE=1 \
+  node benchmarks/session-incremental.cjs "$out/reloaded.png" 2
+check persistent-lifecycle node benchmarks/run.mjs benchmarks/persistent-lifecycle.json "$out/persistent-lifecycle.json"
+check persistent-pool node benchmarks/run.mjs benchmarks/persistent-pool.json "$out/persistent-pool.json"
 
 exit "$status"

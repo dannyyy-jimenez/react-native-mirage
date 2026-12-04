@@ -1,15 +1,24 @@
 #!/usr/bin/env bash
 set -euo pipefail
 usage() {
-  printf '%s\n' 'Usage: scripts/render.sh OUTPUT.png [FIXTURE]' '       scripts/render.sh --session OUTPUT_DIRECTORY [FIXTURE]' >&2
+  printf '%s\n' 'Usage: scripts/render.sh OUTPUT.png [FIXTURE]' '       scripts/render.sh --session OUTPUT_DIRECTORY [FIXTURE]' '       scripts/render.sh --pool WORKERS OUTPUT_DIRECTORY [FIXTURE]' >&2
   exit 2
 }
 session=0
+pool=''
+if [[ ${1:-} == --pool ]]; then
+  [[ $# -ge 3 ]] || usage
+  pool=$2
+  shift 2
+fi
 if [[ ${1:-} == --session ]]; then session=1; shift; fi
 [[ $# -ge 1 && $# -le 2 ]] || usage
 project=$(dirname "$(dirname "$(realpath "$0")")")
 source "$project/scripts/fantom.env"
 output=$(realpath -m -- "$1")
+if [[ -n "$pool" && $session == 0 ]]; then
+  exec node "$project/runtime/pool.cjs" "$pool" "$output" "${2:-primitives}"
+fi
 [[ $session == 1 || "$output" == *.png ]] || usage
 upstream=$(realpath -m "${MIRAGE_RN_ROOT:-.build/react-native}")
 case "${2:-primitives}" in
@@ -85,7 +94,7 @@ if [[ -f "$job/platform" ]]; then
 fi
 if [[ $session == 1 ]]; then
   export LD_LIBRARY_PATH="$tester${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-  timeout --kill-after=5s "${MIRAGE_TIMEOUT:-180s}" node "${preload[@]}" "$project/runtime/session.cjs" "$job" "$tester/fantom_tester" "$output"
+  timeout --kill-after=5s "${MIRAGE_TIMEOUT:-180s}" node "${preload[@]}" "$project/runtime/session.cjs" "$job" "$tester/fantom_tester" "$output" "$fixture"
   exit 0
 fi
 export LD_LIBRARY_PATH="$tester"

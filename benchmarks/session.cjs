@@ -1,10 +1,9 @@
 // SPDX-License-Identifier: MIT
 
-const {spawn} = require('node:child_process');
 const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
-const readline = require('node:readline');
+const {spawnSession} = require('../runtime/session-client.cjs');
 
 const startupPhases = {
   metroStartupMs: 'metro_server_startup',
@@ -21,9 +20,19 @@ function record(phase, durationMs) {
   console.log('MIRAGE_BENCHMARK ' + JSON.stringify({phase, durationMs}));
 }
 
+async function recordRss(metric, pid, afterRequest) {
+  const status = await fs.readFile(`/proc/${pid}/status`, 'utf8');
+  const value = Number(status.match(/^VmRSS:\s*(\d+)\s+kB$/m)?.[1]);
+  if (!Number.isSafeInteger(value)) throw new Error(`VmRSS unavailable for ${metric}`);
+  console.log('MIRAGE_BENCHMARK_GAUGE ' + JSON.stringify({metric, value, afterRequest}));
+}
+
 async function measure(output, fixture, requests, configuration) {
-  const script = path.resolve(__dirname, '../scripts/render.sh');
   const env = {...process.env};
+  const rssInterval = Number(env.MIRAGE_RSS_INTERVAL ?? 0);
+  if (!Number.isSafeInteger(rssInterval) || rssInterval < 0) {
+    throw new Error('MIRAGE_RSS_INTERVAL must be a nonnegative integer');
+  }
   if (configuration !== 'current') {
     const key = `MIRAGE_FANTOM_${configuration.toUpperCase()}_DIR`;
     if (!env[key]) throw new Error(`Set ${key} to the corresponding Fantom tester directory`);
@@ -32,34 +41,17 @@ async function measure(output, fixture, requests, configuration) {
 
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'mirage-session-bench-'));
   const started = performance.now();
-  const child = spawn(script, ['--session', directory, fixture], {
-    env, stdio: ['pipe', 'pipe', 'inherit'],
-  });
-  let processError;
-  child.on('error', error => { processError = error; });
-  child.stdin.on('error', error => { processError = error; });
-  const closed = new Promise(resolve => child.once('close', (code, signal) => resolve({code, signal})));
-  const input = readline.createInterface({input: child.stdout, crlfDelay: Infinity});
-  const lines = input[Symbol.asyncIterator]();
-
-  async function receive() {
-    const {value, done} = await lines.next();
-    if (done) throw processError ?? new Error('Fantom session closed before responding');
-    return JSON.parse(value);
-  }
-
+  const worker = spawnSession(directory, fixture, env);
+  let abort = true;
   try {
-    const ready = await receive();
-    if (ready.type !== 'ready') throw new Error('Fantom session failed to start');
+    const ready = await worker.ready();
     record('session_host_startup', performance.now() - started);
     for (const [key, phase] of Object.entries(startupPhases)) record(phase, ready.phases[key]);
 
     for (let index = 0; index <= requests; index++) {
       const id = String(index);
-      const message = JSON.stringify({id}) + '\n';
       const start = performance.now();
-      child.stdin.write(message);
-      const response = await receive();
+      const response = await worker.send({id});
       const durationMs = performance.now() - start;
       if (response.type !== 'rendered' || response.id !== id ||
           response.output !== path.join(directory, id + '.png')) {
@@ -71,18 +63,21 @@ async function measure(output, fixture, requests, configuration) {
         record('session_host_to_png', durationMs);
         record('session_frame_round_trip', response.frameMs);
         record('session_host_render', response.renderMs);
+        for (const [phase, duration] of Object.entries(response.phases ?? {})) record(phase, duration);
+      }
+      if (rssInterval && (index % rssInterval === 0 || index === requests)) {
+        await recordRss('tester_rss_kib', ready.testerPid, index);
+        await recordRss('metro_host_rss_kib', ready.hostPid, index);
       }
     }
-    child.stdin.end();
-    const {code, signal} = await closed;
-    if (code !== 0) throw processError ?? new Error(`Fantom session exited with ${signal ?? code}`);
     await fs.copyFile(path.join(directory, requests + '.png'), output);
+    abort = false;
   } finally {
-    child.stdin.end();
-    if (child.exitCode == null && child.signalCode == null) child.kill();
-    input.close();
-    await closed;
-    await fs.rm(directory, {recursive: true, force: true});
+    try {
+      await worker.close(abort);
+    } finally {
+      await fs.rm(directory, {recursive: true, force: true});
+    }
   }
 }
 

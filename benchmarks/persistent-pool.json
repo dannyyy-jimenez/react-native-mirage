@@ -1,7 +1,7 @@
 {
   "scenarios": [
     {
-      "name": "iPhone 16 Pro profile at 3x, persistent Release with 1 worker",
+      "name": "iPhone 16 Pro at 3x, Release pool with 1 worker(s)",
       "argv": [
         "env",
         "-u",
@@ -9,11 +9,10 @@
         "MIRAGE_RENDER_MODE=device",
         "MIRAGE_PIXEL_DENSITY=3",
         "node",
-        "benchmarks/session.cjs",
+        "benchmarks/session-pool.cjs",
         "{output}",
-        "device",
-        "35",
-        "release"
+        "1",
+        "50"
       ],
       "samples": 2,
       "concurrency": 1,
@@ -24,17 +23,16 @@
         2622
       ],
       "cacheState": "warm",
-      "cacheDetails": "Two independent sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+      "cacheDetails": "Two fresh broker runs per settings cell. The broker warms each worker once and receives 50 timed requests. Metro disk and filesystem caches persist.",
       "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
       "requiredPhases": [
-        "session_host_startup",
-        "session_first_host_to_png",
-        "session_host_to_png",
-        "runtime_initialization"
+        "pool_host_startup",
+        "pool_host_to_png",
+        "pool_warm_batch"
       ]
     },
     {
-      "name": "iPhone 16 Pro profile at 3x, persistent Release with 2 workers",
+      "name": "iPhone 16 Pro at 3x, Release pool with 2 worker(s)",
       "argv": [
         "env",
         "-u",
@@ -42,14 +40,13 @@
         "MIRAGE_RENDER_MODE=device",
         "MIRAGE_PIXEL_DENSITY=3",
         "node",
-        "benchmarks/session.cjs",
+        "benchmarks/session-pool.cjs",
         "{output}",
-        "device",
-        "35",
-        "release"
+        "2",
+        "50"
       ],
       "samples": 2,
-      "concurrency": 2,
+      "concurrency": 1,
       "timeoutMs": 240000,
       "expectedOutput": "png",
       "expectedPngSize": [
@@ -57,13 +54,12 @@
         2622
       ],
       "cacheState": "warm",
-      "cacheDetails": "Two independent sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+      "cacheDetails": "Two fresh broker runs per settings cell. The broker warms each worker once and receives 50 timed requests. Metro disk and filesystem caches persist.",
       "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
       "requiredPhases": [
-        "session_host_startup",
-        "session_first_host_to_png",
-        "session_host_to_png",
-        "runtime_initialization"
+        "pool_host_startup",
+        "pool_host_to_png",
+        "pool_warm_batch"
       ]
     }
   ]

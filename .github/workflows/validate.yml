@@ -9,30 +9,40 @@ on:
         description: Bypass the native build cache
         type: boolean
         default: false
+      runtime_run_id:
+        description: Optional prior run ID for verified Debug and Release runtime artifacts
+        type: string
+        default: ''
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
   build:
+    if: ${{ !inputs.runtime_run_id }}
     uses: ./.github/workflows/build-runtime.yml
     with:
       configuration: Debug
       clean: ${{ inputs.clean || false }}
 
   release-build:
+    if: ${{ !inputs.runtime_run_id }}
     uses: ./.github/workflows/build-runtime.yml
     with:
       configuration: Release
       clean: ${{ inputs.clean || false }}
 
   validate:
-    needs: build
+    needs: [build, release-build]
+    if: ${{ !cancelled() && (inputs.runtime_run_id || (needs.build.result == 'success' && needs.release-build.result == 'success')) }}
     runs-on: ubuntu-22.04
     timeout-minutes: 25
     env:
       MIRAGE_RN_ROOT: ${{ github.workspace }}/.build/react-native
       MIRAGE_VALIDATION_ROOT: ${{ github.workspace }}/ci-validation
+      MIRAGE_FANTOM_DEBUG_DIR: ${{ github.workspace }}/.build/react-native/private/react-native-fantom/build/tester
+      MIRAGE_FANTOM_RELEASE_DIR: ${{ github.workspace }}/.build/fantom-release
     steps:
       - name: Check out Mirage
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -54,23 +64,42 @@ jobs:
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: fantom-runtime-Debug
-          path: ${{ github.workspace }}/.build/react-native/private/react-native-fantom/build/tester
+          path: ${{ env.MIRAGE_FANTOM_DEBUG_DIR }}
+          github-token: ${{ inputs.runtime_run_id && github.token || '' }}
+          run-id: ${{ inputs.runtime_run_id || github.run_id }}
+      - name: Download Release Fantom runtime
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: fantom-runtime-Release
+          path: ${{ env.MIRAGE_FANTOM_RELEASE_DIR }}
+          github-token: ${{ inputs.runtime_run_id && github.token || '' }}
+          run-id: ${{ inputs.runtime_run_id || github.run_id }}
       - name: Stage runtime and record build metadata
         run: |
-          tester="$MIRAGE_RN_ROOT/private/react-native-fantom/build/tester"
-          (cd "$tester" && sha256sum --strict -c SHA256SUMS)
-          chmod +x "$tester/fantom_tester"
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libicu70
           mkdir -p "$MIRAGE_VALIDATION_ROOT"
-          cp "$tester/build-metadata.txt" "$MIRAGE_VALIDATION_ROOT/"
-          LD_LIBRARY_PATH="$tester" ldd "$tester/fantom_tester" | tee "$MIRAGE_VALIDATION_ROOT/runtime-linkage.txt"
-          if grep -q 'not found' "$MIRAGE_VALIDATION_ROOT/runtime-linkage.txt"; then
-            exit 1
-          fi
+          source scripts/fantom.env
+          for configuration in DEBUG RELEASE; do
+            variable="MIRAGE_FANTOM_${configuration}_DIR"
+            tester="${!variable}"
+            mode="${configuration,,}"
+            (cd "$tester" && sha256sum --strict -c SHA256SUMS)
+            grep -Fxq "react_native_revision=$FANTOM_REVISION" "$tester/build-metadata.txt"
+            grep -Fxq "configuration=${mode^}" "$tester/build-metadata.txt"
+            chmod +x "$tester/fantom_tester"
+            cp "$tester/build-metadata.txt" "$MIRAGE_VALIDATION_ROOT/build-metadata-$configuration.txt"
+            linkage="$MIRAGE_VALIDATION_ROOT/runtime-linkage-$configuration.txt"
+            LD_LIBRARY_PATH="$tester" ldd "$tester/fantom_tester" | tee "$linkage"
+            if grep -q 'not found' "$linkage"; then
+              exit 1
+            fi
+          done
       - name: Validate in a loopback-only network namespace
         run: |
           sudo env -i "PATH=$PATH" "HOME=$HOME" "MIRAGE_RN_ROOT=$MIRAGE_RN_ROOT" \
+            "MIRAGE_FANTOM_DEBUG_DIR=$MIRAGE_FANTOM_DEBUG_DIR" \
+            "MIRAGE_FANTOM_RELEASE_DIR=$MIRAGE_FANTOM_RELEASE_DIR" \
             unshare --net bash -eu -c '
               ip link set lo up
               exec setpriv --reuid "$1" --regid "$2" --init-groups --no-new-privs \

@@ -39,9 +39,11 @@ exports.createCapture = function createCapture({profile, mode, viewport}, getFix
   configure(profile);
   setDimensions(profile);
   const Fixture = getFixture();
-  return output => {
+  return (output, record) => {
+    let started = record ? performance.now() : 0;
     const root = Fantom.createRoot({viewportWidth: viewport.width, viewportHeight: viewport.height,
       devicePixelRatio: profile.pixelDensity, fontScale: profile.fontScale});
+    if (record) record('surface_prepare', performance.now() - started);
     try {
       setDimensions(profile);
       const modeFrame = mode === 'component' ? {x: 0, y: 0, ...viewport} : profile.window;
@@ -51,14 +53,27 @@ exports.createCapture = function createCapture({profile, mode, viewport}, getFix
         width: profile.window.width, height: profile.window.height,
       } : {flex: 1};
       // The root scope sets Yoga direction. The window wrapper keeps its physical screen origin.
+      if (record) started = performance.now();
       Fantom.runTask(() => root.render(
         React.createElement(RN.View, {style: {flex: 1, direction: 'ltr'}},
           React.createElement(RN.View, {style: [windowStyle, {direction: profile.layoutDirection}]},
             React.createElement(SafeAreaProvider, {initialMetrics: {insets, frame: modeFrame}},
               React.createElement(Fixture, {deviceProfile: profile, renderMode: mode}))))));
-      root.takeScreenshot().saveToFile(output);
+      if (record) {
+        record('sync_render_and_mount', performance.now() - started);
+        started = performance.now();
+      }
+      const screenshot = root.takeScreenshot();
+      if (record) {
+        record('rasterization', performance.now() - started);
+        started = performance.now();
+      }
+      screenshot.saveToFile(output);
+      if (record) record('png_encode_and_write', performance.now() - started);
     } finally {
+      if (record) started = performance.now();
       root.destroy();
+      if (record) record('surface_teardown', performance.now() - started);
     }
   };
 };
