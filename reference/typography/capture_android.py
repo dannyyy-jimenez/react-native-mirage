@@ -41,6 +41,10 @@ def main(output):
                 print("Captured unobstructed native Android typography", flush=True)
                 return
             adb("shell", "input", "tap", "590", "275")
+        elif "Pixel Launcher isn't responding" in labels:
+            close_launcher = next((node for node in nodes if label(node) == "Close app"), None)
+            if close_launcher is not None:
+                tap(close_launcher)
         else:
             consent = next((node for node in nodes if label(node) in {"Continue", "Got it", "Allow"}), None)
             if consent is not None:
