@@ -70,7 +70,11 @@ jobs:
           "$ANDROID_HOME/emulator/emulator" -avd mirage-reference -no-window -no-audio \
             -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 > "$out/emulator.log" 2>&1 &
           emulator_pid=$!
-          (cd "$RUNNER_TEMP/reference-app" && exec env CI=1 EXPO_NO_TELEMETRY=1 node node_modules/expo/bin/cli start --localhost --port 8793) > "$out/metro.log" 2>&1 &
+          (
+            cd "$RUNNER_TEMP/reference-app"
+            export CI=1 EXPO_NO_TELEMETRY=1 EXPO_PUBLIC_MIRAGE_CAPTURE_PAGE_URL=http://127.0.0.1:8794/page
+            exec node node_modules/expo/bin/cli start --localhost --port 8793
+          ) > "$out/metro.log" 2>&1 &
           metro_pid=$!
           trap 'kill "$emulator_pid" "$metro_pid" 2>/dev/null || true' EXIT
           python3 -m pip install -r benchmarks/fidelity/requirements.txt
@@ -90,6 +94,7 @@ jobs:
           adb shell input keyevent 82
           adb install "$RUNNER_TEMP/expo-go.apk"
           adb reverse tcp:8793 tcp:8793
+          adb reverse tcp:8794 tcp:8794
           adb shell am start -W -a android.intent.action.VIEW -d exp://127.0.0.1:8793/--/ host.exp.exponent
           python3 reference/android/capture.py "$out"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
