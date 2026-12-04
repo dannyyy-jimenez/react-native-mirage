@@ -21,7 +21,7 @@ const revision = /^FANTOM_REVISION=([0-9a-f]{40})$/m.exec(
 const usage = `Usage:
   mirage.mjs install --version vX.Y.Z
   mirage.mjs install --archive PATH --checksum PATH
-  mirage.mjs session --fixture device|DIRECTORY --output DIRECTORY
+  mirage.mjs session --fixture device|DIRECTORY --output DIRECTORY [--encoding fast|baseline]
     [--profile PATH.json] [--mode device|screen|component] [--size WIDTHxHEIGHT] [--density SCALE]
   mirage.mjs render --fixture device|DIRECTORY --output PATH.png
     [--profile PATH.json] [--mode device|screen|component] [--size WIDTHxHEIGHT]
@@ -189,12 +189,16 @@ async function deviceEnvironment({fixture, profile, mode, size, density}) {
   return env;
 }
 
-async function session({fixture, output, profile, mode = 'device', size, density}) {
+async function session({fixture, output, profile, mode = 'device', size, density, encoding}) {
   if (!fixture || !output || !['device', 'screen', 'component'].includes(mode) ||
       (mode === 'component' ? !size : size !== undefined)) {
     throw new Error('Expected a fixture, output directory, valid mode and component size where applicable.');
   }
   const env = await deviceEnvironment({fixture, profile, mode, size, density});
+  if (encoding !== undefined) {
+    if (!['fast', 'baseline'].includes(encoding)) throw new Error('Expected fast or baseline encoding.');
+    env.MIRAGE_PREVIEW_ENCODING = encoding;
+  }
   const status = await run(join(project, 'scripts/render.sh'), ['--session', output, fixture], env);
   if (status !== 0) throw new Error('Persistent Fantom session failed.');
 }
@@ -247,7 +251,7 @@ const [subcommand, ...args] = process.argv.slice(2);
 const handlers = {install, render, session};
 const flags = {
   install: ['version', 'archive', 'checksum'],
-  session: ['fixture', 'output', 'profile', 'mode', 'size', 'density'],
+  session: ['fixture', 'output', 'profile', 'mode', 'size', 'density', 'encoding'],
   render: ['fixture', 'output', 'profile', 'mode', 'size', 'density', 'layout', 'diagnostics'],
 };
 try {

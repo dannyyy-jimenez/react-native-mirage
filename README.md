@@ -140,7 +140,10 @@ printf '%s\n' '{"id":"first"}' '{"id":"second"}' | \
 ```
 
 The command uses the installed Linux runtime and emits one JSON-lines
-response per request. Use `mirage render` for one-shot PNG, Fabric layout
+response per request. Packaged runtimes with encoder controls default to
+Level 1 / None for sessions. Select `--encoding baseline` for the upstream
+PNG settings. Runtimes without the encoder patch continue using their native
+settings. Use `mirage render` for one-shot PNG, Fabric layout
 metadata, and diagnostics.
 
 [Consolidated offline fidelity report](artifacts/integrated-fidelity/report.html)

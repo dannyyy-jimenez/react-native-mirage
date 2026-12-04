@@ -118,7 +118,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           sudo env -i "PATH=$PATH" "HOME=$HOME" "MIRAGE_RN_ROOT=$MIRAGE_RN_ROOT" \
-            "MIRAGE_RUNTIME_ROOT=$MIRAGE_FANTOM_RELEASE_DIR" MIRAGE_PNG_LEVEL=1 MIRAGE_PNG_FILTER=none \
+            "MIRAGE_RUNTIME_ROOT=$MIRAGE_FANTOM_RELEASE_DIR" MIRAGE_PREVIEW_ENCODING=fast \
             unshare --net bash -eu -c '
               ip link set lo up
               exec setpriv --reuid "$1" --regid "$2" --init-groups --no-new-privs \

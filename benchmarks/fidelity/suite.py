@@ -108,6 +108,7 @@ def render(page_index, target, log, profile, density, persistent=False):
                     cwd=ROOT, env=env, input=requests, text=True, stdout=subprocess.PIPE,
                     stderr=stream, check=False,
                 )
+            log.with_suffix(".session.jsonl").write_text(result.stdout)
             replies = [json.loads(line) for line in result.stdout.splitlines()]
             if result.returncode == 0 and sum(reply["type"] == "rendered" for reply in replies) != 2:
                 with log.open("a") as stream:

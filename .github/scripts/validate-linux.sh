@@ -16,6 +16,7 @@ check() {
 }
 
 check viewport-tests node --test tests/device-render.test.mjs
+check preview-encoding env MIRAGE_BASELINE_RELEASE_DIR="$MIRAGE_FANTOM_DEBUG_DIR" node --test tests/preview-encoding.test.mjs
 check persistent-protocol node --test tests/persistent-session.test.mjs
 for fixture in simple primitives device; do
   check "$fixture-first" scripts/render.sh "$out/$fixture.png" "$fixture"
@@ -98,7 +99,18 @@ const scenarios = files.flatMap(file => {
 fs.writeFileSync(process.argv[2], JSON.stringify({scenarios}, null, 2) + '\n');
 NODE
 check benchmarks node benchmarks/run.mjs "$out/benchmark-config.json" "$out/benchmark-results.json"
-check persistent-device node benchmarks/run.mjs benchmarks/persistent-device.json "$out/persistent-device.json"
+check persistent-device env MIRAGE_PREVIEW_ENCODING=baseline \
+  node benchmarks/run.mjs benchmarks/persistent-device.json "$out/persistent-device.json"
+node - "$out/fast-preview-config.json" <<'NODE'
+const fs = require('node:fs');
+const {scenarios} = JSON.parse(fs.readFileSync('benchmarks/persistent-device.json', 'utf8'));
+const release = scenarios.filter(scenario => scenario.argv.at(-1) === 'release');
+if (!release.length) throw new Error('No Release persistent benchmark scenarios');
+for (const scenario of release) scenario.name += ', fast preview';
+fs.writeFileSync(process.argv[2], JSON.stringify({scenarios: release}, null, 2) + '\n');
+NODE
+check fast-preview env MIRAGE_PREVIEW_ENCODING=fast \
+  node benchmarks/run.mjs "$out/fast-preview-config.json" "$out/fast-preview.json"
 check persistent-reload-recovery env MIRAGE_VERIFY_RELOAD_FAILURE=1 \
   node benchmarks/session-incremental.cjs "$out/reloaded.png" 2
 check persistent-lifecycle node benchmarks/run.mjs benchmarks/persistent-lifecycle.json "$out/persistent-lifecycle.json"
