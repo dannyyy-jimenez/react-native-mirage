@@ -139,6 +139,34 @@ LPIPS.
 [System-font line-height regression](artifacts/typography/hosted-baseline/frozen-ios-line-height-parity.png) ·
 [Hosted build and render](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47299504853)
 
+### Latency and repeatability
+
+The benchmark reused the exact guarded Debug tester on Ubuntu 22.04 x86-64.
+The hosted runner provided four logical CPUs on an AMD EPYC 7763 and
+15.6 GiB of memory. Node 22.14.0 drove the pinned Metro and Fantom paths.
+Each row contains 100 timed captures from five separate Fantom processes.
+Each process rendered one untimed warmup and twenty timed frames with
+an existing Metro disk cache. Timed intervals include surface setup,
+Fabric event flushing, CPU rasterization, PNG encoding and file write,
+and surface teardown.
+
+| Density | Guard | n | p50 ms | p95 ms | p99 ms |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1× | Off | 100 | 38.27 | 41.20 | 43.77 |
+| 1× | On | 100 | 38.98 | 39.68 | 40.70 |
+| 3× | Off | 100 | 163.25 | 169.86 | 173.79 |
+| 3× | On | 100 | 163.76 | 170.38 | 171.43 |
+
+All 20 processes completed. The five final PNG hashes matched within
+each density and guard setting. The 3× hashes also matched the separate
+A/B experiment in both modes. The sequential run shows small,
+mixed latency differences. Its sample design does not establish a
+speed improvement.
+
+[Raw timings, hardware, and hashes](artifacts/typography/hosted-baseline/latency-results.json) ·
+[Benchmark configuration](artifacts/typography/hosted-baseline/latency-config.json) ·
+[Hosted latency run](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47304585118)
+
 ## Native Android control
 
 The 1206 × 2622 PNG came from an Android 15 KVM-backed emulator at 480 dpi

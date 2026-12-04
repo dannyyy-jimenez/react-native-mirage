@@ -18,5 +18,3 @@ UBUNTU_CODENAME=jammy
 String dump of section '.comment':
   [     0]  GCC: (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
   [    2d]  Ubuntu clang version 14.0.0-1ubuntu1.1
-
-	linux-vdso.so.1 (0x00007ffc71db4000)
