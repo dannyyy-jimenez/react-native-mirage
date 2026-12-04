@@ -1,11 +1,28 @@
 const fs = require('node:fs');
+const path = require('node:path');
+
+const devicePresets = new Map([
+  ['ios.iphone16Pro', 'iphone-16-pro-chrome.json'],
+  ['android.reference15', 'android-15-reference-chrome.json'],
+]);
+
+function validChrome(profile) {
+  const {platform, screen, orientation, systemChrome} = profile;
+  if (systemChrome?.rendering === 'transparent') return true;
+  const preset = platform === 'ios' ? 'iphone-16-pro' : 'android-15-reference';
+  return systemChrome?.rendering === 'modeled' && systemChrome.preset === preset &&
+    orientation === 'portrait' && screen.width === 402 && screen.height === 874 &&
+    typeof systemChrome.time === 'string' && /^(?:[1-9]|1[0-2]):[0-5]\d$/.test(systemChrome.time);
+}
 
 function loadProfile(file, densityOverride, mode, componentSize) {
-  const profile = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const preset = devicePresets.get(file);
+  const profilePath = preset ? path.join(__dirname, '../profiles', preset) : file;
+  const profile = JSON.parse(fs.readFileSync(profilePath, 'utf8'));
   const {
     schemaVersion, id, platform, osVersion, screen, window, fontScale,
     safeAreaInsets, orientation, appearance, locale, layoutDirection, statusBar,
-    systemChrome, androidApiLevel,
+    androidApiLevel,
   } = profile;
   const pixelDensity = densityOverride == null ? profile.pixelDensity : Number(densityOverride);
   const positive = value => Number.isFinite(value) && value > 0;
@@ -27,7 +44,7 @@ function loadProfile(file, densityOverride, mode, componentSize) {
       typeof locale !== 'string' || !locale || !['ltr', 'rtl'].includes(layoutDirection) ||
       typeof statusBar?.visible !== 'boolean' || !nonnegative(statusBar?.height) ||
       statusBar.height > window.height || !['default', 'dark-content', 'light-content'].includes(statusBar?.style) ||
-      systemChrome?.rendering !== 'transparent') {
+      !validChrome(profile)) {
     throw new Error('Invalid DeviceProfile v1 values.');
   }
   Intl.getCanonicalLocales(locale);

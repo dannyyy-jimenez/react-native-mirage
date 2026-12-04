@@ -43,9 +43,10 @@ cleanup() {
 trap cleanup EXIT
 if [[ ${2:-} == device || -n ${MIRAGE_RENDER_MODE:-} || -n ${MIRAGE_DEVICE_PROFILE:-} || -n ${MIRAGE_PIXEL_DENSITY:-} ]]; then
   export MIRAGE_RENDER_MODE="${MIRAGE_RENDER_MODE:-device}"
-  export MIRAGE_DEVICE_PROFILE=$(realpath -- "${MIRAGE_DEVICE_PROFILE:-$project/profiles/iphone-16-pro.json}")
+  export MIRAGE_DEVICE_PROFILE="${MIRAGE_DEVICE_PROFILE:-$project/profiles/iphone-16-pro.json}"
   export MIRAGE_METRO_JOB="$job"
   cp -- "$project/runtime/run-device.js" "$job/mirage-device.js"
+  cp -- "$project/runtime/device-chrome.js" "$job/mirage-device-chrome.js"
   cp -- "$project/runtime/safe-area.js" "$job/mirage-safe-area.js"
 fi
 if [[ -d "$fixture" ]]; then

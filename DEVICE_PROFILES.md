@@ -60,3 +60,32 @@ node --test tests/device-render.test.mjs
 
 See the [native reference procedure](IOS_REFERENCE_CAPTURE.md) and
 [performance benchmark boundaries](BENCHMARKS.md).
+
+## Device presets with system chrome
+
+The Node fixture API selects the full device viewport and draws the profile's
+system chrome automatically.
+
+```js
+const {ios, android} = require('./runtime/devices.cjs');
+
+await ios.iphone16Pro.render('./fixtures/my-screen', {output: './ios.png'});
+await android.reference15.render('./fixtures/my-screen', {output: './android.png'});
+```
+
+The first argument is a fixture directory exporting a React Native component
+from `index.js`. Components run in Fantom's Hermes runtime. The same presets
+are available through `MIRAGE_DEVICE_PROFILE=ios.iphone16Pro` and
+`MIRAGE_DEVICE_PROFILE=android.reference15` with `scripts/render.sh`.
+
+Chrome is drawn over the application window in full-device mode at the
+profile's native density. Existing transparent profiles preserve historical
+benchmark output. Screen and component modes contain application pixels only.
+The iPhone 16 Pro reference has no visible bottom indicator. The Android 15
+reference includes a gesture pill. Both presets use a fixed 9:41 clock for
+repeatability.
+
+The status glyphs use original geometry and available fonts, so their exact
+pixel shapes can differ from the native captures. Appearance and visibility come
+from the profile. Live system state, navigation modes, landscape, and
+application-driven status bar changes have no modeled variants yet.
