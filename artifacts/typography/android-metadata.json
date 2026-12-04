@@ -1,0 +1,15 @@
+{
+  "androidRelease": "15",
+  "density": "Physical density: 420\nOverride density: 480",
+  "pngSha256": "b329e2471956e7323bccf946f0e47a356379e51b7d39031449bb30419cc09689",
+  "packages": {
+    "dejavu-fonts-ttf": "2.37.3",
+    "expo-asset": "11.1.7",
+    "expo-font": "13.3.2",
+    "expo": "53.0.27",
+    "react-native-safe-area-context": "5.4.0",
+    "react-native": "0.79.6",
+    "react": "19.0.0"
+  },
+  "workflowRun": "https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47301180313"
+}

@@ -77,9 +77,6 @@ Expo SDK 53.0.27, and React Native 0.79.6 with Fabric. Expo Font loaded
 the verified regular and bold bytes. The original 1206 × 2622 PNG and its
 immediate repeat matched SHA-256
 `e401bc545436dc0e679d95d1ca467f6e2abdaa99dea6fcee343db378c707a116`.
-The companion Android-profile Linux capture ran the same specimen. A
-native Android same-font capture is unavailable, so padding parity remains
-unmeasured in this experiment.
 [Native PNG](artifacts/typography/ios.png) · [Native callbacks](artifacts/typography/ios.log)
 
 All eight supported cases agree on exact reported line strings. In the
@@ -119,6 +116,34 @@ Mixed-font runs, attachment baselines, truncated paragraphs, and the
 Android font-padding policy require their own assessment.
 [Formula evidence](artifacts/typography/baseline-formula.json) ·
 [Opt-in C++ candidate](experiments/typography/ios-baseline.patch)
+
+## Native Android control
+
+The 1206 × 2622 PNG came from an Android 15 KVM-backed emulator at 480 dpi
+running Expo 53.0.27, Expo Font 13.3.2 and React Native 0.79.6 with Fabric.
+The hosted capture verified the original font bytes and rejected the
+first run's launcher overlay. The unobstructed image's SHA-256 matches
+the capture metadata.
+[Native PNG](artifacts/typography/android.png) · [Native capture metadata](artifacts/typography/android-metadata.json) ·
+[Hosted capture](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47301180313)
+
+All eight supported regions matched exact line strings. Their mean SSIM
+was **0.9166**, with **5.40%** changed pixels. The two shaping cases are
+unsupported. LPIPS is unmeasured.
+
+| 108 dp wrap case | Android bounds height | Android first baseline | Fantom bounds height | Fantom first baseline |
+| --- | ---: | ---: | ---: | ---: |
+| Default font padding | 73.000 dp | 17.333 dp | 65.333 dp | 14.646 dp |
+| Font padding disabled | 65.333 dp | 13.000 dp | 65.333 dp | 14.646 dp |
+| Explicit 23 dp line height | 92.000 dp | 16.333 dp | 92.000 dp | 17.998 dp |
+
+The native pad adds 7.667 dp of total height and changes the first baseline
+by 4.333 dp. It acts on first and last lines rather than adding the same
+padding to every line. The iOS baseline candidate would move the unpadded
+case closer while increasing the error against the default padded Android
+case. Android needs a separate policy driven by its text props.
+[Android results](artifacts/typography/comparison/android/results.json) ·
+[Padding comparison](artifacts/typography/comparison/android/same-font-android-mirage-region-no-font-padding-side-by-side.png)
 
 ## Native integration points
 
