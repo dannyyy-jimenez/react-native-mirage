@@ -1,0 +1,2436 @@
+{
+  "schemaVersion": 1,
+  "workflowRun": "https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47299504853",
+  "workflowSource": "eb28dce0a6ae2fc864da802855425f9d9d4dcf1c",
+  "artifactZipSha256": "07f32c10c73e30740d182b65ffd48d100fc21086e0a5e7b3e4528a0dcc34d324",
+  "patchSha256": "b160f92f5f921ddcadee658ca989d3b39e14cfdc4c7ce32b9020216ac80f3592",
+  "sameFont": {
+    "previous": {
+      "captureSha256": "a0a4c0440f951c915da63e0fba8966ab75fc72de65814040d4616033807576a3",
+      "meanSSIM": 0.9190931838396383,
+      "changedPixelFraction": 0.055512685968269644,
+      "statusCounts": {
+        "measured": 8,
+        "unsupported": 2
+      },
+      "maxSharedLineBaselineErrorDp": 1.65087890625,
+      "regions": [
+        {
+          "fixture": "same-font",
+          "referenceSource": "ios",
+          "renderer": "mirage",
+          "region": "wrap",
+          "regionKind": "content",
+          "rectPx": [
+            60,
+            348,
+            501,
+            291
+          ],
+          "referenceStatus": "captured",
+          "rendererStatus": "captured",
+          "status": "measured",
+          "ssim": 0.8589503821352028,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 13966,
+          "totalPixels": 145791,
+          "meanAbsoluteChannelError": 10.304528400244186,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {
+              "wrap": {
+                "status": "measured",
+                "value": 7.62939453125e-06
+              }
+            },
+            "baselineDp": {
+              "wrap/0": {
+                "status": "measured",
+                "value": 1.65087890625
+              },
+              "wrap/1": {
+                "status": "measured",
+                "value": 1.65087890625
+              },
+              "wrap/2": {
+                "status": "measured",
+                "value": 1.65087890625
+              },
+              "wrap/3": {
+                "status": "measured",
+                "value": 1.65087890625
+              }
+            },
+            "lines": {
+              "wrap": {
+                "status": "measured",
+                "value": true
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        {
+          "fixture": "same-font",
+          "referenceSource": "ios",
+          "renderer": "mirage",
+          "region": "line-height",
+          "regionKind": "content",
+          "rectPx": [
+            645,
+            348,
+            501,
+            291
+          ],
+          "referenceStatus": "captured",
+          "rendererStatus": "captured",
+          "status": "measured",
+          "ssim": 0.8664343250142063,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 13309,
+          "totalPixels": 145791,
+          "meanAbsoluteChannelError": 9.687381251243218,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {
+              "line-height": {
+                "status": "measured",
+                "value": 0
+              }
+            },
+            "baselineDp": {
+              "line-height/0": {
+                "status": "measured",
+                "value": 1.65087890625
+              },
+              "line-height/1": {
+                "status": "measured",
+                "value": 1.65087890625
+              },
+              "line-height/2": {
+                "status": "measured",
+                "value": 1.65087890625
+              },
+              "line-height/3": {
+                "status": "measured",
+                "value": 1.65087890625
+              }
+            },
+            "lines": {
+              "line-height": {
+                "status": "measured",
+                "value": true
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        {
+          "fixture": "same-font",
+          "referenceSource": "ios",
+          "renderer": "mirage",
+          "region": "regular",
+          "regionKind": "content",
+          "rectPx": [
+            60,
+            774,
+            501,
+            291
+          ],
+          "referenceStatus": "captured",
+          "rendererStatus": "captured",
+          "status": "measured",
+          "ssim": 0.9584813410295505,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 4320,
+          "totalPixels": 145791,
+          "meanAbsoluteChannelError": 3.105081932355221,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {
+              "regular": {
+                "status": "measured",
+                "value": 9.5367431640625e-06
+              }
+            },
+            "baselineDp": {
+              "regular/0": {
+                "status": "measured",
+                "value": 1.65087890625
+              }
+            },
+            "lines": {
+              "regular": {
+                "status": "measured",
+                "value": true
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        {
+          "fixture": "same-font",
+          "referenceSource": "ios",
+          "renderer": "mirage",
+          "region": "bold",
+          "regionKind": "content",
+          "rectPx": [
+            645,
+            774,
+            501,
+            291
+          ],
+          "referenceStatus": "captured",
+          "rendererStatus": "captured",
+          "status": "measured",
+          "ssim": 0.9518094177217438,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 4891,
+          "totalPixels": 145791,
+          "meanAbsoluteChannelError": 3.8161889279859524,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {
+              "bold": {
+                "status": "measured",
+                "value": 9.5367431640625e-06
+              }
+            },
+            "baselineDp": {
+              "bold/0": {
+                "status": "measured",
+                "value": 1.65087890625
+              }
+            },
+            "lines": {
+              "bold": {
+                "status": "measured",
+                "value": true
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        {
+          "fixture": "same-font",
+          "referenceSource": "ios",
+          "renderer": "mirage",
+          "region": "ligatures",
+          "regionKind": "content",
+          "rectPx": [
+            60,
+            1200,
+            501,
+            291
+          ],
+          "referenceStatus": "captured",
+          "rendererStatus": "captured",
+          "status": "measured",
+          "ssim": 0.9537692248993641,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 4490,
+          "totalPixels": 145791,
+          "meanAbsoluteChannelError": 3.356414319128067,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {
+              "ligatures": {
+                "status": "measured",
+                "value": 9.5367431640625e-06
+              }
+            },
+            "baselineDp": {
+              "ligatures/0": {
+                "status": "measured",
+                "value": 1.65087890625
+              }
+            },
+            "lines": {
+              "ligatures": {
+                "status": "measured",
+                "value": true
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        {
+          "fixture": "same-font",
+          "referenceSource": "ios",
+          "renderer": "mirage",
+          "region": "combining-marks",
+          "regionKind": "content",
+          "rectPx": [
+            645,
+            1200,
+            501,
+            291
+          ],
+          "referenceStatus": "captured",
+          "rendererStatus": "captured",
+          "status": "measured",
+          "ssim": 0.9766381375970775,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 2368,
+          "totalPixels": 145791,
+          "meanAbsoluteChannelError": 1.7325829440774807,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {
+              "combining-marks": {
+                "status": "measured",
+                "value": 9.5367431640625e-06
+              }
+            },
+            "baselineDp": {
+              "combining-marks/0": {
+                "status": "measured",
+                "value": 1.65087890625
+              }
+            },
+            "lines": {
+              "combining-marks": {
+                "status": "measured",
+                "value": true
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        {
+          "fixture": "same-font",
+          "referenceSource": "ios",
+          "renderer": "mirage",
+          "region": "arabic",
+          "regionKind": "content",
+          "rectPx": [
+            60,
+            1626,
+            501,
+            291
+          ],
+          "referenceStatus": "captured",
+          "rendererStatus": "unsupported",
+          "rendererReason": "General script shaping and bidi are unsupported.",
+          "status": "unsupported"
+        },
+        {
+          "fixture": "same-font",
+          "referenceSource": "ios",
+          "renderer": "mirage",
+          "region": "mixed-direction",
+          "regionKind": "content",
+          "rectPx": [
+            645,
+            1626,
+            501,
+            291
+          ],
+          "referenceStatus": "captured",
+          "rendererStatus": "unsupported",
+          "rendererReason": "General script shaping and bidi are unsupported.",
+          "status": "unsupported"
+        },
+        {
+          "fixture": "same-font",
+          "referenceSource": "ios",
+          "renderer": "mirage",
+          "region": "long-word",
+          "regionKind": "content",
+          "rectPx": [
+            60,
+            2052,
+            501,
+            291
+          ],
+          "referenceStatus": "captured",
+          "rendererStatus": "captured",
+          "status": "measured",
+          "ssim": 0.9277122601847584,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 7436,
+          "totalPixels": 145791,
+          "meanAbsoluteChannelError": 5.297391471352827,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {
+              "long-word": {
+                "status": "measured",
+                "value": 1.9073486328125e-05
+              }
+            },
+            "baselineDp": {
+              "long-word/0": {
+                "status": "measured",
+                "value": 1.65087890625
+              },
+              "long-word/1": {
+                "status": "measured",
+                "value": 1.65087890625
+              }
+            },
+            "lines": {
+              "long-word": {
+                "status": "measured",
+                "value": true
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        {
+          "fixture": "same-font",
+          "referenceSource": "ios",
+          "renderer": "mirage",
+          "region": "no-font-padding",
+          "regionKind": "content",
+          "rectPx": [
+            645,
+            2052,
+            501,
+            291
+          ],
+          "referenceStatus": "captured",
+          "rendererStatus": "captured",
+          "status": "measured",
+          "ssim": 0.8589503821352028,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 13966,
+          "totalPixels": 145791,
+          "meanAbsoluteChannelError": 10.304528400244186,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {
+              "no-font-padding": {
+                "status": "measured",
+                "value": 2.288818359375e-05
+              }
+            },
+            "baselineDp": {
+              "no-font-padding/0": {
+                "status": "measured",
+                "value": 1.65087890625
+              },
+              "no-font-padding/1": {
+                "status": "measured",
+                "value": 1.65087890625
+              },
+              "no-font-padding/2": {
+                "status": "measured",
+                "value": 1.65087890625
+              },
+              "no-font-padding/3": {
+                "status": "measured",
+                "value": 1.65087890625
+              }
+            },
+            "lines": {
+              "no-font-padding": {
+                "status": "measured",
+                "value": true
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        }
+      ]
+    },
+    "updated": {
+      "captureSha256": "f80e07202ccdfbd28fc353dc58ff2cedb200260348a4d46004a8221a4d840f77",
+      "meanSSIM": 0.9749136739658883,
+      "changedPixelFraction": 0.031204772585413366,
+      "statusCounts": {
+        "measured": 8,
+        "unsupported": 2
+      },
+      "maxSharedLineBaselineErrorDp": 0.0,
+      "regions": [
+        {
+          "fixture": "same-font",
+          "referenceSource": "ios",
+          "renderer": "mirage",
+          "region": "wrap",
+          "regionKind": "content",
+          "rectPx": [
+            60,
+            348,
+            501,
+            291
+          ],
+          "referenceStatus": "captured",
+          "rendererStatus": "captured",
+          "status": "measured",
+          "ssim": 0.9546309095223008,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 7902,
+          "totalPixels": 145791,
+          "meanAbsoluteChannelError": 3.6719756363561538,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {
+              "wrap": {
+                "status": "measured",
+                "value": 7.62939453125e-06
+              }
+            },
+            "baselineDp": {
+              "wrap/0": {
+                "status": "measured",
+                "value": 0.0
+              },
+              "wrap/1": {
+                "status": "measured",
+                "value": 0.0
+              },
+              "wrap/2": {
+                "status": "measured",
+                "value": 0.0
+              },
+              "wrap/3": {
+                "status": "measured",
+                "value": 0.0
+              }
+            },
+            "lines": {
+              "wrap": {
+                "status": "measured",
+                "value": true
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        {
+          "fixture": "same-font",
+          "referenceSource": "ios",
+          "renderer": "mirage",
+          "region": "line-height",
+          "regionKind": "content",
+          "rectPx": [
+            645,
+            348,
+            501,
+            291
+          ],
+          "referenceStatus": "captured",
+          "rendererStatus": "captured",
+          "status": "measured",
+          "ssim": 0.931434927075729,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 9502,
+          "totalPixels": 145791,
+          "meanAbsoluteChannelError": 5.2000466421109675,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {
+              "line-height": {
+                "status": "measured",
+                "value": 0
+              }
+            },
+            "baselineDp": {
+              "line-height/0": {
+                "status": "measured",
+                "value": 0.0
+              },
+              "line-height/1": {
+                "status": "measured",
+                "value": 0.0
+              },
+              "line-height/2": {
+                "status": "measured",
+                "value": 0.0
+              },
+              "line-height/3": {
+                "status": "measured",
+                "value": 0.0
+              }
+            },
+            "lines": {
+              "line-height": {
+                "status": "measured",
+                "value": true
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        {
+          "fixture": "same-font",
+          "referenceSource": "ios",
+          "renderer": "mirage",
+          "region": "regular",
+          "regionKind": "content",
+          "rectPx": [
+            60,
+            774,
+            501,
+            291
+          ],
+          "referenceStatus": "captured",
+          "rendererStatus": "captured",
+          "status": "measured",
+          "ssim": 0.9942882913730697,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 1966,
+          "totalPixels": 145791,
+          "meanAbsoluteChannelError": 0.5444386141805736,
+          "maxAbsoluteChannelError": 231,
+          "geometry": {
+            "boundsDp": {
+              "regular": {
+                "status": "measured",
+                "value": 9.5367431640625e-06
+              }
+            },
+            "baselineDp": {
+              "regular/0": {
+                "status": "measured",
+                "value": 0.0
+              }
+            },
+            "lines": {
+              "regular": {
+                "status": "measured",
+                "value": true
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        {
+          "fixture": "same-font",
+          "referenceSource": "ios",
+          "renderer": "mirage",
+          "region": "bold",
+          "regionKind": "content",
+          "rectPx": [
+            645,
+            774,
+            501,
+            291
+          ],
+          "referenceStatus": "captured",
+          "rendererStatus": "captured",
+          "status": "measured",
+          "ssim": 0.9937108753706486,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 1904,
+          "totalPixels": 145791,
+          "meanAbsoluteChannelError": 0.4912888998635032,
+          "maxAbsoluteChannelError": 230,
+          "geometry": {
+            "boundsDp": {
+              "bold": {
+                "status": "measured",
+                "value": 9.5367431640625e-06
+              }
+            },
+            "baselineDp": {
+              "bold/0": {
+                "status": "measured",
+                "value": 0.0
+              }
+            },
+            "lines": {
+              "bold": {
+                "status": "measured",
+                "value": true
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        {
+          "fixture": "same-font",
+          "referenceSource": "ios",
+          "renderer": "mirage",
+          "region": "ligatures",
+          "regionKind": "content",
+          "rectPx": [
+            60,
+            1200,
+            501,
+            291
+          ],
+          "referenceStatus": "captured",
+          "rendererStatus": "captured",
+          "status": "measured",
+          "ssim": 0.982060060812724,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 2824,
+          "totalPixels": 145791,
+          "meanAbsoluteChannelError": 1.3822938315808246,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {
+              "ligatures": {
+                "status": "measured",
+                "value": 9.5367431640625e-06
+              }
+            },
+            "baselineDp": {
+              "ligatures/0": {
+                "status": "measured",
+                "value": 0.0
+              }
+            },
+            "lines": {
+              "ligatures": {
+                "status": "measured",
+                "value": true
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        {
+          "fixture": "same-font",
+          "referenceSource": "ios",
+          "renderer": "mirage",
+          "region": "combining-marks",
+          "regionKind": "content",
+          "rectPx": [
+            645,
+            1200,
+            501,
+            291
+          ],
+          "referenceStatus": "captured",
+          "rendererStatus": "captured",
+          "status": "measured",
+          "ssim": 0.997286078499636,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 897,
+          "totalPixels": 145791,
+          "meanAbsoluteChannelError": 0.23093675192570187,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {
+              "combining-marks": {
+                "status": "measured",
+                "value": 9.5367431640625e-06
+              }
+            },
+            "baselineDp": {
+              "combining-marks/0": {
+                "status": "measured",
+                "value": 0.0
+              }
+            },
+            "lines": {
+              "combining-marks": {
+                "status": "measured",
+                "value": true
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        {
+          "fixture": "same-font",
+          "referenceSource": "ios",
+          "renderer": "mirage",
+          "region": "arabic",
+          "regionKind": "content",
+          "rectPx": [
+            60,
+            1626,
+            501,
+            291
+          ],
+          "referenceStatus": "captured",
+          "rendererStatus": "unsupported",
+          "rendererReason": "General script shaping and bidi are unsupported.",
+          "status": "unsupported"
+        },
+        {
+          "fixture": "same-font",
+          "referenceSource": "ios",
+          "renderer": "mirage",
+          "region": "mixed-direction",
+          "regionKind": "content",
+          "rectPx": [
+            645,
+            1626,
+            501,
+            291
+          ],
+          "referenceStatus": "captured",
+          "rendererStatus": "unsupported",
+          "rendererReason": "General script shaping and bidi are unsupported.",
+          "status": "unsupported"
+        },
+        {
+          "fixture": "same-font",
+          "referenceSource": "ios",
+          "renderer": "mirage",
+          "region": "long-word",
+          "regionKind": "content",
+          "rectPx": [
+            60,
+            2052,
+            501,
+            291
+          ],
+          "referenceStatus": "captured",
+          "rendererStatus": "captured",
+          "status": "measured",
+          "ssim": 0.9912673395506982,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 3498,
+          "totalPixels": 145791,
+          "meanAbsoluteChannelError": 0.8730477189949997,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {
+              "long-word": {
+                "status": "measured",
+                "value": 1.9073486328125e-05
+              }
+            },
+            "baselineDp": {
+              "long-word/0": {
+                "status": "measured",
+                "value": 0.0
+              },
+              "long-word/1": {
+                "status": "measured",
+                "value": 0.0
+              }
+            },
+            "lines": {
+              "long-word": {
+                "status": "measured",
+                "value": true
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        {
+          "fixture": "same-font",
+          "referenceSource": "ios",
+          "renderer": "mirage",
+          "region": "no-font-padding",
+          "regionKind": "content",
+          "rectPx": [
+            645,
+            2052,
+            501,
+            291
+          ],
+          "referenceStatus": "captured",
+          "rendererStatus": "captured",
+          "status": "measured",
+          "ssim": 0.9546309095223008,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 7902,
+          "totalPixels": 145791,
+          "meanAbsoluteChannelError": 3.6719756363561538,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {
+              "no-font-padding": {
+                "status": "measured",
+                "value": 2.288818359375e-05
+              }
+            },
+            "baselineDp": {
+              "no-font-padding/0": {
+                "status": "measured",
+                "value": 0.0
+              },
+              "no-font-padding/1": {
+                "status": "measured",
+                "value": 0.0
+              },
+              "no-font-padding/2": {
+                "status": "measured",
+                "value": 0.0
+              },
+              "no-font-padding/3": {
+                "status": "measured",
+                "value": 0.0
+              }
+            },
+            "lines": {
+              "no-font-padding": {
+                "status": "measured",
+                "value": true
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        }
+      ]
+    }
+  },
+  "frozenIos": {
+    "schemaVersion": 1,
+    "platform": "ios",
+    "previousManifestSha256": "110c010c8bf5f1b1e62662d248572d7356ed21fd0721f8b9c4d42829e60d9a53",
+    "updatedManifestSha256": "da3119932b3cb1c0543f7c8a3b2d9863f5e7e2b438f31020fda204d13584fbfb",
+    "captures": {
+      "structure": {
+        "nativePngSha256": "ceaa646633ba154411e06ef4826750e36945d2fd820022d05052b279576ec9f5",
+        "previous": {
+          "status": "captured",
+          "pixelHash": "3fc8c473826136bd6fb781733ef25b57f34e341acf1fe6c40acfe9d39fc418b6",
+          "determinism": {
+            "status": "unmeasured",
+            "hashes": [
+              "3fc8c473826136bd6fb781733ef25b57f34e341acf1fe6c40acfe9d39fc418b6"
+            ],
+            "identical": null
+          }
+        },
+        "updated": {
+          "status": "captured",
+          "pixelHash": "2dbd0adde188f134ae1c1d54143173e3cff69b16824979225fef9f95408e9cb2",
+          "determinism": {
+            "status": "unmeasured",
+            "hashes": [
+              "2dbd0adde188f134ae1c1d54143173e3cff69b16824979225fef9f95408e9cb2"
+            ],
+            "identical": null
+          }
+        }
+      },
+      "typography": {
+        "nativePngSha256": "82fa3960fde3d4156e798fd9f8e754867bcf086c3f7668a7070cf1af0050857c",
+        "previous": {
+          "status": "captured",
+          "pixelHash": "e6df107e0ad0d1ecbf962d7740f8dce35a9a751ed3dfee25d7b38296b0c725d3",
+          "determinism": {
+            "status": "unmeasured",
+            "hashes": [
+              "e6df107e0ad0d1ecbf962d7740f8dce35a9a751ed3dfee25d7b38296b0c725d3"
+            ],
+            "identical": null
+          }
+        },
+        "updated": {
+          "status": "captured",
+          "pixelHash": "9d28e292e94aed95c38c0b9b5646f1de77f6fc70f65d46fde276870a39918317",
+          "determinism": {
+            "status": "unmeasured",
+            "hashes": [
+              "9d28e292e94aed95c38c0b9b5646f1de77f6fc70f65d46fde276870a39918317"
+            ],
+            "identical": null
+          }
+        }
+      },
+      "components": {
+        "nativePngSha256": "97734fceba0c4c317aa26698d9ad76bb1aba167096f3fcfd90344c29bd7f47b1",
+        "previous": {
+          "status": "captured",
+          "pixelHash": "e3b71b2ef6ba33f065f2b06caa116be217ed5ea3a7c3a5e4b05400b7c48f970c",
+          "determinism": {
+            "status": "unmeasured",
+            "hashes": [
+              "e3b71b2ef6ba33f065f2b06caa116be217ed5ea3a7c3a5e4b05400b7c48f970c"
+            ],
+            "identical": null
+          }
+        },
+        "updated": {
+          "status": "captured",
+          "pixelHash": "1f6dbdc5a8fcc1fbb7e5738598cff85869d7dd338f35c36cfb89378343520dc1",
+          "determinism": {
+            "status": "unmeasured",
+            "hashes": [
+              "1f6dbdc5a8fcc1fbb7e5738598cff85869d7dd338f35c36cfb89378343520dc1"
+            ],
+            "identical": null
+          }
+        }
+      }
+    },
+    "summaries": {
+      "all": {
+        "declared": 30,
+        "previous": {
+          "statusCounts": {
+            "measured": 27,
+            "unsupported": 3
+          },
+          "meanSSIM": 0.9426905582473378,
+          "minimumSSIM": 0.8480754712775943
+        },
+        "updated": {
+          "statusCounts": {
+            "measured": 27,
+            "unsupported": 3
+          },
+          "meanSSIM": 0.9374866348533573,
+          "minimumSSIM": 0.8308380539616427
+        }
+      },
+      "tuning": {
+        "declared": 24,
+        "previous": {
+          "statusCounts": {
+            "measured": 21,
+            "unsupported": 3
+          },
+          "meanSSIM": 0.9358513300902551,
+          "minimumSSIM": 0.8480754712775943
+        },
+        "updated": {
+          "statusCounts": {
+            "measured": 21,
+            "unsupported": 3
+          },
+          "meanSSIM": 0.9298920947993831,
+          "minimumSSIM": 0.8308380539616427
+        }
+      },
+      "reserved": {
+        "declared": 6,
+        "previous": {
+          "statusCounts": {
+            "measured": 6
+          },
+          "meanSSIM": 0.9666278567971278,
+          "minimumSSIM": 0.9393636325893785
+        },
+        "updated": {
+          "statusCounts": {
+            "measured": 6
+          },
+          "meanSSIM": 0.9640675250422674,
+          "minimumSSIM": 0.9302879212448496
+        }
+      }
+    },
+    "rows": [
+      {
+        "fixture": "structure",
+        "region": "solid-fill",
+        "cohort": "tuning",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.9790708419813962,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 1344,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 1.1155289421157684,
+          "maxAbsoluteChannelError": 218,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.9790708419813962,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 1344,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 1.1155289421157684,
+          "maxAbsoluteChannelError": 218,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": 0.0
+      },
+      {
+        "fixture": "structure",
+        "region": "nested-view",
+        "cohort": "tuning",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.9756913388393311,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 2484,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 0.5803592814371258,
+          "maxAbsoluteChannelError": 182,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.9756913388393311,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 2484,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 0.5803592814371258,
+          "maxAbsoluteChannelError": 182,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": 0.0
+      },
+      {
+        "fixture": "structure",
+        "region": "row-flex",
+        "cohort": "tuning",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.9749642350481854,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 1932,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 1.1322488356620093,
+          "maxAbsoluteChannelError": 218,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.9749642350481854,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 1932,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 1.1322488356620093,
+          "maxAbsoluteChannelError": 218,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": 0.0
+      },
+      {
+        "fixture": "structure",
+        "region": "column-flex",
+        "cohort": "reserved",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.9893448348758127,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 756,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 0.49293413173652695,
+          "maxAbsoluteChannelError": 218,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.9893448348758127,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 756,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 0.49293413173652695,
+          "maxAbsoluteChannelError": 218,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": 0.0
+      },
+      {
+        "fixture": "structure",
+        "region": "absolute-offset",
+        "cohort": "tuning",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.9756913388548379,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 2484,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 0.5803592814371258,
+          "maxAbsoluteChannelError": 182,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.9756913388548379,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 2484,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 0.5803592814371258,
+          "maxAbsoluteChannelError": 182,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": 0.0
+      },
+      {
+        "fixture": "structure",
+        "region": "uniform-border",
+        "cohort": "tuning",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.9688899548080963,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 2304,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 1.2877445109780439,
+          "maxAbsoluteChannelError": 208,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.9688899548080963,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 2304,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 1.2877445109780439,
+          "maxAbsoluteChannelError": 208,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": 0.0
+      },
+      {
+        "fixture": "structure",
+        "region": "rounded-border",
+        "cohort": "reserved",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.9632499561103534,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 3034,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 1.3458266799733865,
+          "maxAbsoluteChannelError": 208,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.9632499561103534,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 3034,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 1.3458266799733865,
+          "maxAbsoluteChannelError": 208,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": 0.0
+      },
+      {
+        "fixture": "structure",
+        "region": "overflow-hidden",
+        "cohort": "tuning",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.9787049940592727,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 2128,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 0.826957751164338,
+          "maxAbsoluteChannelError": 218,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.9787049940592727,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 2128,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 0.826957751164338,
+          "maxAbsoluteChannelError": 218,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": 0.0
+      },
+      {
+        "fixture": "structure",
+        "region": "opacity-group",
+        "cohort": "tuning",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.9620021000562636,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 2988,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 1.4034131736526947,
+          "maxAbsoluteChannelError": 208,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.9620021000562636,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 2988,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 1.4034131736526947,
+          "maxAbsoluteChannelError": 208,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": 0.0
+      },
+      {
+        "fixture": "structure",
+        "region": "transform-rotate",
+        "cohort": "tuning",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.9887896911312104,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 846,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 0.48400365934797074,
+          "maxAbsoluteChannelError": 218,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.9887896911312104,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 846,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 0.48400365934797074,
+          "maxAbsoluteChannelError": 218,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": 0.0
+      },
+      {
+        "fixture": "typography",
+        "region": "font-weight",
+        "cohort": "tuning",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.9118854301894621,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 9909,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 7.5782418496340656,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.8938917379171524,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 11243,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 9.042719560878243,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": -0.017993692272309736
+      },
+      {
+        "fixture": "typography",
+        "region": "line-wrap",
+        "cohort": "tuning",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.8567174097821255,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 14331,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 10.606927811044578,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {
+              "line-wrap": {
+                "status": "measured",
+                "value": 14.333335876464844
+              }
+            },
+            "baselineDp": {
+              "line-wrap/0": {
+                "status": "measured",
+                "value": 0.31591796875
+              },
+              "line-wrap/1": {
+                "status": "measured",
+                "value": 0.09423828125
+              },
+              "line-wrap/2": {
+                "status": "measured",
+                "value": 0.50439453125
+              },
+              "line-wrap/3": {
+                "status": "unmeasured"
+              }
+            },
+            "lines": {
+              "line-wrap": {
+                "status": "measured",
+                "value": false
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.8396103951526416,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 15342,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 11.648190286094477,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {
+              "line-wrap": {
+                "status": "measured",
+                "value": 14.333335876464844
+              }
+            },
+            "baselineDp": {
+              "line-wrap/0": {
+                "status": "measured",
+                "value": 1.3349609375
+              },
+              "line-wrap/1": {
+                "status": "measured",
+                "value": 1.7451171875
+              },
+              "line-wrap/2": {
+                "status": "measured",
+                "value": 2.1552734375
+              },
+              "line-wrap/3": {
+                "status": "unmeasured"
+              }
+            },
+            "lines": {
+              "line-wrap": {
+                "status": "measured",
+                "value": false
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": -0.01710701462948394
+      },
+      {
+        "fixture": "typography",
+        "region": "line-height",
+        "cohort": "tuning",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.8664176777315993,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 13929,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 10.00105123087159,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {
+              "line-height": {
+                "status": "measured",
+                "value": 22
+              }
+            },
+            "baselineDp": {
+              "line-height/0": {
+                "status": "measured",
+                "value": 0.52099609375
+              },
+              "line-height/1": {
+                "status": "measured",
+                "value": 0.52099609375
+              },
+              "line-height/2": {
+                "status": "measured",
+                "value": 0.52099609375
+              },
+              "line-height/3": {
+                "status": "unmeasured"
+              }
+            },
+            "lines": {
+              "line-height": {
+                "status": "measured",
+                "value": false
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.842062324829932,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 15230,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 11.574206586826348,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {
+              "line-height": {
+                "status": "measured",
+                "value": 22
+              }
+            },
+            "baselineDp": {
+              "line-height/0": {
+                "status": "measured",
+                "value": 1.1298828125
+              },
+              "line-height/1": {
+                "status": "measured",
+                "value": 1.1298828125
+              },
+              "line-height/2": {
+                "status": "measured",
+                "value": 1.1298828125
+              },
+              "line-height/3": {
+                "status": "unmeasured"
+              }
+            },
+            "lines": {
+              "line-height": {
+                "status": "measured",
+                "value": false
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": -0.024355352901667238
+      },
+      {
+        "fixture": "typography",
+        "region": "letter-spacing",
+        "cohort": "reserved",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.9393636325893785,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 6525,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 5.224213240186294,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.9302879212448496,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 7160,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 5.906289088489688,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": -0.009075711344528892
+      },
+      {
+        "fixture": "typography",
+        "region": "center-alignment",
+        "cohort": "tuning",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.9412759650332043,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 7110,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 3.1330172987358615,
+          "maxAbsoluteChannelError": 196,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.9317681625567803,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 7712,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 3.74894876912841,
+          "maxAbsoluteChannelError": 196,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": -0.009507802476424021
+      },
+      {
+        "fixture": "typography",
+        "region": "right-alignment",
+        "cohort": "reserved",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.940760307957815,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 7117,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 3.184738855622089,
+          "maxAbsoluteChannelError": 196,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.9344740287731812,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 7439,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 3.5249783765801728,
+          "maxAbsoluteChannelError": 196,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": -0.0062862791846337585
+      },
+      {
+        "fixture": "typography",
+        "region": "nested-text",
+        "cohort": "tuning",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.9066105709983971,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 9466,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 6.205014970059881,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.8994119723151345,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 9977,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 6.769447771124418,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": -0.007198598683262669
+      },
+      {
+        "fixture": "typography",
+        "region": "text-ellipsis",
+        "cohort": "tuning",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.959664726918128,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 4138,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 2.9599983366600133,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {
+              "text-ellipsis": {
+                "status": "measured",
+                "value": 1.333333969116211
+              }
+            },
+            "baselineDp": {
+              "text-ellipsis/0": {
+                "status": "measured",
+                "value": 0.31591796875
+              }
+            },
+            "lines": {
+              "text-ellipsis": {
+                "status": "measured",
+                "value": false
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.9533696464081594,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 4478,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 3.3593363273453094,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {
+              "text-ellipsis": {
+                "status": "measured",
+                "value": 1.333333969116211
+              }
+            },
+            "baselineDp": {
+              "text-ellipsis/0": {
+                "status": "measured",
+                "value": 1.3349609375
+              }
+            },
+            "lines": {
+              "text-ellipsis": {
+                "status": "measured",
+                "value": false
+              }
+            },
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": -0.006295080509968631
+      },
+      {
+        "fixture": "typography",
+        "region": "rtl-text",
+        "cohort": "tuning",
+        "previous": {
+          "status": "unsupported",
+          "reason": "Upstream Fantom does not implement general bidirectional script shaping."
+        },
+        "updated": {
+          "status": "unsupported",
+          "reason": "Upstream Fantom does not implement general bidirectional script shaping."
+        }
+      },
+      {
+        "fixture": "typography",
+        "region": "text-decoration",
+        "cohort": "tuning",
+        "previous": {
+          "status": "unsupported",
+          "reason": "Upstream Fantom does not paint these text decorations."
+        },
+        "updated": {
+          "status": "unsupported",
+          "reason": "Upstream Fantom does not paint these text decorations."
+        }
+      },
+      {
+        "fixture": "components",
+        "region": "image-cover",
+        "cohort": "tuning",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.9885475554870454,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 13562,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 0.8877727877578176,
+          "maxAbsoluteChannelError": 218,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.9885475554870454,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 13562,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 0.8877727877578176,
+          "maxAbsoluteChannelError": 218,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": 0.0
+      },
+      {
+        "fixture": "components",
+        "region": "image-contain",
+        "cohort": "reserved",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.985065197476613,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 4336,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 0.5913473053892215,
+          "maxAbsoluteChannelError": 218,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.985065197476613,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 4336,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 0.5913473053892215,
+          "maxAbsoluteChannelError": 218,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": 0.0
+      },
+      {
+        "fixture": "components",
+        "region": "product-card",
+        "cohort": "tuning",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.9134801671163897,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 14334,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 5.324431137724551,
+          "maxAbsoluteChannelError": 196,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.9133318024819658,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 14342,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 5.33354624085163,
+          "maxAbsoluteChannelError": 196,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": -0.00014836463442391423
+      },
+      {
+        "fixture": "components",
+        "region": "form-field",
+        "cohort": "tuning",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.8480754712775943,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 16088,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 10.23728875582169,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.8308380539616427,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 17017,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 11.24939121756487,
+          "maxAbsoluteChannelError": 232,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": -0.01723741731595163
+      },
+      {
+        "fixture": "components",
+        "region": "list-row",
+        "cohort": "tuning",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.9175979662832799,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 9756,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 4.80649866932801,
+          "maxAbsoluteChannelError": 196,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.9101712963493556,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 10214,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 5.310144710578842,
+          "maxAbsoluteChannelError": 196,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": -0.007426669933924379
+      },
+      {
+        "fixture": "components",
+        "region": "error-state",
+        "cohort": "tuning",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.8716973881101966,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 15025,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 7.129279773785762,
+          "maxAbsoluteChannelError": 231,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.8576874814380508,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 15790,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 7.885364271457086,
+          "maxAbsoluteChannelError": 231,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": -0.014009906672145744
+      },
+      {
+        "fixture": "components",
+        "region": "loading-state",
+        "cohort": "reserved",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.9819832117727944,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 2446,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 0.2422787757817698,
+          "maxAbsoluteChannelError": 36,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.9819832117727944,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 2446,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 0.2422787757817698,
+          "maxAbsoluteChannelError": 36,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": 0.0
+      },
+      {
+        "fixture": "components",
+        "region": "segmented-control",
+        "cohort": "tuning",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.9222632075731868,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 8975,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 4.105856620093147,
+          "maxAbsoluteChannelError": 218,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.9183991664944385,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 9198,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 4.3207318695941455,
+          "maxAbsoluteChannelError": 218,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": -0.0038640410787482704
+      },
+      {
+        "fixture": "components",
+        "region": "complex-grid",
+        "cohort": "tuning",
+        "previous": {
+          "status": "measured",
+          "ssim": 0.9448399006161518,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 3768,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 2.782022621423819,
+          "maxAbsoluteChannelError": 218,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "updated": {
+          "status": "measured",
+          "ssim": 0.9448399006161518,
+          "lpips": {
+            "status": "unmeasured",
+            "reason": "LPIPS disabled"
+          },
+          "changedPixels": 3768,
+          "totalPixels": 150300,
+          "meanAbsoluteChannelError": 2.782022621423819,
+          "maxAbsoluteChannelError": 218,
+          "geometry": {
+            "boundsDp": {},
+            "baselineDp": {},
+            "lines": {},
+            "cropSourcePx": {},
+            "solidRGBA": {}
+          }
+        },
+        "ssimDelta": 0.0
+      },
+      {
+        "fixture": "components",
+        "region": "native-switch",
+        "cohort": "tuning",
+        "previous": {
+          "status": "unsupported",
+          "reason": "Mirage does not register a native Switch capture adapter."
+        },
+        "updated": {
+          "status": "unsupported",
+          "reason": "Mirage does not register a native Switch capture adapter."
+        }
+      }
+    ]
+  }
+}

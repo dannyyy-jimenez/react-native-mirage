@@ -64,7 +64,7 @@ UTF-8 cluster order for the shaped run. These results identify where the
 current unshaped renderer can differ even with identical font files. The
 probe's Arabic run does not measure paragraph bidi reordering.
 ```sh
-python3 benchmarks/typography/harfbuzz_probe.py /path/to/DejaVuSans.ttf   'office affinity' 'محطة الشمال ٤'
+python3 benchmarks/typography/harfbuzz_probe.py /path/to/DejaVuSans.ttf 'office affinity' 'محطة الشمال ٤'
 ```
 
 [HarfBuzz probe](benchmarks/typography/harfbuzz_probe.py) ·
@@ -112,10 +112,32 @@ baseline for the controlled sample, including explicit line height.
 The diagnostic applies the candidate formula to recorded metrics. A
 guarded C++ patch tracks descent and leading in the line and uses the
 candidate only when `MIRAGE_TEST_CENTER_FULL_FONT_METRICS=1`.
-Mixed-font runs, attachment baselines, truncated paragraphs, and the
-Android font-padding policy require their own assessment.
+The isolated Ubuntu 22.04 x86-64 Debug build succeeded. Both variants
+used the same binary and byte-identical reference screenshots. With the
+guard off, the generated control PNG matched the previously checked-in
+stock PNG byte for byte.
+
+| iOS comparison | Scored / declared | Guard off | Guard on |
+| --- | ---: | ---: | ---: |
+| Same-font mean SSIM | 8 / 10 | 0.91909 | 0.97491 |
+| Same-font changed pixels | 8 / 10 | 5.551% | 3.120% |
+| Maximum same-font baseline error | 18 paired lines | 1.650879 dp | 0 dp |
+| Frozen system-font suite mean SSIM | 27 / 30 | 0.94269 | 0.93749 |
+| Reserved system-font cohort mean SSIM | 6 / 6 | 0.96663 | 0.96407 |
+
+The same-font score improved in every supported case. The frozen
+system-font suite lost 0.00520 mean SSIM. Its worst change was the
+line-height case at −0.02436, and the reserved letter-spacing case lost
+0.00908. These are existing public cases reserved for regression testing.
+The measured system-font regressions keep the candidate opt-in. The
+experiment does not measure mixed-font runs, attachment baselines or
+LPIPS.
 [Formula evidence](artifacts/typography/baseline-formula.json) ·
-[Opt-in C++ candidate](experiments/typography/ios-baseline.patch)
+[Opt-in C++ candidate](experiments/typography/ios-baseline.patch) ·
+[Machine-readable A/B results](artifacts/typography/hosted-baseline/results.json) ·
+[Same-font wrap before and after](artifacts/typography/hosted-baseline/same-font-wrap-parity.png) ·
+[System-font line-height regression](artifacts/typography/hosted-baseline/frozen-ios-line-height-parity.png) ·
+[Hosted build and render](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47299504853)
 
 ## Native Android control
 
