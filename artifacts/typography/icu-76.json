@@ -1,0 +1,149 @@
+{
+  "icu": "76.1",
+  "locale": "en_US",
+  "samples": [
+    {
+      "text": "North محطة ٤ / Z",
+      "graphemeBreaksUtf16": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "lineBreaksUtf16": [
+        0,
+        6,
+        11,
+        15,
+        16
+      ],
+      "visualRuns": [
+        {
+          "startUtf16": 0,
+          "lengthUtf16": 6,
+          "direction": "ltr",
+          "text": "North "
+        },
+        {
+          "startUtf16": 11,
+          "lengthUtf16": 1,
+          "direction": "ltr",
+          "text": "٤"
+        },
+        {
+          "startUtf16": 6,
+          "lengthUtf16": 5,
+          "direction": "rtl",
+          "text": "محطة "
+        },
+        {
+          "startUtf16": 12,
+          "lengthUtf16": 4,
+          "direction": "ltr",
+          "text": " / Z"
+        }
+      ]
+    },
+    {
+      "text": "Café Å",
+      "graphemeBreaksUtf16": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "lineBreaksUtf16": [
+        0,
+        6,
+        8
+      ],
+      "visualRuns": [
+        {
+          "startUtf16": 0,
+          "lengthUtf16": 8,
+          "direction": "ltr",
+          "text": "Café Å"
+        }
+      ]
+    },
+    {
+      "text": "north station",
+      "graphemeBreaksUtf16": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "lineBreaksUtf16": [
+        0,
+        13
+      ],
+      "visualRuns": [
+        {
+          "startUtf16": 0,
+          "lengthUtf16": 13,
+          "direction": "ltr",
+          "text": "north station"
+        }
+      ]
+    },
+    {
+      "text": "東京駅 / 東京駅",
+      "graphemeBreaksUtf16": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "lineBreaksUtf16": [
+        0,
+        1,
+        2,
+        6,
+        7,
+        8,
+        9
+      ],
+      "visualRuns": [
+        {
+          "startUtf16": 0,
+          "lengthUtf16": 9,
+          "direction": "ltr",
+          "text": "東京駅 / 東京駅"
+        }
+      ]
+    }
+  ]
+}

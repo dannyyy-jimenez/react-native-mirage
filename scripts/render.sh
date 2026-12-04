@@ -82,8 +82,18 @@ if (resolved) {
 } else if (process.env.MIRAGE_TEST_TEXT_POLICY === '1') {
   throw new Error('The experimental text policy requires a device profile.');
 }
+const fontManifest = process.env.MIRAGE_FONT_MANIFEST;
+const fonts = fontManifest ? require(path.join(process.argv[3], 'runtime/font-manifest.cjs')).stageFonts(fontManifest, job) : [];
+const registerFonts = fonts.length ? `
+  const NativeFantom = require('../packages/react-native/src/private/testing/fantom/specs/NativeFantom').default;
+  for (const font of ${JSON.stringify(fonts)}) NativeFantom.registerFont(font);
+` : '';
 const session = process.argv[4] === '1';
-fs.writeFileSync(path.join(job, 'entry.js'), session ? `globalThis.__mirageCapture = ${setup};` : `
+fs.writeFileSync(path.join(job, 'entry.js'), session ? `
+  ${registerFonts}
+  globalThis.__mirageCapture = ${setup};
+` : `
+  ${registerFonts}
   const capture = ${setup};
   const output = ${JSON.stringify(path.join(job, 'capture.png'))};
   capture(output, undefined, ${process.env.MIRAGE_REPORT_LAYOUT === '1'});
