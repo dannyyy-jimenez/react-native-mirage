@@ -288,6 +288,15 @@ Mixed faces, attachments, density-dependent layout and truncation require
 additional native cases. The original system-font comparisons and reserved
 cohort remain independent from this experiment.
 
+As a control, the rounded metrics from the exact font binaries' SFNT
+`head` and `hhea` tables predict Android's measured first baseline and
+text bounds within 0.00003 dp for the padded wrap, unpadded wrap, and
+single-line regular and bold cases at 3×. These are model predictions
+compared with actual native callbacks. The hosted build measures the
+effect in Fantom itself.
+[Android formula evidence](artifacts/typography/android-padding-formula.json) ·
+[Diagnostic script](benchmarks/typography/android_padding_diagnostic.py)
+
 ## Open fonts and explicit registration
 
 An opt-in `MIRAGE_FONT_MANIFEST` registers local TTF or OTF faces before

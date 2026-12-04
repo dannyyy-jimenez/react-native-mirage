@@ -1,0 +1,54 @@
+{
+  "status": "sfnt-model",
+  "density": 3,
+  "cases": [
+    {
+      "id": "wrap",
+      "fontSha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+      "lines": 4,
+      "fontPadding": true,
+      "predictedHeightDp": 81.0,
+      "measuredHeightDp": 73,
+      "predictedFirstBaselineDp": 6.666666666666667,
+      "measuredFirstBaselineDp": 17.33333396911621,
+      "absoluteHeightErrorDp": 8.0,
+      "absoluteBaselineErrorDp": 10.666667302449543
+    },
+    {
+      "id": "no-font-padding",
+      "fontSha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+      "lines": 4,
+      "fontPadding": false,
+      "predictedHeightDp": 65.33333333333333,
+      "measuredHeightDp": 65.33331298828125,
+      "predictedFirstBaselineDp": 13.0,
+      "measuredFirstBaselineDp": 13,
+      "absoluteHeightErrorDp": 2.0345052078596382e-05,
+      "absoluteBaselineErrorDp": 0.0
+    },
+    {
+      "id": "regular",
+      "fontSha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+      "lines": 1,
+      "fontPadding": true,
+      "predictedHeightDp": 32.0,
+      "measuredHeightDp": 24,
+      "predictedFirstBaselineDp": 6.666666666666667,
+      "measuredFirstBaselineDp": 17.33333396911621,
+      "absoluteHeightErrorDp": 8.0,
+      "absoluteBaselineErrorDp": 10.666667302449543
+    },
+    {
+      "id": "bold",
+      "fontSha256": "e6476c1b80502924294eed40894c5b18e06c181444ca953e5334262df9c27724",
+      "lines": 1,
+      "fontPadding": true,
+      "predictedHeightDp": 33.66666666666667,
+      "measuredHeightDp": 22.666656494140625,
+      "predictedFirstBaselineDp": 6.0,
+      "measuredFirstBaselineDp": 16.66666603088379,
+      "absoluteHeightErrorDp": 11.000010172526046,
+      "absoluteBaselineErrorDp": 10.666666030883789
+    }
+  ]
+}
