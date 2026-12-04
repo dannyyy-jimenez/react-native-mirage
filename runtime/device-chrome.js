@@ -19,10 +19,10 @@ function wifi(x, y, color) {
   ];
 }
 
-function iosWifi(color) {
-  return React.createElement(Image, {key: 'wifi', source: require('./wifi-ios.png'),
+function statusIcon(key, source, color, left, top, width, height) {
+  return React.createElement(Image, {key, source,
     resizeMode: 'stretch',
-    style: {position: 'absolute', left: 311.7, top: 23.7, width: 22, height: 17, tintColor: color}});
+    style: {position: 'absolute', left, top, width, height, tintColor: color}});
 }
 
 exports.registerClockFont = function registerClockFont() {
@@ -34,9 +34,9 @@ exports.registerClockFont = function registerClockFont() {
 function iosStatus(color) {
   return [
     ...[6, 9, 12, 14].map((height, index) => block(285 + index * 5.7, 40 - height, 3.4, height, color, 1.5)),
-    iosWifi(color),
+    statusIcon('wifi', require('./wifi-ios.png'), color, 935 / 3, 71 / 3, 22, 17),
     block(340.5, 25.2, 26.5, 13.7, color, 4),
-    block(367.5, 29.6, 2.1, 5.2, color, 0, {borderTopRightRadius: 2.1, borderBottomRightRadius: 2.1}),
+    statusIcon('battery-cap', require('./battery-ios.png'), color, 1102 / 3, 88 / 3, 8 / 3, 17 / 3),
   ];
 }
 
