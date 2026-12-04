@@ -3,12 +3,13 @@
   "fixtureCount": 1,
   "comparisonCount": 121,
   "statusCounts": {
-    "unmeasured": 115,
-    "unsupported": 6
+    "unmeasured": 106,
+    "unsupported": 6,
+    "measured": 9
   },
   "captureStatusCounts": {
-    "unmeasured": 5,
-    "captured": 1
+    "unmeasured": 4,
+    "captured": 2
   },
   "captures": [
     {
@@ -20,8 +21,15 @@
     {
       "fixture": "same-font",
       "source": "android",
-      "status": "unmeasured",
-      "reason": "Capture PNG unavailable."
+      "status": "captured",
+      "pixelHash": "e5b5e460a7210aebaa8127e39cec079f83d26b27e7a7d99257399c8082bad1a4",
+      "determinism": {
+        "status": "unmeasured",
+        "hashes": [
+          "e5b5e460a7210aebaa8127e39cec079f83d26b27e7a7d99257399c8082bad1a4"
+        ],
+        "identical": null
+      }
     },
     {
       "fixture": "same-font",
@@ -811,9 +819,8 @@
       "fixture": "same-font",
       "referenceSource": "android",
       "renderer": "fantom",
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -829,9 +836,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -847,9 +853,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -865,9 +870,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -883,9 +887,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -901,9 +904,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -919,9 +921,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -937,9 +938,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -955,9 +955,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -973,9 +972,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -991,9 +989,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1001,9 +998,8 @@
       "fixture": "same-font",
       "referenceSource": "android",
       "renderer": "react-native-web",
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1019,9 +1015,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1037,9 +1032,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1055,9 +1049,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1073,9 +1066,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1091,9 +1083,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1109,9 +1100,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1127,9 +1117,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1145,9 +1134,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1163,9 +1151,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1181,9 +1168,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1191,9 +1177,8 @@
       "fixture": "same-font",
       "referenceSource": "android",
       "renderer": "rn-quick-render",
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1209,9 +1194,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1227,9 +1211,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1245,9 +1228,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1263,9 +1245,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1281,9 +1262,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1299,9 +1279,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1317,9 +1296,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1335,9 +1313,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1353,9 +1330,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1371,9 +1347,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unmeasured",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "capture absent",
       "status": "unmeasured"
     },
@@ -1381,10 +1356,190 @@
       "fixture": "same-font",
       "referenceSource": "android",
       "renderer": "mirage",
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "captured",
-      "referenceReason": "Capture PNG unavailable.",
-      "status": "unmeasured"
+      "status": "measured",
+      "ssim": 0.9499676909585723,
+      "lpips": {
+        "status": "unmeasured",
+        "reason": "LPIPS disabled"
+      },
+      "changedPixels": 106308,
+      "totalPixels": 3162132,
+      "meanAbsoluteChannelError": 3.7774815377726165,
+      "maxAbsoluteChannelError": 232,
+      "sideBySide": "same-font-android-mirage-side-by-side.png",
+      "heatmap": "same-font-android-mirage-heatmap.png",
+      "geometry": {
+        "boundsDp": {
+          "arabic": {
+            "status": "measured",
+            "value": 7.666666030883789
+          },
+          "bold": {
+            "status": "measured",
+            "value": 6.333322525024414
+          },
+          "combining-marks": {
+            "status": "measured",
+            "value": 7.666666030883789
+          },
+          "ligatures": {
+            "status": "measured",
+            "value": 7.666666030883789
+          },
+          "line-height": {
+            "status": "measured",
+            "value": 0
+          },
+          "long-word": {
+            "status": "measured",
+            "value": 7.666645050048828
+          },
+          "mixed-direction": {
+            "status": "measured",
+            "value": 7.666666030883789
+          },
+          "no-font-padding": {
+            "status": "measured",
+            "value": 2.288818359375e-05
+          },
+          "regular": {
+            "status": "measured",
+            "value": 7.666666030883789
+          },
+          "wrap": {
+            "status": "measured",
+            "value": 7.666664123535156
+          }
+        },
+        "baselineDp": {
+          "arabic/0": {
+            "status": "measured",
+            "value": 2.687337875366211
+          },
+          "bold/0": {
+            "status": "measured",
+            "value": 2.020669937133789
+          },
+          "combining-marks/0": {
+            "status": "measured",
+            "value": 2.687337875366211
+          },
+          "ligatures/0": {
+            "status": "measured",
+            "value": 2.687337875366211
+          },
+          "line-height/0": {
+            "status": "measured",
+            "value": 1.664224624633789
+          },
+          "line-height/1": {
+            "status": "measured",
+            "value": 1.664224624633789
+          },
+          "line-height/2": {
+            "status": "measured",
+            "value": 1.664224624633789
+          },
+          "line-height/3": {
+            "status": "measured",
+            "value": 1.664224624633789
+          },
+          "long-word/0": {
+            "status": "measured",
+            "value": 2.687337875366211
+          },
+          "long-word/1": {
+            "status": "measured",
+            "value": 2.723794937133789
+          },
+          "mixed-direction/0": {
+            "status": "measured",
+            "value": 2.687337875366211
+          },
+          "no-font-padding/0": {
+            "status": "measured",
+            "value": 1.64599609375
+          },
+          "no-font-padding/1": {
+            "status": "measured",
+            "value": 1.609537124633789
+          },
+          "no-font-padding/2": {
+            "status": "measured",
+            "value": 1.5730781555175781
+          },
+          "no-font-padding/3": {
+            "status": "measured",
+            "value": 1.53662109375
+          },
+          "regular/0": {
+            "status": "measured",
+            "value": 2.687337875366211
+          },
+          "wrap/0": {
+            "status": "measured",
+            "value": 2.687337875366211
+          },
+          "wrap/1": {
+            "status": "measured",
+            "value": 2.723794937133789
+          },
+          "wrap/2": {
+            "status": "measured",
+            "value": 2.76025390625
+          },
+          "wrap/3": {
+            "status": "measured",
+            "value": 2.796710968017578
+          }
+        },
+        "lines": {
+          "arabic": {
+            "status": "measured",
+            "value": true
+          },
+          "bold": {
+            "status": "measured",
+            "value": true
+          },
+          "combining-marks": {
+            "status": "measured",
+            "value": true
+          },
+          "ligatures": {
+            "status": "measured",
+            "value": true
+          },
+          "line-height": {
+            "status": "measured",
+            "value": true
+          },
+          "long-word": {
+            "status": "measured",
+            "value": true
+          },
+          "mixed-direction": {
+            "status": "measured",
+            "value": true
+          },
+          "no-font-padding": {
+            "status": "measured",
+            "value": true
+          },
+          "regular": {
+            "status": "measured",
+            "value": true
+          },
+          "wrap": {
+            "status": "measured",
+            "value": true
+          }
+        },
+        "cropSourcePx": {},
+        "solidRGBA": {}
+      }
     },
     {
       "fixture": "same-font",
@@ -1398,10 +1553,54 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "captured",
-      "referenceReason": "Capture PNG unavailable.",
-      "status": "unmeasured"
+      "status": "measured",
+      "ssim": 0.8495331839423506,
+      "lpips": {
+        "status": "unmeasured",
+        "reason": "LPIPS disabled"
+      },
+      "changedPixels": 13897,
+      "totalPixels": 145791,
+      "meanAbsoluteChannelError": 10.998451550507234,
+      "maxAbsoluteChannelError": 232,
+      "sideBySide": "same-font-android-mirage-region-wrap-side-by-side.png",
+      "heatmap": "same-font-android-mirage-region-wrap-heatmap.png",
+      "geometry": {
+        "boundsDp": {
+          "wrap": {
+            "status": "measured",
+            "value": 7.666664123535156
+          }
+        },
+        "baselineDp": {
+          "wrap/0": {
+            "status": "measured",
+            "value": 2.687337875366211
+          },
+          "wrap/1": {
+            "status": "measured",
+            "value": 2.723794937133789
+          },
+          "wrap/2": {
+            "status": "measured",
+            "value": 2.76025390625
+          },
+          "wrap/3": {
+            "status": "measured",
+            "value": 2.796710968017578
+          }
+        },
+        "lines": {
+          "wrap": {
+            "status": "measured",
+            "value": true
+          }
+        },
+        "cropSourcePx": {},
+        "solidRGBA": {}
+      }
     },
     {
       "fixture": "same-font",
@@ -1415,10 +1614,54 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "captured",
-      "referenceReason": "Capture PNG unavailable.",
-      "status": "unmeasured"
+      "status": "measured",
+      "ssim": 0.8627738145280252,
+      "lpips": {
+        "status": "unmeasured",
+        "reason": "LPIPS disabled"
+      },
+      "changedPixels": 12959,
+      "totalPixels": 145791,
+      "meanAbsoluteChannelError": 9.937960848063323,
+      "maxAbsoluteChannelError": 232,
+      "sideBySide": "same-font-android-mirage-region-line-height-side-by-side.png",
+      "heatmap": "same-font-android-mirage-region-line-height-heatmap.png",
+      "geometry": {
+        "boundsDp": {
+          "line-height": {
+            "status": "measured",
+            "value": 0
+          }
+        },
+        "baselineDp": {
+          "line-height/0": {
+            "status": "measured",
+            "value": 1.664224624633789
+          },
+          "line-height/1": {
+            "status": "measured",
+            "value": 1.664224624633789
+          },
+          "line-height/2": {
+            "status": "measured",
+            "value": 1.664224624633789
+          },
+          "line-height/3": {
+            "status": "measured",
+            "value": 1.664224624633789
+          }
+        },
+        "lines": {
+          "line-height": {
+            "status": "measured",
+            "value": true
+          }
+        },
+        "cropSourcePx": {},
+        "solidRGBA": {}
+      }
     },
     {
       "fixture": "same-font",
@@ -1432,10 +1675,42 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "captured",
-      "referenceReason": "Capture PNG unavailable.",
-      "status": "unmeasured"
+      "status": "measured",
+      "ssim": 0.9545326940407854,
+      "lpips": {
+        "status": "unmeasured",
+        "reason": "LPIPS disabled"
+      },
+      "changedPixels": 4483,
+      "totalPixels": 145791,
+      "meanAbsoluteChannelError": 3.437266360749292,
+      "maxAbsoluteChannelError": 232,
+      "sideBySide": "same-font-android-mirage-region-regular-side-by-side.png",
+      "heatmap": "same-font-android-mirage-region-regular-heatmap.png",
+      "geometry": {
+        "boundsDp": {
+          "regular": {
+            "status": "measured",
+            "value": 7.666666030883789
+          }
+        },
+        "baselineDp": {
+          "regular/0": {
+            "status": "measured",
+            "value": 2.687337875366211
+          }
+        },
+        "lines": {
+          "regular": {
+            "status": "measured",
+            "value": true
+          }
+        },
+        "cropSourcePx": {},
+        "solidRGBA": {}
+      }
     },
     {
       "fixture": "same-font",
@@ -1449,10 +1724,42 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "captured",
-      "referenceReason": "Capture PNG unavailable.",
-      "status": "unmeasured"
+      "status": "measured",
+      "ssim": 0.9503398839317369,
+      "lpips": {
+        "status": "unmeasured",
+        "reason": "LPIPS disabled"
+      },
+      "changedPixels": 4987,
+      "totalPixels": 145791,
+      "meanAbsoluteChannelError": 4.126441275524552,
+      "maxAbsoluteChannelError": 232,
+      "sideBySide": "same-font-android-mirage-region-bold-side-by-side.png",
+      "heatmap": "same-font-android-mirage-region-bold-heatmap.png",
+      "geometry": {
+        "boundsDp": {
+          "bold": {
+            "status": "measured",
+            "value": 6.333322525024414
+          }
+        },
+        "baselineDp": {
+          "bold/0": {
+            "status": "measured",
+            "value": 2.020669937133789
+          }
+        },
+        "lines": {
+          "bold": {
+            "status": "measured",
+            "value": true
+          }
+        },
+        "cropSourcePx": {},
+        "solidRGBA": {}
+      }
     },
     {
       "fixture": "same-font",
@@ -1466,10 +1773,42 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "captured",
-      "referenceReason": "Capture PNG unavailable.",
-      "status": "unmeasured"
+      "status": "measured",
+      "ssim": 0.9569654234316776,
+      "lpips": {
+        "status": "unmeasured",
+        "reason": "LPIPS disabled"
+      },
+      "changedPixels": 3931,
+      "totalPixels": 145791,
+      "meanAbsoluteChannelError": 3.1007692518742584,
+      "maxAbsoluteChannelError": 232,
+      "sideBySide": "same-font-android-mirage-region-ligatures-side-by-side.png",
+      "heatmap": "same-font-android-mirage-region-ligatures-heatmap.png",
+      "geometry": {
+        "boundsDp": {
+          "ligatures": {
+            "status": "measured",
+            "value": 7.666666030883789
+          }
+        },
+        "baselineDp": {
+          "ligatures/0": {
+            "status": "measured",
+            "value": 2.687337875366211
+          }
+        },
+        "lines": {
+          "ligatures": {
+            "status": "measured",
+            "value": true
+          }
+        },
+        "cropSourcePx": {},
+        "solidRGBA": {}
+      }
     },
     {
       "fixture": "same-font",
@@ -1483,10 +1822,42 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "captured",
-      "referenceReason": "Capture PNG unavailable.",
-      "status": "unmeasured"
+      "status": "measured",
+      "ssim": 0.9749827402645334,
+      "lpips": {
+        "status": "unmeasured",
+        "reason": "LPIPS disabled"
+      },
+      "changedPixels": 2362,
+      "totalPixels": 145791,
+      "meanAbsoluteChannelError": 1.8456883483891324,
+      "maxAbsoluteChannelError": 232,
+      "sideBySide": "same-font-android-mirage-region-combining-marks-side-by-side.png",
+      "heatmap": "same-font-android-mirage-region-combining-marks-heatmap.png",
+      "geometry": {
+        "boundsDp": {
+          "combining-marks": {
+            "status": "measured",
+            "value": 7.666666030883789
+          }
+        },
+        "baselineDp": {
+          "combining-marks/0": {
+            "status": "measured",
+            "value": 2.687337875366211
+          }
+        },
+        "lines": {
+          "combining-marks": {
+            "status": "measured",
+            "value": true
+          }
+        },
+        "cropSourcePx": {},
+        "solidRGBA": {}
+      }
     },
     {
       "fixture": "same-font",
@@ -1500,9 +1871,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unsupported",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "General script shaping and bidi are unsupported.",
       "status": "unsupported"
     },
@@ -1518,9 +1888,8 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "unsupported",
-      "referenceReason": "Capture PNG unavailable.",
       "rendererReason": "General script shaping and bidi are unsupported.",
       "status": "unsupported"
     },
@@ -1536,10 +1905,46 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "captured",
-      "referenceReason": "Capture PNG unavailable.",
-      "status": "unmeasured"
+      "status": "measured",
+      "ssim": 0.9202375024455105,
+      "lpips": {
+        "status": "unmeasured",
+        "reason": "LPIPS disabled"
+      },
+      "changedPixels": 7391,
+      "totalPixels": 145791,
+      "meanAbsoluteChannelError": 5.864696723391704,
+      "maxAbsoluteChannelError": 232,
+      "sideBySide": "same-font-android-mirage-region-long-word-side-by-side.png",
+      "heatmap": "same-font-android-mirage-region-long-word-heatmap.png",
+      "geometry": {
+        "boundsDp": {
+          "long-word": {
+            "status": "measured",
+            "value": 7.666645050048828
+          }
+        },
+        "baselineDp": {
+          "long-word/0": {
+            "status": "measured",
+            "value": 2.687337875366211
+          },
+          "long-word/1": {
+            "status": "measured",
+            "value": 2.723794937133789
+          }
+        },
+        "lines": {
+          "long-word": {
+            "status": "measured",
+            "value": true
+          }
+        },
+        "cropSourcePx": {},
+        "solidRGBA": {}
+      }
     },
     {
       "fixture": "same-font",
@@ -1553,10 +1958,54 @@
         501,
         291
       ],
-      "referenceStatus": "unmeasured",
+      "referenceStatus": "captured",
       "rendererStatus": "captured",
-      "referenceReason": "Capture PNG unavailable.",
-      "status": "unmeasured"
+      "status": "measured",
+      "ssim": 0.8630659598410211,
+      "lpips": {
+        "status": "unmeasured",
+        "reason": "LPIPS disabled"
+      },
+      "changedPixels": 12939,
+      "totalPixels": 145791,
+      "meanAbsoluteChannelError": 9.922380325260132,
+      "maxAbsoluteChannelError": 232,
+      "sideBySide": "same-font-android-mirage-region-no-font-padding-side-by-side.png",
+      "heatmap": "same-font-android-mirage-region-no-font-padding-heatmap.png",
+      "geometry": {
+        "boundsDp": {
+          "no-font-padding": {
+            "status": "measured",
+            "value": 2.288818359375e-05
+          }
+        },
+        "baselineDp": {
+          "no-font-padding/0": {
+            "status": "measured",
+            "value": 1.64599609375
+          },
+          "no-font-padding/1": {
+            "status": "measured",
+            "value": 1.609537124633789
+          },
+          "no-font-padding/2": {
+            "status": "measured",
+            "value": 1.5730781555175781
+          },
+          "no-font-padding/3": {
+            "status": "measured",
+            "value": 1.53662109375
+          }
+        },
+        "lines": {
+          "no-font-padding": {
+            "status": "measured",
+            "value": true
+          }
+        },
+        "cropSourcePx": {},
+        "solidRGBA": {}
+      }
     },
     {
       "fixture": "same-font",
@@ -2233,13 +2682,13 @@
       "regionKind": "full-frame",
       "sampleCount": 1,
       "statusCounts": {
-        "unmeasured": 1
+        "measured": 1
       },
-      "meanSSIM": null,
+      "meanSSIM": 0.9499676909585723,
       "lpipsCount": 0,
       "meanLPIPS": null,
-      "comparedPixels": 0,
-      "changedPixelFraction": null
+      "comparedPixels": 3162132,
+      "changedPixelFraction": 0.033619089905165246
     },
     {
       "referenceSource": "fantom",
@@ -2399,14 +2848,14 @@
       "regionKind": "content",
       "sampleCount": 10,
       "statusCounts": {
-        "unmeasured": 8,
+        "measured": 8,
         "unsupported": 2
       },
-      "meanSSIM": null,
+      "meanSSIM": 0.916553900303205,
       "lpipsCount": 0,
       "meanLPIPS": null,
-      "comparedPixels": 0,
-      "changedPixelFraction": null
+      "comparedPixels": 1166328,
+      "changedPixelFraction": 0.05397195300121407
     },
     {
       "referenceSource": "fantom",

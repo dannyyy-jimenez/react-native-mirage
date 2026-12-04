@@ -249,8 +249,136 @@
           }
         },
         "android": {
-          "status": "unmeasured",
-          "reason": "Capture PNG unavailable."
+          "status": "captured",
+          "png": "../../android.png",
+          "geometry": {
+            "boundsDp": {
+              "wrap": [
+                20,
+                116,
+                128,
+                189
+              ],
+              "line-height": [
+                215,
+                116,
+                323,
+                208
+              ],
+              "regular": [
+                20,
+                258,
+                175,
+                282
+              ],
+              "bold": [
+                215,
+                258,
+                370,
+                280.6666564941406
+              ],
+              "ligatures": [
+                20,
+                400,
+                175,
+                424
+              ],
+              "combining-marks": [
+                215,
+                400,
+                370,
+                424
+              ],
+              "arabic": [
+                20,
+                542,
+                175,
+                566
+              ],
+              "mixed-direction": [
+                215,
+                542,
+                370,
+                566
+              ],
+              "long-word": [
+                20,
+                684,
+                108,
+                724.3333129882812
+              ],
+              "no-font-padding": [
+                215,
+                684,
+                323,
+                749.3333129882812
+              ]
+            },
+            "baselineDp": {
+              "wrap/0": 133.3333339691162,
+              "wrap/1": 149.6666660308838,
+              "wrap/2": 166,
+              "wrap/3": 182.33333206176758,
+              "line-height/0": 132.3333339691162,
+              "line-height/1": 155.3333339691162,
+              "line-height/2": 178.3333339691162,
+              "line-height/3": 201.3333339691162,
+              "regular/0": 275.3333339691162,
+              "bold/0": 274.6666660308838,
+              "ligatures/0": 417.3333339691162,
+              "combining-marks/0": 417.3333339691162,
+              "arabic/0": 559.3333339691162,
+              "mixed-direction/0": 559.3333339691162,
+              "long-word/0": 701.3333339691162,
+              "long-word/1": 717.6666660308838,
+              "no-font-padding/0": 697,
+              "no-font-padding/1": 713.3333339691162,
+              "no-font-padding/2": 729.6666679382324,
+              "no-font-padding/3": 746
+            },
+            "lines": {
+              "wrap": [
+                "Walk north ",
+                "past track four ",
+                "and take the ",
+                "ramp."
+              ],
+              "line-height": [
+                "Walk north ",
+                "past track four ",
+                "and take the ",
+                "ramp."
+              ],
+              "regular": [
+                "Mirage Ag09"
+              ],
+              "bold": [
+                "Mirage Ag09"
+              ],
+              "ligatures": [
+                "office affinity"
+              ],
+              "combining-marks": [
+                "Café Å"
+              ],
+              "arabic": [
+                "محطة الشمال ٤"
+              ],
+              "mixed-direction": [
+                "North محطة ٤ / Z"
+              ],
+              "long-word": [
+                "northstation",
+                "departures"
+              ],
+              "no-font-padding": [
+                "Walk north ",
+                "past track four ",
+                "and take the ",
+                "ramp."
+              ]
+            }
+          }
         }
       }
     }
