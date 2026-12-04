@@ -15,6 +15,23 @@ native backend. This small-canvas comparison uses pixel metrics only.
 React Native Web and rn-quick-render remain unmeasured.
 [Small-canvas results](artifacts/fidelity/results.json)
 
+## Interactive report
+
+Download [the standalone HTML report](artifacts/fidelity-report.html) and open
+it in a browser. It embeds the original native and Mirage PNGs, heatmaps,
+regional scores and text callback evidence. Pick iOS or Android, then use the
+side-by-side, opacity overlay or heatmap view. Select a region on the image
+or in the menu to inspect measurements or an unsupported diagnostic.
+Typography annotations show exact reported lines, largest bounds deviation
+and baseline metrics by line index.
+
+Rebuild the report from the checked-in capture manifests and comparison JSON.
+The builder uses the Python standard library.
+
+```sh
+python3 benchmarks/fidelity/html_report.py artifacts/fidelity-report.html
+```
+
 ## Compare captured fixtures
 
 The standalone harness uses Python for CPU LPIPS and numerical image analysis.
