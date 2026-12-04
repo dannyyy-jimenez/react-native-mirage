@@ -66,13 +66,13 @@ jobs:
             unshare --net bash -eu -c '
               ip link set lo up
               exec setpriv --reuid "$1" --regid "$2" --init-groups --no-new-privs \
-                bash .github/scripts/typography-experiment.sh "$3"
+                bash .github/scripts/typography-benchmark.sh "$3"
             ' bash "$(id -u)" "$(id -g)" "$MIRAGE_VALIDATION_ROOT"
       - name: Upload validation outputs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: mirage-typography-experiment
+          name: mirage-typography-benchmark
           path: ${{ env.MIRAGE_VALIDATION_ROOT }}
           if-no-files-found: warn
           retention-days: 14
