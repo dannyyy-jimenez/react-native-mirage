@@ -361,6 +361,16 @@ earlier bundled family's registration, and missing clusters can split
 across face runs. A user manifest adds deterministic inputs. It neither
 renames faces nor overrides the earlier family registrations.
 
+The [Thai fixture](fixtures/typography/font-fallback/index.js) requests
+DejaVu Sans throughout. DejaVu's six glyph IDs are missing for the test
+string. Registering the verified OFL Noto Sans Thai face fills that
+coverage gap without rewriting the component. Two independent Linux
+renders produced PNG SHA-256 `6d347dfc7775bdfad094d482f52ce8f459567a5f66ea31e1db6155adfe21953c`.
+This measures fallback coverage. The unmodified tester still lacks
+general mark placement and script shaping.
+[Default fallback](artifacts/typography/open-fonts/thai-stock.png) ·
+[Explicitly registered fallback](artifacts/typography/open-fonts/thai-registered.png)
+
 The tester creates cached HarfBuzz font objects only for the emoji family.
 General shaping would require registering and caching one per eligible face,
 segmenting by actual font, script and direction, and applying the resulting
