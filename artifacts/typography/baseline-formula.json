@@ -1,0 +1,180 @@
+{
+  "status": "formula-only",
+  "inputs": {
+    "regular": {
+      "ascentDp": 12.9951171875,
+      "descentAndLeadingDp": 3.3017578125
+    },
+    "bold": {
+      "ascentDp": 12.9951171875,
+      "descentAndLeadingDp": 3.3017578125
+    }
+  },
+  "observations": 18,
+  "maxObservedErrorDp": 1.65087890625,
+  "maxFormulaErrorDp": 0.0,
+  "lines": [
+    {
+      "case": "wrap",
+      "index": 0,
+      "nativeDp": 12.9951171875,
+      "fantomDp": 14.64599609375,
+      "formulaDp": 12.9951171875,
+      "observedErrorDp": 1.65087890625,
+      "formulaErrorDp": 0.0
+    },
+    {
+      "case": "wrap",
+      "index": 1,
+      "nativeDp": 29.2919921875,
+      "fantomDp": 30.94287109375,
+      "formulaDp": 29.2919921875,
+      "observedErrorDp": 1.65087890625,
+      "formulaErrorDp": 0.0
+    },
+    {
+      "case": "wrap",
+      "index": 2,
+      "nativeDp": 45.5888671875,
+      "fantomDp": 47.23974609375,
+      "formulaDp": 45.5888671875,
+      "observedErrorDp": 1.65087890625,
+      "formulaErrorDp": 0.0
+    },
+    {
+      "case": "wrap",
+      "index": 3,
+      "nativeDp": 61.8857421875,
+      "fantomDp": 63.53662109375,
+      "formulaDp": 61.8857421875,
+      "observedErrorDp": 1.65087890625,
+      "formulaErrorDp": 0.0
+    },
+    {
+      "case": "line-height",
+      "index": 0,
+      "nativeDp": 16.3466796875,
+      "fantomDp": 17.99755859375,
+      "formulaDp": 16.3466796875,
+      "observedErrorDp": 1.65087890625,
+      "formulaErrorDp": 0.0
+    },
+    {
+      "case": "line-height",
+      "index": 1,
+      "nativeDp": 39.3466796875,
+      "fantomDp": 40.99755859375,
+      "formulaDp": 39.3466796875,
+      "observedErrorDp": 1.65087890625,
+      "formulaErrorDp": 0.0
+    },
+    {
+      "case": "line-height",
+      "index": 2,
+      "nativeDp": 62.3466796875,
+      "fantomDp": 63.99755859375,
+      "formulaDp": 62.3466796875,
+      "observedErrorDp": 1.65087890625,
+      "formulaErrorDp": 0.0
+    },
+    {
+      "case": "line-height",
+      "index": 3,
+      "nativeDp": 85.3466796875,
+      "fantomDp": 86.99755859375,
+      "formulaDp": 85.3466796875,
+      "observedErrorDp": 1.65087890625,
+      "formulaErrorDp": 0.0
+    },
+    {
+      "case": "regular",
+      "index": 0,
+      "nativeDp": 12.9951171875,
+      "fantomDp": 14.64599609375,
+      "formulaDp": 12.9951171875,
+      "observedErrorDp": 1.65087890625,
+      "formulaErrorDp": 0.0
+    },
+    {
+      "case": "bold",
+      "index": 0,
+      "nativeDp": 12.9951171875,
+      "fantomDp": 14.64599609375,
+      "formulaDp": 12.9951171875,
+      "observedErrorDp": 1.65087890625,
+      "formulaErrorDp": 0.0
+    },
+    {
+      "case": "ligatures",
+      "index": 0,
+      "nativeDp": 12.9951171875,
+      "fantomDp": 14.64599609375,
+      "formulaDp": 12.9951171875,
+      "observedErrorDp": 1.65087890625,
+      "formulaErrorDp": 0.0
+    },
+    {
+      "case": "combining-marks",
+      "index": 0,
+      "nativeDp": 12.9951171875,
+      "fantomDp": 14.64599609375,
+      "formulaDp": 12.9951171875,
+      "observedErrorDp": 1.65087890625,
+      "formulaErrorDp": 0.0
+    },
+    {
+      "case": "long-word",
+      "index": 0,
+      "nativeDp": 12.9951171875,
+      "fantomDp": 14.64599609375,
+      "formulaDp": 12.9951171875,
+      "observedErrorDp": 1.65087890625,
+      "formulaErrorDp": 0.0
+    },
+    {
+      "case": "long-word",
+      "index": 1,
+      "nativeDp": 29.2919921875,
+      "fantomDp": 30.94287109375,
+      "formulaDp": 29.2919921875,
+      "observedErrorDp": 1.65087890625,
+      "formulaErrorDp": 0.0
+    },
+    {
+      "case": "no-font-padding",
+      "index": 0,
+      "nativeDp": 12.9951171875,
+      "fantomDp": 14.64599609375,
+      "formulaDp": 12.9951171875,
+      "observedErrorDp": 1.65087890625,
+      "formulaErrorDp": 0.0
+    },
+    {
+      "case": "no-font-padding",
+      "index": 1,
+      "nativeDp": 29.2919921875,
+      "fantomDp": 30.94287109375,
+      "formulaDp": 29.2919921875,
+      "observedErrorDp": 1.65087890625,
+      "formulaErrorDp": 0.0
+    },
+    {
+      "case": "no-font-padding",
+      "index": 2,
+      "nativeDp": 45.5888671875,
+      "fantomDp": 47.23974609375,
+      "formulaDp": 45.5888671875,
+      "observedErrorDp": 1.65087890625,
+      "formulaErrorDp": 0.0
+    },
+    {
+      "case": "no-font-padding",
+      "index": 3,
+      "nativeDp": 61.8857421875,
+      "fantomDp": 63.53662109375,
+      "formulaDp": 61.8857421875,
+      "observedErrorDp": 1.65087890625,
+      "formulaErrorDp": 0.0
+    }
+  ]
+}

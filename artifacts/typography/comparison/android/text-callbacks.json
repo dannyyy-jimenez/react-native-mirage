@@ -1,0 +1,327 @@
+{
+  "mirage": {
+    "profile": null,
+    "events": {
+      "wrap": {
+        "lines": [
+          {
+            "text": "Walk north ",
+            "x": 0,
+            "y": 0,
+            "width": 80.8759765625,
+            "height": 16.296875,
+            "descender": 1.65087890625,
+            "capHeight": 10.203125,
+            "ascender": 14.64599609375,
+            "xHeight": 7.65625
+          },
+          {
+            "text": "past track four ",
+            "x": 0,
+            "y": 16.296875,
+            "width": 107.3515625,
+            "height": 16.296875,
+            "descender": 1.65087890625,
+            "capHeight": 10.203125,
+            "ascender": 14.64599609375,
+            "xHeight": 7.65625
+          },
+          {
+            "text": "and take the ",
+            "x": 0,
+            "y": 32.59375,
+            "width": 93.4541015625,
+            "height": 16.296875,
+            "descender": 1.65087890625,
+            "capHeight": 10.203125,
+            "ascender": 14.64599609375,
+            "xHeight": 7.65625
+          },
+          {
+            "text": "ramp.",
+            "x": 0,
+            "y": 48.890625,
+            "width": 41.3095703125,
+            "height": 16.296875,
+            "descender": 1.65087890625,
+            "capHeight": 10.203125,
+            "ascender": 14.64599609375,
+            "xHeight": 7.65625
+          }
+        ],
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 108,
+          "height": 65.33333587646484
+        }
+      },
+      "line-height": {
+        "lines": [
+          {
+            "text": "Walk north ",
+            "x": 0,
+            "y": 0,
+            "width": 80.8759765625,
+            "height": 23,
+            "descender": 5.00244140625,
+            "capHeight": 10.203125,
+            "ascender": 17.99755859375,
+            "xHeight": 7.65625
+          },
+          {
+            "text": "past track four ",
+            "x": 0,
+            "y": 23,
+            "width": 107.3515625,
+            "height": 23,
+            "descender": 5.00244140625,
+            "capHeight": 10.203125,
+            "ascender": 17.99755859375,
+            "xHeight": 7.65625
+          },
+          {
+            "text": "and take the ",
+            "x": 0,
+            "y": 46,
+            "width": 93.4541015625,
+            "height": 23,
+            "descender": 5.00244140625,
+            "capHeight": 10.203125,
+            "ascender": 17.99755859375,
+            "xHeight": 7.65625
+          },
+          {
+            "text": "ramp.",
+            "x": 0,
+            "y": 69,
+            "width": 41.3095703125,
+            "height": 23,
+            "descender": 5.00244140625,
+            "capHeight": 10.203125,
+            "ascender": 17.99755859375,
+            "xHeight": 7.65625
+          }
+        ],
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 108,
+          "height": 92
+        }
+      },
+      "regular": {
+        "lines": [
+          {
+            "text": "Mirage Ag09",
+            "x": 0,
+            "y": 0,
+            "width": 88.5322265625,
+            "height": 16.296875,
+            "descender": 1.65087890625,
+            "capHeight": 10.203125,
+            "ascender": 14.64599609375,
+            "xHeight": 7.65625
+          }
+        ],
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 155,
+          "height": 16.33333396911621
+        }
+      },
+      "bold": {
+        "lines": [
+          {
+            "text": "Mirage Ag09",
+            "x": 0,
+            "y": 0,
+            "width": 99.8115234375,
+            "height": 16.296875,
+            "descender": 1.65087890625,
+            "capHeight": 10.203125,
+            "ascender": 14.64599609375,
+            "xHeight": 7.65625
+          }
+        ],
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 155,
+          "height": 16.33333396911621
+        }
+      },
+      "ligatures": {
+        "lines": [
+          {
+            "text": "office affinity",
+            "x": 0,
+            "y": 0,
+            "width": 91.9365234375,
+            "height": 16.296875,
+            "descender": 1.65087890625,
+            "capHeight": 10.203125,
+            "ascender": 14.64599609375,
+            "xHeight": 7.65625
+          }
+        ],
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 155,
+          "height": 16.33333396911621
+        }
+      },
+      "combining-marks": {
+        "lines": [
+          {
+            "text": "Café Å",
+            "x": 0,
+            "y": 0,
+            "width": 45.923828125,
+            "height": 16.296875,
+            "descender": 1.65087890625,
+            "capHeight": 10.203125,
+            "ascender": 14.64599609375,
+            "xHeight": 7.65625
+          }
+        ],
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 155,
+          "height": 16.33333396911621
+        }
+      },
+      "arabic": {
+        "lines": [
+          {
+            "text": "محطة الشمال ٤",
+            "x": 0,
+            "y": 0,
+            "width": 108.2880859375,
+            "height": 16.296875,
+            "descender": 1.65087890625,
+            "capHeight": 10.203125,
+            "ascender": 14.64599609375,
+            "xHeight": 7.65625
+          }
+        ],
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 155,
+          "height": 16.33333396911621
+        }
+      },
+      "mixed-direction": {
+        "lines": [
+          {
+            "text": "North محطة ٤ / Z",
+            "x": 0,
+            "y": 0,
+            "width": 116.771484375,
+            "height": 16.296875,
+            "descender": 1.65087890625,
+            "capHeight": 10.203125,
+            "ascender": 14.64599609375,
+            "xHeight": 7.65625
+          }
+        ],
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 155,
+          "height": 16.33333396911621
+        }
+      },
+      "long-word": {
+        "lines": [
+          {
+            "text": "northstation",
+            "x": 0,
+            "y": 0,
+            "width": 85.736328125,
+            "height": 16.296875,
+            "descender": 1.65087890625,
+            "capHeight": 10.203125,
+            "ascender": 14.64599609375,
+            "xHeight": 7.65625
+          },
+          {
+            "text": "departures",
+            "x": 0,
+            "y": 16.296875,
+            "width": 76.7470703125,
+            "height": 16.296875,
+            "descender": 1.65087890625,
+            "capHeight": 10.203125,
+            "ascender": 14.64599609375,
+            "xHeight": 7.65625
+          }
+        ],
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 88,
+          "height": 32.66666793823242
+        }
+      },
+      "no-font-padding": {
+        "lines": [
+          {
+            "text": "Walk north ",
+            "x": 0,
+            "y": 0,
+            "width": 80.8759765625,
+            "height": 16.296875,
+            "descender": 1.65087890625,
+            "capHeight": 10.203125,
+            "ascender": 14.64599609375,
+            "xHeight": 7.65625
+          },
+          {
+            "text": "past track four ",
+            "x": 0,
+            "y": 16.296875,
+            "width": 107.3515625,
+            "height": 16.296875,
+            "descender": 1.65087890625,
+            "capHeight": 10.203125,
+            "ascender": 14.64599609375,
+            "xHeight": 7.65625
+          },
+          {
+            "text": "and take the ",
+            "x": 0,
+            "y": 32.59375,
+            "width": 93.4541015625,
+            "height": 16.296875,
+            "descender": 1.65087890625,
+            "capHeight": 10.203125,
+            "ascender": 14.64599609375,
+            "xHeight": 7.65625
+          },
+          {
+            "text": "ramp.",
+            "x": 0,
+            "y": 48.890625,
+            "width": 41.3095703125,
+            "height": 16.296875,
+            "descender": 1.65087890625,
+            "capHeight": 10.203125,
+            "ascender": 14.64599609375,
+            "xHeight": 7.65625
+          }
+        ],
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 108,
+          "height": 65.33333587646484
+        }
+      }
+    }
+  }
+}
