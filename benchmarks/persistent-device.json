@@ -7,6 +7,7 @@
         "-u",
         "MIRAGE_DEVICE_PROFILE",
         "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_SESSION_PHASES=1",
         "MIRAGE_PIXEL_DENSITY=1",
         "node",
         "benchmarks/session.cjs",
@@ -30,7 +31,12 @@
         "session_host_startup",
         "session_first_host_to_png",
         "session_host_to_png",
-        "runtime_initialization"
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
       ]
     },
     {
@@ -40,6 +46,7 @@
         "-u",
         "MIRAGE_DEVICE_PROFILE",
         "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_SESSION_PHASES=1",
         "MIRAGE_PIXEL_DENSITY=2",
         "node",
         "benchmarks/session.cjs",
@@ -63,7 +70,12 @@
         "session_host_startup",
         "session_first_host_to_png",
         "session_host_to_png",
-        "runtime_initialization"
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
       ]
     },
     {
@@ -73,6 +85,7 @@
         "-u",
         "MIRAGE_DEVICE_PROFILE",
         "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_SESSION_PHASES=1",
         "MIRAGE_PIXEL_DENSITY=3",
         "node",
         "benchmarks/session.cjs",
@@ -96,7 +109,12 @@
         "session_host_startup",
         "session_first_host_to_png",
         "session_host_to_png",
-        "runtime_initialization"
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
       ]
     },
     {
@@ -106,6 +124,7 @@
         "-u",
         "MIRAGE_DEVICE_PROFILE",
         "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_SESSION_PHASES=1",
         "MIRAGE_PIXEL_DENSITY=1",
         "node",
         "benchmarks/session.cjs",
@@ -129,7 +148,12 @@
         "session_host_startup",
         "session_first_host_to_png",
         "session_host_to_png",
-        "runtime_initialization"
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
       ]
     },
     {
@@ -139,6 +163,7 @@
         "-u",
         "MIRAGE_DEVICE_PROFILE",
         "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_SESSION_PHASES=1",
         "MIRAGE_PIXEL_DENSITY=2",
         "node",
         "benchmarks/session.cjs",
@@ -162,7 +187,12 @@
         "session_host_startup",
         "session_first_host_to_png",
         "session_host_to_png",
-        "runtime_initialization"
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
       ]
     },
     {
@@ -172,6 +202,7 @@
         "-u",
         "MIRAGE_DEVICE_PROFILE",
         "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_SESSION_PHASES=1",
         "MIRAGE_PIXEL_DENSITY=3",
         "node",
         "benchmarks/session.cjs",
@@ -195,7 +226,12 @@
         "session_host_startup",
         "session_first_host_to_png",
         "session_host_to_png",
-        "runtime_initialization"
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
       ]
     }
   ]

@@ -1,0 +1,73 @@
+{
+  "scenarios": [
+    {
+      "name": "Release fixture-only Metro graph updates",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "node",
+        "benchmarks/session-incremental.cjs",
+        "{output}",
+        "10"
+      ],
+      "samples": 3,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        80,
+        64
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "10 alternating public entry edits per live Metro graph. Native tester is replaced after each valid Metro rebuild.",
+      "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+      "requiredPhases": [
+        "metro_fixture_bundle",
+        "metro_incremental_bundling",
+        "session_reload_runtime",
+        "session_reload_host"
+      ]
+    },
+    {
+      "name": "iPhone 16 Pro at 3x, retained Release memory probe",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_RSS_INTERVAL=25",
+        "MIRAGE_SESSION_PHASES=1",
+        "MIRAGE_PIXEL_DENSITY=3",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "300",
+        "release"
+      ],
+      "samples": 1,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        1206,
+        2622
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "One retained Release session after warmup. Linux VmRSS sampled at request 0, every 25 subsequent requests, and at completion.",
+      "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+      "requiredPhases": [
+        "session_host_startup",
+        "session_first_host_to_png",
+        "session_host_to_png",
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
+      ]
+    }
+  ]
+}
