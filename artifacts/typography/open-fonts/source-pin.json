@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/google/fonts",
+  "revision": "778bfb8aafca5a126ea43c0d07c9c97f808beec3",
+  "assets": [
+    {"font": "ofl/inter/Inter[opsz,wght].ttf", "license": "ofl/inter/OFL.txt"},
+    {"font": "ofl/roboto/Roboto[wdth,wght].ttf", "license": "ofl/roboto/OFL.txt"}
+  ]
+}
