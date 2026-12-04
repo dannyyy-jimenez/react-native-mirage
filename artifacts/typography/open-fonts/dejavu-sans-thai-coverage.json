@@ -1,0 +1,27 @@
+{
+  "harfbuzz": "10.2.0",
+  "fontSha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+  "sizeDp": 14,
+  "measurements": [
+    {
+      "text": "สวัสดี",
+      "glyphs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clustersUtf8": [
+        0,
+        3,
+        3,
+        9,
+        12,
+        12
+      ],
+      "advanceDp": 50.408203125
+    }
+  ]
+}
