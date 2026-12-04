@@ -12,7 +12,7 @@ native reference, including app background in the chrome strips:
 
 | Region | Transparent Mirage | Modeled Mirage |
 | --- | ---: | ---: |
-| iOS top 62 dp | 7.508 | 3.889 |
+| iOS top 62 dp | 7.508 | 1.727 |
 | iOS bottom 34 dp | 0.000 | 0.000 |
 | Android top 24 dp | 6.026 | 4.456 |
 | Android bottom 24 dp | 6.588 | 3.385 |
@@ -21,3 +21,8 @@ App pixels between those bands matched the transparent baseline exactly for
 both captures. Separate Mirage renders matched PNG bytes. Native Android and
 Mirage used different clock values. The historical fidelity dataset remains
 unchanged.
+
+The [iOS clock and Wi-Fi crops](ios-clock-wifi-comparison.png) compare the
+native reference, the initial model, and the revised model. Mean absolute
+RGB channel error fell from 46.74 to 18.05 for the clock and from
+42.46 to 14.95 for Wi-Fi.

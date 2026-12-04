@@ -1,5 +1,5 @@
 const React = require('react');
-const {Text, View} = require('react-native');
+const {Image, Text, View} = require('react-native');
 
 function block(x, y, width, height, color, radius = 0, extra = {}) {
   return React.createElement(View, {key: JSON.stringify([x, y, width, height]), style: {
@@ -19,10 +19,32 @@ function wifi(x, y, color) {
   ];
 }
 
+// A pair of round-ended arcs and a dot model the Wi-Fi indicator.
+function iosWifi(color) {
+  const x = 322.7;
+  const y = 37.4;
+  const stroke = 2.35;
+  const arcs = [11, 6.6].flatMap(radius => {
+    const steps = Math.ceil(radius * 2);
+    return Array.from({length: steps + 1}, (_, step) => {
+      const angle = (step / steps - 0.5) * 1.65;
+      return block(x + radius * Math.sin(angle) - stroke / 2,
+        y - radius * Math.cos(angle) - stroke / 2, stroke, stroke, color, stroke / 2);
+    });
+  });
+  return [...arcs, block(x - 1.8, y - 1.8, 3.6, 3.6, color, 1.8)];
+}
+
+exports.registerClockFont = function registerClockFont() {
+  const NativeFantom = require('../packages/react-native/src/private/testing/fantom/specs/NativeFantom').default;
+  const font = require('./MirageClock.ttf');
+  NativeFantom.registerFont(Image.resolveAssetSource(font).uri);
+};
+
 function iosStatus(color) {
   return [
     ...[6, 9, 12, 14].map((height, index) => block(285 + index * 5.7, 40 - height, 3.4, height, color, 1.5)),
-    ...wifi(313, 25, color),
+    ...iosWifi(color),
     block(340.5, 25.5, 26.5, 13.5, color, 4),
     block(367.5, 30, 2, 4.5, color, 1),
   ];
@@ -49,9 +71,10 @@ exports.DeviceChrome = function DeviceChrome({profile}) {
   const children = [];
   if (statusBar.visible) {
     children.push(React.createElement(Text, {key: 'clock', allowFontScaling: false,
-      style: {position: 'absolute', left: ios ? 55 : 12, top: ios ? 21 : 3,
-        color, fontSize: ios ? 17 : 14, lineHeight: ios ? 22 : 17,
-        fontWeight: ios ? '600' : '400', includeFontPadding: false}},
+      style: {position: 'absolute', left: ios ? 55 : 12, top: ios ? 20 : 3,
+        color, fontSize: ios ? 17 : 14, lineHeight: ios ? 20 : 17,
+        ...(ios ? {fontFamily: 'Mirage Clock', letterSpacing: -0.05} : {}),
+        includeFontPadding: false}},
     systemChrome.time));
     children.push(...(ios ? iosStatus(color) : androidStatus(color)));
   }

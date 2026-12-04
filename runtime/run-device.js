@@ -1,7 +1,7 @@
 const React = require('react');
 const RN = require('react-native');
 const Fantom = require('@react-native/fantom');
-const {DeviceChrome} = require('./mirage-device-chrome');
+const {DeviceChrome, registerClockFont} = require('./mirage-device-chrome');
 const {SafeAreaProvider} = require('./mirage-safe-area');
 
 const zeroInsets = {top: 0, right: 0, bottom: 0, left: 0};
@@ -39,6 +39,10 @@ function setDimensions(profile) {
 exports.createCapture = function createCapture({profile, mode, viewport}, getFixture, flushNativeEvents = false) {
   configure(profile);
   setDimensions(profile);
+  if (mode === 'device' && profile.platform === 'ios' &&
+      profile.systemChrome.rendering === 'modeled' && profile.statusBar.visible) {
+    registerClockFont();
+  }
   const Fixture = getFixture();
   return (output, record, reportLayout = false) => {
     let started = record ? performance.now() : 0;
