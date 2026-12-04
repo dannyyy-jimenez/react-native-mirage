@@ -156,3 +156,26 @@ test('all modes preserve profile metrics and resolve fixture platform files', as
     if (top) assert.equal(alpha(left, top - 1), 0);
   }
 });
+
+test('named device preset paints Android gesture chrome at native density', async (context) => {
+  const directory = await mkdtemp(join(tmpdir(), 'mirage-chrome-test-'));
+  context.after(() => rm(directory, {recursive: true, force: true}));
+  const fixture = join(directory, 'fixture');
+  await mkdir(fixture);
+  await writeFile(join(fixture, 'index.js'), `
+    const React = require('react');
+    const {View} = require('react-native');
+    exports.default = () => React.createElement(View, {style: {flex: 1, backgroundColor: '#ffffff'}});
+  `);
+  const {android} = await import('../runtime/devices.cjs').then(module => module.default);
+  const output = await android.reference15.render(fixture, {output: join(directory, 'android.png')});
+  await run(process.env.MIRAGE_PYTHON || 'python3', ['-c', [
+    'from PIL import Image',
+    'import sys',
+    'image = Image.open(sys.argv[1]).convert("RGB")',
+    'assert image.size == (1206, 2622)',
+    'assert image.getpixel((603, 2589)) == (95, 99, 104)',
+    'assert image.getpixel((603, 2560)) == (255, 255, 255)',
+    'assert image.getpixel((603, 1200)) == (255, 255, 255)',
+  ].join('\n'), output]);
+});
