@@ -19,20 +19,10 @@ function wifi(x, y, color) {
   ];
 }
 
-// A pair of round-ended arcs and a dot model the Wi-Fi indicator.
 function iosWifi(color) {
-  const x = 322.7;
-  const y = 37.4;
-  const stroke = 2.35;
-  const arcs = [11, 6.6].flatMap(radius => {
-    const steps = Math.ceil(radius * 2);
-    return Array.from({length: steps + 1}, (_, step) => {
-      const angle = (step / steps - 0.5) * 1.65;
-      return block(x + radius * Math.sin(angle) - stroke / 2,
-        y - radius * Math.cos(angle) - stroke / 2, stroke, stroke, color, stroke / 2);
-    });
-  });
-  return [...arcs, block(x - 1.8, y - 1.8, 3.6, 3.6, color, 1.8)];
+  return React.createElement(Image, {key: 'wifi', source: require('./wifi-ios.png'),
+    resizeMode: 'stretch',
+    style: {position: 'absolute', left: 311.7, top: 23.7, width: 22, height: 17, tintColor: color}});
 }
 
 exports.registerClockFont = function registerClockFont() {
@@ -44,9 +34,9 @@ exports.registerClockFont = function registerClockFont() {
 function iosStatus(color) {
   return [
     ...[6, 9, 12, 14].map((height, index) => block(285 + index * 5.7, 40 - height, 3.4, height, color, 1.5)),
-    ...iosWifi(color),
-    block(340.5, 25.5, 26.5, 13.5, color, 4),
-    block(367.5, 30, 2, 4.5, color, 1),
+    iosWifi(color),
+    block(340.5, 25.2, 26.5, 13.7, color, 4),
+    block(367.5, 29.6, 2.1, 5.2, color, 0, {borderTopRightRadius: 2.1, borderBottomRightRadius: 2.1}),
   ];
 }
 
