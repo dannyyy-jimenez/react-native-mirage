@@ -92,16 +92,35 @@ def make_html(output, paths):
     (output / "report.html").write_text(html.replace("/* MIRAGE_REPORT_DATA */", payload, 1))
 
 
+def verify_encoding_only(paths):
+    for platform, path in paths.items():
+        report = json.loads((path / "results.json").read_text())
+        for name, capture in report["captures"].items():
+            previous, updated = capture["previous"], capture["updated"]
+            if (previous["status"] != "captured" or updated["status"] != "captured" or
+                    previous["pixelHash"] != updated["pixelHash"] or
+                    updated["determinism"]["identical"] is not True):
+                raise ValueError(f"Decoded pixels or repeatability changed for {platform}/{name}")
+        for row in report["rows"]:
+            before, after = row["previous"], row["updated"]
+            if before["status"] != after["status"] or before.get("geometry") != after.get("geometry"):
+                raise ValueError(f"Coverage or reported geometry changed for {platform}/{row['region']}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--lpips", action="store_true")
+    parser.add_argument("--verify-encoding-only", action="store_true")
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     scorer = lpips_scorer() if args.lpips else None
     runs = {platform: capture(output, platform, *source, scorer) for platform, source in SOURCES.items()}
-    make_html(output, {platform: report for platform, (_, report) in runs.items()})
+    paths = {platform: report for platform, (_, report) in runs.items()}
+    make_html(output, paths)
+    if args.verify_encoding_only:
+        verify_encoding_only(paths)
     return int(any(status for status, _ in runs.values()))
 
 

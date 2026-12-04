@@ -122,7 +122,7 @@ jobs:
             unshare --net bash -eu -c '
               ip link set lo up
               exec setpriv --reuid "$1" --regid "$2" --init-groups --no-new-privs \
-                python benchmarks/fidelity/integrated.py "$3/integrated-fidelity"
+                python benchmarks/fidelity/integrated.py "$3/integrated-fidelity" --verify-encoding-only
             ' bash "$(id -u)" "$(id -g)" "$MIRAGE_VALIDATION_ROOT"
       - name: Upload validation outputs
         if: always()
