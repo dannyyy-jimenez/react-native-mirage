@@ -19,9 +19,12 @@ def adb(*args):
 
 
 def accessibility():
-    adb("shell", "uiautomator", "dump", "/sdcard/mirage-window.xml")
-    xml = adb("exec-out", "cat", "/sdcard/mirage-window.xml")
-    return list(ET.fromstring(xml).iter("node"))
+    path = "/sdcard/mirage-window.xml"
+    # uiautomator may exit successfully without replacing the file when the UI is busy.
+    adb("shell", "rm", "-f", path)
+    adb("shell", "uiautomator", "dump", path)
+    xml = adb("exec-out", "cat", path)
+    return xml, list(ET.fromstring(xml).iter("node"))
 
 
 def label(node):
@@ -29,8 +32,10 @@ def label(node):
 
 
 def advance(nodes):
-    button = next(node for node in nodes if "Next fidelity page" in label(node)
-                  or label(node) == "Next page")
+    candidates = [node for node in nodes if label(node) in {"Next fidelity page", "Next page"}]
+    if not candidates:
+        return
+    button = next((node for node in candidates if node.get("clickable") == "true"), candidates[-1])
     tap(button)
 
 
@@ -42,9 +47,10 @@ def tap(node):
 def capture(page, output):
     deadline = time.monotonic() + (130 if page == PAGES[0] else 50)
     reopened = False
+    latest_xml = None
     while time.monotonic() < deadline:
         try:
-            nodes = accessibility()
+            latest_xml, nodes = accessibility()
         except (subprocess.SubprocessError, ET.ParseError):
             time.sleep(2)
             continue
@@ -56,14 +62,12 @@ def capture(page, output):
                 background = image.convert("RGB").getpixel((1, 1300))
             if background == (243, 246, 251):
                 (output / f"{page}.png").write_bytes(raw)
-                if page != PAGES[-1]:
-                    advance(nodes)
+                print(f"Captured unobstructed {page}", flush=True)
                 return {"file": f"{page}.png", "sha256": hashlib.sha256(raw).hexdigest()}
             # Expo's translucent developer overlay dims the fixture background.
             adb("shell", "input", "tap", "590", "275")
-        elif page != PAGES[0] and any(
-            "Fidelity / " + PAGES[PAGES.index(page) - 1] in label(node) for node in nodes
-        ):
+        elif any(label(node) in {"Fidelity / " + fixture for fixture in PAGES} for node in nodes):
+            # Navigate from whichever sheet is visible. Wait for a fresh tree before another tap.
             advance(nodes)
         else:
             consent = next((node for node in nodes if label(node) in {"Continue", "Got it", "Allow"}), None)
@@ -75,6 +79,8 @@ def capture(page, output):
                 reopened = True
         time.sleep(2)
     (output / "capture-error.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    if latest_xml:
+        (output / "capture-error.xml").write_bytes(latest_xml)
     raise RuntimeError(f"Timed out waiting for an unobstructed {page} fixture")
 
 
