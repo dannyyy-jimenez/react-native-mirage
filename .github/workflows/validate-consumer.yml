@@ -12,8 +12,14 @@ on:
       - 'profiles/**'
       - 'tests/fixtures/external-component/**'
   workflow_dispatch:
+    inputs:
+      runtime_run_id:
+        description: Optional earlier workflow run with a verified Release runtime artifact
+        type: string
+        default: ''
 
 permissions:
+  actions: read
   contents: read
 
 defaults:
@@ -22,6 +28,7 @@ defaults:
 
 jobs:
   release-runtime:
+    if: ${{ !inputs.runtime_run_id }}
     uses: ./.github/workflows/build-runtime.yml
     with:
       configuration: Release
@@ -30,6 +37,7 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 20
     needs: release-runtime
+    if: ${{ !cancelled() && (inputs.runtime_run_id || needs.release-runtime.result == 'success') }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -41,6 +49,8 @@ jobs:
         with:
           name: fantom-runtime-Release
           path: ${{ runner.temp }}/distribution
+          github-token: ${{ inputs.runtime_run_id && github.token || '' }}
+          run-id: ${{ inputs.runtime_run_id || github.run_id }}
       - name: Package the CLI and runtime
         run: |
           sudo apt-get update
@@ -48,6 +58,9 @@ jobs:
           npm pack --pack-destination "$RUNNER_TEMP"
           distribution="$RUNNER_TEMP/distribution"
           (cd "$distribution" && sha256sum --strict -c SHA256SUMS)
+          source scripts/fantom.env
+          grep -Fxq "react_native_revision=$FANTOM_REVISION" "$distribution/build-metadata.txt"
+          grep -Fxq 'configuration=Release' "$distribution/build-metadata.txt"
           install -m 644 LICENSE THIRD_PARTY_NOTICES "$distribution/"
           chmod 755 "$distribution/fantom_tester"
           archive="$RUNNER_TEMP/mirage-runtime-linux-x86_64.tar.gz"
