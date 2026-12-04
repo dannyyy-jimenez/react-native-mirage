@@ -61,12 +61,20 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("captures", nargs="+", metavar="ID=PNG")
     parser.add_argument("--visuals", type=Path, help="Write app-content panels and heatmaps.")
+    parser.add_argument("--fixture", type=Path, default=FIXTURE, help="Swatch geometry JSON.")
     args = parser.parse_args()
-    fixture = json.loads(FIXTURE.read_text())
+    fixture = json.loads(args.fixture.read_text())
     density = fixture["deviceScale"]
     viewport = fixture["viewport"]
     expected = (density * viewport["height"], density * viewport["width"], 4)
     color = [*bytes.fromhex(fixture["background"][1:]), 255]
+    cases = fixture["cases"]
+    if not cases or len({case["id"] for case in cases}) != len(cases):
+        parser.error("A fixture must declare at least one swatch and each ID must be unique.")
+    for case in cases:
+        x, y, w, h = case["rectDp"]
+        if x < 0 or y < 0 or w <= 0 or h <= 0 or x + w > viewport["width"] or y + h > viewport["height"]:
+            parser.error(f"Swatch {case['id']} is outside the fixture viewport.")
     sources = {}
     frames = {}
     for argument in args.captures:
@@ -89,7 +97,7 @@ def main():
 
     comparisons = []
     visuals = []
-    regions = [case["rectDp"] for case in fixture["cases"]]
+    regions = [case["rectDp"] for case in cases]
     min_x = min(rect[0] for rect in regions) * density
     min_y = min(rect[1] for rect in regions) * density
     max_x = max(rect[0] + rect[2] for rect in regions) * density
@@ -101,7 +109,7 @@ def main():
         if args.visuals:
             side, heat, _ = visual_comparison(left[content], right[content], args.visuals, f"{name_a}-vs-{name_b}")
             visuals.append({"sourceA": name_a, "sourceB": name_b, "sideBySide": side, "heatmap": heat})
-        for case in fixture["cases"]:
+        for case in cases:
             x, y, w, h = (value * density for value in case["rectDp"])
             crop = np.s_[y:y + h, x:x + w]
             comparisons.append({

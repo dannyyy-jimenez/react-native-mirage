@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "fixture": "fixtures/raster-expanded",
+  "fixtureSha256": {
+    "Specimen.js": "6d65c127f536feab2026dd45b5adaade6e931d1a11c59c498e13e8c5190be9e9",
+    "cases.json": "7e59270dcd5140789d23fdde7e638a5319bd8a7d30eb32c07db6e85379a1ed93",
+    "asset.js": "fffa70c7ff0e41bcf39adac1e1c0aaf44ef1b6bb3240d87ca02b6176fbe940ba",
+    "App.js": "bc17fa6868cfc4b6bd96dfe6787a600c2aa13c2e3c4bed857dbd3231a8c9ae21"
+  },
+  "device": {
+    "model": "iPhone 16 Pro Simulator",
+    "os": "iOS 27.0",
+    "osBuild": "24A434",
+    "xcode": "27.1 (27A9275)",
+    "orientation": "portrait",
+    "appearance": "light"
+  },
+  "captures": {
+    "ios-rn079": {
+      "expo": "53.0.27",
+      "expoGo": "2.33.17",
+      "reactNativePackage": "0.79.6",
+      "nativeProfile": {
+        "os": "27.0",
+        "reactNative": {
+          "major": 0,
+          "minor": 79,
+          "patch": 6
+        },
+        "screen": {
+          "fontScale": 1,
+          "width": 402,
+          "height": 874,
+          "scale": 3
+        },
+        "window": {
+          "fontScale": 1,
+          "width": 402,
+          "height": 874,
+          "scale": 3
+        },
+        "pixelDensity": 3,
+        "fabric": true
+      },
+      "pngSha256": "d4875a1d748fda96aeaa4e780cff4ccb71c9c0f28447cdb73b6ad9de6ec44eda",
+      "expoGoArchiveSha256": "33007252d1966e7bdb4841fd51da9485056cffef195f338d288d29dd748477e9",
+      "capture": "xcrun simctl io screenshot",
+      "consecutiveCaptureHashesMatch": true
+    },
+    "ios-rn088": {
+      "expo": "58.0.7",
+      "expoGo": "58.0.7",
+      "reactNativePackage": "0.88.0",
+      "nativeProfile": {
+        "os": "27.0",
+        "reactNative": {
+          "major": 0,
+          "minor": 88,
+          "patch": 0
+        },
+        "screen": {
+          "fontScale": 1,
+          "width": 402,
+          "height": 874,
+          "scale": 3
+        },
+        "window": {
+          "fontScale": 1,
+          "width": 402,
+          "height": 874,
+          "scale": 3
+        },
+        "pixelDensity": 3,
+        "fabric": true
+      },
+      "pngSha256": "d4875a1d748fda96aeaa4e780cff4ccb71c9c0f28447cdb73b6ad9de6ec44eda",
+      "expoGoArchiveSha256": "17ab20f856c72690a750e79826ab5c90550a1441b1d1d67db6cd252af979b903",
+      "capture": "xcrun simctl io screenshot",
+      "consecutiveCaptureHashesMatch": true
+    },
+    "mirage-main": {
+      "os": "Debian 13 x86-64",
+      "node": "24.22.3",
+      "fantomBuildType": "Debug",
+      "fantomRevision": "d1204acd5c8fce70bcb53c76dbf304a78fd22887",
+      "fantomBinarySha256": "e648146cd17d8fff5216f41f84736e0aeee61cc50bcc3d609cd29423c8ae2457",
+      "deviceProfile": "profiles/iphone-16-pro.json",
+      "pngSha256": "1baad66a94e851ced4a06b0647d2ffeed409019415ea10a6c8555f3bf8995199",
+      "independentRenderHashesMatch": true
+    }
+  },
+  "exactFantomNativeReference": {
+    "status": "unmeasured",
+    "upstreamPackageVersion": "1000.0.0",
+    "expoSdkCatalog": "https://api.expo.dev/v2/versions/latest",
+    "advertisedEntries": 52,
+    "matchingPackageVersions": 0
+  }
+}

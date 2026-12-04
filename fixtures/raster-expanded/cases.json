@@ -1,0 +1,145 @@
+{
+  "background": "#F1F4F8",
+  "deviceScale": 3,
+  "viewport": {
+    "width": 402,
+    "height": 874
+  },
+  "cases": [
+    {
+      "id": "solid",
+      "rectDp": [
+        16,
+        100,
+        122,
+        108
+      ]
+    },
+    {
+      "id": "straight-border",
+      "rectDp": [
+        140,
+        100,
+        122,
+        108
+      ]
+    },
+    {
+      "id": "rounded-fill",
+      "rectDp": [
+        264,
+        100,
+        122,
+        108
+      ]
+    },
+    {
+      "id": "round-border-thin",
+      "rectDp": [
+        16,
+        242,
+        122,
+        108
+      ]
+    },
+    {
+      "id": "round-border-thick",
+      "rectDp": [
+        140,
+        242,
+        122,
+        108
+      ]
+    },
+    {
+      "id": "asymmetric-border",
+      "rectDp": [
+        264,
+        242,
+        122,
+        108
+      ]
+    },
+    {
+      "id": "rounded-clip-transparent",
+      "rectDp": [
+        16,
+        384,
+        122,
+        108
+      ]
+    },
+    {
+      "id": "rounded-clip-background",
+      "rectDp": [
+        140,
+        384,
+        122,
+        108
+      ]
+    },
+    {
+      "id": "rounded-overflow-visible",
+      "rectDp": [
+        264,
+        384,
+        122,
+        108
+      ]
+    },
+    {
+      "id": "cover-magnified",
+      "rectDp": [
+        16,
+        526,
+        122,
+        108
+      ]
+    },
+    {
+      "id": "contain-magnified",
+      "rectDp": [
+        140,
+        526,
+        122,
+        108
+      ]
+    },
+    {
+      "id": "stretch-magnified",
+      "rectDp": [
+        264,
+        526,
+        122,
+        108
+      ]
+    },
+    {
+      "id": "cover-minified",
+      "rectDp": [
+        16,
+        668,
+        122,
+        108
+      ]
+    },
+    {
+      "id": "contain-minified",
+      "rectDp": [
+        140,
+        668,
+        122,
+        108
+      ]
+    },
+    {
+      "id": "stretch-minified",
+      "rectDp": [
+        264,
+        668,
+        122,
+        108
+      ]
+    }
+  ]
+}
