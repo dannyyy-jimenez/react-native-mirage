@@ -265,3 +265,108 @@ python3 benchmarks/typography/report.py results/typography results/typography-re
 [fantom-skia]: https://github.com/react/react-native/blob/d1204acd5c8fce70bcb53c76dbf304a78fd22887/private/react-native-fantom/tester/third-party/skia/CMakeLists.txt
 [android-text]: https://github.com/react/react-native/blob/d1204acd5c8fce70bcb53c76dbf304a78fd22887/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/text/TextLayoutManager.kt
 [skia-paragraph]: https://github.com/google/skia/blob/3f8fc145ba678f3bd47af50f8fb51bcde474ef9c/modules/skparagraph/BUILD.gn
+
+## Platform-aware candidate
+
+The second [isolated C++ patch](experiments/typography/platform-text-policy.patch)
+starts from pinned Fantom and retains the original experimental baseline
+toggle. Build this patch in a separate checkout in place of the earlier
+baseline-only patch. Set `MIRAGE_TEST_TEXT_POLICY=1` with a device-aware
+render to opt in. The wrapper sets the native experiment's platform and
+density from the resolved profile. Existing renderer invocations use
+Fantom's original text policy.
+
+The iOS mode uses full-font baseline alignment. The Android mode rounds
+ascent and descent in device pixels. For natural-height paragraphs with
+`includeFontPadding` enabled, it adds the Skia face's top and bottom
+overhang to the first and last displayed lines. Paragraphs with an explicit
+line height or a displayed inline attachment skip those additional
+overhangs. It shares the final metrics between measurement, callback
+reporting, and painting. This is a narrow calibration of Android's font
+metrics using the already measured wrap, weight and padding cases.
+Mixed faces, attachments, density-dependent layout and truncation require
+additional native cases. The original system-font comparisons and reserved
+cohort remain independent from this experiment.
+
+## Open fonts and explicit registration
+
+An opt-in `MIRAGE_FONT_MANIFEST` registers local TTF or OTF faces before
+importing the fixture. The version 1 JSON contains the embedded family,
+font SHA-256, and a path to the original license. Paths may be absolute
+or relative to the manifest. Mirage checks the exact bytes and stages the
+font and license in the temporary render job. The component selects the
+embedded family with React Native's `fontFamily`. The manifest's family
+is descriptive. Fantom reads the actual family and style from the face.
+
+```json
+{
+  "schemaVersion": 1,
+  "fonts": [
+    {
+      "family": "DejaVu Serif",
+      "path": "DejaVuSerif.ttf",
+      "sha256": "42d1edeb7952f31b1f96d767ed7030b08a39e0c372b0071641518864e2bffb51",
+      "license": "DejaVu-LICENSE"
+    }
+  ]
+}
+```
+
+Use the SHA-256 of your own font bytes. For the public
+[manifest fixture](fixtures/typography/font-manifest/index.js), an exact
+DejaVu Serif manifest produced the same PNG SHA-256 in two independent
+Linux processes. The screenshot without the manifest used the existing
+Fantom fallback and differed. The bad-hash manifest failed before capture.
+[Registered face](artifacts/typography/open-fonts/registered.png) ·
+[Existing fallback](artifacts/typography/open-fonts/fallback.png)
+
+Authorized app fonts are the closest control when the same bytes are
+available on device and Linux. For distributable alternatives, Noto Sans,
+Noto Sans Arabic and Liberation Sans are available under OFL 1.1. Preserve
+their original notices. The probe used the Debian packages
+`fonts-noto-core 20201225-2` and `fonts-liberation 2.1.5-3`.
+These are candidate font selections. They do not constitute metric
+equivalence to the Apple or Android system faces.
+
+| 14 dp shaped advance for `Walk north past ` | dp |
+| --- | ---: |
+| Native iOS system font from the frozen reference | 104.986 |
+| Noto Sans | 107.436 |
+| Liberation Sans | 100.632 |
+| DejaVu Sans | 114.680 |
+
+Both Latin alternatives produced missing-glyph IDs for the Arabic sample.
+Noto Sans Arabic covered the same string, with an observed shaped advance
+of 87.752 dp against 95.122 dp for DejaVu Sans and the matched-font iOS
+reference. Choose preferred families and fallback by script and measure
+the complete fixture before changing profile defaults.
+[Open-font results and byte hashes](artifacts/typography/open-fonts/) ·
+[Noto licensing](https://notofonts.github.io/) · [Liberation licensing](https://github.com/liberationfonts/liberation-fonts/blob/main/LICENSE)
+
+## Shaping and Unicode boundaries
+
+Fantom registers bundled DejaVu and emoji faces before user fonts. The
+pinned C++ fallback checks glyph coverage, then walks registered faces in
+order for unsupported UTF-8 units. Requested faces can still share the
+earlier bundled family's registration, and missing clusters can split
+across face runs. A user manifest adds deterministic inputs. It neither
+renames faces nor overrides the earlier family registrations.
+
+The tester creates cached HarfBuzz font objects only for the emoji family.
+General shaping would require registering and caching one per eligible face,
+segmenting by actual font, script and direction, and applying the resulting
+glyph advances consistently to wrapping and painting. Applying HarfBuzz to
+each individual Unicode scalar would lose Arabic joining, Latin ligatures
+and combining-mark placement. The existing long-word break also needs
+cluster boundaries to preserve grapheme sequences.
+
+The independent ICU 76.1 probe shows where simple whitespace logic diverges.
+It keeps the combining marks with their base letters, offers no internal line
+break for nonbreaking space, finds multiple Japanese breakpoints without
+spaces, and produces four visual runs for the mixed English-Arabic sample.
+The Arabic-Indic digit is its own LTR run in visual order. The Linux Fantom
+build's linked ICU 70 is different from this diagnostic library. The probe
+does not change its renderer. Any ICU integration needs version-pinned
+Unicode data and explicit shaping at the line's measured breaks.
+[ICU probe](benchmarks/typography/icu_probe.py) ·
+[Measured UTF-16 offsets and visual runs](artifacts/typography/icu-76.json)
