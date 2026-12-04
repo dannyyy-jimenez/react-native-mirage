@@ -7,12 +7,12 @@
       "fontSha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
       "lines": 4,
       "fontPadding": true,
-      "predictedHeightDp": 81.0,
+      "predictedHeightDp": 73.0,
       "measuredHeightDp": 73,
-      "predictedFirstBaselineDp": 6.666666666666667,
+      "predictedFirstBaselineDp": 17.333333333333332,
       "measuredFirstBaselineDp": 17.33333396911621,
-      "absoluteHeightErrorDp": 8.0,
-      "absoluteBaselineErrorDp": 10.666667302449543
+      "absoluteHeightErrorDp": 0.0,
+      "absoluteBaselineErrorDp": 6.357828787884046e-07
     },
     {
       "id": "no-font-padding",
@@ -31,24 +31,24 @@
       "fontSha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
       "lines": 1,
       "fontPadding": true,
-      "predictedHeightDp": 32.0,
+      "predictedHeightDp": 24.0,
       "measuredHeightDp": 24,
-      "predictedFirstBaselineDp": 6.666666666666667,
+      "predictedFirstBaselineDp": 17.333333333333332,
       "measuredFirstBaselineDp": 17.33333396911621,
-      "absoluteHeightErrorDp": 8.0,
-      "absoluteBaselineErrorDp": 10.666667302449543
+      "absoluteHeightErrorDp": 0.0,
+      "absoluteBaselineErrorDp": 6.357828787884046e-07
     },
     {
       "id": "bold",
       "fontSha256": "e6476c1b80502924294eed40894c5b18e06c181444ca953e5334262df9c27724",
       "lines": 1,
       "fontPadding": true,
-      "predictedHeightDp": 33.66666666666667,
+      "predictedHeightDp": 22.666666666666664,
       "measuredHeightDp": 22.666656494140625,
-      "predictedFirstBaselineDp": 6.0,
+      "predictedFirstBaselineDp": 16.666666666666668,
       "measuredFirstBaselineDp": 16.66666603088379,
-      "absoluteHeightErrorDp": 11.000010172526046,
-      "absoluteBaselineErrorDp": 10.666666030883789
+      "absoluteHeightErrorDp": 1.0172526039298191e-05,
+      "absoluteBaselineErrorDp": 6.357828787884046e-07
     }
   ]
 }
