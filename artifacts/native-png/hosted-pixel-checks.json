@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "baselinePngSha256": "a2f0401179e8c514b1604a41094cf43c7011d19e75ffc22e5e7a14ad95d69b6e",
+  "baselineWidth": 1206,
+  "baselineHeight": 2622,
+  "scenarios": [
+    {
+      "id": "default",
+      "level": 6,
+      "filter": "adaptive",
+      "pngBytes": 97373,
+      "pngSha256": "a2f0401179e8c514b1604a41094cf43c7011d19e75ffc22e5e7a14ad95d69b6e",
+      "decodedRgbaSha256": "3dd71705cd6b0214c3f973b30676137493b18a12d976a82d1a537fb5fc0051b7",
+      "decodedPixelMatchWithBaseline": true,
+      "encodedRepeatMatch": true
+    },
+    {
+      "id": "level1-adaptive",
+      "level": 1,
+      "filter": "adaptive",
+      "pngBytes": 144615,
+      "pngSha256": "dd8342e18b20c3bd4860cfe709399b0cb88d774f9ea0bc0afe0096c5399deb42",
+      "decodedRgbaSha256": "3dd71705cd6b0214c3f973b30676137493b18a12d976a82d1a537fb5fc0051b7",
+      "decodedPixelMatchWithBaseline": true,
+      "encodedRepeatMatch": true
+    },
+    {
+      "id": "level1-sub",
+      "level": 1,
+      "filter": "sub",
+      "pngBytes": 157638,
+      "pngSha256": "2af17e414e3a2795577593c5b8c572c6b34588b75236b4a9665f2337fe1bd3ea",
+      "decodedRgbaSha256": "3dd71705cd6b0214c3f973b30676137493b18a12d976a82d1a537fb5fc0051b7",
+      "decodedPixelMatchWithBaseline": true,
+      "encodedRepeatMatch": true
+    },
+    {
+      "id": "level1-none",
+      "level": 1,
+      "filter": "none",
+      "pngBytes": 145133,
+      "pngSha256": "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46",
+      "decodedRgbaSha256": "3dd71705cd6b0214c3f973b30676137493b18a12d976a82d1a537fb5fc0051b7",
+      "decodedPixelMatchWithBaseline": true,
+      "encodedRepeatMatch": true
+    },
+    {
+      "id": "level0-none",
+      "level": 0,
+      "filter": "none",
+      "pngBytes": 12671687,
+      "pngSha256": "7af0330ad46273eb7d255f2217f2e85a4c95648dde24c646a3b379b90a7a676e",
+      "decodedRgbaSha256": "3dd71705cd6b0214c3f973b30676137493b18a12d976a82d1a537fb5fc0051b7",
+      "decodedPixelMatchWithBaseline": true,
+      "encodedRepeatMatch": true
+    }
+  ]
+}

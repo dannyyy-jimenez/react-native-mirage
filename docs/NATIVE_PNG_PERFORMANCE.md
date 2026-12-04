@@ -84,8 +84,71 @@ python3 benchmarks/frame-deflate.py --zlib-version 1.3.2 --samples 105 \
 
 ## Hosted native measurement
 
-The hosted workflow builds the opt-in native Release runtime first. Then
-it measures 105 warm requests per setting and checks exact decoded RGBA
-against the original Mirage PNG. It also fixes encoded bytes across
-repeats and checks that the patched default produces the original
-encoded bytes. Full native results are pending. [Hosted workflow](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47298750482)
+The isolated Release build and full benchmark passed on Ubuntu 22.04,
+AMD EPYC 9V74, Linux 6.8.0-1073-azure, Node 22.14.0, four available CPUs
+with affinity 0–3, and about 16 GiB memory. Release used Clang 14.0.0.
+Each setting used three independent sessions with one warmup and 35
+timed requests per session. Metro disk and filesystem page caches
+persisted across sessions. All 15 sessions and 525 timed requests
+passed. [Hosted validation](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47298750482)
+· [Verified archive](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47298750482/artifacts/15824379595)
+
+| Native settings | Host p50 ms | Host p95 ms | Host p99 ms | Encoder p50 ms | Encoder p95 ms | PNG bytes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default, level 6 adaptive | 108.34 | 114.63 | 130.42 | 93.16 | 97.20 | 97,373 |
+| Level 1 adaptive | 86.09 | 91.27 | 92.69 | 69.94 | 70.75 | 144,615 |
+| Level 1 Sub | 32.05 | 37.09 | 38.67 | 16.09 | 16.33 | 157,638 |
+| Level 1 None | 31.54 | 36.55 | 38.05 | 15.42 | 15.66 | 145,133 |
+| Level 0 None | 60.42 | 70.63 | 78.08 | 19.03 | 24.30 | 12,671,687 |
+
+The encoder accounts for 93.16 ms of the 108.34 ms default median
+host interval in the new measurement. This explains the earlier
+117.01 ms host interval and 100.94 ms combined PNG stage on the other
+hosted runner. Native paint and the explicit copies and file operations
+were much shorter in this compressed configuration. Compare the
+settings below on the same hosted runner and build.
+
+| Native or host phase p50 ms | Default | Level 1 None | Level 0 None |
+| --- | ---: | ---: | ---: |
+| Bitmap allocation and clear | 0.882 | 0.843 | 0.830 |
+| CPU rasterization | 4.560 | 4.561 | 4.571 |
+| Native PNG encoding | 93.161 | 15.415 | 19.028 |
+| Compressed stream materialization | 0.010 | 0.015 | 1.227 |
+| Compressed vector copy | 0.003 | 0.003 | 0.796 |
+| Native PNG file I/O | 0.191 | 0.219 | 7.724 |
+| Host PNG read I/O | 0.213 | 0.222 | 2.444 |
+| Host PNG publication I/O | 0.242 | 0.277 | 8.650 |
+
+The fastest tested setting was level 1 with filtering disabled. It
+reduced median host latency by 71% with a 49% larger PNG. Level 1 with
+the original adaptive filters saved less time. Fixed Sub and None
+eliminate adaptive filter selection and also change the data presented
+to zlib, so their timings cover both effects. The level 0 PNG was
+almost 12.7 MB and the extra copying and file I/O raised host latency
+to 60.42 ms. These results favor opt-in level 1 None for latency on
+this fixture. A raw output path has no demonstrated benefit for the
+current file-based pipeline. The standard renderer's default remains
+level 6 adaptive.
+
+All five settings decoded to the same RGBA bytes as the Milestone 0
+PNG. The patched default also matched its encoded SHA-256. Two captured
+PNG repeats and the three measured session finals matched bytes within
+each setting. The fixed Sub and None outputs used their requested
+filters on every scanline. [Raw samples](../artifacts/native-png/hosted-results.json)
+· [Pixel verification](../artifacts/native-png/hosted-pixel-checks.json)
+· [Actual level 1 capture](../artifacts/native-png/level1-none.png)
+
+The archive digest is
+`sha256:0a925c619d3e7b537cbac4e3c0b88abfa7b29d1266224b81ba66778132842ff4`.
+The metadata identifies patch SHA-256
+`1e5ac7ad4c68bf0825fdb6695671767157798737dd0e71bb453082ff9fcea98d`.
+[Instrumented Release build](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47298750482/artifacts/15825056615)
+
+Reproduce inside a loopback-only Linux worker with the pinned upstream
+JavaScript checkout, ICU 70, and the instrumented Release artifact
+unzipped into `MIRAGE_FANTOM_RELEASE_DIR`.
+
+```sh
+mkdir -p /tmp/mirage-native-png
+bash .github/scripts/validate-native-png.sh /tmp/mirage-native-png
+```
