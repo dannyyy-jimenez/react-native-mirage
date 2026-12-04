@@ -92,7 +92,7 @@ const scenarios = files.flatMap(file => {
     ...scenario,
     samples: Math.max(2, scenario.concurrency ?? 1),
     buildConfiguration: file === 'metro-cold' ? scenario.buildConfiguration
-      : 'Mirage reusable workflow Debug Fantom runtime; see build-metadata.txt',
+      : 'Mirage reusable workflow Debug Fantom runtime; see build-metadata-DEBUG.txt',
   }));
 });
 fs.writeFileSync(process.argv[2], JSON.stringify({scenarios}, null, 2) + '\n');
