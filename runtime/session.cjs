@@ -14,15 +14,16 @@ const {startMetroServer, stopMetroServer} = require(path.join(fantom, 'repl/repl
 const {isCI, isOSS} = require(path.join(fantom, 'runner/EnvironmentOptions'));
 const {default: getHostPlatform} = require(path.join(fantom, 'runner/getHostPlatform'));
 const {fixtureSource, stageSource, fixtureBundle} = require('./session-metro.cjs');
+const {resolvePreviewEncoding} = require('./preview-encoding.cjs');
 const nativePhasePrefix = 'MIRAGE_NATIVE_PHASE ';
 const nativeTiming = process.env.MIRAGE_NATIVE_TIMING === '1';
 
-function openTester(executable, bundle, timeoutMs) {
+function openTester(executable, bundle, timeoutMs, env) {
   // Fantom's --interactive tester accepts UTF-8 source frames prefixed with
   // their byte length. Frame ids start at zero and increase on completion.
   const child = spawn(executable, [
     '--interactive', '--bundlePath', bundle, '--featureFlags', '{}', '--minLogLevel', 'error',
-  ], {stdio: ['pipe', 'pipe', 'inherit']});
+  ], {env, stdio: ['pipe', 'pipe', 'inherit']});
   let pending;
   let failure;
   let nextId = 0;
@@ -175,8 +176,8 @@ async function render(tester, job, outputDirectory, id) {
   }
 }
 
-async function startTester(testerPath, bundlePath, timeoutMs) {
-  const tester = openTester(testerPath, bundlePath, timeoutMs);
+async function startTester(testerPath, bundlePath, timeoutMs, env) {
+  const tester = openTester(testerPath, bundlePath, timeoutMs, env);
   try {
     const constants = {
       isOSS, isRunningFromCI: isCI, runBenchmarks: false, fantomConfigSummary: '',
@@ -201,6 +202,7 @@ async function main() {
   }
 
   const phases = {};
+  const encoding = await resolvePreviewEncoding(testerPath, process.env);
   let tester;
   try {
     let source = await fixtureSource(sourcePath);
@@ -214,7 +216,7 @@ async function main() {
     phases.warmupBundleMs = performance.now() - start;
 
     start = performance.now();
-    tester = await startTester(testerPath, bundlePath, timeoutMs);
+    tester = await startTester(testerPath, bundlePath, timeoutMs, encoding.environment);
     phases.runtimeStartupMs = performance.now() - start;
     start = performance.now();
     const fixture = await fixtureBundle(job, source.revision, timeoutMs);
@@ -222,7 +224,8 @@ async function main() {
     start = performance.now();
     await loadFixture(tester, fixture);
     phases.fixtureLoadMs = performance.now() - start;
-    await reply({type: 'ready', testerPid: tester.pid, hostPid: process.pid, revision: source.revision, phases});
+    await reply({type: 'ready', testerPid: tester.pid, hostPid: process.pid, revision: source.revision,
+      phases, pngEncoding: encoding.settings});
 
     async function reload(id) {
       const next = await fixtureSource(sourcePath);
@@ -232,7 +235,7 @@ async function main() {
       const bundle = await fixtureBundle(job, next.revision, timeoutMs);
       const metroIncrementalMs = performance.now() - start;
       const runtimeStart = performance.now();
-      const replacement = await startTester(testerPath, bundlePath, timeoutMs);
+      const replacement = await startTester(testerPath, bundlePath, timeoutMs, encoding.environment);
       try {
         await loadFixture(replacement, bundle);
       } catch (error) {
