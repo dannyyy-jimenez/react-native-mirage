@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "fixtures": [
+    {
+      "id": "iphone-16-pro-full",
+      "captures": {
+        "ios": {"status": "captured", "png": "../../artifacts/iphone-16-pro-native-ios27.png"},
+        "mirage": {"status": "captured", "png": "../../artifacts/iphone-16-pro.png"},
+        "android": {"status": "unmeasured", "reason": "Matching Android device capture unavailable"}
+      }
+    }
+  ]
+}

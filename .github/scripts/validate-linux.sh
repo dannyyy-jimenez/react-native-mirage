@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+out=$(realpath -m -- "${1:?expected validation output directory}")
+mkdir -p "$out"
+python="${MIRAGE_PYTHON:-python3}"
+status=0
+
+check() {
+  local name=$1
+  shift
+  if ! "$@" 2>&1 | tee "$out/$name.log"; then
+    printf '::error::%s failed\n' "$name"
+    status=1
+  fi
+}
+
+check viewport-tests node --test tests/device-render.test.mjs
+for fixture in simple primitives device; do
+  check "$fixture-first" scripts/render.sh "$out/$fixture.png" "$fixture"
+  check "$fixture-repeat" scripts/render.sh "$out/$fixture-repeat.png" "$fixture"
+done
+
+check external-render env MIRAGE_RENDER_MODE=component MIRAGE_PIXEL_DENSITY=1 \
+  MIRAGE_COMPONENT_SIZE=160x80 scripts/render.sh "$out/external-component.png" \
+  tests/fixtures/external-component
+check external-pixels "$python" - "$out/external-component.png" <<'PY'
+import sys
+from PIL import Image
+
+with Image.open(sys.argv[1]) as image:
+    rgba = image.convert("RGBA")
+    assert rgba.size == (160, 80), rgba.size
+    assert rgba.getpixel((1, 1)) == (21, 71, 105, 255)
+    assert any(color == (255, 255, 255, 255) for color in rgba.getdata())
+PY
+
+cp artifacts/iphone-16-pro-native-ios27.png "$out/ios-reference.png"
+"$python" - "$out" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+output = Path(sys.argv[1])
+fixtures = []
+for name in ("simple", "primitives", "device"):
+    expected = (f"{name}.png", f"{name}-repeat.png")
+    missing = [path for path in expected if not (output / path).is_file()]
+    captures = {
+        "mirage": {
+            "status": "failed",
+            "reason": "Missing capture(s): " + ", ".join(missing),
+        } if missing else {
+            "status": "captured",
+            "png": expected[0],
+            "repeats": [expected[1]],
+        }
+    }
+    if name == "device":
+        captures["ios"] = {"status": "captured", "png": "ios-reference.png"}
+    fixtures.append({"id": name, "captures": captures})
+(output / "captures.json").write_text(json.dumps({"schemaVersion": 1, "fixtures": fixtures}, indent=2))
+PY
+
+check fidelity "$python" benchmarks/fidelity/compare.py "$out/captures.json" "$out/fidelity"
+check fidelity-gates "$python" - "$out/fidelity/results.json" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+report = json.loads(Path(sys.argv[1]).read_text())
+renders = [capture for capture in report["captures"] if capture["source"] == "mirage"]
+assert len(renders) == 3
+for capture in renders:
+    assert capture["status"] == "captured", capture
+    assert capture["determinism"]["identical"] is True, capture
+
+comparison = next(row for row in report["comparisons"]
+                  if row["fixture"] == "device" and row["referenceSource"] == "ios"
+                  and row["renderer"] == "mirage")
+assert comparison["status"] == "measured", comparison
+print(f"Device SSIM against the checked-in iOS reference: {comparison['ssim']:.4f}")
+PY
+
+node - "$out/benchmark-config.json" <<'NODE'
+const fs = require('node:fs');
+const files = ['metro-cold', 'render-process', 'render-concurrent', 'render-warm', 'device-density'];
+const scenarios = files.flatMap(file => {
+  const {scenarios} = JSON.parse(fs.readFileSync(`benchmarks/${file}.json`, 'utf8'));
+  return scenarios.map(scenario => ({
+    ...scenario,
+    samples: Math.max(2, scenario.concurrency ?? 1),
+    buildConfiguration: file === 'metro-cold' ? scenario.buildConfiguration
+      : 'Mirage reusable workflow Debug Fantom runtime; see build-metadata.txt',
+  }));
+});
+fs.writeFileSync(process.argv[2], JSON.stringify({scenarios}, null, 2) + '\n');
+NODE
+check benchmarks node benchmarks/run.mjs "$out/benchmark-config.json" "$out/benchmark-results.json"
+
+exit "$status"

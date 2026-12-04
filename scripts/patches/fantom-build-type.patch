@@ -1,0 +1,29 @@
+--- a/private/react-native-fantom/build.gradle.kts
++++ b/private/react-native-fantom/build.gradle.kts
+@@ -24,2 +24,3 @@
+ val ndkBuildJobs = Runtime.getRuntime().availableProcessors().toString()
++val testerBuildType = providers.environmentVariable("MIRAGE_FANTOM_BUILD_TYPE").orElse("Debug")
+
+@@ -320,2 +321,3 @@
+       inputs.dir(testerDir)
++      inputs.property("testerBuildType", testerBuildType)
+       outputs.files(testerBuildOutputFileTree)
+@@ -330,3 +332,3 @@
+               testerBuildDir.toString(),
+-              "-DCMAKE_BUILD_TYPE=Debug",
++              "-DCMAKE_BUILD_TYPE=${testerBuildType.get()}",
+               "-DFANTOM_CODEGEN_DIR=$buildDir/codegen",
+--- a/private/react-native-fantom/tester/third-party/skia/CMakeLists.txt
++++ b/private/react-native-fantom/tester/third-party/skia/CMakeLists.txt
+@@ -49,2 +49,6 @@
+
++set(FANTOM_SKIA_JOB_ARGS)
++if(DEFINED ENV{MIRAGE_BUILD_JOBS})
++  list(APPEND FANTOM_SKIA_JOB_ARGS -j "$ENV{MIRAGE_BUILD_JOBS}")
++endif()
+ ExternalProject_Add(fantom_skia_build
+@@ -53,3 +57,3 @@
+   CONFIGURE_COMMAND "${SKIA_SOURCE_DIR}/bin/gn" gen "${SKIA_BUILD_DIR}" "--root=${SKIA_SOURCE_DIR}" "--args=${SKIA_GN_ARGS}"
+-  BUILD_COMMAND "${FANTOM_NINJA}" -C "${SKIA_BUILD_DIR}" skia
++  BUILD_COMMAND "${FANTOM_NINJA}" ${FANTOM_SKIA_JOB_ARGS} -C "${SKIA_BUILD_DIR}" skia
+   INSTALL_COMMAND ""

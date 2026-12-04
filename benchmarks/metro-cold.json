@@ -1,0 +1,14 @@
+{
+  "scenarios": [{
+    "name": "cold Metro bundle, simple public fixture",
+    "argv": ["node", "benchmarks/metro-cold.cjs"],
+    "samples": 5,
+    "concurrency": 1,
+    "timeoutMs": 120000,
+    "expectedOutput": "none",
+    "cacheState": "cold",
+    "cacheDetails": "Fresh Metro process, empty transform and file-map caches, two Metro workers. OS page cache not cleared.",
+    "buildConfiguration": "Pinned upstream Metro and Fantom config, Android target, JavaScript dev bundle, no minification",
+    "requiredPhases": ["metro_cold_bundling"]
+  }]
+}

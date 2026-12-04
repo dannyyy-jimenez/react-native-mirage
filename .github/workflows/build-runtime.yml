@@ -1,0 +1,210 @@
+name: Build Fantom runtime
+run-name: Build Fantom runtime (${{ inputs.configuration || 'both' }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      configuration:
+        description: Fantom tester build configuration
+        type: choice
+        options:
+          - both
+          - Debug
+          - Release
+        default: both
+      clean:
+        description: Build from source with no restored dependency or compiler caches
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      configuration:
+        description: Debug, Release, or both
+        type: string
+        default: both
+      clean:
+        type: boolean
+        default: false
+      ref:
+        description: Optional Mirage checkout ref
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  configuration:
+    runs-on: ubuntu-22.04
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - id: matrix
+        env:
+          CONFIGURATION: ${{ inputs.configuration || 'both' }}
+        run: |
+          case "$CONFIGURATION" in
+            both) echo 'matrix=["Debug","Release"]' >> "$GITHUB_OUTPUT" ;;
+            Debug) echo 'matrix=["Debug"]' >> "$GITHUB_OUTPUT" ;;
+            Release) echo 'matrix=["Release"]' >> "$GITHUB_OUTPUT" ;;
+            *) echo 'Expected Debug, Release, or both.' >&2; exit 2 ;;
+          esac
+
+  build:
+    name: Fantom ${{ matrix.configuration }}
+    needs: configuration
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: ${{ fromJSON(needs.configuration.outputs.matrix) }}
+    env:
+      MIRAGE_RN_ROOT: ${{ github.workspace }}/.build/react-native
+      ANDROID_HOME: ${{ github.workspace }}/.build/android-sdk
+      ANDROID_SDK_ROOT: ${{ github.workspace }}/.build/android-sdk
+      MIRAGE_BUILD_JOBS: '4'
+      REACT_NATIVE_DOWNLOADS_DIR: ${{ github.workspace }}/.build/native-downloads
+      CCACHE_DIR: ${{ github.workspace }}/.build/ccache
+      CMAKE_C_COMPILER_LAUNCHER: ccache
+      CMAKE_CXX_COMPILER_LAUNCHER: ccache
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+          persist-credentials: false
+      - name: Restore the compiled runtime
+        if: ${{ !inputs.clean }}
+        id: runtime-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/fantom-runtime
+          key: runtime-ubuntu22.04-x64-clang14.0.0-1ubuntu1.1-gcc11-${{ matrix.configuration }}-${{ hashFiles('.github/workflows/build-runtime.yml', 'scripts/fantom.env', 'scripts/build-linux.sh', 'scripts/package-runtime.sh', 'scripts/patches/*.patch', 'THIRD_PARTY_NOTICES') }}
+      - uses: actions/setup-node@v6
+        if: steps.runtime-cache.outputs.cache-hit != 'true'
+        with:
+          node-version: 22.14.0
+      - uses: actions/setup-java@v4
+        if: steps.runtime-cache.outputs.cache-hit != 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Free disk space on the hosted runner
+        if: steps.runtime-cache.outputs.cache-hit != 'true'
+        run: |
+          df -h "$GITHUB_WORKSPACE"
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android/sdk/system-images
+          sudo docker image prune -af
+          df -h "$GITHUB_WORKSPACE"
+          available=$(df -PB1 "$GITHUB_WORKSPACE" | awk 'NR == 2 { print $4 }')
+          if (( available < 16 * 1024 * 1024 * 1024 )); then
+            echo 'The runner has less than 16 GiB available for the source build.' >&2
+            exit 1
+          fi
+      - name: Install build tools
+        if: steps.runtime-cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang-14=1:14.0.0-1ubuntu1.1 g++-11 ccache libicu-dev libssl-dev
+          corepack enable
+          ccache --set-config=max_size=1.5G
+      - name: Install pinned Android SDK components
+        if: steps.runtime-cache.outputs.cache-hit != 'true'
+        run: |
+          source scripts/fantom.env
+          set -euo pipefail
+          mkdir -p "$REACT_NATIVE_DOWNLOADS_DIR" "$ANDROID_HOME/cmdline-tools"
+          archive="$RUNNER_TEMP/android-commandline-tools.zip"
+          curl --fail --silent --show-error --location --retry 3 \
+            'https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip' -o "$archive"
+          printf '%s  %s\n' 'd313adb7aedccf6cf0cfca51ec180f0059f5f8f8' "$archive" | sha1sum --strict -c
+          unzip -q "$archive" -d "$RUNNER_TEMP/android-tools-unpack"
+          mv "$RUNNER_TEMP/android-tools-unpack/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+          rm "$archive"
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "$sdkmanager" --version
+          # Ignore SIGPIPE from yes when the license reader has finished.
+          set +o pipefail
+          yes | "$sdkmanager" --sdk_root="$ANDROID_HOME" --licenses 2>&1 | tee "$RUNNER_TEMP/android-sdk-licenses.log"
+          license_status=${PIPESTATUS[1]}
+          set -o pipefail
+          (( license_status == 0 ))
+          "$sdkmanager" --sdk_root="$ANDROID_HOME" "platforms;android-${FANTOM_ANDROID_PLATFORM}" \
+            "build-tools;${FANTOM_ANDROID_BUILD_TOOLS}" \
+            "ndk;${FANTOM_ANDROID_NDK}" "cmake;${FANTOM_CMAKE_VERSION}" 2>&1 | tee "$RUNNER_TEMP/android-sdk-install.log"
+      - name: Restore build caches
+        if: ${{ !inputs.clean && steps.runtime-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            ~/.cache/node/corepack
+            ~/.cache/yarn
+            .build/native-downloads
+            .build/ccache
+          key: fantom-${{ runner.os }}-22.04-x64-clang14-gcc11-${{ matrix.configuration }}-${{ hashFiles('scripts/fantom.env', 'scripts/build-linux.sh', 'scripts/patches/*.patch') }}
+      - name: Build from pinned Fantom source
+        if: steps.runtime-cache.outputs.cache-hit != 'true'
+        env:
+          CONFIGURATION: ${{ matrix.configuration }}
+        run: |
+          disk_log="$RUNNER_TEMP/native-disk.tsv"
+          sample_disk() {
+            printf '%s\t' "$(date -u +%FT%TZ)"
+            df -PB1 "$GITHUB_WORKSPACE" | awk 'NR == 2 { print $3 "\t" $4 }'
+          }
+          printf 'timestamp\tbytes_used\tbytes_available\n' > "$disk_log"
+          sample_disk >> "$disk_log"
+          (while sleep 10; do sample_disk >> "$disk_log"; done) &
+          sampler=$!
+          trap 'kill "$sampler" 2>/dev/null || true; sample_disk >> "$disk_log"' EXIT
+          source scripts/fantom.env
+          export ANDROID_NDK="$ANDROID_HOME/ndk/$FANTOM_ANDROID_NDK"
+          export ANDROID_NDK_HOME="$ANDROID_NDK" ANDROID_NDK_ROOT="$ANDROID_NDK"
+          export ANDROID_NDK_VERSION="$FANTOM_ANDROID_NDK"
+          # Match the libstdc++ headers selected by the pinned upstream Ubuntu build.
+          gcc_prefix="$RUNNER_TEMP/mirage-gcc11"
+          mkdir -p "$gcc_prefix/lib/gcc/x86_64-linux-gnu"
+          ln -s /usr/lib/gcc/x86_64-linux-gnu/11 "$gcc_prefix/lib/gcc/x86_64-linux-gnu/11"
+          ln -s /usr/include "$gcc_prefix/include"
+          ln -s /usr/lib/x86_64-linux-gnu "$gcc_prefix/lib/x86_64-linux-gnu"
+          export CFLAGS="--gcc-toolchain=$gcc_prefix" CXXFLAGS="--gcc-toolchain=$gcc_prefix"
+          clang++-14 "$CXXFLAGS" -v -E -x c++ /dev/null > /dev/null 2> "$RUNNER_TEMP/clang-toolchain.log"
+          grep -F "Selected GCC installation: $gcc_prefix/lib/gcc/x86_64-linux-gnu/11" "$RUNNER_TEMP/clang-toolchain.log"
+          scripts/build-linux.sh --configuration "$CONFIGURATION"
+      - name: Package the runtime and notices
+        if: steps.runtime-cache.outputs.cache-hit != 'true'
+        run: scripts/package-runtime.sh "${{ runner.temp }}/fantom-runtime"
+      - name: Verify packaged file checksums
+        working-directory: ${{ runner.temp }}/fantom-runtime
+        run: sha256sum --check SHA256SUMS
+      - name: Save the verified runtime
+        if: ${{ !inputs.clean && steps.runtime-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/fantom-runtime
+          key: ${{ steps.runtime-cache.outputs.cache-primary-key }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fantom-runtime-${{ matrix.configuration }}
+          path: ${{ runner.temp }}/fantom-runtime
+          if-no-files-found: error
+      - name: Upload native build logs
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: fantom-runtime-${{ matrix.configuration }}-logs
+          path: |
+            .build/react-native/private/react-native-fantom/build/reports
+            .build/react-native/packages/react-native/ReactAndroid/hermes-engine/build/*.log
+            ${{ runner.temp }}/android-sdk-licenses.log
+            ${{ runner.temp }}/android-sdk-install.log
+            ${{ runner.temp }}/native-disk.tsv
+            ${{ runner.temp }}/clang-toolchain.log
+          if-no-files-found: ignore
+      - name: Report final disk and cache usage
+        if: ${{ always() }}
+        run: |
+          df -h "$GITHUB_WORKSPACE"
+          if command -v ccache >/dev/null; then ccache --show-stats; fi

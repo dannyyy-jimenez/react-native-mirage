@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "fixtureCount": 1,
+  "comparisonCount": 11,
+  "statusCounts": {
+    "unmeasured": 10,
+    "measured": 1
+  },
+  "captureStatusCounts": {
+    "unmeasured": 4,
+    "captured": 2
+  },
+  "captures": [
+    {
+      "fixture": "primitives",
+      "source": "ios",
+      "status": "unmeasured",
+      "reason": "No independently captured device reference"
+    },
+    {
+      "fixture": "primitives",
+      "source": "android",
+      "status": "unmeasured",
+      "reason": "No independently captured device reference"
+    },
+    {
+      "fixture": "primitives",
+      "source": "fantom",
+      "status": "captured",
+      "pixelHash": "24ca5e3f05d2fa4b7117c84dc468c2c38c4a1b908bd4048098a0a365150dad66",
+      "determinism": {
+        "status": "unmeasured",
+        "hashes": [
+          "24ca5e3f05d2fa4b7117c84dc468c2c38c4a1b908bd4048098a0a365150dad66"
+        ],
+        "identical": null
+      }
+    },
+    {
+      "fixture": "primitives",
+      "source": "react-native-web",
+      "status": "unmeasured",
+      "reason": "Equivalent fixture capture not collected"
+    },
+    {
+      "fixture": "primitives",
+      "source": "rn-quick-render",
+      "status": "unmeasured",
+      "reason": "Equivalent fixture capture not collected"
+    },
+    {
+      "fixture": "primitives",
+      "source": "mirage",
+      "status": "captured",
+      "pixelHash": "24ca5e3f05d2fa4b7117c84dc468c2c38c4a1b908bd4048098a0a365150dad66",
+      "determinism": {
+        "status": "measured",
+        "hashes": [
+          "24ca5e3f05d2fa4b7117c84dc468c2c38c4a1b908bd4048098a0a365150dad66",
+          "24ca5e3f05d2fa4b7117c84dc468c2c38c4a1b908bd4048098a0a365150dad66"
+        ],
+        "identical": true
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "fixture": "primitives",
+      "referenceSource": "ios",
+      "renderer": "fantom",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "primitives",
+      "referenceSource": "ios",
+      "renderer": "react-native-web",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "primitives",
+      "referenceSource": "ios",
+      "renderer": "rn-quick-render",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "primitives",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "primitives",
+      "referenceSource": "android",
+      "renderer": "fantom",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "primitives",
+      "referenceSource": "android",
+      "renderer": "react-native-web",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "primitives",
+      "referenceSource": "android",
+      "renderer": "rn-quick-render",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "primitives",
+      "referenceSource": "android",
+      "renderer": "mirage",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "primitives",
+      "referenceSource": "fantom",
+      "renderer": "react-native-web",
+      "referenceStatus": "captured",
+      "rendererStatus": "unmeasured",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "primitives",
+      "referenceSource": "fantom",
+      "renderer": "rn-quick-render",
+      "referenceStatus": "captured",
+      "rendererStatus": "unmeasured",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "primitives",
+      "referenceSource": "fantom",
+      "renderer": "mirage",
+      "referenceStatus": "captured",
+      "rendererStatus": "captured",
+      "status": "measured",
+      "ssim": 1.0,
+      "lpips": {
+        "status": "unmeasured",
+        "reason": "LPIPS disabled"
+      },
+      "changedPixels": 0,
+      "totalPixels": 69120,
+      "meanAbsoluteChannelError": 0.0,
+      "maxAbsoluteChannelError": 0,
+      "sideBySide": "primitives-fantom-mirage-side-by-side.png",
+      "heatmap": "primitives-fantom-mirage-heatmap.png",
+      "geometry": {
+        "boundsDp": {},
+        "baselineDp": {},
+        "lines": {},
+        "cropSourcePx": {},
+        "solidRGBA": {}
+      }
+    }
+  ],
+  "summaries": [
+    {
+      "referenceSource": "ios",
+      "renderer": "fantom",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "ios",
+      "renderer": "react-native-web",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "ios",
+      "renderer": "rn-quick-render",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "android",
+      "renderer": "fantom",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "android",
+      "renderer": "react-native-web",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "android",
+      "renderer": "rn-quick-render",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "android",
+      "renderer": "mirage",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "fantom",
+      "renderer": "react-native-web",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "fantom",
+      "renderer": "rn-quick-render",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "fantom",
+      "renderer": "mirage",
+      "fixtureCount": 1,
+      "statusCounts": {
+        "measured": 1
+      },
+      "meanSSIM": 1.0,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 69120,
+      "changedPixelFraction": 0.0
+    }
+  ]
+}

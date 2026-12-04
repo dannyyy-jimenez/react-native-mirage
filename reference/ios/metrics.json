@@ -1,0 +1,13 @@
+{
+  "device": "iPhone 16 Pro",
+  "capture": "Full-resolution CoreSimulator PNG in the Expo plugin macOS sandbox",
+  "runtime": {"os": "iOS 27.0", "expo": "53.0.27", "expoGo": "2.33.17", "reactNative": "0.79.6", "fabric": true},
+  "screen": {"width": 402, "height": 874, "scale": 3, "fontScale": 1},
+  "window": {"width": 402, "height": 874, "scale": 3, "fontScale": 1},
+  "safeAreaFrame": {"x": 0, "y": 0, "width": 402, "height": 874},
+  "safeAreaInsets": {"top": 62, "right": 0, "bottom": 34, "left": 0},
+  "appearance": "light",
+  "locale": "en-US",
+  "pngSize": {"width": 1206, "height": 2622},
+  "pngSha256": "eeed3c92c9ff13429584dc3341ce061461ed4313172f5806e056690febc666c0"
+}

@@ -1,9 +1,79 @@
-# Third-party notices
+Third-party notices
+===================
 
-This is a preliminary inventory, not a completed license audit.
+Original Mirage code is available under the MIT license in LICENSE. The
+development build obtains upstream sources and dependencies in a separate
+checkout. Their own copyright notices and terms apply. Preserve original
+headers and license files when copying or modifying upstream files.
 
-Candidate upstream: React Native (including Fantom), https://github.com/facebook/react-native, MIT; preserve applicable upstream copyright and license notices when incorporating source.
+Source and runtime dependencies
+-------------------------------
 
-Candidate dependencies: Hermes, Yoga, Skia, Metro and their transitive dependencies. Exact versions, licenses, copyright notices and redistribution obligations must be audited at the pinned revision before distribution.
+React Native / Fantom / bundled Yoga
+  React Native commit d1204acd5c8fce70bcb53c76dbf304a78fd22887
+  MIT. Copyright (c) Meta Platforms, Inc. and affiliates.
+  React Native LICENSE and individual source headers.
+  https://github.com/react/react-native/blob/d1204acd5c8fce70bcb53c76dbf304a78fd22887/LICENSE
 
-No upstream source or binaries are incorporated by this documentation commit. Do not redistribute proprietary Apple fonts/frameworks or private application assets without authorization. Update this file and include required license texts when dependencies are incorporated.
+Hermes
+  Host VM defaults to 250829098.0.0-stable at the React Native pin.
+  MIT. Copyright (c) Meta Platforms, Inc. and affiliates.
+  Preserve Hermes LICENSE and applicable bundled notices.
+  https://github.com/meta/hermes/blob/250829098.0.0-stable/LICENSE
+
+Metro / React
+  Metro 0.88.0 and React packages selected by the React Native yarn.lock.
+  MIT. Preserve package license files and applicable transitive notices.
+  https://github.com/react/metro
+  https://github.com/facebook/react
+
+Fantom native dependencies
+--------------------------
+
+Dependency        Pinned upstream revision                  License family
+Skia              3f8fc145ba678f3bd47af50f8fb51bcde474ef9c  BSD-3-Clause
+FreeType          VER-2-14-2                                FreeType License / GPL-2.0 alternative
+HarfBuzz          8d1b000a3edc90c12267b836b4ef3f81c0e53edc  Old MIT, plus per-file terms
+libpng            1.6.55                                   PNG Reference Library License v2
+zlib (Chromium)   c876c8f87101c5a75f6014b0f832499afeb65b73  zlib, plus per-file terms
+BoringSSL         603b54d3d338efde4b84ece7be9aa410e44b1417  Apache-2.0, ISC, OpenSSL/SSLeay and other notices
+Boost             1.83.0                                   Boost Software License 1.0
+Folly             2024.11.18.00                             Apache-2.0, plus per-file terms
+double-conversion 1.1.6                                    BSD-3-Clause
+fast_float        8.0.0                                    Apache-2.0 / MIT / Boost alternative
+fmt               12.1.0                                   MIT, with upstream exception
+glog              0.3.5                                    BSD-3-Clause
+gflags            2.2.0                                    BSD-3-Clause
+nlohmann/json     3.12.0                                   MIT, plus per-file terms
+GoogleTest        1.18.0                                   BSD-3-Clause (test build)
+
+Versions are sourced from the pinned React Native Fantom build.gradle.kts and
+packages/react-native/gradle/libs.versions.toml. License families are an
+inventory, with applicable full terms and per-file notices supplied by each
+upstream source archive. Skia's preparation applies upstream Fantom patches to
+Skia and zlib source copies. Keep upstream headers and record these
+modifications if distributing those files.
+
+Fonts
+-----
+
+dejavu-fonts-ttf 2.37.3
+  DejaVu Sans Regular, Bold, Oblique and Bold Oblique. Preserve the full
+  Bitstream Vera/DejaVu license and copyright text packaged with these fonts.
+  https://dejavu-fonts.github.io/License.html
+
+@expo-google-fonts/noto-color-emoji 0.4.7
+  Noto Color Emoji. SIL Open Font License 1.1. Preserve the full OFL and
+  copyright packaged with the font and observe the reserved-name rules.
+  https://github.com/googlefonts/noto-emoji
+
+Distribution scope
+------------------
+
+The dependency inventory describes the source build and does not replace the
+license archive for a distributed executable, font, or container image.
+Before distributing one, collect the corresponding dependency notices and
+licenses, assess actual linked and packaged dependencies, and include the
+license terms required by the selected toolchain and base image. Android SDK
+downloads have separate SDK terms. Proprietary Apple fonts/frameworks and
+private application code and assets are outside the public distribution.

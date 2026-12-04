@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-03T08:14:08.638Z",
+  "hardware": {
+    "architecture": "x64",
+    "kernel": "6.18.64",
+    "cpuModels": [
+      "AMD EPYC 9V74 80-Core Processor"
+    ],
+    "logicalCpus": 5,
+    "availableParallelism": 4,
+    "totalMemoryBytes": 18882637824,
+    "cpuAffinity": "0-3"
+  },
+  "nodeVersion": "v24.22.3",
+  "supervisorCompiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "results": [
+    {
+      "scenario": {
+        "name": "cold Metro bundle, simple public fixture",
+        "argv": [
+          "node",
+          "benchmarks/metro-cold.cjs"
+        ],
+        "samples": 5,
+        "concurrency": 1,
+        "timeoutMs": 120000,
+        "expectedOutput": "none",
+        "cacheState": "cold",
+        "cacheDetails": "Fresh Metro process, empty transform and file-map caches, two Metro workers. OS page cache not cleared.",
+        "buildConfiguration": "Pinned upstream Metro and Fantom config, Android target, JavaScript dev bundle, no minification",
+        "requiredPhases": [
+          "metro_cold_bundling"
+        ]
+      },
+      "attempted": 5,
+      "passed": 5,
+      "failed": 0,
+      "successfulInvocationsPerSecond": 0.10703227511557929,
+      "batchWallMs": 46714.881044999995,
+      "wallMs": {
+        "count": 5,
+        "p50": 9262.181190000001,
+        "p95": 9868.504830000002,
+        "p99": 9868.504830000002
+      },
+      "peakRssKiB": {
+        "count": 5,
+        "p50": 599052,
+        "p95": 622872,
+        "p99": 622872
+      },
+      "cpuPercentOfOneCore": {
+        "count": 5,
+        "p50": 229.83076961805926,
+        "p95": 232.28505786414578,
+        "p99": 232.28505786414578
+      },
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 5,
+          "p50": 8909.829831000001,
+          "p95": 9526.654139999999,
+          "p99": 9526.654139999999
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        }
+      },
+      "warmups": [],
+      "samples": [
+        {
+          "index": 0,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "metro_cold_bundling",
+              "durationMs": 9526.654139999999
+            }
+          ],
+          "wallMs": 9868.504830000002,
+          "userCpuMs": 19244.6,
+          "systemCpuMs": 3494.09,
+          "peakRssKiB": 535400,
+          "cpuPercentOfOneCore": 230.41676922399597,
+          "pngSha256": null
+        },
+        {
+          "index": 1,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "metro_cold_bundling",
+              "durationMs": 8909.829831000001
+            }
+          ],
+          "wallMs": 9262.181190000001,
+          "userCpuMs": 18244.5,
+          "systemCpuMs": 2873.67,
+          "peakRssKiB": 599052,
+          "cpuPercentOfOneCore": 228.0042850252209,
+          "pngSha256": null
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "metro_cold_bundling",
+              "durationMs": 8869.043870000001
+            }
+          ],
+          "wallMs": 9208.724789,
+          "userCpuMs": 18490.7,
+          "systemCpuMs": 2664.71,
+          "peakRssKiB": 601256,
+          "cpuPercentOfOneCore": 229.7322428971984,
+          "pngSha256": null
+        },
+        {
+          "index": 3,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "metro_cold_bundling",
+              "durationMs": 9246.846706
+            }
+          ],
+          "wallMs": 9613.54741,
+          "userCpuMs": 18802.3,
+          "systemCpuMs": 3292.59,
+          "peakRssKiB": 622872,
+          "cpuPercentOfOneCore": 229.83076961805926,
+          "pngSha256": null
+        },
+        {
+          "index": 4,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "metro_cold_bundling",
+              "durationMs": 8408.175778
+            }
+          ],
+          "wallMs": 8745.900483999998,
+          "userCpuMs": 17881.2,
+          "systemCpuMs": 2434.22,
+          "peakRssKiB": 518416,
+          "cpuPercentOfOneCore": 232.28505786414578,
+          "pngSha256": null
+        }
+      ]
+    }
+  ]
+}

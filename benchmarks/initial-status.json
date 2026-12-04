@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "status": "measured",
+  "fantomRevision": "d1204acd5c8fce70bcb53c76dbf304a78fd22887",
+  "upstreamCiRun": 47040398688,
+  "publicReports": {
+    "coldMetro": "../artifacts/metro-cold.json",
+    "freshProcesses": "../artifacts/render-process.json",
+    "retainedRuntime": "../artifacts/render-warm.json",
+    "concurrentProcesses": "../artifacts/render-concurrent.json",
+    "deviceDensity": "../artifacts/device-density.json"
+  },
+  "nativeFidelity": {
+    "smallCanvas": "unmeasured",
+    "deviceIos": "../artifacts/device-fidelity/results.json",
+    "deviceAndroid": "unmeasured"
+  },
+  "localSourceBuild": "unverified"
+}
