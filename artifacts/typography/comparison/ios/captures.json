@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "fixtures": [
+    {
+      "id": "same-font",
+      "regions": [
+        {
+          "id": "wrap",
+          "kind": "content",
+          "rectPx": [
+            60,
+            348,
+            501,
+            291
+          ]
+        },
+        {
+          "id": "line-height",
+          "kind": "content",
+          "rectPx": [
+            645,
+            348,
+            501,
+            291
+          ]
+        },
+        {
+          "id": "regular",
+          "kind": "content",
+          "rectPx": [
+            60,
+            774,
+            501,
+            291
+          ]
+        },
+        {
+          "id": "bold",
+          "kind": "content",
+          "rectPx": [
+            645,
+            774,
+            501,
+            291
+          ]
+        },
+        {
+          "id": "ligatures",
+          "kind": "content",
+          "rectPx": [
+            60,
+            1200,
+            501,
+            291
+          ]
+        },
+        {
+          "id": "combining-marks",
+          "kind": "content",
+          "rectPx": [
+            645,
+            1200,
+            501,
+            291
+          ]
+        },
+        {
+          "id": "arabic",
+          "kind": "content",
+          "rectPx": [
+            60,
+            1626,
+            501,
+            291
+          ]
+        },
+        {
+          "id": "mixed-direction",
+          "kind": "content",
+          "rectPx": [
+            645,
+            1626,
+            501,
+            291
+          ]
+        },
+        {
+          "id": "long-word",
+          "kind": "content",
+          "rectPx": [
+            60,
+            2052,
+            501,
+            291
+          ]
+        },
+        {
+          "id": "no-font-padding",
+          "kind": "content",
+          "rectPx": [
+            645,
+            2052,
+            501,
+            291
+          ]
+        }
+      ],
+      "captures": {
+        "mirage": {
+          "status": "captured",
+          "png": "../../mirage-ios.png",
+          "geometry": {
+            "boundsDp": {
+              "wrap": [
+                20,
+                116,
+                128,
+                181.33333587646484
+              ],
+              "line-height": [
+                215,
+                116,
+                323,
+                208
+              ],
+              "regular": [
+                20,
+                258,
+                175,
+                274.3333339691162
+              ],
+              "bold": [
+                215,
+                258,
+                370,
+                274.3333339691162
+              ],
+              "ligatures": [
+                20,
+                400,
+                175,
+                416.3333339691162
+              ],
+              "combining-marks": [
+                215,
+                400,
+                370,
+                416.3333339691162
+              ],
+              "arabic": [
+                20,
+                542,
+                175,
+                558.3333339691162
+              ],
+              "mixed-direction": [
+                215,
+                542,
+                370,
+                558.3333339691162
+              ],
+              "long-word": [
+                20,
+                684,
+                108,
+                716.6666679382324
+              ],
+              "no-font-padding": [
+                215,
+                684,
+                323,
+                749.3333358764648
+              ]
+            },
+            "baselineDp": {
+              "wrap/0": 130.64599609375,
+              "wrap/1": 146.94287109375,
+              "wrap/2": 163.23974609375,
+              "wrap/3": 179.53662109375,
+              "line-height/0": 133.99755859375,
+              "line-height/1": 156.99755859375,
+              "line-height/2": 179.99755859375,
+              "line-height/3": 202.99755859375,
+              "regular/0": 272.64599609375,
+              "bold/0": 272.64599609375,
+              "ligatures/0": 414.64599609375,
+              "combining-marks/0": 414.64599609375,
+              "arabic/0": 556.64599609375,
+              "mixed-direction/0": 556.64599609375,
+              "long-word/0": 698.64599609375,
+              "long-word/1": 714.94287109375,
+              "no-font-padding/0": 698.64599609375,
+              "no-font-padding/1": 714.94287109375,
+              "no-font-padding/2": 731.23974609375,
+              "no-font-padding/3": 747.53662109375
+            },
+            "lines": {
+              "wrap": [
+                "Walk north ",
+                "past track four ",
+                "and take the ",
+                "ramp."
+              ],
+              "line-height": [
+                "Walk north ",
+                "past track four ",
+                "and take the ",
+                "ramp."
+              ],
+              "regular": [
+                "Mirage Ag09"
+              ],
+              "bold": [
+                "Mirage Ag09"
+              ],
+              "ligatures": [
+                "office affinity"
+              ],
+              "combining-marks": [
+                "Café Å"
+              ],
+              "arabic": [
+                "محطة الشمال ٤"
+              ],
+              "mixed-direction": [
+                "North محطة ٤ / Z"
+              ],
+              "long-word": [
+                "northstation",
+                "departures"
+              ],
+              "no-font-padding": [
+                "Walk north ",
+                "past track four ",
+                "and take the ",
+                "ramp."
+              ]
+            }
+          },
+          "regions": {
+            "arabic": {
+              "status": "unsupported",
+              "reason": "General script shaping and bidi are unsupported."
+            },
+            "mixed-direction": {
+              "status": "unsupported",
+              "reason": "General script shaping and bidi are unsupported."
+            }
+          }
+        },
+        "ios": {
+          "status": "captured",
+          "png": "../../ios.png",
+          "geometry": {
+            "boundsDp": {
+              "wrap": [
+                20,
+                116,
+                128,
+                181.3333282470703
+              ],
+              "line-height": [
+                215,
+                116,
+                323,
+                208
+              ],
+              "regular": [
+                20,
+                258,
+                175,
+                274.3333435058594
+              ],
+              "bold": [
+                215,
+                258,
+                370,
+                274.3333435058594
+              ],
+              "ligatures": [
+                20,
+                400,
+                175,
+                416.3333435058594
+              ],
+              "combining-marks": [
+                215,
+                400,
+                370,
+                416.3333435058594
+              ],
+              "arabic": [
+                20,
+                542,
+                175,
+                558.3333129882812
+              ],
+              "mixed-direction": [
+                215,
+                542,
+                370,
+                558.3333129882812
+              ],
+              "long-word": [
+                20,
+                684,
+                108,
+                716.6666870117188
+              ],
+              "no-font-padding": [
+                215,
+                684,
+                323,
+                749.3333129882812
+              ]
+            },
+            "baselineDp": {
+              "wrap/0": 128.9951171875,
+              "wrap/1": 145.2919921875,
+              "wrap/2": 161.5888671875,
+              "wrap/3": 177.8857421875,
+              "line-height/0": 132.3466796875,
+              "line-height/1": 155.3466796875,
+              "line-height/2": 178.3466796875,
+              "line-height/3": 201.3466796875,
+              "regular/0": 270.9951171875,
+              "bold/0": 270.9951171875,
+              "ligatures/0": 412.9951171875,
+              "combining-marks/0": 412.9951171875,
+              "arabic/0": 554.9951171875,
+              "mixed-direction/0": 554.9951171875,
+              "long-word/0": 696.9951171875,
+              "long-word/1": 713.2919921875,
+              "no-font-padding/0": 696.9951171875,
+              "no-font-padding/1": 713.2919921875,
+              "no-font-padding/2": 729.5888671875,
+              "no-font-padding/3": 745.8857421875
+            },
+            "lines": {
+              "wrap": [
+                "Walk north ",
+                "past track four ",
+                "and take the ",
+                "ramp."
+              ],
+              "line-height": [
+                "Walk north ",
+                "past track four ",
+                "and take the ",
+                "ramp."
+              ],
+              "regular": [
+                "Mirage Ag09"
+              ],
+              "bold": [
+                "Mirage Ag09"
+              ],
+              "ligatures": [
+                "office affinity"
+              ],
+              "combining-marks": [
+                "Café Å"
+              ],
+              "arabic": [
+                "محطة الشمال ٤"
+              ],
+              "mixed-direction": [
+                "North محطة ٤ / Z"
+              ],
+              "long-word": [
+                "northstation",
+                "departures"
+              ],
+              "no-font-padding": [
+                "Walk north ",
+                "past track four ",
+                "and take the ",
+                "ramp."
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

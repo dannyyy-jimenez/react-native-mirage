@@ -1,0 +1,2458 @@
+{
+  "schemaVersion": 1,
+  "fixtureCount": 1,
+  "comparisonCount": 121,
+  "statusCounts": {
+    "unmeasured": 115,
+    "unsupported": 6
+  },
+  "captureStatusCounts": {
+    "unmeasured": 5,
+    "captured": 1
+  },
+  "captures": [
+    {
+      "fixture": "same-font",
+      "source": "ios",
+      "status": "unmeasured",
+      "reason": "capture absent"
+    },
+    {
+      "fixture": "same-font",
+      "source": "android",
+      "status": "unmeasured",
+      "reason": "Capture PNG unavailable."
+    },
+    {
+      "fixture": "same-font",
+      "source": "fantom",
+      "status": "unmeasured",
+      "reason": "capture absent"
+    },
+    {
+      "fixture": "same-font",
+      "source": "react-native-web",
+      "status": "unmeasured",
+      "reason": "capture absent"
+    },
+    {
+      "fixture": "same-font",
+      "source": "rn-quick-render",
+      "status": "unmeasured",
+      "reason": "capture absent"
+    },
+    {
+      "fixture": "same-font",
+      "source": "mirage",
+      "status": "captured",
+      "pixelHash": "a5d58d50b5b50f26318e14b0802806ba078fbdeb08e5d4b16bbc29437a76bb28",
+      "determinism": {
+        "status": "unmeasured",
+        "hashes": [
+          "a5d58d50b5b50f26318e14b0802806ba078fbdeb08e5d4b16bbc29437a76bb28"
+        ],
+        "identical": null
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "fantom",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "fantom",
+      "region": "wrap",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "fantom",
+      "region": "line-height",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "fantom",
+      "region": "regular",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "fantom",
+      "region": "bold",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "fantom",
+      "region": "ligatures",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "fantom",
+      "region": "combining-marks",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "fantom",
+      "region": "arabic",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "fantom",
+      "region": "mixed-direction",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "fantom",
+      "region": "long-word",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "fantom",
+      "region": "no-font-padding",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "react-native-web",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "react-native-web",
+      "region": "wrap",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "react-native-web",
+      "region": "line-height",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "react-native-web",
+      "region": "regular",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "react-native-web",
+      "region": "bold",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "react-native-web",
+      "region": "ligatures",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "react-native-web",
+      "region": "combining-marks",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "react-native-web",
+      "region": "arabic",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "react-native-web",
+      "region": "mixed-direction",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "react-native-web",
+      "region": "long-word",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "react-native-web",
+      "region": "no-font-padding",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "rn-quick-render",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "rn-quick-render",
+      "region": "wrap",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "rn-quick-render",
+      "region": "line-height",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "rn-quick-render",
+      "region": "regular",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "rn-quick-render",
+      "region": "bold",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "rn-quick-render",
+      "region": "ligatures",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "rn-quick-render",
+      "region": "combining-marks",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "rn-quick-render",
+      "region": "arabic",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "rn-quick-render",
+      "region": "mixed-direction",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "rn-quick-render",
+      "region": "long-word",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "rn-quick-render",
+      "region": "no-font-padding",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "region": "wrap",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "region": "line-height",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "region": "regular",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "region": "bold",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "region": "ligatures",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "region": "combining-marks",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "region": "arabic",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unsupported",
+      "referenceReason": "capture absent",
+      "rendererReason": "General script shaping and bidi are unsupported.",
+      "status": "unsupported"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "region": "mixed-direction",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unsupported",
+      "referenceReason": "capture absent",
+      "rendererReason": "General script shaping and bidi are unsupported.",
+      "status": "unsupported"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "region": "long-word",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "region": "no-font-padding",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "fantom",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "fantom",
+      "region": "wrap",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "fantom",
+      "region": "line-height",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "fantom",
+      "region": "regular",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "fantom",
+      "region": "bold",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "fantom",
+      "region": "ligatures",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "fantom",
+      "region": "combining-marks",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "fantom",
+      "region": "arabic",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "fantom",
+      "region": "mixed-direction",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "fantom",
+      "region": "long-word",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "fantom",
+      "region": "no-font-padding",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "react-native-web",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "react-native-web",
+      "region": "wrap",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "react-native-web",
+      "region": "line-height",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "react-native-web",
+      "region": "regular",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "react-native-web",
+      "region": "bold",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "react-native-web",
+      "region": "ligatures",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "react-native-web",
+      "region": "combining-marks",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "react-native-web",
+      "region": "arabic",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "react-native-web",
+      "region": "mixed-direction",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "react-native-web",
+      "region": "long-word",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "react-native-web",
+      "region": "no-font-padding",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "rn-quick-render",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "rn-quick-render",
+      "region": "wrap",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "rn-quick-render",
+      "region": "line-height",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "rn-quick-render",
+      "region": "regular",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "rn-quick-render",
+      "region": "bold",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "rn-quick-render",
+      "region": "ligatures",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "rn-quick-render",
+      "region": "combining-marks",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "rn-quick-render",
+      "region": "arabic",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "rn-quick-render",
+      "region": "mixed-direction",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "rn-quick-render",
+      "region": "long-word",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "rn-quick-render",
+      "region": "no-font-padding",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "mirage",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "Capture PNG unavailable.",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "mirage",
+      "region": "wrap",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "Capture PNG unavailable.",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "mirage",
+      "region": "line-height",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "Capture PNG unavailable.",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "mirage",
+      "region": "regular",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "Capture PNG unavailable.",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "mirage",
+      "region": "bold",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "Capture PNG unavailable.",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "mirage",
+      "region": "ligatures",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "Capture PNG unavailable.",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "mirage",
+      "region": "combining-marks",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "Capture PNG unavailable.",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "mirage",
+      "region": "arabic",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unsupported",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "General script shaping and bidi are unsupported.",
+      "status": "unsupported"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "mirage",
+      "region": "mixed-direction",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unsupported",
+      "referenceReason": "Capture PNG unavailable.",
+      "rendererReason": "General script shaping and bidi are unsupported.",
+      "status": "unsupported"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "mirage",
+      "region": "long-word",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "Capture PNG unavailable.",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "mirage",
+      "region": "no-font-padding",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "Capture PNG unavailable.",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "react-native-web",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "react-native-web",
+      "region": "wrap",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "react-native-web",
+      "region": "line-height",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "react-native-web",
+      "region": "regular",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "react-native-web",
+      "region": "bold",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "react-native-web",
+      "region": "ligatures",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "react-native-web",
+      "region": "combining-marks",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "react-native-web",
+      "region": "arabic",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "react-native-web",
+      "region": "mixed-direction",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "react-native-web",
+      "region": "long-word",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "react-native-web",
+      "region": "no-font-padding",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "rn-quick-render",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "rn-quick-render",
+      "region": "wrap",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "rn-quick-render",
+      "region": "line-height",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "rn-quick-render",
+      "region": "regular",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "rn-quick-render",
+      "region": "bold",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "rn-quick-render",
+      "region": "ligatures",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "rn-quick-render",
+      "region": "combining-marks",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "rn-quick-render",
+      "region": "arabic",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "rn-quick-render",
+      "region": "mixed-direction",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "rn-quick-render",
+      "region": "long-word",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "rn-quick-render",
+      "region": "no-font-padding",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unmeasured",
+      "referenceReason": "capture absent",
+      "rendererReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "mirage",
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "mirage",
+      "region": "wrap",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "mirage",
+      "region": "line-height",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "mirage",
+      "region": "regular",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "mirage",
+      "region": "bold",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "mirage",
+      "region": "ligatures",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "mirage",
+      "region": "combining-marks",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "mirage",
+      "region": "arabic",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unsupported",
+      "referenceReason": "capture absent",
+      "rendererReason": "General script shaping and bidi are unsupported.",
+      "status": "unsupported"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "mirage",
+      "region": "mixed-direction",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unsupported",
+      "referenceReason": "capture absent",
+      "rendererReason": "General script shaping and bidi are unsupported.",
+      "status": "unsupported"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "mirage",
+      "region": "long-word",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "capture absent",
+      "status": "unmeasured"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "fantom",
+      "renderer": "mirage",
+      "region": "no-font-padding",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "captured",
+      "referenceReason": "capture absent",
+      "status": "unmeasured"
+    }
+  ],
+  "summaries": [
+    {
+      "referenceSource": "ios",
+      "renderer": "fantom",
+      "fixtureCount": 1,
+      "regionKind": "full-frame",
+      "sampleCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "ios",
+      "renderer": "react-native-web",
+      "fixtureCount": 1,
+      "regionKind": "full-frame",
+      "sampleCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "ios",
+      "renderer": "rn-quick-render",
+      "fixtureCount": 1,
+      "regionKind": "full-frame",
+      "sampleCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "fixtureCount": 1,
+      "regionKind": "full-frame",
+      "sampleCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "android",
+      "renderer": "fantom",
+      "fixtureCount": 1,
+      "regionKind": "full-frame",
+      "sampleCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "android",
+      "renderer": "react-native-web",
+      "fixtureCount": 1,
+      "regionKind": "full-frame",
+      "sampleCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "android",
+      "renderer": "rn-quick-render",
+      "fixtureCount": 1,
+      "regionKind": "full-frame",
+      "sampleCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "android",
+      "renderer": "mirage",
+      "fixtureCount": 1,
+      "regionKind": "full-frame",
+      "sampleCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "fantom",
+      "renderer": "react-native-web",
+      "fixtureCount": 1,
+      "regionKind": "full-frame",
+      "sampleCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "fantom",
+      "renderer": "rn-quick-render",
+      "fixtureCount": 1,
+      "regionKind": "full-frame",
+      "sampleCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "fantom",
+      "renderer": "mirage",
+      "fixtureCount": 1,
+      "regionKind": "full-frame",
+      "sampleCount": 1,
+      "statusCounts": {
+        "unmeasured": 1
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "ios",
+      "renderer": "fantom",
+      "fixtureCount": 1,
+      "regionKind": "content",
+      "sampleCount": 10,
+      "statusCounts": {
+        "unmeasured": 10
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "ios",
+      "renderer": "react-native-web",
+      "fixtureCount": 1,
+      "regionKind": "content",
+      "sampleCount": 10,
+      "statusCounts": {
+        "unmeasured": 10
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "ios",
+      "renderer": "rn-quick-render",
+      "fixtureCount": 1,
+      "regionKind": "content",
+      "sampleCount": 10,
+      "statusCounts": {
+        "unmeasured": 10
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "fixtureCount": 1,
+      "regionKind": "content",
+      "sampleCount": 10,
+      "statusCounts": {
+        "unmeasured": 8,
+        "unsupported": 2
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "android",
+      "renderer": "fantom",
+      "fixtureCount": 1,
+      "regionKind": "content",
+      "sampleCount": 10,
+      "statusCounts": {
+        "unmeasured": 10
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "android",
+      "renderer": "react-native-web",
+      "fixtureCount": 1,
+      "regionKind": "content",
+      "sampleCount": 10,
+      "statusCounts": {
+        "unmeasured": 10
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "android",
+      "renderer": "rn-quick-render",
+      "fixtureCount": 1,
+      "regionKind": "content",
+      "sampleCount": 10,
+      "statusCounts": {
+        "unmeasured": 10
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "android",
+      "renderer": "mirage",
+      "fixtureCount": 1,
+      "regionKind": "content",
+      "sampleCount": 10,
+      "statusCounts": {
+        "unmeasured": 8,
+        "unsupported": 2
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "fantom",
+      "renderer": "react-native-web",
+      "fixtureCount": 1,
+      "regionKind": "content",
+      "sampleCount": 10,
+      "statusCounts": {
+        "unmeasured": 10
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "fantom",
+      "renderer": "rn-quick-render",
+      "fixtureCount": 1,
+      "regionKind": "content",
+      "sampleCount": 10,
+      "statusCounts": {
+        "unmeasured": 10
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    },
+    {
+      "referenceSource": "fantom",
+      "renderer": "mirage",
+      "fixtureCount": 1,
+      "regionKind": "content",
+      "sampleCount": 10,
+      "statusCounts": {
+        "unmeasured": 8,
+        "unsupported": 2
+      },
+      "meanSSIM": null,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 0,
+      "changedPixelFraction": null
+    }
+  ]
+}

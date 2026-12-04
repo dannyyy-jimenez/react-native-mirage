@@ -70,6 +70,56 @@ python3 benchmarks/typography/harfbuzz_probe.py /path/to/DejaVuSans.ttf   'offic
 [HarfBuzz probe](benchmarks/typography/harfbuzz_probe.py) ·
 [Raw shapes](artifacts/typography/harfbuzz-regular.json)
 
+## Native iOS control
+
+The iPhone 16 Pro Simulator ran iOS 27.0 (24A434), Expo Go 2.33.17,
+Expo SDK 53.0.27, and React Native 0.79.6 with Fabric. Expo Font loaded
+the verified regular and bold bytes. The original 1206 × 2622 PNG and its
+immediate repeat matched SHA-256
+`e401bc545436dc0e679d95d1ca467f6e2abdaa99dea6fcee343db378c707a116`.
+The companion Android-profile Linux capture ran the same specimen. A
+native Android same-font capture is unavailable, so padding parity remains
+unmeasured in this experiment.
+[Native PNG](artifacts/typography/ios.png) · [Native callbacks](artifacts/typography/ios.log)
+
+All eight supported cases agree on exact reported line strings. In the
+earlier system-font capture the same 108 dp wrap sample occupied three
+lines in iOS and four in Fantom. Both are four lines in the fixed-font
+control. The maximum reported text edge deviation in that control is below
+0.00003 dp. Mean content-region SSIM is **0.9191** across the eight
+supported cases, with **5.55%** changed pixels. Arabic and mixed-direction
+regions are explicitly unsupported. LPIPS is unmeasured for this plate.
+
+| Probe | iOS | Fantom |
+| --- | ---: | ---: |
+| Baseline from text origin, default line height | 12.995 dp | 14.646 dp |
+| Baseline from text origin, explicit 23 dp line height | 16.347 dp | 17.998 dp |
+| `office affinity` advance | 91.513 dp | 91.937 dp |
+| Arabic sample advance | 95.122 dp | 108.288 dp |
+| Mixed-direction sample advance | 114.311 dp | 116.771 dp |
+
+The regular and bold test advances also match iOS to the reported
+precision. Native ligature and Arabic advances match the separate
+HarfBuzz probe. Those measurements isolate a shaping difference even with
+the font held constant.
+[Per-case SSIM, bounds and baselines](artifacts/typography/comparison/ios/results.json) ·
+[Wrap visual diff](artifacts/typography/comparison/ios/same-font-ios-mirage-region-wrap-side-by-side.png)
+
+### Baseline calculation experiment
+
+Fantom's baseline calculation centers the requested line height around
+its ascent. This puts the painted baseline about 1.651 dp below the iOS
+baseline for the same licensed font, despite matching text layout bounds.
+Subtracting half the measured descent and leading predicts the native
+baseline for the controlled sample, including explicit line height.
+The diagnostic applies the candidate formula to recorded metrics. A
+guarded C++ patch tracks descent and leading in the line and uses the
+candidate only when `MIRAGE_TEST_CENTER_FULL_FONT_METRICS=1`.
+Mixed-font runs, attachment baselines, truncated paragraphs, and the
+Android font-padding policy require their own assessment.
+[Formula evidence](artifacts/typography/baseline-formula.json) ·
+[Opt-in C++ candidate](experiments/typography/ios-baseline.patch)
+
 ## Native integration points
 
 - **FreeType and Skia.** The pinned tester uses Skia's FreeType font manager.
