@@ -292,10 +292,47 @@ As a control, the rounded metrics from the exact font binaries' SFNT
 `head` and `hhea` tables predict Android's measured first baseline and
 text bounds within 0.00003 dp for the padded wrap, unpadded wrap, and
 single-line regular and bold cases at 3×. These are model predictions
-compared with actual native callbacks. The hosted build measures the
+compared with actual native callbacks. The Ubuntu Debug experiment measured the
 effect in Fantom itself.
 [Android formula evidence](artifacts/typography/android-padding-formula.json) ·
 [Diagnostic script](benchmarks/typography/android_padding_diagnostic.py)
+
+### Verified platform render results
+
+The same patched binary rendered both outcomes under each profile.
+Coverage remained eight out of ten for the same-font plate and
+27 out of 30 for each frozen system-font suite. All six original
+native system-font image hashes matched the earlier artifact set.
+All four conditions reproduced their final control PNG byte for byte
+in separate Linux processes. The iOS candidate PNG also matches the
+earlier baseline-only experiment byte for byte.
+
+| Platform and scope | Guard off SSIM | Guard on SSIM |
+| --- | ---: | ---: |
+| iOS, shared font | 0.91909 | 0.97491 |
+| Android, shared font | 0.91655 | 0.97680 |
+| iOS, frozen system-font suite | 0.94269 | 0.93749 |
+| Android, frozen system-font suite | 0.91694 | 0.90884 |
+| iOS, six reserved cases | 0.96663 | 0.96407 |
+| Android, six reserved cases | 0.94804 | 0.94327 |
+
+The Android guard reproduced 73.000 dp of height and a 17.333 dp first
+baseline with padding, and 65.333 dp and 13.000 dp with padding disabled
+for the 108 dp wrap. Maximum measured shared-font bounds and baseline
+errors fell from 7.66667 and 2.79671 dp to 0.000023 and 0.000004 dp.
+The native captures still represent one font pair and one Android density.
+
+The frozen Android suite had one improvement and 26 regressions.
+The largest regression was the form field at −0.03203 SSIM. The iOS frozen
+suite had 13 regressions and 14 unchanged measured cases. The policy
+remains an opt-in experiment. LPIPS and latency are unmeasured for this
+second patch. Earlier latency results apply to the baseline-only
+experiment.
+[Hosted render and controls](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47358274137) ·
+[Raw metrics and held-out cases](artifacts/typography/platform-policy/results.json) ·
+[Android padded wrap](artifacts/typography/platform-policy/android-same-font-wrap-parity.png) ·
+[Android unpadded wrap](artifacts/typography/platform-policy/android-same-font-no-font-padding-parity.png) ·
+[Frozen Android form-field regression](artifacts/typography/platform-policy/android-components-form-field-parity.png)
 
 ## Open fonts and explicit registration
 
