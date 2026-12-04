@@ -1,0 +1,15 @@
+{
+  "background": "#F1F4F8",
+  "deviceScale": 3,
+  "viewport": {"width": 402, "height": 874},
+  "cases": [
+    {"id": "solid", "rectDp": [28, 120, 148, 106]},
+    {"id": "fractional", "rectDp": [226, 120, 148, 106]},
+    {"id": "solid-border", "rectDp": [28, 268, 148, 106]},
+    {"id": "rounded-border", "rectDp": [226, 268, 148, 106]},
+    {"id": "rounded-clip", "rectDp": [28, 416, 148, 106]},
+    {"id": "opacity-overlap", "rectDp": [226, 416, 148, 106]},
+    {"id": "rotate", "rectDp": [28, 564, 148, 106]},
+    {"id": "image-cover", "rectDp": [226, 564, 148, 106]}
+  ]
+}

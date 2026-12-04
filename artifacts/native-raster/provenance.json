@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "fixtureSha256": {
+    "Specimen.js": "38bba87cf185ac0262bbfc90eec6b124d2d11e736003e7d341f5c6bc5c21d435",
+    "cases.json": "1c87a3895fe58ca55b90feb8c4a2889294b44a206fc91021047937b24f80b6f3",
+    "asset.js": "501e24383b6f2ddd8f36136d84293cdca36fdf03949ed14619dd1e37ef8ed422",
+    "App.js": "bc17fa6868cfc4b6bd96dfe6787a600c2aa13c2e3c4bed857dbd3231a8c9ae21"
+  },
+  "device": {
+    "model": "iPhone 16 Pro Simulator",
+    "os": "iOS 27.0",
+    "osBuild": "24A434",
+    "xcode": "27.1 (27A9275)",
+    "orientation": "portrait",
+    "appearance": "light"
+  },
+  "captures": {
+    "ios-rn079": {
+      "expo": "53.0.27",
+      "expoGo": "2.33.17",
+      "reactNativePackage": "0.79.6",
+      "nativeProfile": {
+        "os": "27.0",
+        "reactNative": {
+          "major": 0,
+          "minor": 79,
+          "patch": 6
+        },
+        "screen": {
+          "fontScale": 1,
+          "width": 402,
+          "height": 874,
+          "scale": 3
+        },
+        "window": {
+          "fontScale": 1,
+          "width": 402,
+          "height": 874,
+          "scale": 3
+        },
+        "pixelDensity": 3,
+        "fabric": true
+      },
+      "pngSha256": "31e616f20350e7c8d4275dfd73747756e3529b42f7ca8d2e75144b6820490b36",
+      "capture": "xcrun simctl io screenshot",
+      "consecutiveCaptureHashesMatch": true
+    },
+    "ios-rn088": {
+      "expo": "58.0.7",
+      "expoGo": "58.0.7",
+      "reactNativePackage": "0.88.0",
+      "nativeProfile": {
+        "os": "27.0",
+        "reactNative": {
+          "major": 0,
+          "minor": 88,
+          "patch": 0
+        },
+        "screen": {
+          "fontScale": 1,
+          "width": 402,
+          "height": 874,
+          "scale": 3
+        },
+        "window": {
+          "fontScale": 1,
+          "width": 402,
+          "height": 874,
+          "scale": 3
+        },
+        "pixelDensity": 3,
+        "fabric": true
+      },
+      "pngSha256": "f6f9dfe5e75ded1082e4cb63d9d2f187a598bad04d8000fa30b6a15b3a793cfd",
+      "capture": "xcrun simctl io screenshot",
+      "consecutiveCaptureHashesMatch": true
+    },
+    "mirage-main": {
+      "os": "Debian 13 x86-64",
+      "node": "24.22.3",
+      "fantomBuildType": "Debug",
+      "fantomRevision": "d1204acd5c8fce70bcb53c76dbf304a78fd22887",
+      "fantomBinarySha256": "e648146cd17d8fff5216f41f84736e0aeee61cc50bcc3d609cd29423c8ae2457",
+      "deviceProfile": "profiles/iphone-16-pro.json",
+      "pngSha256": "b5095d481754cab7a2786ac0e69c170dc043411a39b4f815af3f197bba654142",
+      "independentRenderHashesMatch": true
+    }
+  }
+}
