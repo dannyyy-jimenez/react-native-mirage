@@ -23,7 +23,7 @@ const usage = `Usage:
   mirage.mjs install --archive PATH --checksum PATH
   mirage.mjs render --fixture device|DIRECTORY --output PATH.png
     [--profile PATH.json] [--mode device|screen|component] [--size WIDTHxHEIGHT]
-    [--density SCALE] [--layout PATH.json]`;
+    [--density SCALE] [--layout PATH.json] [--diagnostics PATH.json]`;
 
 async function run(program, args, env, nativeLog) {
   const child = spawn(program, args, {
@@ -102,7 +102,7 @@ async function install(values) {
     if (gitStatus !== 0 || checkout !== revision) {
       throw new Error('The JavaScript checkout does not match the pinned Fantom revision.');
     }
-    const patch = join(project, 'scripts/patches/fantom-runtime-path.patch');
+    const patch = join(project, 'runtime/fantom-runtime-path.patch');
     const git = ['-C', upstream, 'apply'];
     if (await run('git', [...git, '--reverse', '--check', patch], env, () => {}) !== 0) {
       await command('git', [...git, patch], env);
@@ -134,7 +134,37 @@ async function install(values) {
 }
 
 async function render(values) {
-  const {fixture, output, profile, mode = 'device', size, density, layout} = values;
+  const {output, layout, diagnostics} = values;
+  const result = {schemaVersion: 1, status: 'failed', diagnostics: []};
+  const report = (code, message) => {
+    if (!result.diagnostics.some(entry => entry.code === code)) {
+      result.diagnostics.push({code, message});
+      console.error(message);
+    }
+  };
+  const paths = [output, layout, diagnostics].filter(Boolean).map(path => resolve(path));
+  if (new Set(paths).size !== paths.length) {
+    throw new Error('PNG, layout and diagnostics require separate output files.');
+  }
+  if (diagnostics && !diagnostics.endsWith('.json')) {
+    throw new Error('Diagnostics output must be a .json file.');
+  }
+  try {
+    await renderFixture(values, report, result);
+  } catch (error) {
+    if (!result.diagnostics.length) report('RENDER_FAILED', error.message);
+    throw error;
+  } finally {
+    if (diagnostics) await writeJson(diagnostics, result);
+  }
+}
+
+async function writeJson(path, value) {
+  await mkdir(dirname(resolve(path)), {recursive: true});
+  await writeFile(path, `${JSON.stringify(value, null, 2)}\n`);
+}
+
+async function renderFixture({fixture, output, profile, mode = 'device', size, density, layout}, report, result) {
   if (!fixture || !output?.endsWith('.png') ||
       !['device', 'screen', 'component'].includes(mode) ||
       (mode === 'component' ? !size : size !== undefined) ||
@@ -171,33 +201,35 @@ async function render(values) {
       console.error(line);
     }
     if (/Fantom screenshots support local PNG/.test(line)) {
-      console.error('Unsupported asset source. Use a local PNG fixture or a PNG data URI.');
+      report('UNSUPPORTED_ASSET', 'Unsupported asset source. Use a local PNG fixture or a PNG data URI.');
     } else if (/Cannot decode Fantom PNG|could not find a bundled file|Unable to resolve module .*\.(?:png|jpe?g|svg|gif|webp)/i.test(line)) {
-      console.error('Missing, unreadable or unsupported image asset. Fantom requires a decodable PNG.');
+      report('ASSET_UNAVAILABLE', 'Missing, unreadable or unsupported image asset. Fantom requires a decodable PNG.');
     }
   });
   if (status !== 0) throw new Error('Fantom render failed; inspect the preceding runtime diagnostics.');
+  result.png = resolve(output);
   if (layout) {
-    let tree;
     try {
-      tree = JSON.parse(layoutJson);
-    } catch {
-      throw new Error('PNG rendered, but the runtime returned no readable layout tree.');
+      const tree = JSON.parse(layoutJson);
+      if (!Object.keys(tree?.props ?? {}).some(key => key.startsWith('layoutMetrics-'))) {
+        throw new Error('Runtime did not expose Fabric layout metrics.');
+      }
+      await writeJson(layout, tree);
+      result.layout = resolve(layout);
+    } catch (error) {
+      report('LAYOUT_UNAVAILABLE', `PNG rendered, but layout output is unavailable. ${error.message}`);
+      throw error;
     }
-    if (!Object.keys(tree?.props ?? {}).some(key => key.startsWith('layoutMetrics-'))) {
-      throw new Error('PNG rendered, but the runtime does not expose Fabric layout metrics.');
-    }
-    await mkdir(dirname(resolve(layout)), {recursive: true});
-    await writeFile(layout, `${JSON.stringify(tree, null, 2)}\n`);
   }
-  console.error('Headless coverage is limited. Native chrome, shadows, unsupported native views and platform effects may be absent. See SUPPORTED_FEATURES.md.');
+  result.status = 'rendered';
+  report('PARTIAL_NATIVE_COVERAGE', 'Native chrome, shadows, unsupported native views and platform effects may be absent. See SUPPORTED_FEATURES.md.');
   console.log(resolve(output));
 }
 
 const [subcommand, ...args] = process.argv.slice(2);
 const flags = {
   install: ['version', 'archive', 'checksum'],
-  render: ['fixture', 'output', 'profile', 'mode', 'size', 'density', 'layout'],
+  render: ['fixture', 'output', 'profile', 'mode', 'size', 'density', 'layout', 'diagnostics'],
 };
 try {
   if (!subcommand || subcommand === '--help') {

@@ -1,0 +1,26 @@
+{
+  "name": "react-native-mirage",
+  "version": "0.1.0-dev.0",
+  "description": "Render React Native fixtures with a precompiled Linux Fantom runtime",
+  "license": "MIT",
+  "bin": {
+    "mirage": "scripts/mirage.mjs"
+  },
+  "files": [
+    "DEVICE_PROFILES.md",
+    "SUPPORTED_FEATURES.md",
+    "THIRD_PARTY_NOTICES",
+    "fixtures/capture.js",
+    "fixtures/device.js",
+    "profiles/",
+    "runtime/",
+    "scripts/build-linux.sh",
+    "scripts/fantom.env",
+    "scripts/mirage.mjs",
+    "scripts/render.sh",
+    "scripts/unpack-runtime.py"
+  ],
+  "engines": {
+    "node": ">=22.14.0"
+  }
+}
