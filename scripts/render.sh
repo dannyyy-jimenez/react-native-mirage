@@ -14,6 +14,11 @@ esac
 [[ $(git -C "$upstream" rev-parse HEAD) == "$FANTOM_REVISION" ]] || { echo 'Unexpected Fantom revision.' >&2; exit 1; }
 tester="$upstream/private/react-native-fantom/build/tester"
 [[ -x "$tester/fantom_tester" && -f "$tester/libhermesvm.so" ]] || { echo 'Run scripts/build-linux.sh first.' >&2; exit 1; }
+if [[ ${MIRAGE_TEST_TEXT_POLICY:-0} == 1 ]] &&
+   ! grep -aFq MIRAGE_TEST_TEXT_POLICY "$tester/fantom_tester"; then
+  echo 'The staged Fantom runtime does not include the experimental platform text policy.' >&2
+  exit 1
+fi
 mkdir -p -- "$(dirname "$output")"
 job=$(mktemp -d "$upstream/mirage-job-XXXXXXXX")
 publish=''
