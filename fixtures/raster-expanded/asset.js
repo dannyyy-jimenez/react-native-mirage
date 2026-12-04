@@ -1,0 +1,2 @@
+// The original probe checker enlarged eightfold with nearest-neighbor sampling.
+export const checker = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAACACAIAAAA04/g9AAAA4ElEQVR4nO3RsVFCARBFUb8pdRhrJLEYWgEFmFKQNEFADdgDfRh/q1ju/JlzCng7d3b5u3w8TXo7H0f3n0fXH0BATUBNQE1ATUBNQE1ATUBNQE1ATUBNQE1ATUBNQG15+foZPXC/fo/ub/4DAmoCagJqAmoCagJqAmoCagJqAmoCagJqAmoCagJqy7quowd+P/ej+5v/gICagJqAmoCagJqAmoCagJqAmoCagJqAmoCagJqA2nI7vI8eeD3tRvc3/wEBNQE1ATUBNQE1ATUBNQE1ATUBNQE1ATUBNQE1AbV/UJMNKA+gl+EAAAAASUVORK5CYII=';
