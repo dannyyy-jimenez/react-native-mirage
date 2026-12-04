@@ -85,7 +85,8 @@ The iPhone 16 Pro reference has no visible bottom indicator. The Android 15
 reference includes a gesture pill. Both presets use a fixed 9:41 clock for
 repeatability.
 
-The status glyphs use original geometry and available fonts, so their exact
-pixel shapes can differ from the native captures. Appearance and visibility come
+The iOS clock uses the bundled Mirage Clock subset of Inter, licensed under
+SIL OFL 1.1. The Wi-Fi indicator uses two rounded arcs and a dot. The glyphs
+and typography can differ from the native captures. Appearance and visibility come
 from the profile. Live system state, navigation modes, landscape, and
 application-driven status bar changes have no modeled variants yet.
