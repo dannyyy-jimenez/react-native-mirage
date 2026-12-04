@@ -202,7 +202,6 @@ async function main() {
   }
 
   const phases = {};
-  const encoding = await resolvePreviewEncoding(testerPath, process.env);
   let tester;
   try {
     let source = await fixtureSource(sourcePath);
@@ -210,6 +209,7 @@ async function main() {
     let start = performance.now();
     await startMetroServer();
     phases.metroStartupMs = performance.now() - start;
+    const encoding = await resolvePreviewEncoding(testerPath, process.env);
     const bundlePath = path.join(job, 'warmup.bundle.js');
     start = performance.now();
     await buildWarmupBundle(bundlePath);
