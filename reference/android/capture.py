@@ -1,10 +1,12 @@
 """Export original Android framebuffer PNGs after confirming each fixture page."""
 import hashlib
+from http.server import BaseHTTPRequestHandler, HTTPServer
 import io
 import json
 import re
 import subprocess
 import sys
+from threading import Thread
 import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -12,6 +14,27 @@ from pathlib import Path
 from PIL import Image
 
 PAGES = ("structure", "typography", "components")
+
+
+class CaptureServer(HTTPServer):
+    page = PAGES[0]
+
+
+class CapturePage(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path != "/page":
+            self.send_error(404)
+            return
+        payload = self.server.page.encode("ascii")
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain")
+        self.send_header("Content-Length", str(len(payload)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(payload)
+
+    def log_message(self, _format, *_args):
+        pass
 
 
 def adb(*args):
@@ -31,14 +54,6 @@ def label(node):
     return (node.get("text", "") + " " + node.get("content-desc", "")).strip()
 
 
-def advance(nodes):
-    candidates = [node for node in nodes if label(node) in {"Next fidelity page", "Next page"}]
-    if not candidates:
-        return
-    button = next((node for node in candidates if node.get("clickable") == "true"), candidates[-1])
-    tap(button)
-
-
 def tap(node):
     left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds", "")))
     adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
@@ -46,6 +61,7 @@ def tap(node):
 
 def capture(page, output):
     deadline = time.monotonic() + (130 if page == PAGES[0] else 50)
+    print(f"Waiting for native {page} sheet", flush=True)
     reopened = False
     latest_xml = None
     while time.monotonic() < deadline:
@@ -66,9 +82,6 @@ def capture(page, output):
                 return {"file": f"{page}.png", "sha256": hashlib.sha256(raw).hexdigest()}
             # Expo's translucent developer overlay dims the fixture background.
             adb("shell", "input", "tap", "590", "275")
-        elif any(label(node) in {"Fidelity / " + fixture for fixture in PAGES} for node in nodes):
-            # Navigate from whichever sheet is visible. Wait for a fresh tree before another tap.
-            advance(nodes)
         else:
             consent = next((node for node in nodes if label(node) in {"Continue", "Got it", "Allow"}), None)
             if consent is not None:
@@ -86,7 +99,17 @@ def capture(page, output):
 
 def main():
     output = Path(sys.argv[1])
-    captures = [capture(page, output) for page in PAGES]
+    captures = []
+    with CaptureServer(("127.0.0.1", 8794), CapturePage) as server:
+        thread = Thread(target=server.serve_forever)
+        thread.start()
+        try:
+            for page in PAGES:
+                server.page = page
+                captures.append(capture(page, output))
+        finally:
+            server.shutdown()
+            thread.join()
     report = {
         "androidRelease": adb("shell", "getprop", "ro.build.version.release").decode().strip(),
         "displaySize": adb("shell", "wm", "size").decode().strip(),
