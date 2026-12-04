@@ -1,8 +1,6 @@
-name: Validate Linux renderer
+name: Measure experimental Fantom typography baseline
 
 on:
-  pull_request:
-    branches: [main]
   workflow_dispatch:
     inputs:
       clean:
@@ -18,12 +16,6 @@ jobs:
     uses: ./.github/workflows/build-runtime.yml
     with:
       configuration: Debug
-      clean: ${{ inputs.clean || false }}
-
-  release-build:
-    uses: ./.github/workflows/build-runtime.yml
-    with:
-      configuration: Release
       clean: ${{ inputs.clean || false }}
 
   validate:
@@ -74,13 +66,13 @@ jobs:
             unshare --net bash -eu -c '
               ip link set lo up
               exec setpriv --reuid "$1" --regid "$2" --init-groups --no-new-privs \
-                bash .github/scripts/validate-linux.sh "$3"
+                bash .github/scripts/typography-experiment.sh "$3"
             ' bash "$(id -u)" "$(id -g)" "$MIRAGE_VALIDATION_ROOT"
       - name: Upload validation outputs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: mirage-linux-validation
+          name: mirage-typography-experiment
           path: ${{ env.MIRAGE_VALIDATION_ROOT }}
           if-no-files-found: warn
           retention-days: 14
