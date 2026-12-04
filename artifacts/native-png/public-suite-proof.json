@@ -1,0 +1,637 @@
+{
+  "schemaVersion": 1,
+  "publicSuiteRevision": "85e4f7b7e5a1458bb21e0373809d2d48d1a6a06b",
+  "nativePatchSha256": "1e5ac7ad4c68bf0825fdb6695671767157798737dd0e71bb453082ff9fcea98d",
+  "startedAt": "2026-12-04T14:20:04.244Z",
+  "hardware": {
+    "architecture": "x64",
+    "kernel": "6.18.64",
+    "cpuModels": [
+      "AMD EPYC 9V74 80-Core Processor"
+    ],
+    "logicalCpus": 5,
+    "availableParallelism": 4,
+    "totalMemoryBytes": 18882637824,
+    "cpuAffinity": "0-3"
+  },
+  "nodeVersion": "v24.22.3",
+  "caseCount": 30,
+  "timedRequests": 630,
+  "sheets": [
+    {
+      "sheet": "structure",
+      "decodedPixelsEqual": true,
+      "encoders": {
+        "baseline": {
+          "pngBytes": 108648,
+          "pngSha256": "50a94389f5ed60c17cc85bab0d55f1ba81906d8fdd8918191bedf938b08b1974",
+          "encodedRepeatsMatch": true,
+          "decodedRgbaSha256": "50597526cc5e97cba37234b91262326febb4357daa06221e57d7c3ed99e78785",
+          "warmHostLatencyMs": {
+            "count": 105,
+            "p50": 208.65242000000035,
+            "p95": 266.6334930000012,
+            "p99": 288.0228590000006
+          },
+          "nativePngEncodingMs": {
+            "count": 105,
+            "p50": 106.011,
+            "p95": 146.827,
+            "p99": 151.863
+          },
+          "peakInvocationRssKiB": {
+            "count": 3,
+            "p50": 428460,
+            "p95": 431016,
+            "p99": 431016
+          },
+          "steadyRssKiB": {
+            "tester_rss_kib": {
+              "count": 12,
+              "p50": 114484,
+              "p95": 127248,
+              "p99": 127248
+            },
+            "metro_host_rss_kib": {
+              "count": 12,
+              "p50": 389240,
+              "p95": 425348,
+              "p99": 425348
+            }
+          }
+        },
+        "fast": {
+          "pngBytes": 185121,
+          "pngSha256": "c9f3e1e5f68e5af55629c154b27d870de115bfcec8ad800b17068253923bed52",
+          "encodedRepeatsMatch": true,
+          "decodedRgbaSha256": "50597526cc5e97cba37234b91262326febb4357daa06221e57d7c3ed99e78785",
+          "warmHostLatencyMs": {
+            "count": 105,
+            "p50": 119.38900400000057,
+            "p95": 168.6515470000004,
+            "p99": 177.84443500000089
+          },
+          "nativePngEncodingMs": {
+            "count": 105,
+            "p50": 17.615,
+            "p95": 26.1734,
+            "p99": 43.6253
+          },
+          "peakInvocationRssKiB": {
+            "count": 3,
+            "p50": 430644,
+            "p95": 443572,
+            "p99": 443572
+          },
+          "steadyRssKiB": {
+            "tester_rss_kib": {
+              "count": 12,
+              "p50": 126760,
+              "p95": 127560,
+              "p99": 127560
+            },
+            "metro_host_rss_kib": {
+              "count": 12,
+              "p50": 429280,
+              "p95": 438192,
+              "p99": 438192
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "case": "solid-fill",
+          "rectPx": [
+            60,
+            390,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "1feb4e19918247deb4ac08d033a64aa7686f22a39889be354c70d554bf4d8209",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "nested-view",
+          "rectPx": [
+            645,
+            390,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "1da10f90f5bd63c307dd7ae635d184d732c11a60471bf5b8805d1c8e5cbcadd0",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "row-flex",
+          "rectPx": [
+            60,
+            810,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "d44fe02b3eef1c6c61491dc5c818293e3be2e838e28dc4388cd7855fc872d2f7",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "column-flex",
+          "rectPx": [
+            645,
+            810,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "e1f027cdd2358da76a03c6205f31d8bd51292f69194e587d0db232077ea1dc85",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "absolute-offset",
+          "rectPx": [
+            60,
+            1230,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "ba61c6c3b16f84d213388e5a26f0b1d2c001a6efe4547e84ccca62f2884bb406",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "uniform-border",
+          "rectPx": [
+            645,
+            1230,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "2e4f80afe1fdd768b0832a5a8b1c19abbe94bd42b31316e37fcc948b694078e4",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "rounded-border",
+          "rectPx": [
+            60,
+            1650,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "1bd82c1ae3ec27fa7a7b019bf6edc7ae01f57878f4c46b7d9b23c813e9b4e465",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "overflow-hidden",
+          "rectPx": [
+            645,
+            1650,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "d502f7f1fb92f4402f110f20b169963dd83aec7b86effd0e17a6d830af1e8349",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "opacity-group",
+          "rectPx": [
+            60,
+            2070,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "54da3fb3591b3c8633e64e64bb9cf4cae241e5e2cc1edf350a5d042cf5f70d0e",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "transform-rotate",
+          "rectPx": [
+            645,
+            2070,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "eadf8d808eec06318ea99adb15c7c4e1c6e61a75d6ba4ac370c60b680bb7bbbd",
+          "rendererSupport": "represented"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "decodedPixelsEqual": true,
+      "encoders": {
+        "baseline": {
+          "pngBytes": 190672,
+          "pngSha256": "31941b27009863e7797e5d0c4469bbe8f2aefed82a68ce6a10d30fda19673751",
+          "encodedRepeatsMatch": true,
+          "decodedRgbaSha256": "160f68f02a8a959e4b0d3015996616dbd9f1ba8a2174514285a336455f3bd0f3",
+          "warmHostLatencyMs": {
+            "count": 105,
+            "p50": 129.61012899999878,
+            "p95": 186.24083600000085,
+            "p99": 197.21641499999987
+          },
+          "nativePngEncodingMs": {
+            "count": 105,
+            "p50": 106.506,
+            "p95": 145.485,
+            "p99": 168.918
+          },
+          "peakInvocationRssKiB": {
+            "count": 3,
+            "p50": 410400,
+            "p95": 420460,
+            "p99": 420460
+          },
+          "steadyRssKiB": {
+            "tester_rss_kib": {
+              "count": 12,
+              "p50": 115940,
+              "p95": 127324,
+              "p99": 127324
+            },
+            "metro_host_rss_kib": {
+              "count": 12,
+              "p50": 398688,
+              "p95": 420776,
+              "p99": 420776
+            }
+          }
+        },
+        "fast": {
+          "pngBytes": 238588,
+          "pngSha256": "6edfd088e6b393782a0ffff287efcf9a6ec25355e02c55c7ee73e2840af05517",
+          "encodedRepeatsMatch": true,
+          "decodedRgbaSha256": "160f68f02a8a959e4b0d3015996616dbd9f1ba8a2174514285a336455f3bd0f3",
+          "warmHostLatencyMs": {
+            "count": 105,
+            "p50": 39.59797400000025,
+            "p95": 77.18055400000048,
+            "p99": 84.1233259999999
+          },
+          "nativePngEncodingMs": {
+            "count": 105,
+            "p50": 18.347,
+            "p95": 20.6894,
+            "p99": 24.8612
+          },
+          "peakInvocationRssKiB": {
+            "count": 3,
+            "p50": 417196,
+            "p95": 442024,
+            "p99": 442024
+          },
+          "steadyRssKiB": {
+            "tester_rss_kib": {
+              "count": 12,
+              "p50": 127468,
+              "p95": 127892,
+              "p99": 127892
+            },
+            "metro_host_rss_kib": {
+              "count": 12,
+              "p50": 394148,
+              "p95": 417940,
+              "p99": 417940
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "case": "font-weight",
+          "rectPx": [
+            60,
+            390,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "7c12904334182a937e877d052ef81ef0adb4ce24789a155e15d7b8c63a675aa8",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "line-wrap",
+          "rectPx": [
+            645,
+            390,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "4d0634e24d2228f4d5541f99d88468549b5fff9a644f37ae9314102cfd02a4e5",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "line-height",
+          "rectPx": [
+            60,
+            810,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "a9e06dacb03c29b6db93d1676a5ebf488fd93a293289d51b96ff4f8ba9aeceea",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "letter-spacing",
+          "rectPx": [
+            645,
+            810,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "63435bd5f4c13cf5980225146bf92dacbe7855c5247c706ba37ad5ed61f73621",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "center-alignment",
+          "rectPx": [
+            60,
+            1230,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "cecf04078dcdae41a9219bdd27e8689e1a7b0be18b6fe1c6d4e78bd8ac31ddea",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "right-alignment",
+          "rectPx": [
+            645,
+            1230,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "e099abb9e72f2fb2de564bbaf191757240aa9ac20f67f1d3f70feb39a36baf45",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "nested-text",
+          "rectPx": [
+            60,
+            1650,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "1f1580ad1b25265e23ad143ec74b46bd7f294fb6b28f4dbaa8520b927dc57a54",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "text-ellipsis",
+          "rectPx": [
+            645,
+            1650,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "5a4cf381c26a097111cffbc6e73394668283386518496c5a9724bbd71aa09306",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "rtl-text",
+          "rectPx": [
+            60,
+            2070,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "172b5d418202b47955dff926b513c430f5494e014ae994432a41826aa1e9dad0",
+          "rendererSupport": "unsupported",
+          "limitation": "Upstream Fantom does not implement general bidirectional script shaping."
+        },
+        {
+          "case": "text-decoration",
+          "rectPx": [
+            645,
+            2070,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "6e06c9f74b0f3c0053c1439f37fb2263d1f790ba94a3757117fa26e6a1396433",
+          "rendererSupport": "unsupported",
+          "limitation": "Upstream Fantom does not paint these text decorations."
+        }
+      ]
+    },
+    {
+      "sheet": "components",
+      "decodedPixelsEqual": true,
+      "encoders": {
+        "baseline": {
+          "pngBytes": 164872,
+          "pngSha256": "ace6864ca768c5b6c413faafdf3b65727bef00ceca2906ebe581e48653f63aaf",
+          "encodedRepeatsMatch": true,
+          "decodedRgbaSha256": "4f1c87b45a94381ef433229f4614b86a43364a40d17900a79954ce1884aea711",
+          "warmHostLatencyMs": {
+            "count": 105,
+            "p50": 139.59742199999982,
+            "p95": 204.4587360000005,
+            "p99": 216.92863899999975
+          },
+          "nativePngEncodingMs": {
+            "count": 105,
+            "p50": 107.656,
+            "p95": 147.578,
+            "p99": 151.946
+          },
+          "peakInvocationRssKiB": {
+            "count": 3,
+            "p50": 421880,
+            "p95": 438952,
+            "p99": 438952
+          },
+          "steadyRssKiB": {
+            "tester_rss_kib": {
+              "count": 12,
+              "p50": 117248,
+              "p95": 129048,
+              "p99": 129048
+            },
+            "metro_host_rss_kib": {
+              "count": 12,
+              "p50": 397376,
+              "p95": 432580,
+              "p99": 432580
+            }
+          }
+        },
+        "fast": {
+          "pngBytes": 233748,
+          "pngSha256": "f307a17f3c7ac2105f1d07fb910b04bc03161d109a8d9a1344ddbef89f33acc1",
+          "encodedRepeatsMatch": true,
+          "decodedRgbaSha256": "4f1c87b45a94381ef433229f4614b86a43364a40d17900a79954ce1884aea711",
+          "warmHostLatencyMs": {
+            "count": 105,
+            "p50": 44.24977500000023,
+            "p95": 74.61832100000083,
+            "p99": 99.51397400000042
+          },
+          "nativePngEncodingMs": {
+            "count": 105,
+            "p50": 18.1383,
+            "p95": 22.8373,
+            "p99": 35.731
+          },
+          "peakInvocationRssKiB": {
+            "count": 3,
+            "p50": 417124,
+            "p95": 422008,
+            "p99": 422008
+          },
+          "steadyRssKiB": {
+            "tester_rss_kib": {
+              "count": 12,
+              "p50": 117296,
+              "p95": 129656,
+              "p99": 129656
+            },
+            "metro_host_rss_kib": {
+              "count": 12,
+              "p50": 392300,
+              "p95": 422332,
+              "p99": 422332
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "case": "image-cover",
+          "rectPx": [
+            60,
+            390,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "650e6a231135e9fada79b464301800f0257a791400f99c1ca3229b5c1027273e",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "image-contain",
+          "rectPx": [
+            645,
+            390,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "d0b3db98238ce5a0ee2d37cf17d57d7a4925fba92df721ff63bd6f28f6676d88",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "product-card",
+          "rectPx": [
+            60,
+            810,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "85a2345bc5916d595eea284a978be25cd29ce8a7f9275db3e96e4d26a4794d86",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "form-field",
+          "rectPx": [
+            645,
+            810,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "51973d2f4b9eedaa630b07699d18d46096d80fd46b3a7b3bd92e089144e28f55",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "list-row",
+          "rectPx": [
+            60,
+            1230,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "b1a8c31233fecf558277f834032e72dae5fd9b1dc5f945a280d23d32a80a83b8",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "error-state",
+          "rectPx": [
+            645,
+            1230,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "3bd28b632d06b966b9c2b8913a6cb2ff187735936f4cc935865fa9e79f276aad",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "loading-state",
+          "rectPx": [
+            60,
+            1650,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "080894264125d6b5e75319b10147b1aa529e8fd38693a5ec065a266170dd40ba",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "segmented-control",
+          "rectPx": [
+            645,
+            1650,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "2cbb287b1161b37c66ebe0bd77f8713e49d09f5a350801276d8c57cdbd04db02",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "complex-grid",
+          "rectPx": [
+            60,
+            2070,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "122bfe61553424edb79eda32543178f11e627e3b405c178e6b257df09090d775",
+          "rendererSupport": "represented"
+        },
+        {
+          "case": "native-switch",
+          "rectPx": [
+            645,
+            2070,
+            501,
+            300
+          ],
+          "decodedPixelsEqual": true,
+          "decodedRgbaSha256": "474fd975d5b806f111052ae2207c621a4395d312e37acbe398fee2d2d98853ec",
+          "rendererSupport": "unsupported",
+          "limitation": "Mirage does not register a native Switch capture adapter."
+        }
+      ]
+    }
+  ]
+}

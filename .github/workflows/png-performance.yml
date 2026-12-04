@@ -7,13 +7,16 @@ on:
       - '.github/workflows/png-performance.yml'
       - '.github/workflows/build-runtime.yml'
       - 'benchmarks/**'
+      - 'runtime/preview-encoding.cjs'
       - 'runtime/session.cjs'
       - 'scripts/build-linux.sh'
       - 'scripts/package-runtime.sh'
       - 'scripts/patches/**'
+      - 'tests/preview-encoding.test.mjs'
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
@@ -30,11 +33,19 @@ jobs:
     env:
       MIRAGE_RN_ROOT: ${{ github.workspace }}/.build/react-native
       MIRAGE_FANTOM_RELEASE_DIR: ${{ github.workspace }}/.build/native-png-release
+      MIRAGE_BASELINE_RELEASE_DIR: ${{ github.workspace }}/.build/baseline-release
+      MIRAGE_PUBLIC_SUITE_ROOT: ${{ github.workspace }}/.build/public-fidelity-suite
       MIRAGE_NATIVE_PNG_EVIDENCE: ${{ github.workspace }}/native-png-evidence
     steps:
       - name: Check out Mirage
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
+          persist-credentials: false
+      - name: Check out the pinned public fidelity suite
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: 85e4f7b7e5a1458bb21e0373809d2d48d1a6a06b
+          path: .build/public-fidelity-suite
           persist-credentials: false
       - name: Set up Node
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -55,6 +66,13 @@ jobs:
         with:
           name: fantom-runtime-Release
           path: ${{ env.MIRAGE_FANTOM_RELEASE_DIR }}
+      - name: Download the unpatched Release compatibility build
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: fantom-runtime-Release
+          path: ${{ env.MIRAGE_BASELINE_RELEASE_DIR }}
+          run-id: 47118815099
+          github-token: ${{ github.token }}
       - name: Verify runtime and patch identity
         run: |
           source scripts/fantom.env
@@ -65,17 +83,27 @@ jobs:
           patch_digest=$(sha256sum scripts/patches/fantom-native-png-experiment.patch | cut -d' ' -f1)
           grep -Fxq "native_png_patch_sha256=$patch_digest" "$tester/build-metadata.txt"
           chmod +x "$tester/fantom_tester"
+          baseline="$MIRAGE_BASELINE_RELEASE_DIR"
+          (cd "$baseline" && sha256sum --strict -c SHA256SUMS)
+          grep -Fxq "react_native_revision=$FANTOM_REVISION" "$baseline/build-metadata.txt"
+          grep -Fxq "configuration=Release" "$baseline/build-metadata.txt"
+          if grep -q '^native_png_patch_sha256=' "$baseline/build-metadata.txt"; then
+            echo 'Expected the compatibility tester to use upstream PNG defaults.' >&2
+            exit 1
+          fi
+          chmod +x "$baseline/fantom_tester"
           mkdir -p "$MIRAGE_NATIVE_PNG_EVIDENCE"
           cp "$tester/build-metadata.txt" "$MIRAGE_NATIVE_PNG_EVIDENCE/"
       - name: Measure and validate in a loopback-only network namespace
         run: |
           sudo env -i "PATH=$PATH" "HOME=$HOME" "MIRAGE_RN_ROOT=$MIRAGE_RN_ROOT" \
             "MIRAGE_FANTOM_RELEASE_DIR=$MIRAGE_FANTOM_RELEASE_DIR" \
+            "MIRAGE_BASELINE_RELEASE_DIR=$MIRAGE_BASELINE_RELEASE_DIR" \
             unshare --net bash -eu -c '
               ip link set lo up
               exec setpriv --reuid "$1" --regid "$2" --init-groups --no-new-privs \
-                bash .github/scripts/validate-native-png.sh "$3"
-            ' bash "$(id -u)" "$(id -g)" "$MIRAGE_NATIVE_PNG_EVIDENCE"
+                bash .github/scripts/validate-native-png.sh "$3" "$4"
+            ' bash "$(id -u)" "$(id -g)" "$MIRAGE_NATIVE_PNG_EVIDENCE" "$MIRAGE_PUBLIC_SUITE_ROOT"
       - name: Upload benchmark, deterministic PNGs, and decoded-pixel proof
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

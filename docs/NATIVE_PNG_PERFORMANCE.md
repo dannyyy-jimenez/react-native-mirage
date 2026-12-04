@@ -125,7 +125,7 @@ the original adaptive filters saved less time. Fixed Sub and None
 eliminate adaptive filter selection and also change the data presented
 to zlib, so their timings cover both effects. The level 0 PNG was
 almost 12.7 MB and the extra copying and file I/O raised host latency
-to 60.42 ms. These results favor opt-in level 1 None for latency on
+to 60.42 ms. These results establish level 1 None as the fastest setting on
 this fixture. A raw output path has no demonstrated benefit for the
 current file-based pipeline. The standard renderer's default remains
 level 6 adaptive.
@@ -152,3 +152,67 @@ unzipped into `MIRAGE_FANTOM_RELEASE_DIR`.
 mkdir -p /tmp/mirage-native-png
 bash .github/scripts/validate-native-png.sh /tmp/mirage-native-png
 ```
+
+## Public fidelity suite validation
+
+The same patched Release artifact rendered the three full-resolution sheets
+from the [public suite pin](https://github.com/dannyyy-jimenez/react-native-mirage/tree/85e4f7b7e5a1458bb21e0373809d2d48d1a6a06b).
+Each encoder and sheet used three persistent hosts, one warmup per host, and
+35 timed requests per host. All 18 sessions and 630 timed requests passed.
+The run used Codex Linux 6.18.64, AMD EPYC 9V74, Node 24.22.3, CPU affinity
+0–3, and loopback-only networking. Metro disk and OS page caches persisted.
+Timings describe complete sheets. Each named fixture region was checked
+independently for decoded pixel equality.
+
+| Sheet | Regions | Baseline host p50 / p95 / p99 ms | Fast host p50 / p95 / p99 ms | Baseline PNG bytes | Fast PNG bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Structure | 10 | 208.65 / 266.63 / 288.02 | 119.39 / 168.65 / 177.84 | 108,648 | 185,121 |
+| Typography | 10 | 129.61 / 186.24 / 197.22 | 39.60 / 77.18 / 84.12 | 190,672 | 238,588 |
+| Components | 10 | 139.60 / 204.46 / 216.93 | 44.25 / 74.62 / 99.51 | 164,872 | 233,748 |
+
+All 30 case regions and all three full sheets decoded identically across
+encoders. The Native Switch, RTL shaping, and text-decoration regions
+retain their baseline renderer limitations. They are included in the
+equality denominator with explicit support status. Two replay captures and
+all measured session finals matched encoded bytes within each setting.
+Native encode p50 fell from 106.01–107.66 ms to 17.61–18.35 ms across the
+three sheets. Structure's native paint traversal remained near 82 ms
+at p50 in both modes, limiting the total latency savings for that sheet.
+[Per-case evidence](../artifacts/native-png/public-suite-proof.json)
+· [Compressed raw samples](../artifacts/native-png/public-suite-results.json.gz)
+
+| Sheet | Baseline tester VmRSS p50 / p95 KiB | Fast tester VmRSS p50 / p95 KiB | Baseline / fast Metro-host VmRSS p95 KiB |
+| --- | ---: | ---: | ---: |
+| Structure | 114,484 / 127,248 | 126,760 / 127,560 | 425,348 / 438,192 |
+| Typography | 115,940 / 127,324 | 127,468 / 127,892 | 420,776 / 417,940 |
+| Components | 117,248 / 129,048 | 117,296 / 129,656 | 432,580 / 422,332 |
+
+VmRSS is sampled from the native tester and host Node/Metro process after
+warm requests 10, 20, 30, and 35 in each session. These 12 observations per
+process role and cell exclude subprocesses and transient peaks. Tester RSS
+p95 increased by at most 608 KiB in these samples. Tester median RSS
+increased by about 12 MiB on structure and typography. Fast preview
+reduced host p50 by 43–69% and increased encoded size by 25–70% on these
+sheets.
+
+To reproduce with the verified experimental Release runtime and a checkout
+containing the pinned suite commit:
+
+```sh
+python3 benchmarks/public-png-suite.py /path/to/public-suite /tmp/mirage-public-png-suite
+```
+
+### Preview encoding policy
+
+Persistent sessions and pools select level 1 with filter None by default
+when the installed runtime's build metadata declares the native encoder
+patch. `MIRAGE_PREVIEW_ENCODING=baseline` selects original level 6 adaptive
+settings. Explicit `MIRAGE_PNG_LEVEL` and `MIRAGE_PNG_FILTER` settings
+override the selected profile on a capable runtime. Older and unmarked
+runtimes use the baseline path. The native defaults used by one-shot
+captures and explicit baseline benchmarks remain level 6 adaptive.
+
+Each worker's `ready.pngEncoding` reports the requested and selected
+profiles, whether packaged encoder controls are available, and the
+resolved settings when applicable. Compatibility tests inspect actual
+PNG scanline filters with both patched and unpatched Release binaries.

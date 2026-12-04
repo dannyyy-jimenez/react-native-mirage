@@ -43,6 +43,7 @@ def main():
             "MIRAGE_FANTOM_TESTER_DIR": os.environ["MIRAGE_FANTOM_RELEASE_DIR"],
             "MIRAGE_RENDER_MODE": "device",
             "MIRAGE_PIXEL_DENSITY": "3",
+            "MIRAGE_PREVIEW_ENCODING": "baseline",
         }
         for variable in ("MIRAGE_DEVICE_PROFILE", "MIRAGE_PNG_LEVEL", "MIRAGE_PNG_FILTER"):
             environment.pop(variable, None)
