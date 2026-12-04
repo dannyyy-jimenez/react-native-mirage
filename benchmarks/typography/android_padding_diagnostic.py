@@ -21,9 +21,9 @@ def load_metrics(path):
         tag, _, offset, length = struct.unpack_from(">4sIII", data, 12 + 16 * index)
         tables[tag] = data[offset:offset + length]
     units = struct.unpack_from(">H", tables[b"head"], 18)[0]
-    top, bottom = struct.unpack_from(">hh", tables[b"head"], 38)
+    _, minimum_y, _, maximum_y = struct.unpack_from(">hhhh", tables[b"head"], 36)
     ascent, descent, leading = struct.unpack_from(">hhh", tables[b"hhea"], 4)
-    return digest, units, (-top, bottom, ascent, -descent + leading)
+    return digest, units, (maximum_y, -minimum_y, ascent, -descent + leading)
 
 
 def main():
