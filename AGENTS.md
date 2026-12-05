@@ -20,13 +20,10 @@ Every optimization needs before/after measurements. Every fidelity claim needs a
 
 ## Integrated baseline
 
-Branch from the current cumulative baseline. During review this is
-`integration/m1-preview` ([draft #12](https://github.com/dannyyy-jimenez/react-native-mirage/pull/12)).
-After it lands, branch from the latest `main`. When a change needs an unmerged
-PR, name that dependency and stack on its head or use the integration branch.
-Parallel experiments belong on disposable branches until their changes and
-evidence are ready for cumulative review. Keep one integration PR open for
-this batch.
+Start from the latest `main`. When a change needs an unmerged PR, name the
+dependency and stack on its head. Keep parallel experiments isolated until
+their changes and evidence can be evaluated cumulatively. Use the same
+integrated runtime for subsequent benchmark comparisons.
 
 Every subsequent renderer PR compares against the frozen Milestone 0 baseline,
 the latest integrated benchmark, and the native reference for its target

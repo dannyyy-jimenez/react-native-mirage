@@ -432,3 +432,19 @@ does not change its renderer. Any ICU integration needs version-pinned
 Unicode data and explicit shaping at the line's measured breaks.
 [ICU probe](benchmarks/typography/icu_probe.py) ·
 [Measured UTF-16 offsets and visual runs](artifacts/typography/icu-76.json)
+
+### CLI font registration
+
+Pass the version 1 manifest to either the one-shot or retained CLI.
+
+```sh
+mirage render --fixture ./fixture --font-manifest ./fonts.json --output preview.png
+printf '%s\n' '{"id":"preview"}' | \
+  mirage session --fixture ./fixture --font-manifest ./fonts.json --output ./previews
+```
+
+Relative font and license paths resolve next to the manifest. Mirage stages
+and verifies the supplied font bytes before evaluating the fixture. The
+component still requests the font's embedded family through React Native.
+Choose fonts whose license permits your use. The manifest does not replace
+the default system fonts or enable experimental text layout.

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "status": "failed",
+  "diagnostics": [
+    {
+      "code": "INVALID_FONT_MANIFEST",
+      "message": "Font manifest validation failed. Check paths, face metadata, and SHA-256 values."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "hardware": {
+    "architecture": "x64",
+    "kernel": "6.8.0-1073-azure",
+    "cpuModels": [
+      "AMD EPYC 7763 64-Core Processor"
+    ],
+    "logicalCpus": 4,
+    "availableParallelism": 4,
+    "totalMemoryBytes": 16765374464,
+    "cpuAffinity": "0-3"
+  },
+  "results": [
+    {
+      "scenario": "iPhone 16 Pro profile at 1x, persistent release, fast preview",
+      "passed": 3,
+      "failed": 0,
+      "hostToPng": {
+        "count": 105,
+        "p50": 9.708243000000039,
+        "p95": 12.256335000000036,
+        "p99": 12.760457000000315
+      },
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 361436,
+        "p95": 366044,
+        "p99": 366044
+      }
+    },
+    {
+      "scenario": "iPhone 16 Pro profile at 2x, persistent release, fast preview",
+      "passed": 3,
+      "failed": 0,
+      "hostToPng": {
+        "count": 105,
+        "p50": 19.58288100000027,
+        "p95": 22.74351099999967,
+        "p99": 23.66934299999957
+      },
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 360676,
+        "p95": 390312,
+        "p99": 390312
+      }
+    },
+    {
+      "scenario": "iPhone 16 Pro profile at 3x, persistent release, fast preview",
+      "passed": 3,
+      "failed": 0,
+      "hostToPng": {
+        "count": 105,
+        "p50": 36.7683020000004,
+        "p95": 42.517651000000114,
+        "p99": 44.92605100000037
+      },
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 362552,
+        "p95": 367448,
+        "p99": 367448
+      }
+    }
+  ]
+}
