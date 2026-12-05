@@ -156,3 +156,18 @@ jobs:
           path: ${{ env.SKPARAGRAPH_EVIDENCE }}
           if-no-files-found: warn
           retention-days: 14
+      - name: Upload compact benchmark summaries
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: skparagraph-summary
+          path: |
+            ${{ env.SKPARAGRAPH_EVIDENCE }}/*.txt
+            ${{ env.SKPARAGRAPH_EVIDENCE }}/SHA256SUMS
+            ${{ env.SKPARAGRAPH_EVIDENCE }}/*-summary.json
+            ${{ env.SKPARAGRAPH_EVIDENCE }}/*/paragraph-*/native-comparison.json
+            ${{ env.SKPARAGRAPH_EVIDENCE }}/*/frozen/*/comparison/results.json
+            ${{ env.SKPARAGRAPH_EVIDENCE }}/*/same-font-native/*/results.json
+            ${{ env.SKPARAGRAPH_EVIDENCE }}/*/custom-weights/*comparison.json
+          if-no-files-found: warn
+          retention-days: 14
