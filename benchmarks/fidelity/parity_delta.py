@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 
+import numpy as np
 from PIL import Image, ImageDraw
 
 from compare import PLATFORMS, compare_pair, lpips_scorer, metadata_comparison, read_capture
@@ -69,6 +70,40 @@ def panel(output, name, reference, before, after, heatmaps):
     return path
 
 
+def directional_overlay(output, name, native, candidate, region, geometries, density):
+    def composite(pixels):
+        values = pixels.astype(np.float32)
+        alpha = values[..., 3:4] / 255
+        return values[..., :3] * alpha + 255 * (1 - alpha)
+
+    reference, current = map(composite, (native, candidate))
+    luminance = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+    reference_luma, current_luma = reference @ luminance, current @ luminance
+    muted = 245 - (255 - np.minimum(reference_luma, current_luma)) * 0.19
+    difference = np.max(np.abs(reference - current), axis=2)
+    opacity = np.clip(difference / 150, 0, 1)[..., None]
+    color = np.where((reference_luma < current_luma)[..., None], [0, 103, 172], [192, 71, 7])
+    color = np.where((reference_luma == current_luma)[..., None], [110, 72, 147], color)
+    pixels = np.rint(muted[..., None] * (1 - opacity) + color * opacity).astype(np.uint8)
+    image = Image.fromarray(pixels)
+    if density is not None:
+        draw = ImageDraw.Draw(image)
+        x, y, _, _ = region["rectPx"]
+        key = region["id"]
+        for geometry, stroke in zip(geometries, ("#0067ac", "#c04707"), strict=True):
+            if bounds := geometry.get("boundsDp", {}).get(key):
+                left, top, right, bottom = bounds
+                draw.rectangle((left * density - x, top * density - y,
+                                right * density - x, bottom * density - y), outline=stroke)
+                for line, baseline in geometry.get("baselineDp", {}).items():
+                    if line.startswith(key + "/"):
+                        height = round(baseline * density - y)
+                        draw.line((left * density - x, height, right * density - x, height), fill=stroke)
+    path = f"{name}-overlay.png"
+    image.save(output / path)
+    return path
+
+
 def score_variant(native, capture, reference, pixels, region, name, output, scorer):
     region_id = region["id"]
     selected = capture["report"]
@@ -108,7 +143,7 @@ def summarize(rows):
     return summary
 
 
-def run(previous, updated, platform, output, scorer=None):
+def run(previous, updated, platform, output, scorer=None, density=None):
     before, after = map(load_manifest, (previous, updated))
     if set(before) != set(after):
         raise ValueError("Fixture coverage changed between manifests")
@@ -154,8 +189,14 @@ def run(previous, updated, platform, output, scorer=None):
                 old_lpips, new_lpips = (row[label]["lpips"] for label in ("previous", "updated"))
                 if old_lpips["status"] == new_lpips["status"] == "measured":
                     row["lpipsDelta"] = new_lpips["value"] - old_lpips["value"]
+                reference = native_pixels[y:y + height, x:x + width]
+                row["overlay"] = directional_overlay(
+                    output, name, reference, crops[1], region,
+                    (old_native.get("geometry", {}), runs["updated"]["entry"].get("geometry", {})),
+                    density,
+                )
                 row["comparison"] = panel(
-                    output, name, native_pixels[y:y + height, x:x + width], *crops,
+                    output, name, reference, *crops,
                     (row["previous"]["heatmap"], row["updated"]["heatmap"]),
                 )
             rows.append(row)

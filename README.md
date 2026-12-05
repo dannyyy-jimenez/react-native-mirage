@@ -148,5 +148,8 @@ metadata, and diagnostics.
 
 [Consolidated offline fidelity report](artifacts/integrated-fidelity/report.html)
 contains native, previous, current, and diff images for declared cases on both
-platforms. Download and open it locally. Its two JSON documents preserve
+platforms. The color overlay uses blue where native is darker and orange where
+Mirage is darker. It annotates measured text bounds and baselines where present.
+It covers the integrated default system-font renderer. The optional modeled
+chrome and matched-font typography experiments have their own captures. Download and open it locally. Its two JSON documents preserve
 unsupported rows and flag LPIPS inherited from matching decoded pixels.

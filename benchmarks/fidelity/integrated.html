@@ -20,13 +20,18 @@
 <main>
 <h1>Mirage native fidelity</h1>
 <p>Retained Linux renders compared with the frozen iOS and Android references. All declared content cases are counted, including unsupported cases.</p>
+<p><strong>Capture scope.</strong> Current Mirage uses the integrated persistent renderer and fast PNG encoding with the standard system-font policy. These content crops omit the status-bar and gesture-indicator bands. The system-chrome and matched-font experiments use separate captures.</p>
 <div class="toolbar">
   <label>Platform<select id="platform"><option value="ios">iOS</option><option value="android">Android</option></select></label>
   <label>Case<select id="fixture"></select></label>
+  <label>View<select id="view"><option value="overlay">Color overlay</option><option value="comparison">Side by side and heatmaps</option></select></label>
 </div>
 <section aria-live="polite">
   <h2 id="heading">Selected case</h2>
   <p id="metrics"></p>
+  <p id="legend" hidden><strong style="color:#0067ac">Blue</strong> marks darker native pixels.
+  <strong style="color:#c04707">Orange</strong> marks darker Mirage pixels.
+  Purple marks color differences at equal brightness. Boxes and horizontal lines show reported text bounds and baselines when available.</p>
   <img id="comparison" alt="Native reference, previous Mirage, current Mirage, and their two difference heatmaps">
   <details id="details"><summary>Geometry and diagnostics</summary><pre id="geometry"></pre></details>
 </section>
@@ -46,8 +51,13 @@
     byId('heading').textContent = item.region;
     byId('metrics').textContent = 'Previous ' + score(item.previous) + ' · Current ' + score(item.updated) + ' · Change ' + delta(item.ssimDelta);
     const image = byId('comparison');
-    image.hidden = !item.image;
-    if (item.image) image.src = 'data:image/png;base64,' + item.image;
+    const view = byId('view').value;
+    const pixels = item[view + 'Image'];
+    byId('legend').hidden = view !== 'overlay' || !pixels;
+    image.alt = view === 'overlay' ? 'Native and Mirage directional pixel differences' :
+      'Native reference, previous Mirage, current Mirage, and their two difference heatmaps';
+    image.hidden = !pixels;
+    if (pixels) image.src = 'data:image/png;base64,' + pixels;
     else image.removeAttribute('src');
     byId('geometry').textContent = JSON.stringify({
       previous: item.previous.geometry ?? item.previous.reason ?? item.previous.status,
@@ -78,6 +88,7 @@
   }
   platform.onchange = selectPlatform;
   fixture.onchange = selectCase;
+  byId('view').onchange = selectCase;
   selectPlatform();
 </script>
 </html>

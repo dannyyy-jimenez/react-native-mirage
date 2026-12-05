@@ -190,6 +190,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-structure-solid-fill-overlay.png",
       "comparison": "android-structure-solid-fill-parity.png",
       "lpipsDelta": 0
     },
@@ -242,6 +243,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-structure-nested-view-overlay.png",
       "comparison": "android-structure-nested-view-parity.png",
       "lpipsDelta": 0
     },
@@ -294,6 +296,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-structure-row-flex-overlay.png",
       "comparison": "android-structure-row-flex-parity.png",
       "lpipsDelta": 0
     },
@@ -346,6 +349,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-structure-column-flex-overlay.png",
       "comparison": "android-structure-column-flex-parity.png",
       "lpipsDelta": 0
     },
@@ -398,6 +402,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-structure-absolute-offset-overlay.png",
       "comparison": "android-structure-absolute-offset-parity.png",
       "lpipsDelta": 0
     },
@@ -450,6 +455,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-structure-uniform-border-overlay.png",
       "comparison": "android-structure-uniform-border-parity.png",
       "lpipsDelta": 0
     },
@@ -502,6 +508,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-structure-rounded-border-overlay.png",
       "comparison": "android-structure-rounded-border-parity.png",
       "lpipsDelta": 0
     },
@@ -554,6 +561,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-structure-overflow-hidden-overlay.png",
       "comparison": "android-structure-overflow-hidden-parity.png",
       "lpipsDelta": 0
     },
@@ -606,6 +614,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-structure-opacity-group-overlay.png",
       "comparison": "android-structure-opacity-group-parity.png",
       "lpipsDelta": 0
     },
@@ -658,6 +667,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-structure-transform-rotate-overlay.png",
       "comparison": "android-structure-transform-rotate-parity.png",
       "lpipsDelta": 0
     },
@@ -710,6 +720,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-typography-font-weight-overlay.png",
       "comparison": "android-typography-font-weight-parity.png",
       "lpipsDelta": 0
     },
@@ -814,6 +825,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-typography-line-wrap-overlay.png",
       "comparison": "android-typography-line-wrap-parity.png",
       "lpipsDelta": 0
     },
@@ -918,6 +930,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-typography-line-height-overlay.png",
       "comparison": "android-typography-line-height-parity.png",
       "lpipsDelta": 0
     },
@@ -970,6 +983,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-typography-letter-spacing-overlay.png",
       "comparison": "android-typography-letter-spacing-parity.png",
       "lpipsDelta": 0
     },
@@ -1022,6 +1036,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-typography-center-alignment-overlay.png",
       "comparison": "android-typography-center-alignment-parity.png",
       "lpipsDelta": 0
     },
@@ -1074,6 +1089,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-typography-right-alignment-overlay.png",
       "comparison": "android-typography-right-alignment-parity.png",
       "lpipsDelta": 0
     },
@@ -1126,6 +1142,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-typography-nested-text-overlay.png",
       "comparison": "android-typography-nested-text-parity.png",
       "lpipsDelta": 0
     },
@@ -1220,6 +1237,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-typography-text-ellipsis-overlay.png",
       "comparison": "android-typography-text-ellipsis-parity.png",
       "lpipsDelta": 0
     },
@@ -1298,6 +1316,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-components-image-cover-overlay.png",
       "comparison": "android-components-image-cover-parity.png",
       "lpipsDelta": 0
     },
@@ -1350,6 +1369,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-components-image-contain-overlay.png",
       "comparison": "android-components-image-contain-parity.png",
       "lpipsDelta": 0
     },
@@ -1402,6 +1422,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-components-product-card-overlay.png",
       "comparison": "android-components-product-card-parity.png",
       "lpipsDelta": 0
     },
@@ -1454,6 +1475,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-components-form-field-overlay.png",
       "comparison": "android-components-form-field-parity.png",
       "lpipsDelta": 0
     },
@@ -1506,6 +1528,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-components-list-row-overlay.png",
       "comparison": "android-components-list-row-parity.png",
       "lpipsDelta": 0
     },
@@ -1558,6 +1581,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-components-error-state-overlay.png",
       "comparison": "android-components-error-state-parity.png",
       "lpipsDelta": 0
     },
@@ -1610,6 +1634,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-components-loading-state-overlay.png",
       "comparison": "android-components-loading-state-parity.png",
       "lpipsDelta": 0
     },
@@ -1662,6 +1687,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-components-segmented-control-overlay.png",
       "comparison": "android-components-segmented-control-parity.png",
       "lpipsDelta": 0
     },
@@ -1714,6 +1740,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "android-components-complex-grid-overlay.png",
       "comparison": "android-components-complex-grid-parity.png",
       "lpipsDelta": 0
     },

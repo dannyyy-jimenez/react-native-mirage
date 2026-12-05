@@ -193,6 +193,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-structure-solid-fill-overlay.png",
       "comparison": "ios-structure-solid-fill-parity.png",
       "lpipsDelta": 0
     },
@@ -245,6 +246,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-structure-nested-view-overlay.png",
       "comparison": "ios-structure-nested-view-parity.png",
       "lpipsDelta": 0
     },
@@ -297,6 +299,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-structure-row-flex-overlay.png",
       "comparison": "ios-structure-row-flex-parity.png",
       "lpipsDelta": 0
     },
@@ -349,6 +352,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-structure-column-flex-overlay.png",
       "comparison": "ios-structure-column-flex-parity.png",
       "lpipsDelta": 0
     },
@@ -401,6 +405,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-structure-absolute-offset-overlay.png",
       "comparison": "ios-structure-absolute-offset-parity.png",
       "lpipsDelta": 0
     },
@@ -453,6 +458,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-structure-uniform-border-overlay.png",
       "comparison": "ios-structure-uniform-border-parity.png",
       "lpipsDelta": 0
     },
@@ -505,6 +511,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-structure-rounded-border-overlay.png",
       "comparison": "ios-structure-rounded-border-parity.png",
       "lpipsDelta": 0
     },
@@ -557,6 +564,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-structure-overflow-hidden-overlay.png",
       "comparison": "ios-structure-overflow-hidden-parity.png",
       "lpipsDelta": 0
     },
@@ -609,6 +617,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-structure-opacity-group-overlay.png",
       "comparison": "ios-structure-opacity-group-parity.png",
       "lpipsDelta": 0
     },
@@ -661,6 +670,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-structure-transform-rotate-overlay.png",
       "comparison": "ios-structure-transform-rotate-parity.png",
       "lpipsDelta": 0
     },
@@ -713,6 +723,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-typography-font-weight-overlay.png",
       "comparison": "ios-typography-font-weight-parity.png",
       "lpipsDelta": 0
     },
@@ -817,6 +828,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-typography-line-wrap-overlay.png",
       "comparison": "ios-typography-line-wrap-parity.png",
       "lpipsDelta": 0
     },
@@ -921,6 +933,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-typography-line-height-overlay.png",
       "comparison": "ios-typography-line-height-parity.png",
       "lpipsDelta": 0
     },
@@ -973,6 +986,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-typography-letter-spacing-overlay.png",
       "comparison": "ios-typography-letter-spacing-parity.png",
       "lpipsDelta": 0
     },
@@ -1025,6 +1039,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-typography-center-alignment-overlay.png",
       "comparison": "ios-typography-center-alignment-parity.png",
       "lpipsDelta": 0
     },
@@ -1077,6 +1092,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-typography-right-alignment-overlay.png",
       "comparison": "ios-typography-right-alignment-parity.png",
       "lpipsDelta": 0
     },
@@ -1129,6 +1145,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-typography-nested-text-overlay.png",
       "comparison": "ios-typography-nested-text-parity.png",
       "lpipsDelta": 0
     },
@@ -1211,6 +1228,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-typography-text-ellipsis-overlay.png",
       "comparison": "ios-typography-text-ellipsis-parity.png",
       "lpipsDelta": 0
     },
@@ -1289,6 +1307,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-components-image-cover-overlay.png",
       "comparison": "ios-components-image-cover-parity.png",
       "lpipsDelta": 0
     },
@@ -1341,6 +1360,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-components-image-contain-overlay.png",
       "comparison": "ios-components-image-contain-parity.png",
       "lpipsDelta": 0
     },
@@ -1393,6 +1413,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-components-product-card-overlay.png",
       "comparison": "ios-components-product-card-parity.png",
       "lpipsDelta": 0
     },
@@ -1445,6 +1466,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-components-form-field-overlay.png",
       "comparison": "ios-components-form-field-parity.png",
       "lpipsDelta": 0
     },
@@ -1497,6 +1519,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-components-list-row-overlay.png",
       "comparison": "ios-components-list-row-parity.png",
       "lpipsDelta": 0
     },
@@ -1549,6 +1572,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-components-error-state-overlay.png",
       "comparison": "ios-components-error-state-parity.png",
       "lpipsDelta": 0
     },
@@ -1601,6 +1625,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-components-loading-state-overlay.png",
       "comparison": "ios-components-loading-state-parity.png",
       "lpipsDelta": 0
     },
@@ -1653,6 +1678,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-components-segmented-control-overlay.png",
       "comparison": "ios-components-segmented-control-parity.png",
       "lpipsDelta": 0
     },
@@ -1705,6 +1731,7 @@
         }
       },
       "ssimDelta": 0.0,
+      "overlay": "ios-components-complex-grid-overlay.png",
       "comparison": "ios-components-complex-grid-parity.png",
       "lpipsDelta": 0
     },

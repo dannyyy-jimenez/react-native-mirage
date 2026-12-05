@@ -44,7 +44,8 @@ def capture(output, platform, source, profile, scorer):
     candidate = captures / "captures.json"
     write_json(candidate, baseline)
     report = output / platform / "comparison"
-    compare(previous, candidate, platform, report, scorer)
+    density = json.loads((ROOT / "profiles" / profile).read_text())["pixelDensity"]
+    compare(previous, candidate, platform, report, scorer, density)
     if scorer is None:
         inherit_lpips(report / "results.json", previous.parent.parent / "comparison/results.json", platform)
     return result.returncode, report
@@ -84,8 +85,9 @@ def make_html(output, paths):
     for platform, path in paths.items():
         report = json.loads((path / "results.json").read_text())
         for row in report["rows"]:
-            if "comparison" in row:
-                row["image"] = base64.b64encode((path / row["comparison"]).read_bytes()).decode()
+            for key in ("comparison", "overlay"):
+                if key in row:
+                    row[key + "Image"] = base64.b64encode((path / row[key]).read_bytes()).decode()
         reports[platform] = report
     html = Path(__file__).with_name("integrated.html").read_text()
     payload = json.dumps(reports, separators=(",", ":")).replace("<", "\\u003c")
