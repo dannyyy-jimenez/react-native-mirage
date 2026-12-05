@@ -1,0 +1,101 @@
+{
+  "scope": "Separate same-binary repeat on one Linux host after private runs ended.",
+  "runtimeArtifactId": 15957329031,
+  "testerSha256": "f0db90e16b2e034bad570abab3326d968e7d71ea44aabc61829a7b9bf7c89e14",
+  "hardware": {
+    "architecture": "x64",
+    "kernel": "6.18.64",
+    "cpuModels": [
+      "AMD EPYC 9V74 80-Core Processor"
+    ],
+    "logicalCpus": 5,
+    "availableParallelism": 4,
+    "totalMemoryBytes": 18882637824,
+    "cpuAffinity": "0-4"
+  },
+  "requestsPerMode": 105,
+  "sessionsPerMode": 3,
+  "warmupPerSession": 1,
+  "settings": {
+    "dimensionsPx": [
+      1206,
+      2622
+    ],
+    "density": 3,
+    "configuration": "Release",
+    "png": "1/none"
+  },
+  "rawSha256": "ee4738dc6c9d06304b9b7a9aaabdf561271e1a468696e66bee079afda3b6656a",
+  "setupFailure": {
+    "reason": "Local sparse checkout omitted device.js. Each invocation failed before rendering and was repeated after restoring it.",
+    "rawSha256": "26016951bab5d2fa50c8cb67e4029240a8361dd1d94477e7a8b5d866faa1aebd"
+  },
+  "rows": [
+    {
+      "scenario": "device 3x a-default",
+      "successfulSessions": 3,
+      "failedSessions": 0,
+      "hostToPngMs": {
+        "count": 105,
+        "p50": 29.9618930000006,
+        "p95": 60.70745299999999,
+        "p99": 68.33012400000007
+      },
+      "peakProcessTreeRssKiB": {
+        "count": 3,
+        "p50": 405876,
+        "p95": 429392,
+        "p99": 429392
+      },
+      "sessionPngHashes": [
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46",
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46",
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46"
+      ]
+    },
+    {
+      "scenario": "device 3x c-skparagraph",
+      "successfulSessions": 3,
+      "failedSessions": 0,
+      "hostToPngMs": {
+        "count": 105,
+        "p50": 30.273988999999347,
+        "p95": 59.39126599999963,
+        "p99": 67.24544799999967
+      },
+      "peakProcessTreeRssKiB": {
+        "count": 3,
+        "p50": 415044,
+        "p95": 417508,
+        "p99": 417508
+      },
+      "sessionPngHashes": [
+        "abd8e3b3049b0326a5e37446838feb845d78f45ceb53ac17842483eeba3d063e",
+        "abd8e3b3049b0326a5e37446838feb845d78f45ceb53ac17842483eeba3d063e",
+        "abd8e3b3049b0326a5e37446838feb845d78f45ceb53ac17842483eeba3d063e"
+      ]
+    },
+    {
+      "scenario": "device 3x integrated",
+      "successfulSessions": 3,
+      "failedSessions": 0,
+      "hostToPngMs": {
+        "count": 105,
+        "p50": 29.958048000000417,
+        "p95": 61.58031099999971,
+        "p99": 63.655305999999655
+      },
+      "peakProcessTreeRssKiB": {
+        "count": 3,
+        "p50": 449548,
+        "p95": 458636,
+        "p99": 458636
+      },
+      "sessionPngHashes": [
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46",
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46",
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46"
+      ]
+    }
+  ]
+}
