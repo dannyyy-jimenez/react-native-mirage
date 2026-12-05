@@ -50,3 +50,34 @@ actual renderer comparison. The numerical advance prototype remains on its
 own branch. The combined candidate tests registered-font dispatch with
 Android outer padding and the registered-face line metric policy. It
 leaves the isolated iOS width policy off.
+
+## Hosted reproduction
+
+Dispatch the source build for the candidate ref, then pass the successful
+run ID to the research matrix. The compare job checks the artifact hash
+list, native patch hashes and required experiment flags before opening
+the loopback namespace.
+
+```sh
+gh workflow run build-runtime.yml --ref research/typography-integration \
+  -f configuration=Release -f native_text_experiment=skparagraph \
+  -f native_png_experiment=true
+
+gh workflow run fidelity-metrics.yml --ref research/typography-integration \
+  -f skparagraph_runtime_run_id=BUILD_RUN_ID -f skparagraph_lpips=true \
+  -f typography_research=true
+```
+
+The visual archive contains `report.html`, native and Mirage PNGs,
+difference views, raw timings, and a selector for the experiment
+registry. The compact archive contains the machine-readable summaries.
+Keep stage outcomes separate from the recommendation to promote a policy.
+A successful run can document an unsuccessful experiment.
+
+| Mode | Role |
+| --- | --- |
+| A, C0 | Integrated default Fantom and integrated opt-in SkParagraph controls |
+| B | Existing experimental font policies |
+| Android padding, font leading, iOS width | Isolated metric policies |
+| Script-selective and registered-font routes | Isolated dispatch policies |
+| Combined | Registered-font route with Android padding and registered-face leading |
