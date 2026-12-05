@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "scope": "Local same-binary warm device control. Three fresh retained sessions per mode, each with one warmup and 35 measured requests. Whole process-tree RSS peak; cache reuse within each retained session.",
+  "hardware": {
+    "architecture": "x64",
+    "kernel": "6.18.64",
+    "cpuModels": [
+      "AMD EPYC 9V74 80-Core Processor"
+    ],
+    "logicalCpus": 5,
+    "availableParallelism": 4,
+    "totalMemoryBytes": 18882637824,
+    "cpuAffinity": "0-4"
+  },
+  "nativeRuntimeArtifactId": 15949936499,
+  "candidateTesterSha256": "78573a493950e608a92019571ffed19cc5d46113b97c77b94b70f90d67fec189",
+  "rawLocalResultsSha256": "f0e091b02788f0fb7d5c908cfba665faf7309f808381b2b2d4c4e7d1648dfc9c",
+  "scenarios": [
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 420088,
+        "p95": 439128,
+        "p99": 439128
+      },
+      "scenario": {
+        "name": "device 3x a-default",
+        "argv": [
+          "env",
+          "-u",
+          "MIRAGE_PNG_LEVEL",
+          "-u",
+          "MIRAGE_PNG_FILTER",
+          "MIRAGE_PREVIEW_ENCODING=fast",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_NATIVE_TIMING=1",
+          "MIRAGE_TEST_EXACT_FONT_WEIGHT=0",
+          "MIRAGE_TEST_SKPARAGRAPH_TRACE=0",
+          "MIRAGE_TEST_TEXT_POLICY=0",
+          "MIRAGE_TEST_SKPARAGRAPH=0",
+          "MIRAGE_DEVICE_PROFILE=/workspace/mirage-m2-typography/profiles/iphone-16-pro.json",
+          "MIRAGE_PIXEL_DENSITY=3",
+          "MIRAGE_FLUSH_NATIVE_EVENTS=0",
+          "MIRAGE_SESSION_PHASES=1",
+          "MIRAGE_RSS_INTERVAL=10",
+          "node",
+          "benchmarks/session.cjs",
+          "{output}",
+          "device",
+          "35",
+          "release"
+        ],
+        "samples": 3,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          1206,
+          2622
+        ],
+        "cacheState": "warm",
+        "cacheDetails": "Three new sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+        "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+        "requiredPhases": [
+          "session_host_startup",
+          "session_first_host_to_png",
+          "session_host_to_png",
+          "runtime_initialization",
+          "surface_prepare",
+          "sync_render_and_mount",
+          "rasterization",
+          "png_encode_and_write",
+          "surface_teardown"
+        ]
+      },
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 30.302684999999656,
+          "p95": 44.52893300000051,
+          "p99": 59.198739999999816
+        },
+        "native_skparagraph_layout": null,
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 4.67634,
+          "p95": 5.22894,
+          "p99": 6.96263
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 15.9385,
+          "p95": 18.0588,
+          "p99": 18.9793
+        }
+      },
+      "sampleSessionPngHashes": [
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46",
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46",
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46"
+      ]
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 404036,
+        "p95": 442492,
+        "p99": 442492
+      },
+      "scenario": {
+        "name": "device 3x c-skparagraph",
+        "argv": [
+          "env",
+          "-u",
+          "MIRAGE_PNG_LEVEL",
+          "-u",
+          "MIRAGE_PNG_FILTER",
+          "MIRAGE_PREVIEW_ENCODING=fast",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_NATIVE_TIMING=1",
+          "MIRAGE_TEST_EXACT_FONT_WEIGHT=0",
+          "MIRAGE_TEST_SKPARAGRAPH_TRACE=0",
+          "MIRAGE_TEST_TEXT_POLICY=0",
+          "MIRAGE_TEST_SKPARAGRAPH=1",
+          "MIRAGE_DEVICE_PROFILE=/workspace/mirage-m2-typography/profiles/iphone-16-pro.json",
+          "MIRAGE_PIXEL_DENSITY=3",
+          "MIRAGE_FLUSH_NATIVE_EVENTS=0",
+          "MIRAGE_SESSION_PHASES=1",
+          "MIRAGE_RSS_INTERVAL=10",
+          "node",
+          "benchmarks/session.cjs",
+          "{output}",
+          "device",
+          "35",
+          "release"
+        ],
+        "samples": 3,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          1206,
+          2622
+        ],
+        "cacheState": "warm",
+        "cacheDetails": "Three new sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+        "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+        "requiredPhases": [
+          "session_host_startup",
+          "session_first_host_to_png",
+          "session_host_to_png",
+          "runtime_initialization",
+          "surface_prepare",
+          "sync_render_and_mount",
+          "rasterization",
+          "png_encode_and_write",
+          "surface_teardown"
+        ]
+      },
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 30.14494399999967,
+          "p95": 61.29462400000011,
+          "p99": 68.78840599999967
+        },
+        "native_skparagraph_layout": {
+          "count": 105,
+          "p50": 0.099947,
+          "p95": 0.17129,
+          "p99": 0.23290299999999997
+        },
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 4.64148,
+          "p95": 5.30016,
+          "p99": 6.05866
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 15.9245,
+          "p95": 18.5368,
+          "p99": 20.6215
+        }
+      },
+      "sampleSessionPngHashes": [
+        "abd8e3b3049b0326a5e37446838feb845d78f45ceb53ac17842483eeba3d063e",
+        "abd8e3b3049b0326a5e37446838feb845d78f45ceb53ac17842483eeba3d063e",
+        "abd8e3b3049b0326a5e37446838feb845d78f45ceb53ac17842483eeba3d063e"
+      ]
+    }
+  ]
+}

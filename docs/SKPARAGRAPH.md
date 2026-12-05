@@ -185,3 +185,19 @@ the native reference fits one. SkParagraph should stay opt-in as these
 layout and fidelity gaps remain.
 
 [Full-resolution renders and difference panels](../artifacts/typography/skparagraph-smoke)
+
+The same compiled binary also ran the comparable 3× retained device fixture
+locally on an AMD EPYC 9V74, with 105 measured host-to-PNG requests per mode
+and zero failed requests. The renderer reused Hermes and Metro within each
+session and selected PNG level 1 with no filter. The SkParagraph layout
+span had a 0.10 ms median and can overlap rasterization.
+
+| Backend | p50 | p95 | p99 | Peak process-tree RSS |
+| --- | ---: | ---: | ---: | ---: |
+| Stock path in final binary | 30.30 ms | 44.53 ms | 59.20 ms | 429 MiB |
+| SkParagraph path in final binary | 30.14 ms | 61.29 ms | 68.79 ms | 432 MiB |
+
+The candidate met the local 35 ms median target. The tails worsened in
+this small paired run. Keep timing distributions and repeat on the hosted
+comparison before attributing the difference to paragraph layout.
+[Local timing data](../artifacts/typography/skparagraph-smoke/local-timing-summary.json)
