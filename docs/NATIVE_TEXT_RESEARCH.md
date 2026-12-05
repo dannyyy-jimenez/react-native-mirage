@@ -45,13 +45,25 @@ hinting. HWUI delegates to SkFont widths with hinting, subpixel, edging, bitmap,
 linear metrics and auto-hinting flags from Paint. Color bitmap emoji retain
 HarfBuzz advance hooks. Android's Paint maps its public hinting-on mode to Skia
 normal hinting, so an isolated FreeType monochrome hinting probe can suggest
-an explanation without identifying the actual native raster mode. Test a
-density-aware SkFont advance hook in pinned SkShaper before trying to recreate
-Minikin's line breaker, and keep renderer quantization separate from FontPadding.
+an explanation without identifying the actual native raster mode.
+
+Pinned SkShaper already routes horizontal advances through SkFont and only
+rounds them to integers when subpixel positioning is disabled. SkParagraph's
+one-line shaper creates antialiased SkFonts with slight hinting and subpixel
+positioning enabled. The pinned FreeType port maps slight hinting to
+`FT_LOAD_TARGET_LIGHT` with linear metrics, normal hinting to
+`FT_LOAD_TARGET_NORMAL`, and black-and-white masks to
+`FT_LOAD_TARGET_MONO`. A follow-up can test physical-density advances and
+platform font flags in the existing callbacks. That is smaller than
+replacing the shaper or reproducing Minikin's line breaker. Keep shaping
+advance experiments separate from vertical font padding.
 
 [Android 15 HarfBuzz hooks](https://android.googlesource.com/platform/frameworks/minikin/+/refs/tags/android-15.0.0_r1/libs/minikin/LayoutCore.cpp)
 · [Android 15 SkFont bridge](https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/libs/hwui/hwui/MinikinSkia.cpp)
 · [Android Paint hinting behavior](https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/libs/hwui/jni/Paint.cpp)
+· [Pinned SkShaper callbacks](https://github.com/google/skia/blob/3f8fc145ba678f3bd47af50f8fb51bcde474ef9c/modules/skshaper/src/SkShaper_harfbuzz.cpp)
+· [Pinned SkParagraph default font flags](https://github.com/google/skia/blob/3f8fc145ba678f3bd47af50f8fb51bcde474ef9c/modules/skparagraph/src/OneLineShaper.cpp)
+· [Pinned FreeType load flag mapping](https://github.com/google/skia/blob/3f8fc145ba678f3bd47af50f8fb51bcde474ef9c/src/ports/SkFontHost_FreeType.cpp)
 
 ## Experiment and measured replay
 
