@@ -775,7 +775,7 @@ index 969eeaa..a5a1ac0 100644
      for (const auto& run : line.runs) {
        lineText += run.text;
 diff --git a/private/react-native-fantom/tester/src/render/TextLayout.h b/private/react-native-fantom/tester/src/render/TextLayout.h
-index 5f20bd8..222c509 100644
+index 5f20bd8..90da8ea 100644
 --- a/private/react-native-fantom/tester/src/render/TextLayout.h
 +++ b/private/react-native-fantom/tester/src/render/TextLayout.h
 @@ -16,6 +16,13 @@
@@ -792,12 +792,14 @@ index 5f20bd8..222c509 100644
  namespace facebook::react {
  
  struct TextRun {
-@@ -48,14 +55,24 @@ struct TextLine {
+@@ -48,14 +55,26 @@ struct TextLine {
  struct TextLayout {
    std::vector<TextLine> lines;
    TextMeasurement measurement;
 +#ifdef MIRAGE_SKPARAGRAPH_BACKEND
 +  std::shared_ptr<skia::textlayout::Paragraph> shapedText;
++  Float shapedTopPadding{};
++  Float shapedBottomPadding{};
 +#endif
  };
  
