@@ -201,3 +201,52 @@ The candidate met the local 35 ms median target. The tails worsened in
 this small paired run. Keep timing distributions and repeat on the hosted
 comparison before attributing the difference to paragraph layout.
 [Local timing data](../artifacts/typography/skparagraph-smoke/local-timing-summary.json)
+
+## Canonical hosted A/B/C results
+
+The benchmark checkout was `bcc5a8b4c3a0a902a4684181d4e0de5cd77ccac1`.
+It used the checksummed Release package above in all three modes. The
+four-core Xeon Platinum 8573C runner had 105 measured retained requests
+per cell over three fresh sessions. All 1,260 requests passed, and all
+18 capture groups repeated byte-for-byte.
+
+| Comparable 3× device mode | p50 | p95 | p99 |
+| --- | ---: | ---: | ---: |
+| A · Default Fantom | 32.95 ms | 38.89 ms | 41.24 ms |
+| B · Experimental native font policies | 32.79 ms | 37.34 ms | 39.55 ms |
+| C · SkParagraph | 32.34 ms | 35.98 ms | 37.58 ms |
+
+C's combined paragraph layout was 0.09 ms p50 on the device control and
+0.24–0.26 ms p50 on the multilingual sheets. The separate two-frame
+diagnostic produced 80 hits and 20 misses per profile. These counts
+reflect reuse within that trace. The hosted and local device runs both
+met the 35 ms median target, with different tail behavior.
+
+| Suite and metric | A | B | C |
+| --- | ---: | ---: | ---: |
+| Frozen iOS mean content SSIM | 0.9427 | 0.9375 | 0.9316 |
+| Frozen iOS mean LPIPS | 0.0691 | 0.0773 | 0.0813 |
+| Frozen Android mean content SSIM | 0.9169 | 0.9088 | 0.9121 |
+| Frozen Android mean LPIPS | 0.1320 | 0.1918 | 0.1509 |
+| Multilingual iOS mean crop SSIM | 0.8545 | 0.9040 | 0.9608 |
+| Multilingual iOS mean LPIPS | 0.2050 | 0.1416 | 0.0296 |
+| Multilingual Android mean crop SSIM | 0.8494 | 0.8998 | 0.8817 |
+| Multilingual Android mean LPIPS | 0.2418 | 0.1627 | 0.1827 |
+
+Frozen coverage stays 27 of 30 for every mode and platform. The historical
+RTL, decoration, and Switch rows retain their unsupported classifications.
+The separate multilingual cohort scores all ten fixed crops descriptively.
+C matched 10 of 10 line arrays on iOS and 9 of 10 on Android. The frozen
+line-height and wrapping regions regressed on both platforms. On the
+Japanese specimen, the C baseline drifts by approximately 2.1–2.3 dp
+between successive lines relative to each native reference. This points
+to line metric policy as well as shaping. The Android Hebrew line still
+wraps differently. Keep the backend opt-in while investigating those
+platform metrics against the unchanged suites and holdouts.
+
+The visual archive contains native references, A/B/C captures, selectable
+difference heatmaps, region metrics, raw timings, and the interactive
+`report.html`. The previously integrated and Milestone 0 references remain
+available in the report and the repository.
+
+[Interactive report and PNGs](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47560139776/artifacts/15949279405) · [Machine-readable summary](../artifacts/typography/skparagraph-smoke/canonical-summary.json)
