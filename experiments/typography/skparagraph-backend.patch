@@ -13,10 +13,10 @@ index 0f8aca0..7a41f58 100644
      canvas.translate(frame.origin.x, frame.origin.y);
      canvas.clipRect(SkRect::MakeWH(frame.size.width, frame.size.height));
 diff --git a/private/react-native-fantom/tester/src/render/TextLayout.cpp b/private/react-native-fantom/tester/src/render/TextLayout.cpp
-index 969eeaa..9f92f7f 100644
+index 969eeaa..319aa15 100644
 --- a/private/react-native-fantom/tester/src/render/TextLayout.cpp
 +++ b/private/react-native-fantom/tester/src/render/TextLayout.cpp
-@@ -26,10 +26,17 @@
+@@ -26,10 +26,22 @@
  #include <memory>
  #include <mutex>
  #include <span>
@@ -27,15 +27,20 @@ index 969eeaa..9f92f7f 100644
 +#ifdef MIRAGE_SKPARAGRAPH_BACKEND
 +#include <cstdio>
 +#include <unordered_set>
++#include <utility>
 +#include <modules/skparagraph/include/ParagraphBuilder.h>
 +#include <modules/skparagraph/include/TypefaceFontProvider.h>
 +#include <modules/skunicode/include/SkUnicode.h>
++#if __has_include("CapturePhaseTimer.h")
++#include "CapturePhaseTimer.h"
++#define MIRAGE_REPORT_SKPARAGRAPH_PHASE
++#endif
 +#endif
 +
  #ifndef FANTOM_SKIA_FACTORY_PROVIDED
  /* static */ sk_sp<SkFontMgr> SkFontMgr::Factory() {
    return SkFontMgr_New_Custom_Empty();
-@@ -570,11 +577,287 @@ static bool hasContentAfter(const TextLayout& layout, int count) {
+@@ -570,11 +582,405 @@ static bool hasContentAfter(const TextLayout& layout, int count) {
    return false;
  }
 
@@ -60,6 +65,58 @@ index 969eeaa..9f92f7f 100644
 +        static_cast<int>(reason.size()),
 +        reason.data());
 +  }
++}
++
++bool skParagraphTraceEnabled() {
++  static const bool enabled = [] {
++    const auto* value = std::getenv("MIRAGE_TEST_SKPARAGRAPH_TRACE");
++    return value != nullptr && std::string_view(value) == "1";
++  }();
++  return enabled;
++}
++
++struct ParagraphCacheTrace {
++  unsigned hits{};
++  unsigned misses{};
++  unsigned insertions{};
++};
++
++ParagraphCacheTrace& paragraphCacheTrace() {
++  thread_local ParagraphCacheTrace counts;
++  return counts;
++}
++
++void traceSkParagraph(skp::Paragraph& paragraph) {
++  auto& cache = paragraphCacheTrace();
++  const auto counts = std::exchange(cache, ParagraphCacheTrace{});
++  std::fprintf(
++      stderr,
++      "MIRAGE_SKPARAGRAPH_TRACE {\"kind\":\"shape-cache\",\"hits\":%u,"
++      "\"misses\":%u,\"insertions\":%u}\n",
++      counts.hits,
++      counts.misses,
++      counts.insertions);
++  // This diagnostic intentionally excludes glyph IDs, text/cluster offsets,
++  // and font names. The pin exposes origins, not true glyph advance values.
++  paragraph.visit([](int line, const skp::Paragraph::VisitorInfo* run) {
++    if (run == nullptr || run->positions == nullptr || run->count <= 0) {
++      return;
++    }
++    Float left = run->positions[0].x();
++    Float right = left;
++    for (int index = 1; index < run->count; ++index) {
++      const auto x = run->positions[index].x();
++      left = std::min(left, x);
++      right = std::max(right, x);
++    }
++    std::fprintf(
++        stderr,
++        "MIRAGE_SKPARAGRAPH_TRACE {\"kind\":\"glyph-origin-extent\","
++        "\"line\":%d,\"glyphCount\":%d,\"extentDp\":%.6f}\n",
++        line,
++        run->count,
++        static_cast<double>(right - left));
++  });
 +}
 +
 +struct ParagraphFonts {
@@ -88,6 +145,22 @@ index 969eeaa..9f92f7f 100644
 +  }
 +  auto collection = sk_make_sp<skp::FontCollection>();
 +  collection->setAssetFontManager(std::move(provider));
++  if (skParagraphTraceEnabled()) {
++    // The pinned checker runs under the cache lock. Count lookup outcomes
++    // without logging, taking another lock, or collecting paragraph identity.
++    collection->getParagraphCache()->setChecker(
++        [](skp::ParagraphImpl*, const char* event, bool) {
++          auto& counts = paragraphCacheTrace();
++          const std::string_view kind(event);
++          if (kind == "foundParagraph") {
++            ++counts.hits;
++          } else if (kind == "missingParagraph") {
++            ++counts.misses;
++          } else if (kind == "addedParagraph") {
++            ++counts.insertions;
++          }
++        });
++  }
 +  fonts = {std::move(collection), std::move(families), registry.fonts.size()};
 +  return fonts;
 +}
@@ -120,6 +193,35 @@ index 969eeaa..9f92f7f 100644
 +    case TextAlignment::Natural:
 +    case TextAlignment::Start:
 +      return skp::TextAlign::kStart;
++  }
++}
++
++skp::TextDecoration paragraphDecoration(TextDecorationLineType type) {
++  switch (type) {
++    case TextDecorationLineType::None:
++      return skp::TextDecoration::kNoDecoration;
++    case TextDecorationLineType::Underline:
++      return skp::TextDecoration::kUnderline;
++    case TextDecorationLineType::Strikethrough:
++      return skp::TextDecoration::kLineThrough;
++    case TextDecorationLineType::UnderlineStrikethrough:
++      return static_cast<skp::TextDecoration>(
++          skp::TextDecoration::kUnderline | skp::TextDecoration::kLineThrough);
++  }
++}
++
++skp::TextDecorationStyle paragraphDecorationStyle(TextDecorationStyle style) {
++  switch (style) {
++    case TextDecorationStyle::Solid:
++      return skp::TextDecorationStyle::kSolid;
++    case TextDecorationStyle::Double:
++      return skp::TextDecorationStyle::kDouble;
++    case TextDecorationStyle::Dotted:
++      return skp::TextDecorationStyle::kDotted;
++    case TextDecorationStyle::Dashed:
++      return skp::TextDecorationStyle::kDashed;
++    case TextDecorationStyle::Wavy:
++      return skp::TextDecorationStyle::kWavy;
 +  }
 +}
 +
@@ -167,8 +269,25 @@ index 969eeaa..9f92f7f 100644
 +    }
 +    return paint;
 +  };
-+  style.setForegroundColor(paintFor(
-+      attributes.foregroundColor ? attributes.foregroundColor : blackColor()));
++  const auto foreground = paintFor(
++      attributes.foregroundColor ? attributes.foregroundColor : blackColor());
++  style.setForegroundColor(foreground);
++  style.setColor(foreground.getColor());
++  const auto decoration = paragraphDecoration(
++      attributes.textDecorationLineType.value_or(TextDecorationLineType::None));
++  if (decoration != skp::TextDecoration::kNoDecoration) {
++    const auto color = attributes.textDecorationColor
++        ? paintFor(attributes.textDecorationColor).getColor()
++        : foreground.getColor();
++    // SkParagraph treats transparent as a sentinel for the foreground color.
++    // An explicitly transparent (or fully faded) decoration must stay hidden.
++    if (SkColorGetA(color) != 0) {
++      style.setDecoration(decoration);
++      style.setDecorationStyle(paragraphDecorationStyle(
++          attributes.textDecorationStyle.value_or(TextDecorationStyle::Solid)));
++      style.setDecorationColor(color);
++    }
++  }
 +  if (attributes.backgroundColor) {
 +    style.setBackgroundColor(paintFor(attributes.backgroundColor));
 +  }
@@ -192,9 +311,7 @@ index 969eeaa..9f92f7f 100644
 +    }
 +    const auto& attributes = fragment.textAttributes;
 +    if (attributes.fontVariant || attributes.fontVariationSettings ||
-+        attributes.textShadowColor ||
-+        attributes.textDecorationLineType.value_or(TextDecorationLineType::None) !=
-+            TextDecorationLineType::None) {
++        attributes.textShadowColor) {
 +      return "unsupported-style";
 +    }
 +  }
@@ -240,6 +357,9 @@ index 969eeaa..9f92f7f 100644
 +  TextLayout result;
 +  result.shapedText = builder->Build();
 +  auto& shaped = *result.shapedText;
++#ifdef MIRAGE_REPORT_SKPARAGRAPH_PHASE
++  CapturePhaseTimer timer;
++#endif
 +  // Infinite width suppresses SkParagraph painting for non-start alignment.
 +  // Measure intrinsically first and then choose a finite alignment width.
 +  if (!std::isfinite(maximumWidth)) {
@@ -247,6 +367,9 @@ index 969eeaa..9f92f7f 100644
 +    maximumWidth = std::max<Float>(0, std::ceil(shaped.getMaxIntrinsicWidth()));
 +  }
 +  shaped.layout(maximumWidth);
++#ifdef MIRAGE_REPORT_SKPARAGRAPH_PHASE
++  timer.record("native_skparagraph_layout");
++#endif
 +  result.measurement.size = {
 +      .width = std::max<Float>(0, std::ceil(shaped.getLongestLine())),
 +      .height = shaped.getHeight()};
@@ -324,20 +447,23 @@ index 969eeaa..9f92f7f 100644
    TextLayout result;
    TextLine line;
    const auto maxLines = paragraph.maximumNumberOfLines > 0
-@@ -779,6 +1062,12 @@ void paintText(SkCanvas* canvas, const TextLayout& layout, Float width) {
+@@ -779,6 +1185,15 @@ void paintText(SkCanvas* canvas, const TextLayout& layout, Float width) {
    if (canvas == nullptr) {
      throw std::invalid_argument("Fantom requires a canvas to paint text");
    }
 +#ifdef MIRAGE_SKPARAGRAPH_BACKEND
 +  if (layout.shapedText) {
 +    layout.shapedText->paint(canvas, 0, 0);
++    if (skParagraphTraceEnabled()) {
++      traceSkParagraph(*layout.shapedText);
++    }
 +    return;
 +  }
 +#endif
    Float y = 0;
    for (const auto& line : layout.lines) {
      const auto offset = getLineOffset(line, width);
-@@ -841,10 +1130,16 @@ LinesMeasurements FantomTextLayoutManager::measureLines(
+@@ -841,10 +1256,16 @@ LinesMeasurements FantomTextLayoutManager::measureLines(
      const AttributedStringBox& text,
      const ParagraphAttributes& paragraph,
      const Size& size) const {
