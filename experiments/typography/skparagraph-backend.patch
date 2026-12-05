@@ -13,10 +13,10 @@ index 0f8aca0..7a41f58 100644
      canvas.translate(frame.origin.x, frame.origin.y);
      canvas.clipRect(SkRect::MakeWH(frame.size.width, frame.size.height));
 diff --git a/private/react-native-fantom/tester/src/render/TextLayout.cpp b/private/react-native-fantom/tester/src/render/TextLayout.cpp
-index 969eeaa..a7f9688 100644
+index 969eeaa..b5e5f42 100644
 --- a/private/react-native-fantom/tester/src/render/TextLayout.cpp
 +++ b/private/react-native-fantom/tester/src/render/TextLayout.cpp
-@@ -26,10 +26,22 @@
+@@ -26,10 +26,23 @@
  #include <memory>
  #include <mutex>
  #include <span>
@@ -31,6 +31,7 @@ index 969eeaa..a7f9688 100644
 +#include <modules/skparagraph/include/ParagraphBuilder.h>
 +#include <modules/skparagraph/include/TypefaceFontProvider.h>
 +#include <modules/skunicode/include/SkUnicode.h>
++#include <react/renderer/textlayoutmanager/TextMeasurementRounding.h>
 +#if __has_include("CapturePhaseTimer.h")
 +#include "CapturePhaseTimer.h"
 +#define MIRAGE_REPORT_SKPARAGRAPH_PHASE
@@ -40,7 +41,7 @@ index 969eeaa..a7f9688 100644
  #ifndef FANTOM_SKIA_FACTORY_PROVIDED
  /* static */ sk_sp<SkFontMgr> SkFontMgr::Factory() {
    return SkFontMgr_New_Custom_Empty();
-@@ -570,11 +582,417 @@ static bool hasContentAfter(const TextLayout& layout, int count) {
+@@ -570,11 +583,461 @@ static bool hasContentAfter(const TextLayout& layout, int count) {
    return false;
  }
 
@@ -392,6 +393,50 @@ index 969eeaa..a7f9688 100644
 +  return result;
 +}
 +
++bool useIosParagraphWidth() {
++  static const bool enabled = [] {
++    const auto* setting = std::getenv("MIRAGE_TEST_SKPARAGRAPH_IOS_WIDTH");
++    const auto* platform = std::getenv("MIRAGE_TEST_TEXT_PLATFORM");
++    return setting != nullptr && std::string_view(setting) == "1" &&
++        platform != nullptr && std::string_view(platform) == "ios";
++  }();
++  return enabled;
++}
++
++bool hasVisibleSoftWrap(skp::Paragraph& shaped) {
++  if (shaped.lineNumber() < 2) {
++    return false;
++  }
++  std::vector<skp::LineMetrics> metrics;
++  shaped.getLineMetrics(metrics);
++  for (size_t index = 1; index < metrics.size(); ++index) {
++    if (!metrics[index - 1].fHardBreak) {
++      return true;
++    }
++  }
++  return false;
++}
++
++Size iosParagraphMeasurement(
++    skp::Paragraph& shaped,
++    const ParagraphAttributes& paragraph,
++    Float maximumWidth,
++    Float pointScaleFactor) {
++  // TextKit's Fabric adapter preserves the incoming container width after a
++  // soft line break in Auto mode. LongestLine remains content-sized. Skia's
++  // longest line is an approximation of TextKit's raw used-rectangle width.
++  Float width = std::max<Float>(0, shaped.getLongestLine());
++  if (std::isfinite(maximumWidth) &&
++      paragraph.textWidthMode == TextWidthMode::Auto &&
++      hasVisibleSoftWrap(shaped)) {
++    width = maximumWidth;
++  }
++  // Reuse React Native's physical pixel ceiling (including its epsilon)
++  // before Yoga's constraint clamp. Shaping stays in logical coordinates.
++  return internal_roundTextMeasurementToPixelGrid(
++      Size{.width = width, .height = shaped.getHeight()}, pointScaleFactor);
++}
++
 +LinesMeasurements skParagraphLines(
 +    skp::Paragraph& shaped,
 +    const AttributedString& text) {
@@ -459,7 +504,7 @@ index 969eeaa..a7f9688 100644
    TextLayout result;
    TextLine line;
    const auto maxLines = paragraph.maximumNumberOfLines > 0
-@@ -779,6 +1197,15 @@ void paintText(SkCanvas* canvas, const TextLayout& layout, Float width) {
+@@ -779,6 +1242,15 @@ void paintText(SkCanvas* canvas, const TextLayout& layout, Float width) {
    if (canvas == nullptr) {
      throw std::invalid_argument("Fantom requires a canvas to paint text");
    }
@@ -475,7 +520,37 @@ index 969eeaa..a7f9688 100644
    Float y = 0;
    for (const auto& line : layout.lines) {
      const auto offset = getLineOffset(line, width);
-@@ -841,10 +1268,16 @@ LinesMeasurements FantomTextLayoutManager::measureLines(
+@@ -827,24 +1299,39 @@ void paintText(SkCanvas* canvas, const TextLayout& layout, Float width) {
+ TextMeasurement FantomTextLayoutManager::measure(
+     const AttributedStringBox& text,
+     const ParagraphAttributes& paragraph,
+-    const TextLayoutContext& /*context*/,
++    [[maybe_unused]] const TextLayoutContext& context,
+     const LayoutConstraints& constraints) const {
+-  auto result =
+-      layoutText(
+-          nullptr, text.getValue(), paragraph, constraints.maximumSize.width)
+-          .measurement;
+-  result.size = constraints.clamp(result.size);
+-  return result;
++  auto layout =
++      layoutText(nullptr, text.getValue(), paragraph, constraints.maximumSize.width);
++#ifdef MIRAGE_SKPARAGRAPH_BACKEND
++  if (layout.shapedText && useIosParagraphWidth() &&
++      std::isfinite(context.pointScaleFactor) && context.pointScaleFactor > 0) {
++    reportSkParagraph("active", "ios-width-policy");
++    layout.measurement.size = iosParagraphMeasurement(
++        *layout.shapedText,
++        paragraph,
++        constraints.maximumSize.width,
++        context.pointScaleFactor);
++  }
++#endif
++  layout.measurement.size = constraints.clamp(layout.measurement.size);
++  return layout.measurement;
+ }
+
+ LinesMeasurements FantomTextLayoutManager::measureLines(
      const AttributedStringBox& text,
      const ParagraphAttributes& paragraph,
      const Size& size) const {
