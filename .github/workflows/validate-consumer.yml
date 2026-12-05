@@ -131,6 +131,24 @@ jobs:
             exec setpriv --reuid "$1" --regid "$2" --init-groups --no-new-privs \
               bash "$3/.github/scripts/validate-font-consumer.sh" "$3" "$4"
           ' bash "$(id -u)" "$(id -g)" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/mirage-consumer"
+      - name: Verify the optional paragraph backend in the packed CLI
+        run: |
+          if ! grep -Fxq 'text_backend=skparagraph-capable' "$RUNNER_TEMP/distribution/build-metadata.txt"; then
+            exit 0
+          fi
+          cd "$RUNNER_TEMP/mirage-consumer"
+          mkdir -p results/paragraph
+          printf '%s\n' '{"id":"first"}' '{"id":"repeat"}' | \
+            sudo env -i "PATH=$PATH" "HOME=$HOME" unshare --net bash -eu -c '
+              ip link set lo up
+              exec setpriv --reuid "$1" --regid "$2" --init-groups --no-new-privs \
+                env MIRAGE_TEST_SKPARAGRAPH=1 ./node_modules/.bin/mirage session \
+                --fixture fixture --profile profile.json --mode component --size 160x80 \
+                --density 2 --output results/paragraph
+            ' bash "$(id -u)" "$(id -g)" > results/paragraph/session.jsonl 2> results/paragraph/runtime.log
+          jq -s -e 'map(.type) == ["ready", "rendered", "rendered"]' results/paragraph/session.jsonl >/dev/null
+          grep -Fq 'MIRAGE_SKPARAGRAPH {"status":"active","reason":"skparagraph"}' results/paragraph/runtime.log
+          cmp results/paragraph/first.png results/paragraph/repeat.png
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
