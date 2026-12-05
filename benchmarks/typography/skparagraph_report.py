@@ -1,0 +1,99 @@
+# SPDX-License-Identifier: MIT
+"""Build a portable index into the A/B/C evidence archive."""
+
+import json
+from pathlib import Path
+
+
+LABELS = {"a-default": "A · Default Fantom", "b-policy": "B · Platform policy",
+          "c-skparagraph": "C · SkParagraph", "native": "Native reference"}
+
+
+def load(path):
+    return json.loads(path.read_text()) if path.is_file() else {}
+
+
+def render_index(output, summary):
+    scenes = {}
+    timing = load(output / "timing-summary.json").get("rows", [])
+    paragraph_cases = load(Path("fixtures/typography/paragraph/cases.json")).get("cases", [])
+    persisted = {"device": "Device control", "same-font-ios": "Matched font · iOS",
+                 "same-font-android": "Matched font · Android", "custom-weights": "Named Lato weights · iOS",
+                 "paragraph-ios": "Multilingual paragraph · iOS", "paragraph-android": "Multilingual paragraph · Android",
+                 "milestone-zero-device": "Frozen Milestone 0 device"}
+
+    def path(relative):
+        target = output / relative
+        if target.is_file() and target.resolve().is_relative_to(output.resolve()):
+            return target.relative_to(output).as_posix()
+        return None
+
+    def score(relative, row):
+        result = {**row, "heatmap": path(relative / row["heatmap"]) if row.get("heatmap") else None}
+        if "changedPixelFraction" not in result and result.get("totalPixels"):
+            result["changedPixelFraction"] = result["changedPixels"] / result["totalPixels"]
+        return result
+
+    for name, title in persisted.items():
+        fixture = "device" if name == "milestone-zero-device" else name
+        reference_row = summary.get("paragraphReferences", {}).get(name, {})
+        native_png = path(Path("native") / f"{name}.png")
+        scene = {"title": title, "native": {"png": native_png,
+                 "status": "captured" if native_png else "unmeasured", "reason": reference_row.get("reason")},
+                 "variants": {}, "cases": [case["id"] for case in paragraph_cases] if name.startswith("paragraph-") else []}
+        if name == "milestone-zero-device":
+            scene["native"]["label"] = "Milestone 0 Fantom"
+        for mode, captures in summary["captures"].items():
+            relative = Path(mode) / fixture
+            info = captures.get(fixture, {"status": "failed"})
+            paragraph = load(output / relative / "native-comparison.json")
+            if paragraph.get("cases") and not scene["cases"]:
+                scene["cases"] = [row["case"] for row in paragraph["cases"]]
+            metric = paragraph.get("reference") if paragraph else info.get("milestone0" if name == "milestone-zero-device" else "native")
+            metrics = {row["case"]: score(relative, {
+                **row["comparison"], "rendererCoverage": row["rendererCoverage"], "cohort": row.get("cohort"),
+                "lineBreaksEqual": row["lineBreaksEqual"], "nativeGeometry": row["nativeGeometry"],
+                "mirageGeometry": row["mirageGeometry"], "baselineDeviation": row.get("baselineDeviation"),
+                "lineCountDelta": row.get("lineCountDelta"),
+                "ink": row.get("ink"), "inkBoundsConvention": paragraph.get("inkBoundsConvention"),
+                "coverageReason": row.get("coverageReason"),
+                "exactFaceControl": {**row["exactFaceControl"], "comparison": score(relative, row["exactFaceControl"]["comparison"])}
+                if row.get("exactFaceControl") else None,
+            }) for row in paragraph.get("cases", [])}
+            scene["variants"][mode] = {
+                "png": path(relative / "first.png"), "status": info["status"], "reason": info.get("reason"),
+                "comparison": score(relative, metric) if metric else {},
+                "caseMetrics": metrics, "diagnostics": info.get("diagnostics", []),
+            }
+        scenes[name] = scene
+
+    for platform in ("ios", "android"):
+        for mode in (key for key in LABELS if key != "native"):
+            relative = Path(mode) / "frozen" / platform
+            manifest = load(output / relative / "captures/captures.json")
+            fidelity = load(output / relative / "comparison/results.json")
+            for fixture in manifest.get("fixtures", []):
+                label = fixture["id"]
+                key = f"frozen-{platform}-{label}"
+                scene = scenes.setdefault(key, {
+                    "title": f"Frozen {platform} · {label}", "variants": {},
+                    "native": {"status": "unmeasured"}, "cases": [],
+                })
+                native, capture = (fixture["captures"].get(key, {}) for key in (platform, "mirage"))
+                if native.get("png") and not scene["native"].get("png"):
+                    native_png = path(relative / "captures" / native["png"])
+                    if native_png:
+                        scene["native"] = {"png": native_png, "status": "captured"}
+                metrics = {
+                    row["region"]: score(relative / "comparison", {**row["updated"], "cohort": row["cohort"]})
+                    for row in fidelity.get("rows", []) if row["fixture"] == label
+                }
+                scene["cases"] = [r["id"] for r in fixture["regions"] if r["kind"] == "content"]
+                scene["variants"][mode] = {
+                    "status": capture.get("status", "unmeasured"), "reason": capture.get("reason"),
+                    "png": path(relative / "captures" / capture["png"]) if capture.get("png") else None,
+                    "caseMetrics": metrics,
+                }
+    payload = json.dumps({"labels": LABELS, "scenes": scenes, "timing": timing}, ensure_ascii=False).replace("<", "\\u003c")
+    template = Path(__file__).with_name("skparagraph_report.html").read_text()
+    (output / "report.html").write_text(template.replace("/* EVIDENCE_DATA */", payload, 1))

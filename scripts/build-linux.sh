@@ -35,36 +35,48 @@ corepack yarn install --ignore-scripts --frozen-lockfile --non-interactive
 [[ "$deps_only" == false ]] || exit 0
 
 apply_fantom_patch() {
-  local patch="$script_dir/patches/$1"
+  local patch="$1"
   if git apply --check "$patch"; then
     git apply "$patch"
   elif ! git apply --reverse --check "$patch"; then
-    printf 'Fantom patch %s does not match the pinned checkout.\n' "$1" >&2
+    printf 'Fantom patch %s does not match the pinned checkout.\n' "$(basename "$patch")" >&2
     exit 1
   fi
 }
-apply_fantom_patch fantom-build-type.patch
-apply_fantom_patch fantom-custom-font-weight.patch
+text_experiment="${MIRAGE_NATIVE_TEXT_EXPERIMENT:-off}"
+build_patch="$script_dir/patches/fantom-skparagraph-build.patch"
+text_patches="$script_dir/../experiments/typography"
+backend_patch="$text_patches/skparagraph-backend.patch"
+if git apply --reverse --check --quiet "$build_patch"; then
+  [[ "$text_experiment" == skparagraph ]] || {
+    echo 'Use a checkout without the SkParagraph patches for this build.' >&2
+    exit 1
+  }
+else
+  apply_fantom_patch "$script_dir/patches/fantom-build-type.patch"
+fi
+# The backend is layered on top of the font and policy patches.
+if [[ ! -f "$backend_patch" ]] || ! git apply --reverse --check --quiet "$backend_patch"; then
+  apply_fantom_patch "$script_dir/patches/fantom-custom-font-weight.patch"
+fi
 if [[ ${MIRAGE_NATIVE_PNG_EXPERIMENT:-0} == 1 ]]; then
-  apply_fantom_patch fantom-native-png-experiment.patch
+  apply_fantom_patch "$script_dir/patches/fantom-native-png-experiment.patch"
 elif git apply --reverse --check --quiet "$script_dir/patches/fantom-native-png-experiment.patch"; then
   echo 'Use an unpatched React Native checkout for the default build.' >&2
   exit 1
 fi
-case "${MIRAGE_NATIVE_TEXT_EXPERIMENT:-off}" in
+case "$text_experiment" in
   off) ;;
-  platform|baseline)
-    choice="${MIRAGE_NATIVE_TEXT_EXPERIMENT}"
-    text_patch=platform-text-policy.patch
-    [[ "$choice" != baseline ]] || text_patch=ios-baseline.patch
-    patch="$script_dir/../experiments/typography/$text_patch"
-    if git apply --check "$patch"; then
-      git apply "$patch"
-    elif ! git apply --reverse --check "$patch"; then
-      printf 'Fantom typography patch %s does not match this checkout.\n' "$text_patch" >&2
-      exit 1
+  platform) apply_fantom_patch "$text_patches/platform-text-policy.patch" ;;
+  baseline) apply_fantom_patch "$text_patches/ios-baseline.patch" ;;
+  skparagraph)
+    apply_fantom_patch "$build_patch"
+    if ! git apply --reverse --check --quiet "$backend_patch"; then
+      apply_fantom_patch "$text_patches/platform-text-policy.patch"
+      apply_fantom_patch "$backend_patch"
     fi ;;
-  *) echo 'Expected off, platform, or baseline for MIRAGE_NATIVE_TEXT_EXPERIMENT.' >&2; exit 2 ;;
+  *) echo 'Expected off, platform, baseline, or skparagraph for MIRAGE_NATIVE_TEXT_EXPERIMENT.' >&2
+     exit 2 ;;
 esac
 export MIRAGE_FANTOM_BUILD_TYPE="$configuration"
 export MIRAGE_BUILD_JOBS=${MIRAGE_BUILD_JOBS:-4}
@@ -91,6 +103,9 @@ fi
   -Preact.internal.useHermesNightly=false :private:react-native-fantom:buildFantomTester
 tester=private/react-native-fantom/build/tester
 grep -Fxq "CMAKE_BUILD_TYPE:STRING=$configuration" "$tester/CMakeCache.txt"
+if [[ "$text_experiment" == skparagraph ]]; then
+  grep -Eiq '^MIRAGE_ENABLE_SKPARAGRAPH:BOOL=(true|on|1)$' "$tester/CMakeCache.txt"
+fi
 install -m 755 packages/react-native/ReactAndroid/hermes-engine/build/hermes/lib/libhermesvm.so \
   private/react-native-fantom/build/tester/libhermesvm.so
 install -m 755 private/react-native-fantom/build/tester/ReactCommon/jsi/libjsi.so \

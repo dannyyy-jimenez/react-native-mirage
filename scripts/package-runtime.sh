@@ -17,8 +17,27 @@ install -m 644 "$script_dir/../THIRD_PARTY_NOTICES" "$output/licenses/Mirage-THI
 {
   printf 'react_native_revision=%s\nconfiguration=%s\n' "$FANTOM_REVISION" "$configuration"
   patch="$script_dir/patches/fantom-custom-font-weight.patch"
-  git -C "$upstream" apply --reverse --check "$patch"
+  text_experiment="${MIRAGE_NATIVE_TEXT_EXPERIMENT:-off}"
+  if [[ "$text_experiment" != skparagraph ]]; then
+    git -C "$upstream" apply --reverse --check "$patch"
+  fi
   printf 'custom_font_weight_patch_sha256=%s\n' "$(sha256sum "$patch" | cut -d' ' -f1)"
+  if grep -Eiq '^MIRAGE_ENABLE_SKPARAGRAPH:BOOL=(true|on|1)$' "$tester/CMakeCache.txt"; then
+    [[ "$text_experiment" == skparagraph ]]
+    printf 'text_backend=skparagraph-capable\n'
+    for entry in \
+      "skparagraph_build:$script_dir/patches/fantom-skparagraph-build.patch" \
+      "native_text_policy:$script_dir/../experiments/typography/platform-text-policy.patch" \
+      "skparagraph_backend:$script_dir/../experiments/typography/skparagraph-backend.patch"; do
+      printf '%s_patch_sha256=%s\n' "${entry%%:*}" "$(sha256sum "${entry#*:}" | cut -d' ' -f1)"
+    done
+    dpkg-query --show --showformat='icu_package=${Package} ${Version}\n' libicu-dev
+    printf 'skia_revision=3f8fc145ba678f3bd47af50f8fb51bcde474ef9c\n'
+    printf 'harfbuzz_revision=8d1b000a3edc90c12267b836b4ef3f81c0e53edc\n'
+  else
+    [[ "$text_experiment" != skparagraph ]]
+    printf 'text_backend=fantom\n'
+  fi
   if [[ ${MIRAGE_NATIVE_PNG_EXPERIMENT:-0} == 1 ]]; then
     patch="${script_dir}/patches/fantom-native-png-experiment.patch"
     git -C "$upstream" apply --reverse --check "$patch"

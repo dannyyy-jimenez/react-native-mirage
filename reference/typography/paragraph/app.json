@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Mirage paragraph reference",
+    "slug": "mirage-paragraph-reference",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "android": {"edgeToEdgeEnabled": true}
+  }
+}

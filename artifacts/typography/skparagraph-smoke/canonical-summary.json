@@ -1,0 +1,2116 @@
+{
+  "schemaVersion": 1,
+  "benchmarkRevision": "bcc5a8b4c3a0a902a4684181d4e0de5cd77ccac1",
+  "baseMainRevision": "b8a16bf1a219b8abb2d5b7ea373b04788c140b8a",
+  "runtimeSourceRevision": "56f94ab717d0eb6223a088795d0cfe4193614f87",
+  "fantomRevision": "d1204acd5c8fce70bcb53c76dbf304a78fd22887",
+  "testerSha256": "78573a493950e608a92019571ffed19cc5d46113b97c77b94b70f90d67fec189",
+  "workflowRunId": 47560139776,
+  "runtimeRunId": 47557167574,
+  "runtimeArtifactId": 15949936499,
+  "visualArtifactId": 15949279405,
+  "visualArtifactSha256": "e2b581b07b6e3a647a47b8a117106c897a1a4cc805d3d1fe2ea8bf91cf595a98",
+  "summaryArtifactId": 15949334304,
+  "summaryArtifactSha256": "897fb291051d59eac5e6eb54ad4681d4043dbcc4b30abb9912ffb47beb8d925d",
+  "configuration": "Release, CPU-only, fast PNG level 1 / no filter",
+  "hardware": {
+    "architecture": "x64",
+    "kernel": "6.8.0-1073-azure",
+    "cpuModels": [
+      "INTEL(R) XEON(R) PLATINUM 8573C"
+    ],
+    "logicalCpus": 4,
+    "availableParallelism": 4,
+    "totalMemoryBytes": 16764338176,
+    "cpuAffinity": "0-3"
+  },
+  "captureRepeatGroups": 18,
+  "timing": [
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 375628,
+        "p95": 377360,
+        "p99": 377360
+      },
+      "workload": "device",
+      "mode": "a-default",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 32.951004999999896,
+          "p95": 38.88632999999936,
+          "p99": 41.23509000000013
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 30.91174200000023,
+          "p95": 35.5417980000002,
+          "p99": 36.490397999999914
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 3.058947999961674,
+          "p95": 3.4650039999978617,
+          "p99": 4.32034500001464
+        },
+        "native_skparagraph_layout": null,
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 3.70124,
+          "p95": 4.52952,
+          "p99": 4.71913
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 16.6487,
+          "p95": 17.3435,
+          "p99": 18.2991
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 16.87433899997268,
+          "p95": 17.58193200000096,
+          "p99": 18.591102999984287
+        }
+      },
+      "encodedPngHashes": [
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89760,
+            "lastKiB": 129228,
+            "firstToLastDeltaKiB": 39468,
+            "maxKiB": 129228
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89932,
+            "lastKiB": 129320,
+            "firstToLastDeltaKiB": 39388,
+            "maxKiB": 129320
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89892,
+            "lastKiB": 128864,
+            "firstToLastDeltaKiB": 38972,
+            "maxKiB": 128864
+          }
+        ],
+        "maxKiB": 129320,
+        "largestFirstToLastDeltaKiB": 39468
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 320460,
+            "lastKiB": 320476,
+            "firstToLastDeltaKiB": 16,
+            "maxKiB": 320476
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 359644,
+            "lastKiB": 351672,
+            "firstToLastDeltaKiB": -7972,
+            "maxKiB": 359644
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 375936,
+            "lastKiB": 368096,
+            "firstToLastDeltaKiB": -7840,
+            "maxKiB": 375936
+          }
+        ],
+        "maxKiB": 375936,
+        "largestFirstToLastDeltaKiB": 16
+      }
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 368380,
+        "p95": 369708,
+        "p99": 369708
+      },
+      "workload": "device",
+      "mode": "b-policy",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 32.78557600000022,
+          "p95": 37.337649000000056,
+          "p99": 39.54660700000022
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 31.11500999999953,
+          "p95": 35.27546099999927,
+          "p99": 37.408212000000276
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 3.0608890000730753,
+          "p95": 4.4486730000935495,
+          "p99": 4.505000000004657
+        },
+        "native_skparagraph_layout": null,
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 3.70836,
+          "p95": 4.43874,
+          "p99": 4.46936
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 16.5495,
+          "p95": 17.1303,
+          "p99": 17.632
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 16.76351900002919,
+          "p95": 17.348375000059605,
+          "p99": 17.841382999904454
+        }
+      },
+      "encodedPngHashes": [
+        "59fad27dbdccf83c1c3a6ed10ba047feb935b850fd9dc01b09796e08c20c2927"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89792,
+            "lastKiB": 128764,
+            "firstToLastDeltaKiB": 38972,
+            "maxKiB": 128764
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89816,
+            "lastKiB": 117136,
+            "firstToLastDeltaKiB": 27320,
+            "maxKiB": 117136
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89628,
+            "lastKiB": 128724,
+            "firstToLastDeltaKiB": 39096,
+            "maxKiB": 128724
+          }
+        ],
+        "maxKiB": 128764,
+        "largestFirstToLastDeltaKiB": 39096
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 370024,
+            "lastKiB": 361972,
+            "firstToLastDeltaKiB": -8052,
+            "maxKiB": 370024
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 368888,
+            "lastKiB": 360828,
+            "firstToLastDeltaKiB": -8060,
+            "maxKiB": 368888
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 361268,
+            "lastKiB": 353204,
+            "firstToLastDeltaKiB": -8064,
+            "maxKiB": 361268
+          }
+        ],
+        "maxKiB": 370024,
+        "largestFirstToLastDeltaKiB": -8052
+      }
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 362196,
+        "p95": 362632,
+        "p99": 362632
+      },
+      "workload": "device",
+      "mode": "c-skparagraph",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 32.339882000000216,
+          "p95": 35.97765300000083,
+          "p99": 37.5787449999998
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 30.524028999999246,
+          "p95": 34.328591000000415,
+          "p99": 35.80710199999976
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 3.0991549999453127,
+          "p95": 4.497149999951944,
+          "p99": 4.5548239999916404
+        },
+        "native_skparagraph_layout": {
+          "count": 105,
+          "p50": 0.090465,
+          "p95": 0.11644499999999998,
+          "p99": 0.12588599999999997
+        },
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 3.66274,
+          "p95": 4.38948,
+          "p99": 4.54058
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 16.258,
+          "p95": 16.7974,
+          "p99": 16.9561
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 16.468522000010125,
+          "p95": 17.040124000050128,
+          "p99": 17.17458200000692
+        }
+      },
+      "encodedPngHashes": [
+        "abd8e3b3049b0326a5e37446838feb845d78f45ceb53ac17842483eeba3d063e"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 92600,
+            "lastKiB": 119900,
+            "firstToLastDeltaKiB": 27300,
+            "maxKiB": 131588
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 92620,
+            "lastKiB": 132224,
+            "firstToLastDeltaKiB": 39604,
+            "maxKiB": 132224
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 92532,
+            "lastKiB": 131872,
+            "firstToLastDeltaKiB": 39340,
+            "maxKiB": 131872
+          }
+        ],
+        "maxKiB": 132224,
+        "largestFirstToLastDeltaKiB": 39604
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 318824,
+            "lastKiB": 310752,
+            "firstToLastDeltaKiB": -8072,
+            "maxKiB": 318824
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 362528,
+            "lastKiB": 354460,
+            "firstToLastDeltaKiB": -8068,
+            "maxKiB": 362528
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 363112,
+            "lastKiB": 355040,
+            "firstToLastDeltaKiB": -8072,
+            "maxKiB": 363112
+          }
+        ],
+        "maxKiB": 363112,
+        "largestFirstToLastDeltaKiB": -8068
+      }
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 362428,
+        "p95": 362792,
+        "p99": 362792
+      },
+      "workload": "custom-weights",
+      "mode": "a-default",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 32.59018299999934,
+          "p95": 39.10523900000044,
+          "p99": 39.80435699999998
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 30.376650000000154,
+          "p95": 34.34248099999968,
+          "p99": 36.33593100000053
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 3.7307489999802783,
+          "p95": 5.290899999905378,
+          "p99": 5.4014639999950305
+        },
+        "native_skparagraph_layout": null,
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 2.45843,
+          "p95": 3.20667,
+          "p99": 3.26387
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 16.5083,
+          "p95": 17.1409,
+          "p99": 17.4317
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 16.743372000055388,
+          "p95": 17.36798999994062,
+          "p99": 17.63646599999629
+        }
+      },
+      "encodedPngHashes": [
+        "3924bdb39dbaa8df15191fbe9a890a7f88e3009a0574f10388d617eec9de100e"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 90732,
+            "lastKiB": 118436,
+            "firstToLastDeltaKiB": 27704,
+            "maxKiB": 130332
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 90948,
+            "lastKiB": 118524,
+            "firstToLastDeltaKiB": 27576,
+            "maxKiB": 130684
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 90916,
+            "lastKiB": 130408,
+            "firstToLastDeltaKiB": 39492,
+            "maxKiB": 130504
+          }
+        ],
+        "maxKiB": 130684,
+        "largestFirstToLastDeltaKiB": 39492
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 362788,
+            "lastKiB": 354796,
+            "firstToLastDeltaKiB": -7992,
+            "maxKiB": 362788
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 333344,
+            "lastKiB": 325272,
+            "firstToLastDeltaKiB": -8072,
+            "maxKiB": 333344
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 363228,
+            "lastKiB": 355164,
+            "firstToLastDeltaKiB": -8064,
+            "maxKiB": 363228
+          }
+        ],
+        "maxKiB": 363228,
+        "largestFirstToLastDeltaKiB": -7992
+      }
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 361684,
+        "p95": 365116,
+        "p99": 365116
+      },
+      "workload": "custom-weights",
+      "mode": "b-policy",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 31.50712399999975,
+          "p95": 36.773001999999906,
+          "p99": 40.36117999999988
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 29.854199000000335,
+          "p95": 34.601404,
+          "p99": 35.626201999999466
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 3.681768999900669,
+          "p95": 5.301208999939263,
+          "p99": 5.337019999977201
+        },
+        "native_skparagraph_layout": null,
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 2.45761,
+          "p95": 3.21134,
+          "p99": 3.33269
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 16.6898,
+          "p95": 17.4724,
+          "p99": 17.7268
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 16.924845000030473,
+          "p95": 17.659070000052452,
+          "p99": 17.935730000026524
+        }
+      },
+      "encodedPngHashes": [
+        "9b8d1e814247f50509973cb8245bb7b8512a905fbe5999e881c016350f87cac2"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 91020,
+            "lastKiB": 130288,
+            "firstToLastDeltaKiB": 39268,
+            "maxKiB": 130288
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 91160,
+            "lastKiB": 130752,
+            "firstToLastDeltaKiB": 39592,
+            "maxKiB": 130752
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 91212,
+            "lastKiB": 130736,
+            "firstToLastDeltaKiB": 39524,
+            "maxKiB": 130832
+          }
+        ],
+        "maxKiB": 130832,
+        "largestFirstToLastDeltaKiB": 39592
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 365540,
+            "lastKiB": 357476,
+            "firstToLastDeltaKiB": -8064,
+            "maxKiB": 365540
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 362148,
+            "lastKiB": 354156,
+            "firstToLastDeltaKiB": -7992,
+            "maxKiB": 362148
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 362000,
+            "lastKiB": 353932,
+            "firstToLastDeltaKiB": -8068,
+            "maxKiB": 362000
+          }
+        ],
+        "maxKiB": 365540,
+        "largestFirstToLastDeltaKiB": -7992
+      }
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 361424,
+        "p95": 361680,
+        "p99": 361680
+      },
+      "workload": "custom-weights",
+      "mode": "c-skparagraph",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 32.793729999999414,
+          "p95": 38.74101100000007,
+          "p99": 40.769632999999885
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 30.61683399999947,
+          "p95": 35.39550899999995,
+          "p99": 36.74130400000013
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 4.6422200000379235,
+          "p95": 5.557149000000209,
+          "p99": 5.622097000014037
+        },
+        "native_skparagraph_layout": {
+          "count": 105,
+          "p50": 0.11980100000000002,
+          "p95": 0.14598600000000003,
+          "p99": 0.14855299999999996
+        },
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 2.52479,
+          "p95": 3.19928,
+          "p99": 3.23616
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 16.4154,
+          "p95": 17.1285,
+          "p99": 17.9738
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 16.645919999922626,
+          "p95": 17.341570000047795,
+          "p99": 18.210088999941945
+        }
+      },
+      "encodedPngHashes": [
+        "c48cef9379de136df9af9b7be7067640bf2d9ce40ca0acf4722f1e592e11bf26"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 94820,
+            "lastKiB": 122412,
+            "firstToLastDeltaKiB": 27592,
+            "maxKiB": 134424
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 94872,
+            "lastKiB": 134480,
+            "firstToLastDeltaKiB": 39608,
+            "maxKiB": 134480
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 94984,
+            "lastKiB": 134392,
+            "firstToLastDeltaKiB": 39408,
+            "maxKiB": 134592
+          }
+        ],
+        "maxKiB": 134592,
+        "largestFirstToLastDeltaKiB": 39608
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 362044,
+            "lastKiB": 353980,
+            "firstToLastDeltaKiB": -8064,
+            "maxKiB": 362044
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 353612,
+            "lastKiB": 345912,
+            "firstToLastDeltaKiB": -7700,
+            "maxKiB": 353612
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 361728,
+            "lastKiB": 353660,
+            "firstToLastDeltaKiB": -8068,
+            "maxKiB": 361728
+          }
+        ],
+        "maxKiB": 362044,
+        "largestFirstToLastDeltaKiB": -7700
+      }
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 361568,
+        "p95": 364340,
+        "p99": 364340
+      },
+      "workload": "paragraph-ios",
+      "mode": "a-default",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 44.76382300000023,
+          "p95": 48.899013999999625,
+          "p99": 50.1114120000002
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 39.25155300000006,
+          "p95": 43.8967590000002,
+          "p99": 46.4180409999999
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 7.595777000067756,
+          "p95": 8.595884999958798,
+          "p99": 10.130089999991469
+        },
+        "native_skparagraph_layout": null,
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 4.82602,
+          "p95": 5.70833,
+          "p99": 5.75015
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 18.8112,
+          "p95": 19.5353,
+          "p99": 19.6673
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 19.10115800006315,
+          "p95": 19.866307000047527,
+          "p99": 20.00791000004392
+        }
+      },
+      "encodedPngHashes": [
+        "03616f518717b6a5e259fc5def56d479771e3d5880621d10912b914df0cd0dcd"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 93924,
+            "lastKiB": 134056,
+            "firstToLastDeltaKiB": 40132,
+            "maxKiB": 134056
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 93900,
+            "lastKiB": 134516,
+            "firstToLastDeltaKiB": 40616,
+            "maxKiB": 134516
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 94140,
+            "lastKiB": 134508,
+            "firstToLastDeltaKiB": 40368,
+            "maxKiB": 134508
+          }
+        ],
+        "maxKiB": 134516,
+        "largestFirstToLastDeltaKiB": 40616
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 364004,
+            "lastKiB": 356784,
+            "firstToLastDeltaKiB": -7220,
+            "maxKiB": 364004
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 348800,
+            "lastKiB": 342292,
+            "firstToLastDeltaKiB": -6508,
+            "maxKiB": 348800
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 361188,
+            "lastKiB": 353968,
+            "firstToLastDeltaKiB": -7220,
+            "maxKiB": 361188
+          }
+        ],
+        "maxKiB": 364004,
+        "largestFirstToLastDeltaKiB": -6508
+      }
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 340628,
+        "p95": 364412,
+        "p99": 364412
+      },
+      "workload": "paragraph-ios",
+      "mode": "b-policy",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 44.504478999999264,
+          "p95": 48.59027900000001,
+          "p99": 49.815575999999965
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 39.259156000000075,
+          "p95": 43.23192300000028,
+          "p99": 44.451546999999664
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 7.557153000030667,
+          "p95": 8.36512600001879,
+          "p99": 9.988727999967523
+        },
+        "native_skparagraph_layout": null,
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 4.87573,
+          "p95": 5.72263,
+          "p99": 5.84154
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 18.893,
+          "p95": 19.5717,
+          "p99": 19.7023
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 19.20164899993688,
+          "p95": 19.877433000016026,
+          "p99": 20.01895199995488
+        }
+      },
+      "encodedPngHashes": [
+        "2263c477699ab4c70c45e8f1262775e7b9830c1c46002a8cd75b1f9c553e2669"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 94020,
+            "lastKiB": 134152,
+            "firstToLastDeltaKiB": 40132,
+            "maxKiB": 134152
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 94124,
+            "lastKiB": 134504,
+            "firstToLastDeltaKiB": 40380,
+            "maxKiB": 134504
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 94116,
+            "lastKiB": 134584,
+            "firstToLastDeltaKiB": 40468,
+            "maxKiB": 134584
+          }
+        ],
+        "maxKiB": 134584,
+        "largestFirstToLastDeltaKiB": 40468
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 311292,
+            "lastKiB": 303604,
+            "firstToLastDeltaKiB": -7688,
+            "maxKiB": 311292
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 363904,
+            "lastKiB": 356932,
+            "firstToLastDeltaKiB": -6972,
+            "maxKiB": 363904
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 329252,
+            "lastKiB": 321184,
+            "firstToLastDeltaKiB": -8068,
+            "maxKiB": 329252
+          }
+        ],
+        "maxKiB": 363904,
+        "largestFirstToLastDeltaKiB": -6972
+      }
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 365072,
+        "p95": 366252,
+        "p99": 366252
+      },
+      "workload": "paragraph-ios",
+      "mode": "c-skparagraph",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 43.462860999999975,
+          "p95": 48.07779699999992,
+          "p99": 48.965149999999994
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 38.378240999999434,
+          "p95": 43.249767999999676,
+          "p99": 44.220390999999836
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 7.652254999964498,
+          "p95": 8.491282999981195,
+          "p99": 10.108733000000939
+        },
+        "native_skparagraph_layout": {
+          "count": 105,
+          "p50": 0.2391009999999999,
+          "p95": 0.267261,
+          "p99": 0.2733150000000001
+        },
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 4.40716,
+          "p95": 5.27894,
+          "p99": 5.34129
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 18.3733,
+          "p95": 19.127,
+          "p99": 20.3641
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 18.650668999995105,
+          "p95": 19.376958000008017,
+          "p99": 20.63106400007382
+        }
+      },
+      "encodedPngHashes": [
+        "5a777d70815e72a39d0ab951b07d05ad2bf0a51cac51737022f7462a1f7c16a6"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 96900,
+            "lastKiB": 136984,
+            "firstToLastDeltaKiB": 40084,
+            "maxKiB": 136984
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 96840,
+            "lastKiB": 136924,
+            "firstToLastDeltaKiB": 40084,
+            "maxKiB": 136924
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 96940,
+            "lastKiB": 137020,
+            "firstToLastDeltaKiB": 40080,
+            "maxKiB": 137020
+          }
+        ],
+        "maxKiB": 137020,
+        "largestFirstToLastDeltaKiB": 40084
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 330016,
+            "lastKiB": 322692,
+            "firstToLastDeltaKiB": -7324,
+            "maxKiB": 330016
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 365120,
+            "lastKiB": 357428,
+            "firstToLastDeltaKiB": -7692,
+            "maxKiB": 365120
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 366072,
+            "lastKiB": 358584,
+            "firstToLastDeltaKiB": -7488,
+            "maxKiB": 366072
+          }
+        ],
+        "maxKiB": 366072,
+        "largestFirstToLastDeltaKiB": -7324
+      }
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 343536,
+        "p95": 355140,
+        "p99": 355140
+      },
+      "workload": "paragraph-android",
+      "mode": "a-default",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 44.668580000000475,
+          "p95": 48.81995199999983,
+          "p99": 50.86203899999964
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 39.326146999999764,
+          "p95": 43.47373299999981,
+          "p99": 45.022274000000834
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 7.649021000019275,
+          "p95": 8.595562000060454,
+          "p99": 10.010155000025406
+        },
+        "native_skparagraph_layout": null,
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 4.82122,
+          "p95": 5.62777,
+          "p99": 5.6739
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 18.8976,
+          "p95": 19.5538,
+          "p99": 19.7746
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 19.19233600003645,
+          "p95": 19.852178999921307,
+          "p99": 20.0962999999756
+        }
+      },
+      "encodedPngHashes": [
+        "03616f518717b6a5e259fc5def56d479771e3d5880621d10912b914df0cd0dcd"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 93836,
+            "lastKiB": 133976,
+            "firstToLastDeltaKiB": 40140,
+            "maxKiB": 133976
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 93920,
+            "lastKiB": 134052,
+            "firstToLastDeltaKiB": 40132,
+            "maxKiB": 134052
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 93844,
+            "lastKiB": 134672,
+            "firstToLastDeltaKiB": 40828,
+            "maxKiB": 134672
+          }
+        ],
+        "maxKiB": 134672,
+        "largestFirstToLastDeltaKiB": 40828
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 309520,
+            "lastKiB": 309520,
+            "firstToLastDeltaKiB": 0,
+            "maxKiB": 309520
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 278372,
+            "lastKiB": 278412,
+            "firstToLastDeltaKiB": 40,
+            "maxKiB": 278412
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 329192,
+            "lastKiB": 322044,
+            "firstToLastDeltaKiB": -7148,
+            "maxKiB": 329192
+          }
+        ],
+        "maxKiB": 329192,
+        "largestFirstToLastDeltaKiB": 40
+      }
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 349704,
+        "p95": 365268,
+        "p99": 365268
+      },
+      "workload": "paragraph-android",
+      "mode": "b-policy",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 45.312237999999525,
+          "p95": 50.7864669999999,
+          "p99": 52.19468000000052
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 40.23364500000025,
+          "p95": 45.450928000000204,
+          "p99": 47.24099099999967
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 7.7763940000440925,
+          "p95": 10.242994999978691,
+          "p99": 10.39435900002718
+        },
+        "native_skparagraph_layout": null,
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 4.97127,
+          "p95": 5.84429,
+          "p99": 6.10175
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 18.9034,
+          "p95": 19.852,
+          "p99": 23.9327
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 19.230826999992132,
+          "p95": 20.17678400001023,
+          "p99": 24.418486999929883
+        }
+      },
+      "encodedPngHashes": [
+        "72900e9587de3c749d379dc7b46513f0f2a8a47201a9eabaf5a6fcd390b6ed86"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 94008,
+            "lastKiB": 134840,
+            "firstToLastDeltaKiB": 40832,
+            "maxKiB": 134840
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 94060,
+            "lastKiB": 135164,
+            "firstToLastDeltaKiB": 41104,
+            "maxKiB": 135164
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 93952,
+            "lastKiB": 134324,
+            "firstToLastDeltaKiB": 40372,
+            "maxKiB": 134324
+          }
+        ],
+        "maxKiB": 135164,
+        "largestFirstToLastDeltaKiB": 41104
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 348692,
+            "lastKiB": 342172,
+            "firstToLastDeltaKiB": -6520,
+            "maxKiB": 348692
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 348192,
+            "lastKiB": 341760,
+            "firstToLastDeltaKiB": -6432,
+            "maxKiB": 348192
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 364736,
+            "lastKiB": 357772,
+            "firstToLastDeltaKiB": -6964,
+            "maxKiB": 364736
+          }
+        ],
+        "maxKiB": 364736,
+        "largestFirstToLastDeltaKiB": -6432
+      }
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 363992,
+        "p95": 365224,
+        "p99": 365224
+      },
+      "workload": "paragraph-android",
+      "mode": "c-skparagraph",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 44.569289999999455,
+          "p95": 49.634289000000535,
+          "p99": 50.638474999999744
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 39.20330699999977,
+          "p95": 43.502206999999544,
+          "p99": 44.76883999999973
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 7.813028000062332,
+          "p95": 9.433640000061132,
+          "p99": 10.520173000055365
+        },
+        "native_skparagraph_layout": {
+          "count": 105,
+          "p50": 0.257648,
+          "p95": 0.29010400000000003,
+          "p99": 0.322077
+        },
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 4.52398,
+          "p95": 5.44096,
+          "p99": 6.40187
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 18.4246,
+          "p95": 19.2618,
+          "p99": 21.3067
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 18.74250499997288,
+          "p95": 19.593070000060834,
+          "p99": 21.903762999922037
+        }
+      },
+      "encodedPngHashes": [
+        "5a777d70815e72a39d0ab951b07d05ad2bf0a51cac51737022f7462a1f7c16a6"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 96916,
+            "lastKiB": 137000,
+            "firstToLastDeltaKiB": 40084,
+            "maxKiB": 137000
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 97044,
+            "lastKiB": 137624,
+            "firstToLastDeltaKiB": 40580,
+            "maxKiB": 137624
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 96916,
+            "lastKiB": 137244,
+            "firstToLastDeltaKiB": 40328,
+            "maxKiB": 137244
+          }
+        ],
+        "maxKiB": 137624,
+        "largestFirstToLastDeltaKiB": 40580
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 364904,
+            "lastKiB": 357652,
+            "firstToLastDeltaKiB": -7252,
+            "maxKiB": 364904
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 331048,
+            "lastKiB": 322968,
+            "firstToLastDeltaKiB": -8080,
+            "maxKiB": 331048
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 364220,
+            "lastKiB": 356148,
+            "firstToLastDeltaKiB": -8072,
+            "maxKiB": 364220
+          }
+        ],
+        "maxKiB": 364904,
+        "largestFirstToLastDeltaKiB": -7252
+      }
+    }
+  ],
+  "modes": {
+    "a-default": {
+      "flags": {
+        "MIRAGE_TEST_TEXT_POLICY": "0",
+        "MIRAGE_TEST_SKPARAGRAPH": "0"
+      },
+      "frozen": {
+        "ios": {
+          "counts": {
+            "measured": 27,
+            "unsupported": 3
+          },
+          "meanSsim": 0.9426905582473378,
+          "minimumSsim": 0.8480754712775943,
+          "meanLpips": 0.06905063431434057,
+          "lpipsSamples": 27,
+          "largestSsimRegressions": [
+            {
+              "case": "absolute-offset",
+              "delta": 0.0
+            },
+            {
+              "case": "center-alignment",
+              "delta": 0.0
+            },
+            {
+              "case": "column-flex",
+              "delta": 0.0
+            }
+          ],
+          "unsupported": [
+            "rtl-text",
+            "text-decoration",
+            "native-switch"
+          ]
+        },
+        "android": {
+          "counts": {
+            "measured": 27,
+            "unsupported": 3
+          },
+          "meanSsim": 0.9169422172091998,
+          "minimumSsim": 0.8249134581632764,
+          "meanLpips": 0.1319638174717073,
+          "lpipsSamples": 27,
+          "largestSsimRegressions": [
+            {
+              "case": "absolute-offset",
+              "delta": 0.0
+            },
+            {
+              "case": "center-alignment",
+              "delta": 0.0
+            },
+            {
+              "case": "column-flex",
+              "delta": 0.0
+            }
+          ],
+          "unsupported": [
+            "rtl-text",
+            "text-decoration",
+            "native-switch"
+          ]
+        }
+      },
+      "paragraph": {
+        "ios": {
+          "counts": {
+            "measured": 10
+          },
+          "meanSsim": 0.8545018987602195,
+          "minimumSsim": 0.7046175823613345,
+          "meanLpips": 0.20504868999123574,
+          "lpipsSamples": 10,
+          "exactLineArrays": 8,
+          "maxAbsoluteBaselineDeviationDpForMatchingLines": 7.699996185302737,
+          "maxAbsoluteInkEdgeDeviationDp": 53.66666666666666,
+          "rendererCoverage": {
+            "baseline": 6,
+            "unsupported": 4
+          },
+          "holdouts": [
+            {
+              "case": "plain-holdout",
+              "ssim": 0.8833266027377672,
+              "lpips": 0.08062098920345306
+            },
+            {
+              "case": "mixed-holdout",
+              "ssim": 0.8762025000974994,
+              "lpips": 0.17956867814064026
+            }
+          ]
+        },
+        "android": {
+          "counts": {
+            "measured": 10
+          },
+          "meanSsim": 0.8493514558639984,
+          "minimumSsim": 0.7082604987138237,
+          "meanLpips": 0.2418423153460026,
+          "lpipsSamples": 10,
+          "exactLineArrays": 7,
+          "maxAbsoluteBaselineDeviationDpForMatchingLines": 7.999994277954102,
+          "maxAbsoluteInkEdgeDeviationDp": 53.33333333333333,
+          "rendererCoverage": {
+            "baseline": 6,
+            "unsupported": 4
+          },
+          "holdouts": [
+            {
+              "case": "plain-holdout",
+              "ssim": 0.8783154837854016,
+              "lpips": 0.12024175375699997
+            },
+            {
+              "case": "mixed-holdout",
+              "ssim": 0.8673533868427614,
+              "lpips": 0.19878901541233063
+            }
+          ]
+        }
+      },
+      "lato": [
+        {
+          "case": "400",
+          "familySsim": 0.8040900648618623,
+          "nativeDirectFaceSsim": 0.8040900648618623
+        },
+        {
+          "case": "500",
+          "familySsim": 0.8029417460372841,
+          "nativeDirectFaceSsim": 0.8029417460372841
+        },
+        {
+          "case": "600",
+          "familySsim": 0.7903397863885879,
+          "nativeDirectFaceSsim": 0.7903397863885879
+        },
+        {
+          "case": "700",
+          "familySsim": 0.7881184291771501,
+          "nativeDirectFaceSsim": 0.7881184291771501
+        },
+        {
+          "case": "mixed",
+          "familySsim": 0.8024064741569485,
+          "nativeDirectFaceSsim": 0.8024064741569485
+        }
+      ]
+    },
+    "b-policy": {
+      "flags": {
+        "MIRAGE_TEST_TEXT_POLICY": "1",
+        "MIRAGE_TEST_SKPARAGRAPH": "0"
+      },
+      "frozen": {
+        "ios": {
+          "counts": {
+            "measured": 27,
+            "unsupported": 3
+          },
+          "meanSsim": 0.9374866348533574,
+          "minimumSsim": 0.8308380539616427,
+          "meanLpips": 0.0773063972937288,
+          "lpipsSamples": 27,
+          "largestSsimRegressions": [
+            {
+              "case": "line-height",
+              "delta": -0.024355352901667238
+            },
+            {
+              "case": "font-weight",
+              "delta": -0.017993692272309736
+            },
+            {
+              "case": "form-field",
+              "delta": -0.01723741731595163
+            }
+          ],
+          "unsupported": [
+            "rtl-text",
+            "text-decoration",
+            "native-switch"
+          ]
+        },
+        "android": {
+          "counts": {
+            "measured": 27,
+            "unsupported": 3
+          },
+          "meanSsim": 0.9088377912114503,
+          "minimumSsim": 0.7955220705191605,
+          "meanLpips": 0.1918030466746401,
+          "lpipsSamples": 27,
+          "largestSsimRegressions": [
+            {
+              "case": "form-field",
+              "delta": -0.03202602462202553
+            },
+            {
+              "case": "error-state",
+              "delta": -0.02031911395245778
+            },
+            {
+              "case": "font-weight",
+              "delta": -0.018541819908905133
+            }
+          ],
+          "unsupported": [
+            "rtl-text",
+            "text-decoration",
+            "native-switch"
+          ]
+        }
+      },
+      "paragraph": {
+        "ios": {
+          "counts": {
+            "measured": 10
+          },
+          "meanSsim": 0.9039620017402639,
+          "minimumSsim": 0.8295438891102095,
+          "meanLpips": 0.14162134495563805,
+          "lpipsSamples": 10,
+          "exactLineArrays": 8,
+          "maxAbsoluteBaselineDeviationDpForMatchingLines": 3.5999977111816435,
+          "maxAbsoluteInkEdgeDeviationDp": 53.66666666666666,
+          "rendererCoverage": {
+            "baseline": 6,
+            "unsupported": 4
+          },
+          "holdouts": [
+            {
+              "case": "plain-holdout",
+              "ssim": 0.9212825068337199,
+              "lpips": 0.03363299369812012
+            },
+            {
+              "case": "mixed-holdout",
+              "ssim": 0.9237746753224664,
+              "lpips": 0.11680297553539276
+            }
+          ]
+        },
+        "android": {
+          "counts": {
+            "measured": 10
+          },
+          "meanSsim": 0.8998343237707982,
+          "minimumSsim": 0.8281532807889023,
+          "meanLpips": 0.16271531777456402,
+          "lpipsSamples": 10,
+          "exactLineArrays": 7,
+          "maxAbsoluteBaselineDeviationDpForMatchingLines": 4.666664123535156,
+          "maxAbsoluteInkEdgeDeviationDp": 53.33333333333333,
+          "rendererCoverage": {
+            "baseline": 6,
+            "unsupported": 4
+          },
+          "holdouts": [
+            {
+              "case": "plain-holdout",
+              "ssim": 0.9073773013291598,
+              "lpips": 0.047322701662778854
+            },
+            {
+              "case": "mixed-holdout",
+              "ssim": 0.9132942321718722,
+              "lpips": 0.15320928394794464
+            }
+          ]
+        }
+      },
+      "lato": [
+        {
+          "case": "400",
+          "familySsim": 0.8275739913648624,
+          "nativeDirectFaceSsim": 0.8275739913648624
+        },
+        {
+          "case": "500",
+          "familySsim": 0.8236372730495364,
+          "nativeDirectFaceSsim": 0.8236372730495364
+        },
+        {
+          "case": "600",
+          "familySsim": 0.8212702657598153,
+          "nativeDirectFaceSsim": 0.8212702657598153
+        },
+        {
+          "case": "700",
+          "familySsim": 0.8169497530034437,
+          "nativeDirectFaceSsim": 0.8169497530034437
+        },
+        {
+          "case": "mixed",
+          "familySsim": 0.8521577211943879,
+          "nativeDirectFaceSsim": 0.8521577211943879
+        }
+      ]
+    },
+    "c-skparagraph": {
+      "flags": {
+        "MIRAGE_TEST_TEXT_POLICY": "0",
+        "MIRAGE_TEST_SKPARAGRAPH": "1"
+      },
+      "frozen": {
+        "ios": {
+          "counts": {
+            "measured": 27,
+            "unsupported": 3
+          },
+          "meanSsim": 0.9315581099431501,
+          "minimumSsim": 0.8344661345462328,
+          "meanLpips": 0.08125829682857902,
+          "lpipsSamples": 27,
+          "largestSsimRegressions": [
+            {
+              "case": "line-height",
+              "delta": -0.028323144183945992
+            },
+            {
+              "case": "line-wrap",
+              "delta": -0.021944949674737924
+            },
+            {
+              "case": "font-weight",
+              "delta": -0.019435411824184734
+            }
+          ],
+          "unsupported": [
+            "rtl-text",
+            "text-decoration",
+            "native-switch"
+          ]
+        },
+        "android": {
+          "counts": {
+            "measured": 27,
+            "unsupported": 3
+          },
+          "meanSsim": 0.912065132508631,
+          "minimumSsim": 0.8092612056194959,
+          "meanLpips": 0.15087077131977789,
+          "lpipsSamples": 27,
+          "largestSsimRegressions": [
+            {
+              "case": "line-height",
+              "delta": -0.01816784317991782
+            },
+            {
+              "case": "line-wrap",
+              "delta": -0.015652252543780554
+            },
+            {
+              "case": "font-weight",
+              "delta": -0.013385955506043046
+            }
+          ],
+          "unsupported": [
+            "rtl-text",
+            "text-decoration",
+            "native-switch"
+          ]
+        }
+      },
+      "paragraph": {
+        "ios": {
+          "counts": {
+            "measured": 10
+          },
+          "meanSsim": 0.9608236511561117,
+          "minimumSsim": 0.8139751534522375,
+          "meanLpips": 0.02964795185253024,
+          "lpipsSamples": 10,
+          "exactLineArrays": 10,
+          "maxAbsoluteBaselineDeviationDpForMatchingLines": 5.39999694824219,
+          "maxAbsoluteInkEdgeDeviationDp": 5.0,
+          "rendererCoverage": {
+            "experimental": 10
+          },
+          "holdouts": [
+            {
+              "case": "plain-holdout",
+              "ssim": 0.9860210050216331,
+              "lpips": 0.00684876274317503
+            },
+            {
+              "case": "mixed-holdout",
+              "ssim": 0.9805374010995246,
+              "lpips": 0.013949334621429443
+            }
+          ]
+        },
+        "android": {
+          "counts": {
+            "measured": 10
+          },
+          "meanSsim": 0.8816805647883045,
+          "minimumSsim": 0.7925585610986642,
+          "meanLpips": 0.18273689057677983,
+          "lpipsSamples": 10,
+          "exactLineArrays": 9,
+          "maxAbsoluteBaselineDeviationDpForMatchingLines": 7.050130844116211,
+          "maxAbsoluteInkEdgeDeviationDp": 34.666666666666664,
+          "rendererCoverage": {
+            "experimental": 10
+          },
+          "holdouts": [
+            {
+              "case": "plain-holdout",
+              "ssim": 0.8780419554336888,
+              "lpips": 0.1679931879043579
+            },
+            {
+              "case": "mixed-holdout",
+              "ssim": 0.862689105308674,
+              "lpips": 0.23234406113624573
+            }
+          ]
+        }
+      },
+      "lato": [
+        {
+          "case": "400",
+          "familySsim": 0.9656453298497703,
+          "nativeDirectFaceSsim": 0.9656453298497703
+        },
+        {
+          "case": "500",
+          "familySsim": 0.9707271592262794,
+          "nativeDirectFaceSsim": 0.9707271592262794
+        },
+        {
+          "case": "600",
+          "familySsim": 0.9765371267901386,
+          "nativeDirectFaceSsim": 0.9765371267901386
+        },
+        {
+          "case": "700",
+          "familySsim": 0.9492173324743766,
+          "nativeDirectFaceSsim": 0.9492173324743766
+        },
+        {
+          "case": "mixed",
+          "familySsim": 0.9652338698564102,
+          "nativeDirectFaceSsim": 0.9652338698564102
+        }
+      ]
+    }
+  },
+  "cacheTrace": {
+    "ios": {
+      "hits": 80,
+      "misses": 20,
+      "insertions": 20
+    },
+    "android": {
+      "hits": 80,
+      "misses": 20,
+      "insertions": 20
+    }
+  },
+  "unmeasured": [
+    "Pure HarfBuzz shaping latency",
+    "True glyph advances through the pinned paragraph API",
+    "Private native fidelity"
+  ]
+}

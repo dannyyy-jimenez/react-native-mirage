@@ -16,6 +16,17 @@ on:
         description: Build from source with no restored dependency or compiler caches
         type: boolean
         default: false
+      native_text_experiment:
+        description: Build the opt-in SkParagraph typography experiment
+        type: choice
+        options:
+          - off
+          - skparagraph
+        default: 'off'
+      native_png_experiment:
+        description: Include the integrated fast PNG encoder and capture timing
+        type: boolean
+        default: false
   workflow_call:
     inputs:
       configuration:
@@ -29,6 +40,10 @@ on:
         description: Optional Mirage checkout ref
         type: string
         default: ''
+      native_text_experiment:
+        description: Optional native text experiment (off or skparagraph)
+        type: string
+        default: 'off'
       native_png_experiment:
         description: Build the isolated native capture timing and PNG settings experiment
         type: boolean
@@ -69,6 +84,7 @@ jobs:
       ANDROID_SDK_ROOT: ${{ github.workspace }}/.build/android-sdk
       MIRAGE_BUILD_JOBS: '4'
       MIRAGE_NATIVE_PNG_EXPERIMENT: ${{ inputs.native_png_experiment && '1' || '0' }}
+      MIRAGE_NATIVE_TEXT_EXPERIMENT: ${{ inputs.native_text_experiment || 'off' }}
       REACT_NATIVE_DOWNLOADS_DIR: ${{ github.workspace }}/.build/native-downloads
       CCACHE_DIR: ${{ github.workspace }}/.build/ccache
       CMAKE_C_COMPILER_LAUNCHER: ccache
@@ -84,7 +100,7 @@ jobs:
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ${{ runner.temp }}/fantom-runtime
-          key: runtime-ubuntu22.04-x64-clang14.0.0-1ubuntu1.1-gcc11-${{ matrix.configuration }}-png${{ env.MIRAGE_NATIVE_PNG_EXPERIMENT }}-${{ hashFiles('.github/workflows/build-runtime.yml', 'scripts/fantom.env', 'scripts/build-linux.sh', 'scripts/package-runtime.sh', 'scripts/patches/*.patch', 'THIRD_PARTY_NOTICES') }}
+          key: runtime-ubuntu22.04-x64-clang14.0.0-1ubuntu1.1-gcc11-${{ matrix.configuration }}-png${{ env.MIRAGE_NATIVE_PNG_EXPERIMENT }}-text-${{ env.MIRAGE_NATIVE_TEXT_EXPERIMENT }}-${{ env.MIRAGE_NATIVE_TEXT_EXPERIMENT == 'skparagraph' && hashFiles('experiments/typography/platform-text-policy.patch', 'experiments/typography/skparagraph-backend.patch') || 'stock' }}-${{ hashFiles('.github/workflows/build-runtime.yml', 'scripts/fantom.env', 'scripts/build-linux.sh', 'scripts/package-runtime.sh', 'scripts/patches/*.patch', 'THIRD_PARTY_NOTICES') }}
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         if: steps.runtime-cache.outputs.cache-hit != 'true'
         with:
@@ -202,6 +218,7 @@ jobs:
           name: fantom-runtime-${{ matrix.configuration }}-logs
           path: |
             .build/react-native/private/react-native-fantom/build/reports
+            .build/react-native/private/react-native-fantom/build/tester/skia/out/args.gn
             .build/react-native/packages/react-native/ReactAndroid/hermes-engine/build/*.log
             ${{ runner.temp }}/android-sdk-licenses.log
             ${{ runner.temp }}/android-sdk-install.log
