@@ -51,7 +51,8 @@ def render_index(output, summary):
             metrics = {row["case"]: score(relative, {
                 **row["comparison"], "rendererCoverage": row["rendererCoverage"],
                 "lineBreaksEqual": row["lineBreaksEqual"], "nativeGeometry": row["nativeGeometry"],
-                "mirageGeometry": row["mirageGeometry"],
+                "mirageGeometry": row["mirageGeometry"], "baselineDeviation": row.get("baselineDeviation"),
+                "lineCountDelta": row.get("lineCountDelta"),
             }) for row in paragraph.get("cases", [])}
             scene["variants"][mode] = {
                 "png": path(relative / "first.png"), "status": info["status"], "reason": info.get("reason"),

@@ -73,12 +73,12 @@ def settings(mode, workload=None, fonts=None):
         })
     if fonts and workload in fonts:
         env["MIRAGE_FONT_MANIFEST"] = str(fonts[workload])
-    if workload == "custom-weights":
+    if workload == "custom-weights" and mode == "b-policy":
         env["MIRAGE_TEST_EXACT_FONT_WEIGHT"] = "1"
     return env
 
 
-def command(argv, log, env, *, input=None, stdout=None):
+def command(argv, log, env, *, input=None, stdout=None, timeout=None):
     environment = {k: v for k, v in os.environ.items() if k not in (
         "MIRAGE_DEVICE_PROFILE", "MIRAGE_FONT_MANIFEST", "MIRAGE_PNG_LEVEL",
         "MIRAGE_PNG_FILTER", "MIRAGE_TEST_CENTER_FULL_FONT_METRICS", "MIRAGE_TEST_TEXT_PLATFORM",
@@ -86,9 +86,12 @@ def command(argv, log, env, *, input=None, stdout=None):
     )}
     environment.update(env)
     with log.open("w") as stream:
-        result = subprocess.run(argv, env=environment, text=True, input=input,
-                                stdout=stdout if stdout is not None else stream,
-                                stderr=stream, check=False)
+        try:
+            result = subprocess.run(argv, env=environment, text=True, input=input, timeout=timeout,
+                                    stdout=stdout if stdout is not None else stream, stderr=stream, check=False)
+        except subprocess.TimeoutExpired:
+            stream.write(f"Capture wrapper did not exit within {timeout} seconds.\n")
+            return 124
     return result.returncode
 
 
@@ -97,17 +100,25 @@ def capture(target, mode, case, fonts, *, trace=False):
     log = target / "capture.log"
     responses = target / "session.jsonl"
     environment = settings(mode, case, fonts)
+    # Leave time for the existing native session timeout to stop its process group and clean up.
+    environment["MIRAGE_TIMEOUT"] = "90s"
     if trace:
         environment.update(MIRAGE_TEST_SKPARAGRAPH_TRACE="1", MIRAGE_NATIVE_TIMING="0")
     with responses.open("w") as out:
         status = command(["scripts/render.sh", "--session", str(target), WORKLOADS[case][0]],
                          log, environment,
-                         input='{"id":"first"}\n{"id":"repeat"}\n', stdout=out)
+                         input='{"id":"first"}\n{"id":"repeat"}\n', stdout=out, timeout=110)
     fallback = list(messages(log, "MIRAGE_SKPARAGRAPH "))
-    row = {"diagnostics": fallback}
+    row = {"diagnostics": fallback, "configuration": {
+        "environment": environment,
+        "profileSha256": digest(Path(environment["MIRAGE_DEVICE_PROFILE"])),
+        "fontManifestSha256": digest(Path(environment["MIRAGE_FONT_MANIFEST"])) if "MIRAGE_FONT_MANIFEST" in environment else None,
+    }}
     png, repeated = target / "first.png", target / "repeat.png"
     if status or not png.is_file() or not repeated.is_file():
-        return {**row, "status": "failed", "exitCode": status}
+        return {**row, "status": "failed", "exitCode": status,
+                "reason": "Session timeout. See capture.log and session.jsonl." if status == 124
+                else "Session failed or did not publish both PNGs. See capture.log and session.jsonl."}
     try:
         ready, *captures = [json.loads(line) for line in responses.read_text().splitlines() if line.strip()]
     except ValueError as error:
@@ -160,11 +171,30 @@ def geometry(record):
     lines = record.get("lines")
     return {
         "layout": record.get("layout"),
+        "lineCount": None if lines is None else len(lines),
         "lineBreaks": None if lines is None else [line.get("text") for line in lines],
         "relativeBaselinesDp": None if lines is None else [
             line["y"] + line["ascender"] if "y" in line and "ascender" in line else None for line in lines
         ],
     }
+
+
+def compare_geometry(reference, candidate):
+    before, after = reference["lineBreaks"], candidate["lineBreaks"]
+    measured = before is not None and after is not None and all(isinstance(line, str) for line in [*before, *after])
+    result = {
+        "lineBreaksEqual": before == after if measured else None,
+        "lineCountDelta": candidate["lineCount"] - reference["lineCount"]
+        if candidate["lineCount"] is not None and reference["lineCount"] is not None else None,
+        "baselineDeviation": {"status": "unmeasured", "reason": "Missing line metrics or unmatched text line breaks."},
+    }
+    if measured and before and before == after:
+        prior, current = reference["relativeBaselinesDp"], candidate["relativeBaselinesDp"]
+        if all(value is not None for value in [*prior, *current]):
+            deltas = [b - a for a, b in zip(prior, current)]
+            result["baselineDeviation"] = {"status": "measured", "signedDp": deltas,
+                                            "maxAbsoluteDp": max(map(abs, deltas))}
+    return result
 
 
 def stage_paragraph_reference(output, platform, font_manifest):
@@ -243,8 +273,7 @@ def paragraph_reference(output, platform, mode, native, scorer=None):
                      "rendererCoverage": "unsupported" if mode != "c-skparagraph" and name in scripts
                      else "experimental" if mode == "c-skparagraph" else "baseline",
                      "nativeGeometry": before, "mirageGeometry": after,
-                     "lineBreaksEqual": None if before["lineBreaks"] is None or after["lineBreaks"] is None
-                     else before["lineBreaks"] == after["lineBreaks"]})
+                     **compare_geometry(before, after)})
     return {"reference": overall, "referenceLogSha256": digest(native_log) if native_log.is_file() else None,
             "cases": rows}
 
@@ -260,11 +289,15 @@ def timings(out, fonts):
             argv[argv.index("{output}") + 1] = WORKLOADS[workload][0]
             environment = {**settings(mode, workload, fonts), "MIRAGE_SESSION_PHASES": "1", "MIRAGE_RSS_INTERVAL": "10"}
             # Remove baseline argv values that would override profile-specific values.
-            argv = [entry for entry in argv[3:] if entry.split("=", 1)[0] not in environment]
+            argv = argv[1:]
+            if argv[:2] == ["-u", "MIRAGE_DEVICE_PROFILE"]:
+                argv = argv[2:]
+            argv = [entry for entry in argv if entry.split("=", 1)[0] not in environment]
             options = [f"{key}={value}" for key, value in environment.items()]
             scenarios.append({
                 **base, "name": f"{workload} 3x {mode}", "workload": workload, "mode": mode,
                 "argv": ["env", "-u", "MIRAGE_PNG_LEVEL", "-u", "MIRAGE_PNG_FILTER", *options, *argv],
+                "controlledEnvironment": environment,
                 "buildConfiguration": "Same SkParagraph-capable Release artifact for all variants; paired fast previews.",
             })
     config = out / "timing-config.json"
@@ -285,11 +318,28 @@ def timings(out, fonts):
                 sample["pngSha256"] for sample in row["samples"] if sample["pngSha256"] is not None
             })
             for metric in ("tester_rss_kib", "metro_host_rss_kib"):
-                observations = [
-                    gauge["value"] for sample in row["samples"] for gauge in sample.get("gauges", [])
-                    if gauge["metric"] == metric and gauge["afterRequest"] > 0
-                ]
-                summary[metric] = {"count": len(observations), "max": max(observations, default=None)}
+                per_process = []
+                for sample in row["samples"]:
+                    ordered = sorted((gauge for gauge in sample.get("gauges", []) if gauge["metric"] == metric),
+                                     key=lambda gauge: gauge["afterRequest"])
+                    if not ordered:
+                        per_process.append({"invocation": sample["index"], "count": 0, "status": "unmeasured"})
+                        continue
+                    first, last = ordered[0], ordered[-1]
+                    per_process.append({
+                        "invocation": sample["index"], "count": len(ordered),
+                        "status": "measured" if len(ordered) > 1 else "insufficient-samples",
+                        "firstAfterRequest": first["afterRequest"], "lastAfterRequest": last["afterRequest"],
+                        "firstKiB": first["value"], "lastKiB": last["value"],
+                        "firstToLastDeltaKiB": last["value"] - first["value"] if len(ordered) > 1 else None,
+                        "maxKiB": max(gauge["value"] for gauge in ordered),
+                    })
+                summary[metric] = {
+                    "perProcess": per_process,
+                    "maxKiB": max((sample["maxKiB"] for sample in per_process if "maxKiB" in sample), default=None),
+                    "largestFirstToLastDeltaKiB": max((sample["firstToLastDeltaKiB"] for sample in per_process
+                                                     if sample["status"] == "measured"), default=None),
+                }
             rows.append(summary)
         write(out / "timing-summary.json", {
             "hardware": raw["hardware"], "rows": rows,

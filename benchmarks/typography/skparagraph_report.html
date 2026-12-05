@@ -47,9 +47,10 @@ function card(mode, entry){
   if(src&&score?.status&&score.status!=="measured")result.append(node("p",score.status+(score.reason?": "+score.reason:"")));
   if(score?.rendererCoverage)result.append(node("p","Renderer coverage: "+score.rendererCoverage));
   if(score?.lineBreaksEqual!=null)result.append(node("p","Line breaks "+(score.lineBreaksEqual?"match":"differ")));
+  if(score?.lineCountDelta!=null&&score.lineCountDelta!==0)result.append(node("p","Mirage line count difference: "+score.lineCountDelta));
   if(score?.nativeGeometry||score?.geometry||entry.diagnostics?.length){
     const details=node("details");details.append(node("summary","Geometry and diagnostics"));
-    details.append(node("pre",JSON.stringify({native:score?.nativeGeometry,mirage:score?.mirageGeometry,comparison:score?.geometry,diagnostics:entry.diagnostics},null,2)));
+    details.append(node("pre",JSON.stringify({native:score?.nativeGeometry,mirage:score?.mirageGeometry,comparison:score?.geometry,baselineDeviation:score?.baselineDeviation,diagnostics:entry.diagnostics},null,2)));
     result.append(details);
   }
   return result;
