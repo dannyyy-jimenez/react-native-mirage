@@ -70,7 +70,7 @@ function card(mode, entry){
 }
 function redraw(){
   const scene=data.scenes[fixture.value];panels.replaceChildren(card("native",scene.native));
-  for(const mode of ["a-default","b-policy","c-skparagraph"])panels.append(card(mode,scene.variants[mode]||{status:"unmeasured"}));
+  for(const mode of data.modes)panels.append(card(mode,scene.variants[mode]||{status:"unmeasured"}));
   const rows=data.timing.filter(row=>row.workload===fixture.value);timing.replaceChildren();timing.hidden=!rows.length;
   if(!rows.length)return;
   timing.append(node("h2","Retained host-to-PNG"));

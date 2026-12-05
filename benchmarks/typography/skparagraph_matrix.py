@@ -22,6 +22,26 @@ MODES = {
     "b-policy": {"MIRAGE_TEST_TEXT_POLICY": "1", "MIRAGE_TEST_SKPARAGRAPH": "0"},
     "c-skparagraph": {"MIRAGE_TEST_TEXT_POLICY": "0", "MIRAGE_TEST_SKPARAGRAPH": "1"},
 }
+RESEARCH_VARIANTS = {
+    "android-padding": {"MIRAGE_TEST_SKPARAGRAPH_ANDROID_PADDING": "1"},
+    "font-leading": {"MIRAGE_TEST_SKPARAGRAPH_NO_FONT_LEADING": "1"},
+    "ios-width": {"MIRAGE_TEST_SKPARAGRAPH_IOS_WIDTH": "1"},
+    "hybrid": {"MIRAGE_TEST_SKPARAGRAPH_ROUTE": "complex"},
+    "integrated": {
+        "MIRAGE_TEST_SKPARAGRAPH_ANDROID_PADDING": "1",
+        "MIRAGE_TEST_SKPARAGRAPH_NO_FONT_LEADING": "1",
+        "MIRAGE_TEST_SKPARAGRAPH_IOS_WIDTH": "1",
+    },
+}
+RESEARCH_FLAG_DEFAULTS = {
+    name: "0" for flags in RESEARCH_VARIANTS.values() for name in flags
+}
+
+
+def uses_paragraph(mode):
+    return MODES[mode]["MIRAGE_TEST_SKPARAGRAPH"] == "1"
+
+
 PROFILES = {
     "ios": "profiles/iphone-16-pro.json", "android": "profiles/android-15-reference.json",
 }
@@ -64,6 +84,7 @@ def settings(mode, workload=None, fonts=None):
     env = {
         "MIRAGE_PREVIEW_ENCODING": "fast", "MIRAGE_RENDER_MODE": "device",
         "MIRAGE_NATIVE_TIMING": "1", "MIRAGE_TEST_EXACT_FONT_WEIGHT": "0", "MIRAGE_TEST_SKPARAGRAPH_TRACE": "0",
+        **RESEARCH_FLAG_DEFAULTS,
         **MODES[mode],
     }
     if workload:
@@ -285,11 +306,11 @@ def paragraph_reference(output, platform, mode, native, scorer=None):
             pair, heat, _ = visual_comparison(native_pixels[box], linux_pixels[box], output, f"{name}-native")
             comparison.update({"sideBySide": pair, "heatmap": heat})
             ink = ink_comparison(native_pixels[box], linux_pixels[box])
-        unsupported = mode != "c-skparagraph" and name in scripts
+        unsupported = not uses_paragraph(mode) and name in scripts
         rows.append({"case": name, "cohort": "holdout" if name.endswith("-holdout") else "primary",
                      "rectPx": [x, y, width, height], "comparison": comparison,
                      "rendererCoverage": "unsupported" if unsupported
-                     else "experimental" if mode == "c-skparagraph" else "baseline",
+                     else "experimental" if uses_paragraph(mode) else "baseline",
                      "coverageReason": "General shaping and bidi are unsupported in this mode." if unsupported else None,
                      "ink": ink,
                      "nativeGeometry": before, "mirageGeometry": after,
@@ -328,7 +349,7 @@ def custom_weight_reference(output, mode, native, scorer=None):
                 pair, heat, _ = visual_comparison(expected, crop, output, f"{case}-{tag}")
                 score.update({"sideBySide": pair, "heatmap": heat})
         rows.append({
-            "case": case, "cohort": "primary", "rendererCoverage": "experimental" if mode == "c-skparagraph" else "baseline",
+            "case": case, "cohort": "primary", "rendererCoverage": "experimental" if uses_paragraph(mode) else "baseline",
             "comparison": comparison, "nativeGeometry": family_geometry, "mirageGeometry": mirage_geometry,
             "exactFaceControl": {"comparison": direct, "nativeGeometry": direct_geometry,
                                  "nativeDirectVsFamily": controls,
@@ -417,7 +438,10 @@ def main():
     parser.add_argument("lato_manifest", type=Path)
     parser.add_argument("paragraph_manifest", type=Path)
     parser.add_argument("--lpips", action="store_true")
+    parser.add_argument("--research", action="store_true", help="Run the registered same-binary research modes.")
     args = parser.parse_args()
+    if args.research:
+        MODES.update({name: {**MODES["c-skparagraph"], **flags} for name, flags in RESEARCH_VARIANTS.items()})
     scorer = lpips_scorer() if args.lpips else None
     output = args.output.resolve()
     fonts = {"custom-weights": args.lato_manifest.resolve(),
@@ -467,7 +491,7 @@ def main():
             event.get("status") == "active" for row in captures.values() for event in row["diagnostics"]
         )
         captures["skparagraphActive"] = active
-        failed |= active != (mode == "c-skparagraph")
+        failed |= active != uses_paragraph(mode)
         frozen = [sys.executable, "benchmarks/fidelity/integrated.py", str(directory / "frozen")]
         if mode == "a-default":
             frozen.append("--verify-encoding-only")

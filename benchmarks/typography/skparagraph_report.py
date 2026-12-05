@@ -6,7 +6,9 @@ from pathlib import Path
 
 
 LABELS = {"a-default": "A · Default Fantom", "b-policy": "B · Platform policy",
-          "c-skparagraph": "C · SkParagraph", "native": "Native reference"}
+          "c-skparagraph": "C0 · SkParagraph", "android-padding": "Android font padding",
+          "font-leading": "Registered-font leading", "ios-width": "iOS measurement width",
+          "hybrid": "Selective dispatch", "integrated": "Combined metric policies", "native": "Native reference"}
 
 
 def load(path):
@@ -68,7 +70,7 @@ def render_index(output, summary):
         scenes[name] = scene
 
     for platform in ("ios", "android"):
-        for mode in (key for key in LABELS if key != "native"):
+        for mode in summary["captures"]:
             relative = Path(mode) / "frozen" / platform
             manifest = load(output / relative / "captures/captures.json")
             fidelity = load(output / relative / "comparison/results.json")
@@ -94,6 +96,6 @@ def render_index(output, summary):
                     "png": path(relative / "captures" / capture["png"]) if capture.get("png") else None,
                     "caseMetrics": metrics,
                 }
-    payload = json.dumps({"labels": LABELS, "scenes": scenes, "timing": timing}, ensure_ascii=False).replace("<", "\\u003c")
+    payload = json.dumps({"labels": LABELS, "modes": list(summary["captures"]), "scenes": scenes, "timing": timing}, ensure_ascii=False).replace("<", "\\u003c")
     template = Path(__file__).with_name("skparagraph_report.html").read_text()
     (output / "report.html").write_text(template.replace("/* EVIDENCE_DATA */", payload, 1))

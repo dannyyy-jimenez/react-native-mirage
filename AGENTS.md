@@ -43,3 +43,14 @@ Prioritize native typography parity after integration. Preserve the retained
 Release fast-preview result on the comparable 3× fixture (about 31 ms p50
 in the canonical run). Measure changes side by side on the same runner and
 configuration and document any proposed regression before review.
+
+## Parallel research
+
+For milestones with multiple plausible implementations, give each research
+lane a worktree rooted at the same integrated commit. Keep a primary roadmap
+lane and independent lanes that can challenge its assumptions. Agree on the
+controls and evidence format before comparing results. Keep counterfactuals,
+failed experiments and different-hardware timings clearly labeled. Review
+interactions between candidates and rerun the complete suite on the
+cumulative branch before recommending a default change.
+[Typography research protocol](docs/TYPOGRAPHY_RESEARCH.md)
