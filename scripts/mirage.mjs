@@ -23,9 +23,10 @@ const usage = `Usage:
   mirage.mjs install --archive PATH --checksum PATH
   mirage.mjs session --fixture device|DIRECTORY --output DIRECTORY [--encoding fast|baseline]
     [--profile PRESET|PATH.json] [--mode device|screen|component] [--size WIDTHxHEIGHT] [--density SCALE]
+    [--font-manifest PATH.json]
   mirage.mjs render --fixture device|DIRECTORY --output PATH.png
     [--profile PRESET|PATH.json] [--mode device|screen|component] [--size WIDTHxHEIGHT]
-    [--density SCALE] [--layout PATH.json] [--diagnostics PATH.json]`;
+    [--density SCALE] [--font-manifest PATH.json] [--layout PATH.json] [--diagnostics PATH.json]`;
 
 async function run(program, args, env, nativeLog) {
   const child = spawn(program, args, {
@@ -166,7 +167,7 @@ async function writeJson(path, value) {
   await writeFile(path, `${JSON.stringify(value, null, 2)}\n`);
 }
 
-async function deviceEnvironment({fixture, profile, mode, size, density}) {
+async function deviceEnvironment({fixture, profile, mode, size, density, 'font-manifest': fontManifest}) {
   if (fixture !== 'device') {
     await access(join(resolve(fixture), 'index.js'), constants.R_OK).catch(() => {
       throw new Error('Fixture entry is missing. Supply a directory with a readable index.js.');
@@ -186,15 +187,16 @@ async function deviceEnvironment({fixture, profile, mode, size, density}) {
   };
   delete env.MIRAGE_PIXEL_DENSITY;
   if (density !== undefined) env.MIRAGE_PIXEL_DENSITY = density;
+  if (fontManifest !== undefined) env.MIRAGE_FONT_MANIFEST = resolve(fontManifest);
   return env;
 }
 
-async function session({fixture, output, profile, mode = 'device', size, density, encoding}) {
+async function session({fixture, output, profile, mode = 'device', size, density, encoding, 'font-manifest': fontManifest}) {
   if (!fixture || !output || !['device', 'screen', 'component'].includes(mode) ||
       (mode === 'component' ? !size : size !== undefined)) {
     throw new Error('Expected a fixture, output directory, valid mode and component size where applicable.');
   }
-  const env = await deviceEnvironment({fixture, profile, mode, size, density});
+  const env = await deviceEnvironment({fixture, profile, mode, size, density, 'font-manifest': fontManifest});
   if (encoding !== undefined) {
     if (!['fast', 'baseline'].includes(encoding)) throw new Error('Expected fast or baseline encoding.');
     env.MIRAGE_PREVIEW_ENCODING = encoding;
@@ -203,14 +205,14 @@ async function session({fixture, output, profile, mode = 'device', size, density
   if (status !== 0) throw new Error('Persistent Fantom session failed.');
 }
 
-async function renderFixture({fixture, output, profile, mode = 'device', size, density, layout}, report, result) {
+async function renderFixture({fixture, output, profile, mode = 'device', size, density, layout, 'font-manifest': fontManifest}, report, result) {
   if (!fixture || !output?.endsWith('.png') ||
       !['device', 'screen', 'component'].includes(mode) ||
       (mode === 'component' ? !size : size !== undefined) ||
       (layout && !layout.endsWith('.json'))) {
     throw new Error('Expected a fixture, PNG output, valid mode and component size where applicable.');
   }
-  const env = await deviceEnvironment({fixture, profile, mode, size, density});
+  const env = await deviceEnvironment({fixture, profile, mode, size, density, 'font-manifest': fontManifest});
   delete env.MIRAGE_REPORT_LAYOUT;
   if (layout !== undefined) env.MIRAGE_REPORT_LAYOUT = '1';
   let layoutJson;
@@ -221,7 +223,9 @@ async function renderFixture({fixture, output, profile, mode = 'device', size, d
     } else {
       console.error(line);
     }
-    if (/Fantom screenshots support local PNG/.test(line)) {
+    if (/Font manifest paths must|Expected a version 1 font manifest|Font \d+ (?:requires|must be|failed SHA-256)/.test(line)) {
+      report('INVALID_FONT_MANIFEST', 'Font manifest validation failed. Check paths, face metadata, and SHA-256 values.');
+    } else if (/Fantom screenshots support local PNG/.test(line)) {
       report('UNSUPPORTED_ASSET', 'Unsupported asset source. Use a local PNG fixture or a PNG data URI.');
     } else if (/Cannot decode Fantom PNG|could not find a bundled file|Unable to resolve module .*\.(?:png|jpe?g|svg|gif|webp)/i.test(line)) {
       report('ASSET_UNAVAILABLE', 'Missing, unreadable or unsupported image asset. Fantom requires a decodable PNG.');
@@ -251,8 +255,8 @@ const [subcommand, ...args] = process.argv.slice(2);
 const handlers = {install, render, session};
 const flags = {
   install: ['version', 'archive', 'checksum'],
-  session: ['fixture', 'output', 'profile', 'mode', 'size', 'density', 'encoding'],
-  render: ['fixture', 'output', 'profile', 'mode', 'size', 'density', 'layout', 'diagnostics'],
+  session: ['fixture', 'output', 'profile', 'mode', 'size', 'density', 'encoding', 'font-manifest'],
+  render: ['fixture', 'output', 'profile', 'mode', 'size', 'density', 'font-manifest', 'layout', 'diagnostics'],
 };
 try {
   if (!subcommand || subcommand === '--help') {

@@ -1,0 +1,34 @@
+{
+  "fallback": {
+    "dimensions": [
+      640,
+      180
+    ],
+    "decodedRgbaSha256": "06febb8167ef30c1a5d5b2b391c3973593d083d806e9c9f25be59dbdb318ffc7",
+    "pngSha256": "94682dac0d502f2557f3325652ec93245cc8129d928cb6dbd7c40dfc0005b2c6"
+  },
+  "registered": {
+    "dimensions": [
+      640,
+      180
+    ],
+    "decodedRgbaSha256": "e6edb5d0cf0a4dd9824b048749d20406b6262e731d55cc227533369977ace5af",
+    "pngSha256": "5aefe12872a2255a503f8636d53e4ae6664ccc340d52c69bffbfdf72f2fd02b1"
+  },
+  "retained": {
+    "dimensions": [
+      640,
+      180
+    ],
+    "decodedRgbaSha256": "e6edb5d0cf0a4dd9824b048749d20406b6262e731d55cc227533369977ace5af",
+    "pngSha256": "5a890799a934eda98880265dd2c165410b88aaa631874a00f313fb8471edf898"
+  },
+  "repeat": {
+    "dimensions": [
+      640,
+      180
+    ],
+    "decodedRgbaSha256": "e6edb5d0cf0a4dd9824b048749d20406b6262e731d55cc227533369977ace5af",
+    "pngSha256": "5a890799a934eda98880265dd2c165410b88aaa631874a00f313fb8471edf898"
+  }
+}

@@ -124,6 +124,13 @@ jobs:
           assert.equal(diagnostics.status, 'rendered');
           assert.equal(diagnostics.diagnostics[0].code, 'PARTIAL_NATIVE_COVERAGE');
           NODE
+      - name: Verify licensed font registration in the packed CLI
+        run: |
+          sudo env -i "PATH=$PATH" "HOME=$HOME" unshare --net bash -eu -c '
+            ip link set lo up
+            exec setpriv --reuid "$1" --regid "$2" --init-groups --no-new-privs \
+              bash "$3/.github/scripts/validate-font-consumer.sh" "$3" "$4"
+          ' bash "$(id -u)" "$(id -g)" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/mirage-consumer"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
