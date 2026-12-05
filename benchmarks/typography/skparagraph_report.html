@@ -46,6 +46,7 @@ function card(mode, entry){
   if(score?.lpips?.status==="measured")result.append(node("p","LPIPS "+score.lpips.value.toFixed(4)));
   if(src&&score?.status&&score.status!=="measured")result.append(node("p",score.status+(score.reason?": "+score.reason:"")));
   if(score?.rendererCoverage)result.append(node("p","Renderer coverage: "+score.rendererCoverage));
+  if(score?.cohort==="holdout"||score?.cohort==="reserved")result.append(node("p","Holdout region"));
   if(score?.lineBreaksEqual!=null)result.append(node("p","Line breaks "+(score.lineBreaksEqual?"match":"differ")));
   if(score?.lineCountDelta!=null&&score.lineCountDelta!==0)result.append(node("p","Mirage line count difference: "+score.lineCountDelta));
   if(score?.nativeGeometry||score?.geometry||entry.diagnostics?.length){

@@ -269,7 +269,8 @@ def paragraph_reference(output, platform, mode, native, scorer=None):
             comparison = image_metrics(native_pixels[box], linux_pixels[box], scorer)
             pair, heat, _ = visual_comparison(native_pixels[box], linux_pixels[box], output, f"{name}-native")
             comparison.update({"sideBySide": pair, "heatmap": heat})
-        rows.append({"case": name, "rectPx": [x, y, width, height], "comparison": comparison,
+        rows.append({"case": name, "cohort": "holdout" if name.endswith("-holdout") else "primary",
+                     "rectPx": [x, y, width, height], "comparison": comparison,
                      "rendererCoverage": "unsupported" if mode != "c-skparagraph" and name in scripts
                      else "experimental" if mode == "c-skparagraph" else "baseline",
                      "nativeGeometry": before, "mirageGeometry": after,

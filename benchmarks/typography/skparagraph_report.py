@@ -49,7 +49,7 @@ def render_index(output, summary):
             paragraph = load(output / relative / "native-comparison.json")
             metric = paragraph.get("reference") if paragraph else info.get("milestone0" if name == "milestone-zero-device" else "native")
             metrics = {row["case"]: score(relative, {
-                **row["comparison"], "rendererCoverage": row["rendererCoverage"],
+                **row["comparison"], "rendererCoverage": row["rendererCoverage"], "cohort": row.get("cohort"),
                 "lineBreaksEqual": row["lineBreaksEqual"], "nativeGeometry": row["nativeGeometry"],
                 "mirageGeometry": row["mirageGeometry"], "baselineDeviation": row.get("baselineDeviation"),
                 "lineCountDelta": row.get("lineCountDelta"),
@@ -79,7 +79,7 @@ def render_index(output, summary):
                     if native_png:
                         scene["native"] = {"png": native_png, "status": "captured"}
                 metrics = {
-                    row["region"]: score(relative / "comparison", row["updated"])
+                    row["region"]: score(relative / "comparison", {**row["updated"], "cohort": row["cohort"]})
                     for row in fidelity.get("rows", []) if row["fixture"] == label
                 }
                 scene["cases"] = [r["id"] for r in fixture["regions"] if r["kind"] == "content"]
