@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "scope": "Unmodified face resolver with all faces registered vs singleton registered face",
+  "rendererMirageRevision": "b594dcee",
+  "runtimeConfiguration": "Release",
+  "runtimeFantomRevision": "d1204acd5c8fce70bcb53c76dbf304a78fd22887",
+  "runtimeTesterSha256": "652f70068137f5fd6debf9ee162637fb13ba9eef69a6f2da38c108b0d6415123",
+  "runtimeBuildMetadata": "react_native_revision=d1204acd5c8fce70bcb53c76dbf304a78fd22887\nconfiguration=Release\nnative_png_patch_sha256=1e5ac7ad4c68bf0825fdb6695671767157798737dd0e71bb453082ff9fcea98d\nnative_runtime_requires=Ubuntu 22.04 glibc/libstdc++ and libicu70 or ABI-compatible equivalents\nLinux x86_64\nPRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy\n\nString dump of section '.comment':\n  [     0]  GCC: (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\n  [    2d]  Ubuntu clang version 14.0.0-1ubuntu1.1\n\n\tlinux-vdso.so.1 (0x00007ffe7e6df000)\n\tlibatomic.so.1 => /lib/x86_64-linux-gnu/libatomic.so.1 (0x00007fb6a1701000)\n\tlibhermesvm.so => /home/runner/work/_temp/fantom-runtime/libhermesvm.so (0x00007fb6a0400000)\n\tlibjsi.so => /home/runner/work/_temp/fantom-runtime/libjsi.so (0x00007fb6a1682000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007fb6a0000000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fb6a0919000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fb6a1660000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fb69fc00000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fb6a1719000)\n\tlibicuuc.so.70 => /lib/x86_64-linux-gnu/libicuuc.so.70 (0x00007fb69fa05000)\n\tlibicui18n.so.70 => /lib/x86_64-linux-gnu/libicui18n.so.70 (0x00007fb69f600000)\n\tlibicudata.so.70 => /lib/x86_64-linux-gnu/libicudata.so.70 (0x00007fb69d800000)\n",
+  "flags": {
+    "MIRAGE_RENDER_MODE": "device",
+    "MIRAGE_FLUSH_NATIVE_EVENTS": "1",
+    "MIRAGE_PREVIEW_ENCODING": "fast"
+  },
+  "fixtureSha256": "04cf2352f8fed7b1c7fdec8b5f62f626ea0d92986f399f76ac03bfc9341e743a",
+  "nativePngSha256": "a23105657e6f1775b8a4f46fddbfcac39d7d149a690e5ae828498a4e9bbe8e52",
+  "pngSha256": {
+    "Medium.png": "5e7bac5c479c61e7be274abaa15b7009b0e901e73faf1acbe374f08b1aaf8af3",
+    "legacy.png": "597f5df59ace43606bc0128aca30093f867d54985617b3e440a512f58aaca73a",
+    "SemiBold.png": "3878a1046d80c743c65a98be6dcee8e009f93848030bee7a00318688a89ec6bb"
+  },
+  "cases": {
+    "500": {
+      "singletonFace": "Medium",
+      "allFaces": {
+        "ssim": 0.8029417460372841,
+        "changedPixelFraction": 0.1414074074074074
+      },
+      "singleton": {
+        "ssim": 0.7986970007823322,
+        "changedPixelFraction": 0.14641975308641975
+      },
+      "callbacks": {
+        "native": {
+          "lines": [
+            {
+              "text": "Wavy Øffi 07",
+              "x": 0,
+              "y": 0,
+              "width": 140.244,
+              "height": 28.799999999999997,
+              "descender": 5.111999999999998,
+              "capHeight": 17.232,
+              "ascender": 23.688,
+              "xHeight": 12.192
+            }
+          ],
+          "layout": {
+            "x": 8,
+            "y": 21.33333396911621,
+            "width": 150,
+            "height": 29.000015258789062
+          }
+        },
+        "allFaces": {
+          "lines": [
+            {
+              "text": "Wavy Øffi 07",
+              "x": 0,
+              "y": 0,
+              "width": 143.46102905273438,
+              "height": 28.799999237060547,
+              "descender": 2.555999755859375,
+              "capHeight": 17.195999145507812,
+              "ascender": 26.243999481201172,
+              "xHeight": 12.156000137329102
+            }
+          ],
+          "layout": {
+            "x": 8,
+            "y": 20.66666603088379,
+            "width": 150,
+            "height": 29
+          }
+        },
+        "singleton": {
+          "lines": [
+            {
+              "text": "Wavy Øffi 07",
+              "x": 0,
+              "y": 0,
+              "width": 143.82101440429688,
+              "height": 28.799999237060547,
+              "descender": 2.555999755859375,
+              "capHeight": 17.23200035095215,
+              "ascender": 26.243999481201172,
+              "xHeight": 12.192000389099121
+            }
+          ],
+          "layout": {
+            "x": 8,
+            "y": 20.66666603088379,
+            "width": 150,
+            "height": 29
+          }
+        }
+      },
+      "parityPanel": "500-parity.png"
+    },
+    "600": {
+      "singletonFace": "SemiBold",
+      "allFaces": {
+        "ssim": 0.7903397863885879,
+        "changedPixelFraction": 0.1611358024691358
+      },
+      "singleton": {
+        "ssim": 0.7942431510450916,
+        "changedPixelFraction": 0.15276543209876542
+      },
+      "callbacks": {
+        "native": {
+          "lines": [
+            {
+              "text": "Wavy Øffi 07",
+              "x": 0,
+              "y": 0,
+              "width": 140.652,
+              "height": 28.799999999999997,
+              "descender": 5.111999999999998,
+              "capHeight": 17.28,
+              "ascender": 23.688,
+              "xHeight": 12.24
+            }
+          ],
+          "layout": {
+            "x": 8,
+            "y": 21.33333396911621,
+            "width": 150,
+            "height": 29
+          }
+        },
+        "allFaces": {
+          "lines": [
+            {
+              "text": "Wavy Øffi 07",
+              "x": 0,
+              "y": 0,
+              "width": 144.9370574951172,
+              "height": 28.799999237060547,
+              "descender": 2.555999755859375,
+              "capHeight": 17.351999282836914,
+              "ascender": 26.243999481201172,
+              "xHeight": 12.312000274658203
+            }
+          ],
+          "layout": {
+            "x": 8,
+            "y": 20.66666603088379,
+            "width": 150,
+            "height": 29
+          }
+        },
+        "singleton": {
+          "lines": [
+            {
+              "text": "Wavy Øffi 07",
+              "x": 0,
+              "y": 0,
+              "width": 144.22903442382812,
+              "height": 28.799999237060547,
+              "descender": 2.555999755859375,
+              "capHeight": 17.280000686645508,
+              "ascender": 26.243999481201172,
+              "xHeight": 12.239999771118164
+            }
+          ],
+          "layout": {
+            "x": 8,
+            "y": 20.66666603088379,
+            "width": 150,
+            "height": 29
+          }
+        }
+      },
+      "parityPanel": "600-parity.png"
+    }
+  }
+}
