@@ -44,6 +44,7 @@ apply_fantom_patch() {
   fi
 }
 apply_fantom_patch fantom-build-type.patch
+apply_fantom_patch fantom-custom-font-weight.patch
 if [[ ${MIRAGE_NATIVE_PNG_EXPERIMENT:-0} == 1 ]]; then
   apply_fantom_patch fantom-native-png-experiment.patch
 elif git apply --reverse --check --quiet "$script_dir/patches/fantom-native-png-experiment.patch"; then

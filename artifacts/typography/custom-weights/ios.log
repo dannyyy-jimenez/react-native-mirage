@@ -1,0 +1,21 @@
+LOG  MIRAGE_LATO {"id":"direct-400","kind":"lines","value":[{"text":"Wavy Øffi 07","x":0,"y":0,"width":139.884,"height":28.799999999999997,"descender":5.111999999999998,"capHeight":17.196,"ascender":23.688,"xHeight":12.156}]}
+ LOG  MIRAGE_LATO {"id":"family-400","kind":"lines","value":[{"text":"Wavy Øffi 07","x":0,"y":0,"width":139.884,"height":28.799999999999997,"descender":5.111999999999998,"capHeight":17.196,"ascender":23.688,"xHeight":12.156}]}
+ LOG  MIRAGE_LATO {"id":"direct-500","kind":"lines","value":[{"text":"Wavy Øffi 07","x":0,"y":0,"width":140.244,"height":28.799999999999997,"descender":5.111999999999998,"capHeight":17.232,"ascender":23.688,"xHeight":12.192}]}
+ LOG  MIRAGE_LATO {"id":"family-500","kind":"lines","value":[{"text":"Wavy Øffi 07","x":0,"y":0,"width":140.244,"height":28.799999999999997,"descender":5.111999999999998,"capHeight":17.232,"ascender":23.688,"xHeight":12.192}]}
+ LOG  MIRAGE_LATO {"id":"direct-600","kind":"lines","value":[{"text":"Wavy Øffi 07","x":0,"y":0,"width":140.652,"height":28.799999999999997,"descender":5.111999999999998,"capHeight":17.28,"ascender":23.688,"xHeight":12.24}]}
+ LOG  MIRAGE_LATO {"id":"family-600","kind":"lines","value":[{"text":"Wavy Øffi 07","x":0,"y":0,"width":140.652,"height":28.799999999999997,"descender":5.111999999999998,"capHeight":17.28,"ascender":23.688,"xHeight":12.24}]}
+ LOG  MIRAGE_LATO {"id":"direct-700","kind":"lines","value":[{"text":"Wavy Øffi 07","x":0,"y":0,"width":141.32399999999998,"height":28.799999999999997,"descender":5.111999999999998,"capHeight":17.352,"ascender":23.688,"xHeight":12.312}]}
+ LOG  MIRAGE_LATO {"id":"family-700","kind":"lines","value":[{"text":"Wavy Øffi 07","x":0,"y":0,"width":141.32399999999998,"height":28.799999999999997,"descender":5.111999999999998,"capHeight":17.352,"ascender":23.688,"xHeight":12.312}]}
+ LOG  MIRAGE_LATO {"id":"direct-mixed","kind":"lines","value":[{"text":"Go Øffi East ","x":0,"y":0,"width":134.748,"height":28.799999999999997,"descender":5.111999999999998,"capHeight":17.232,"ascender":23.688,"xHeight":12.192},{"text":"07","x":0,"y":28.799999999999997,"width":27.84,"height":28.799999999999997,"descender":5.111999999999998,"capHeight":17.28,"ascender":23.688,"xHeight":12.24}]}
+ LOG  MIRAGE_LATO {"id":"family-mixed","kind":"lines","value":[{"text":"Go Øffi East ","x":0,"y":0,"width":134.748,"height":28.799999999999997,"descender":5.111999999999998,"capHeight":17.232,"ascender":23.688,"xHeight":12.192},{"text":"07","x":0,"y":28.799999999999997,"width":27.84,"height":28.799999999999997,"descender":5.111999999999998,"capHeight":17.28,"ascender":23.688,"xHeight":12.24}]}
+ LOG  MIRAGE_LATO {"id":"direct-400","kind":"layout","value":{"x":8,"y":21.33333396911621,"width":150,"height":28.99999237060547}}
+ LOG  MIRAGE_LATO {"id":"family-400","kind":"layout","value":{"x":8,"y":21.33333396911621,"width":150,"height":28.99999237060547}}
+ LOG  MIRAGE_LATO {"id":"direct-500","kind":"layout","value":{"x":8,"y":21.33333396911621,"width":150,"height":29.000015258789062}}
+ LOG  MIRAGE_LATO {"id":"family-500","kind":"layout","value":{"x":8,"y":21.33333396911621,"width":150,"height":29.000015258789062}}
+ LOG  MIRAGE_LATO {"id":"direct-600","kind":"layout","value":{"x":8,"y":21.33333396911621,"width":150,"height":29}}
+ LOG  MIRAGE_LATO {"id":"family-600","kind":"layout","value":{"x":8,"y":21.33333396911621,"width":150,"height":29}}
+ LOG  MIRAGE_LATO {"id":"direct-700","kind":"layout","value":{"x":8,"y":21.33333396911621,"width":150,"height":29}}
+ LOG  MIRAGE_LATO {"id":"family-700","kind":"layout","value":{"x":8,"y":21.33333396911621,"width":150,"height":29}}
+ LOG  MIRAGE_LATO {"id":"direct-mixed","kind":"layout","value":{"x":8,"y":21.33333396911621,"width":150,"height":57.66668701171875}}
+ LOG  MIRAGE_LATO {"id":"family-mixed","kind":"layout","value":{"x":8,"y":21.33333396911621,"width":150,"height":57.66668701171875}}
+ LOG  MIRAGE_LATO_PROFILE {"platform":"ios","os":"27.0","reactNative":{"major":0,"minor":88,"patch":0},"screen":{"fontScale":1,"width":402,"height":874,"scale":3},"density":3,"fontScale":1,"fabric":true}

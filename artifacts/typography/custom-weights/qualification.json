@@ -1,0 +1,71 @@
+{
+  "capturePngSha256": "a23105657e6f1775b8a4f46fddbfcac39d7d149a690e5ae828498a4e9bbe8e52",
+  "cases": [
+    {
+      "weight": "400",
+      "lines": [
+        "Wavy \u00d8ffi 07"
+      ],
+      "directWidthDp": 139.884,
+      "familyWidthDp": 139.884,
+      "lineMetricsExact": true,
+      "layoutExact": true,
+      "glyphCropPixelsChanged": 0,
+      "directGlyphCropSha256": "aad34aa11eaaed4166928b2f1e0cc67702e058159bb6c84209803827271a7b86",
+      "familyGlyphCropSha256": "aad34aa11eaaed4166928b2f1e0cc67702e058159bb6c84209803827271a7b86"
+    },
+    {
+      "weight": "500",
+      "lines": [
+        "Wavy \u00d8ffi 07"
+      ],
+      "directWidthDp": 140.244,
+      "familyWidthDp": 140.244,
+      "lineMetricsExact": true,
+      "layoutExact": true,
+      "glyphCropPixelsChanged": 0,
+      "directGlyphCropSha256": "949dbe635a0113c9716f91f45a5539f91435481c6f793f51df7ca66738c0f499",
+      "familyGlyphCropSha256": "949dbe635a0113c9716f91f45a5539f91435481c6f793f51df7ca66738c0f499"
+    },
+    {
+      "weight": "600",
+      "lines": [
+        "Wavy \u00d8ffi 07"
+      ],
+      "directWidthDp": 140.652,
+      "familyWidthDp": 140.652,
+      "lineMetricsExact": true,
+      "layoutExact": true,
+      "glyphCropPixelsChanged": 0,
+      "directGlyphCropSha256": "474b46487d7bb72395df78fa266f11cec4db514b8d158ec28a7f1f4df4a1de33",
+      "familyGlyphCropSha256": "474b46487d7bb72395df78fa266f11cec4db514b8d158ec28a7f1f4df4a1de33"
+    },
+    {
+      "weight": "700",
+      "lines": [
+        "Wavy \u00d8ffi 07"
+      ],
+      "directWidthDp": 141.32399999999998,
+      "familyWidthDp": 141.32399999999998,
+      "lineMetricsExact": true,
+      "layoutExact": true,
+      "glyphCropPixelsChanged": 0,
+      "directGlyphCropSha256": "e69a3a68c29f36c227950e3086699a2a693bc3779b3cc4f008fc822c49ae0dd4",
+      "familyGlyphCropSha256": "e69a3a68c29f36c227950e3086699a2a693bc3779b3cc4f008fc822c49ae0dd4"
+    },
+    {
+      "weight": "mixed",
+      "lines": [
+        "Go \u00d8ffi East ",
+        "07"
+      ],
+      "directWidthDp": 134.748,
+      "familyWidthDp": 134.748,
+      "lineMetricsExact": true,
+      "layoutExact": true,
+      "glyphCropPixelsChanged": 0,
+      "directGlyphCropSha256": "f37be41875263bedf932117c7c7a25484ea27df92237c2daf05cf7aea911b261",
+      "familyGlyphCropSha256": "f37be41875263bedf932117c7c7a25484ea27df92237c2daf05cf7aea911b261"
+    }
+  ]
+}

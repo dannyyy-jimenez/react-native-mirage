@@ -448,3 +448,57 @@ and verifies the supplied font bytes before evaluating the fixture. The
 component still requests the font's embedded family through React Native.
 Choose fonts whose license permits your use. The manifest does not replace
 the default system fonts or enable experimental text layout.
+
+## M2.1 exact weights for registered custom faces
+
+The named-family matcher previously reduced all requests to one of two
+weights before looking at registered faces. A family with separate Regular,
+Medium, SemiBold and Bold faces could therefore resolve 500 to 400 and 600
+to 700. The candidate honors a registered face with exactly the requested
+weight and slant for an explicit custom family. It preserves the prior
+nearest-face rule when this exact face is absent, and preserves the existing
+bundled DejaVu and emoji policies. The platform baseline and font-padding
+experiments remain separately guarded. This change does not implement
+variable-font instance selection, font aliases, general shaping or font
+fallback parity.
+
+The fixture uses static Lato Regular, Medium, SemiBold and Bold. Download
+the exact input files and original SIL Open Font License using
+`bash benchmarks/typography/stage-lato.sh /tmp/mirage-lato`. Each file and
+the notice are checked against recorded SHA-256 values. No font is bundled.
+Stock Fantom's 600 and 700 callbacks both reported 144.937 dp for the same
+specimen. On real iOS, the four family styles reported 139.884 dp,
+140.244 dp, 140.652 dp and 141.324 dp in order. Each named-family crop
+and its explicit PostScript control had identical decoded pixels and
+layout metrics. The separately specified mixed inline case matched its
+native control and wrapped to `"Go Øffi East "` and `"07"`. The native
+capture was collected with iOS 27.0 on an iPhone 16 Pro Simulator, Expo Go
+58.0.7 and React Native 0.88.0. Its immediate repeat matched the PNG bytes.
+[Native capture, metrics and provenance](artifacts/typography/custom-weights)
+
+SkParagraph is a candidate for a separate shaping and line-breaking effort.
+At Skia revision `3f8fc145ba678f3bd47af50f8fb51bcde474ef9c`, its GN
+target is conditional on SkShaper, ICU, and SkUnicode support. Fantom
+currently builds the CPU `skia` target with `skia_use_harfbuzz=false`
+and `skia_use_icu=false`, then links a separate HarfBuzz library. Its
+custom-empty Skia font manager would also need a populated FontCollection
+using the same pinned registry. Adding SkParagraph now would introduce a
+second measurement and paint path for a change limited to registered face
+selection. [Pinned SkParagraph GN target and dependencies](https://github.com/google/skia/blob/3f8fc145ba678f3bd47af50f8fb51bcde474ef9c/modules/skparagraph/BUILD.gn)
+
+The exact-face code remains disabled unless
+`MIRAGE_TEST_EXACT_FONT_WEIGHT=1` is applied to a runtime built with the
+M2.1 patch. Stock artifacts reject the requested flag rather than silently
+applying legacy matching. The public release default preserves the original
+resolver. Set the flag on the retained process before launching it.
+
+A separate HarfBuzz 10.2.0 diagnostic with the exact Lato files at 24 dp
+matched all four native widths at the reported precision. Its glyph stream
+contains an `ffi` substitution and preserves the corresponding UTF-8
+cluster. The stock Linux renderer's Medium and SemiBold singleton runs
+were each 3.577 dp wider than their iOS references. The rendered
+same-font crop scores were mixed: 0.80294 to 0.79870 for the exact
+Medium face and 0.79034 to 0.79424 for the exact SemiBold face.
+These singleton renders isolate face identity using the unmodified
+renderer. They provide no evidence of native-equivalent shaping in Fantom.
+[Independent HarfBuzz diagnostic](artifacts/typography/custom-weights/shaping-diagnostic.json)
