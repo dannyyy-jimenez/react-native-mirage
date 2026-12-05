@@ -13,7 +13,7 @@ index 0f8aca0..7a41f58 100644
      canvas.translate(frame.origin.x, frame.origin.y);
      canvas.clipRect(SkRect::MakeWH(frame.size.width, frame.size.height));
 diff --git a/private/react-native-fantom/tester/src/render/TextLayout.cpp b/private/react-native-fantom/tester/src/render/TextLayout.cpp
-index 969eeaa..a7f9688 100644
+index 969eeaa..a6b2da0 100644
 --- a/private/react-native-fantom/tester/src/render/TextLayout.cpp
 +++ b/private/react-native-fantom/tester/src/render/TextLayout.cpp
 @@ -26,10 +26,22 @@
@@ -40,7 +40,7 @@ index 969eeaa..a7f9688 100644
  #ifndef FANTOM_SKIA_FACTORY_PROVIDED
  /* static */ sk_sp<SkFontMgr> SkFontMgr::Factory() {
    return SkFontMgr_New_Custom_Empty();
-@@ -570,11 +582,417 @@ static bool hasContentAfter(const TextLayout& layout, int count) {
+@@ -570,11 +582,511 @@ static bool hasContentAfter(const TextLayout& layout, int count) {
    return false;
  }
 
@@ -236,11 +236,55 @@ index 969eeaa..a7f9688 100644
 +  }
 +}
 +
++bool skParagraphAndroidPaddingEnabled() {
++  static const auto enabled = [] {
++    const auto* flag = std::getenv("MIRAGE_TEST_SKPARAGRAPH_ANDROID_PADDING");
++    const auto* platform = std::getenv("MIRAGE_METRO_PLATFORM");
++    return flag != nullptr && std::string_view(flag) == "1" &&
++        platform != nullptr && std::string_view(platform) == "android";
++  }();
++  return enabled;
++}
++
++bool skParagraphNoFontLeadingEnabled() {
++  static const auto enabled = [] {
++    const auto* flag = std::getenv("MIRAGE_TEST_SKPARAGRAPH_NO_FONT_LEADING");
++    return flag != nullptr && std::string_view(flag) == "1";
++  }();
++  return enabled;
++}
++
++void useFaceAscentAndDescent(
++    skp::TextStyle& style,
++    skp::FontCollection& fonts,
++    const std::string& requestedFamily) {
++  if (requestedFamily.empty() || style.getFontSize() <= 0) {
++    return;
++  }
++  const auto faces = fonts.findTypefaces(
++      {SkString(requestedFamily.c_str())}, style.getFontStyle());
++  if (faces.empty()) {
++    return;
++  }
++  SkFont font(faces.front(), style.getFontSize());
++  SkFontMetrics metrics{};
++  font.getMetrics(&metrics);
++  const auto inkMetricsHeight = metrics.fDescent - metrics.fAscent;
++  if (metrics.fLeading > 0 && std::isfinite(inkMetricsHeight) &&
++      inkMetricsHeight > 0) {
++    style.setHeight(inkMetricsHeight / style.getFontSize());
++    style.setHeightOverride(true);
++    // SkParagraph cancels the existing half-leading evenly on both sides.
++    style.setHalfLeading(true);
++    reportSkParagraph("active", "font-ascent-descent-height");
++  }
++}
++
 +skp::TextStyle paragraphTextStyle(
 +    const TextAttributes& attributes,
-+    const std::vector<SkString>& fallbacks) {
++    const ParagraphFonts& fonts) {
 +  skp::TextStyle style;
-+  auto families = fallbacks;
++  auto families = fonts.families;
 +  if (!attributes.fontFamily.empty()) {
 +    const SkString requested(attributes.fontFamily.c_str());
 +    std::erase(families, requested);
@@ -261,6 +305,8 @@ index 969eeaa..a7f9688 100644
 +    style.setHeight(attributes.lineHeight * multiplier / size);
 +    style.setHeightOverride(true);
 +    style.setHalfLeading(true);
++  } else if (skParagraphNoFontLeadingEnabled()) {
++    useFaceAscentAndDescent(style, *fonts.collection, attributes.fontFamily);
 +  }
 +  if (std::isfinite(attributes.letterSpacing)) {
 +    style.setLetterSpacing(attributes.letterSpacing);
@@ -330,6 +376,48 @@ index 969eeaa..a7f9688 100644
 +  return {};
 +}
 +
++void applySkParagraphAndroidPadding(
++    TextLayout& layout,
++    const AttributedString& text,
++    const ParagraphAttributes& paragraph) {
++  if (!skParagraphAndroidPaddingEnabled() || !paragraph.includeFontPadding ||
++      std::any_of(text.getFragments().begin(), text.getFragments().end(),
++          [](const auto& fragment) {
++            return std::isfinite(fragment.textAttributes.lineHeight);
++          })) {
++    return;
++  }
++
++  std::vector<skp::LineMetrics> lines;
++  layout.shapedText->getLineMetrics(lines);
++  if (lines.empty()) {
++    return;
++  }
++
++  const auto& first = lines.front();
++  const auto& last = lines.back();
++  const auto firstAscent = static_cast<Float>(first.fBaseline);
++  const auto lastDescent = layout.measurement.size.height -
++      static_cast<Float>(last.fBaseline);
++  for (const auto& [_, run] : first.fLineMetrics) {
++    if (std::isfinite(run.font_metrics.fTop)) {
++      layout.shapedTopPadding = std::max(
++          layout.shapedTopPadding, -run.font_metrics.fTop - firstAscent);
++    }
++  }
++  for (const auto& [_, run] : last.fLineMetrics) {
++    if (std::isfinite(run.font_metrics.fBottom)) {
++      layout.shapedBottomPadding = std::max(
++          layout.shapedBottomPadding, run.font_metrics.fBottom - lastDescent);
++    }
++  }
++  layout.measurement.size.height +=
++      layout.shapedTopPadding + layout.shapedBottomPadding;
++  if (layout.shapedTopPadding > 0 || layout.shapedBottomPadding > 0) {
++    reportSkParagraph("active", "android-first-last-font-padding");
++  }
++}
++
 +std::optional<TextLayout> layoutWithSkParagraph(
 +    const AttributedString& text,
 +    const ParagraphAttributes& paragraph,
@@ -349,7 +437,7 @@ index 969eeaa..a7f9688 100644
 +  skp::ParagraphStyle style;
 +  style.setTextDirection(paragraphDirection(root));
 +  style.setTextAlign(paragraphAlignment(root));
-+  style.setTextStyle(paragraphTextStyle(root, fonts.families));
++  style.setTextStyle(paragraphTextStyle(root, fonts));
 +  if (paragraph.maximumNumberOfLines > 0) {
 +    style.setMaxLines(paragraph.maximumNumberOfLines);
 +    if (paragraph.ellipsizeMode == EllipsizeMode::Tail) {
@@ -362,7 +450,7 @@ index 969eeaa..a7f9688 100644
 +    return std::nullopt;
 +  }
 +  for (const auto& fragment : text.getFragments()) {
-+    builder->pushStyle(paragraphTextStyle(fragment.textAttributes, fonts.families));
++    builder->pushStyle(paragraphTextStyle(fragment.textAttributes, fonts));
 +    builder->addText(fragment.string.data(), fragment.string.size());
 +    builder->pop();
 +  }
@@ -385,6 +473,7 @@ index 969eeaa..a7f9688 100644
 +  result.measurement.size = {
 +      .width = std::max<Float>(0, std::ceil(shaped.getLongestLine())),
 +      .height = shaped.getHeight()};
++  applySkParagraphAndroidPadding(result, text, paragraph);
 +  reportSkParagraph("active", "skparagraph");
 +  if (shaped.unresolvedGlyphs() > 0) {
 +    reportSkParagraph("unsupported", "unresolved-glyphs");
@@ -393,14 +482,15 @@ index 969eeaa..a7f9688 100644
 +}
 +
 +LinesMeasurements skParagraphLines(
-+    skp::Paragraph& shaped,
++    const TextLayout& layout,
 +    const AttributedString& text) {
 +  const auto utf8 = text.getString();
 +  const auto utf16 = SkUnicode::convertUtf8ToUtf16(utf8.data(), utf8.size());
 +  std::vector<skp::LineMetrics> metrics;
-+  shaped.getLineMetrics(metrics);
++  layout.shapedText->getLineMetrics(metrics);
 +  LinesMeasurements lines;
 +  Float y = 0;
++  Float bodyY = 0;
 +  for (const auto& line : metrics) {
 +    // This pinned version reports UTF-16 offsets even though addText accepts
 +    // UTF-8. Convert the exact logical line, retaining trailing spaces.
@@ -408,8 +498,11 @@ index 969eeaa..a7f9688 100644
 +    const auto end = std::clamp(line.fEndIndex, start, utf16.size());
 +    const auto content = SkUnicode::convertUtf16ToUtf8(
 +        utf16.data() + start, end - start);
-+    const auto height = static_cast<Float>(line.fHeight);
-+    const auto ascender = static_cast<Float>(line.fBaseline) - y;
++    const auto top = &line == &metrics.front() ? layout.shapedTopPadding : 0;
++    const auto bottom = &line == &metrics.back() ? layout.shapedBottomPadding : 0;
++    const auto bodyHeight = static_cast<Float>(line.fHeight);
++    const auto height = bodyHeight + top + bottom;
++    const auto ascender = static_cast<Float>(line.fBaseline) - bodyY + top;
 +    Float capHeight = 0;
 +    Float xHeight = 0;
 +    for (const auto& [_, run] : line.fLineMetrics) {
@@ -425,6 +518,7 @@ index 969eeaa..a7f9688 100644
 +        ascender,
 +        xHeight);
 +    y += height;
++    bodyY += bodyHeight;
 +  }
 +  return lines;
 +}
@@ -459,13 +553,13 @@ index 969eeaa..a7f9688 100644
    TextLayout result;
    TextLine line;
    const auto maxLines = paragraph.maximumNumberOfLines > 0
-@@ -779,6 +1197,15 @@ void paintText(SkCanvas* canvas, const TextLayout& layout, Float width) {
+@@ -779,6 +1291,15 @@ void paintText(SkCanvas* canvas, const TextLayout& layout, Float width) {
    if (canvas == nullptr) {
      throw std::invalid_argument("Fantom requires a canvas to paint text");
    }
 +#ifdef MIRAGE_SKPARAGRAPH_BACKEND
 +  if (layout.shapedText) {
-+    layout.shapedText->paint(canvas, 0, 0);
++    layout.shapedText->paint(canvas, 0, layout.shapedTopPadding);
 +    if (skParagraphTraceEnabled()) {
 +      traceSkParagraph(*layout.shapedText);
 +    }
@@ -475,7 +569,7 @@ index 969eeaa..a7f9688 100644
    Float y = 0;
    for (const auto& line : layout.lines) {
      const auto offset = getLineOffset(line, width);
-@@ -841,10 +1268,16 @@ LinesMeasurements FantomTextLayoutManager::measureLines(
+@@ -841,10 +1362,16 @@ LinesMeasurements FantomTextLayoutManager::measureLines(
      const AttributedStringBox& text,
      const ParagraphAttributes& paragraph,
      const Size& size) const {
@@ -484,7 +578,7 @@ index 969eeaa..a7f9688 100644
    LinesMeasurements lines;
 +#ifdef MIRAGE_SKPARAGRAPH_BACKEND
 +  if (layout.shapedText) {
-+    lines = skParagraphLines(*layout.shapedText, value);
++    lines = skParagraphLines(layout, value);
 +  }
 +#endif
    Float y = 0;
@@ -495,7 +589,7 @@ index 969eeaa..a7f9688 100644
      for (const auto& run : line.runs) {
        lineText += run.text;
 diff --git a/private/react-native-fantom/tester/src/render/TextLayout.h b/private/react-native-fantom/tester/src/render/TextLayout.h
-index 5f20bd8..222c509 100644
+index 5f20bd8..90da8ea 100644
 --- a/private/react-native-fantom/tester/src/render/TextLayout.h
 +++ b/private/react-native-fantom/tester/src/render/TextLayout.h
 @@ -16,6 +16,13 @@
@@ -512,12 +606,14 @@ index 5f20bd8..222c509 100644
  namespace facebook::react {
 
  struct TextRun {
-@@ -48,14 +55,24 @@ struct TextLine {
+@@ -48,14 +55,26 @@ struct TextLine {
  struct TextLayout {
    std::vector<TextLine> lines;
    TextMeasurement measurement;
 +#ifdef MIRAGE_SKPARAGRAPH_BACKEND
 +  std::shared_ptr<skia::textlayout::Paragraph> shapedText;
++  Float shapedTopPadding{};
++  Float shapedBottomPadding{};
 +#endif
  };
 
