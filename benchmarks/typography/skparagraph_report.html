@@ -25,6 +25,11 @@ table{border-collapse:collapse;width:100%} th,td{text-align:left;padding:7px 10p
 </header>
 <main id="panels" aria-live="polite"></main>
 <section class="measure" id="timing" hidden></section>
+<section class="measure" id="suite-summary" hidden>
+  <h2>Fidelity summary</h2>
+  <label>Suite <select id="suite"></select></label>
+  <div id="suite-results"></div>
+</section>
 <section class="measure" id="research" hidden>
   <h2>Experiment registry</h2>
   <label>Experiment <select id="experiment"></select></label>
@@ -94,6 +99,25 @@ for(const [value,scene] of Object.entries(data.scenes))option(fixture,value,scen
 fixture.addEventListener("change",()=>{fillRegions();redraw();});
 region.addEventListener("change",redraw);view.addEventListener("change",redraw);
 fillRegions();redraw();
+const suite=document.getElementById("suite"), suiteResults=document.getElementById("suite-results");
+function redrawSuite(){
+  const table=node("table"), heading=node("tr");
+  for(const name of ["Renderer","Outcome counts","SSIM","LPIPS","Exact line arrays"]) heading.append(node("th",name));
+  table.append(heading);
+  for(const record of data.summaries[suite.value]){
+    const row=node("tr"), counts=Object.entries(record.counts).map(([status,count])=>count+" "+status);
+    const values=[data.labels[record.mode],counts.join(", ")||"No result",record.ssim?.toFixed(4),
+      record.lpips?.toFixed(4),record.exactLines==null?null:record.exactLines+"/"+record.total];
+    for(const value of values) row.append(node("td",value??"Unmeasured"));
+    table.append(row);
+  }
+  suiteResults.replaceChildren(table);
+}
+if(Object.keys(data.summaries).length){
+  for(const name of Object.keys(data.summaries)) option(suite,name,name);
+  suite.addEventListener("change",redrawSuite);
+  redrawSuite();document.getElementById("suite-summary").hidden=false;
+}
 const research=document.getElementById("research"), experiment=document.getElementById("experiment"), details=document.getElementById("experiment-details");
 function redrawExperiment(){
   const record=data.registry[Number(experiment.value)];

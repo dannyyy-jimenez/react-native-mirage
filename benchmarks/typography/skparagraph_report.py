@@ -1,9 +1,11 @@
 # SPDX-License-Identifier: MIT
 """Build a portable index into the A/B/C evidence archive."""
 
+from collections import Counter
 import json
 import shutil
 from pathlib import Path
+from statistics import mean
 
 
 LABELS = {"a-default": "A · Default Fantom", "b-policy": "B · Platform policy",
@@ -16,6 +18,33 @@ LABELS = {"a-default": "A · Default Fantom", "b-policy": "B · Platform policy"
 def load(path):
     return json.loads(path.read_text()) if path.is_file() else {}
 
+
+
+def summaries(output, modes):
+    suites = {}
+    for platform in ("ios", "android"):
+        for suite in ("Frozen", "Multilingual"):
+            rows = []
+            for mode in modes:
+                root = output / mode
+                if suite == "Frozen":
+                    report = load(root / "frozen" / platform / "comparison/results.json")
+                    scores = [row["updated"] for row in report.get("rows", [])]
+                    exact_lines = None
+                else:
+                    report = load(root / f"paragraph-{platform}" / "native-comparison.json")
+                    cases = report.get("cases", [])
+                    scores = [row["comparison"] for row in cases]
+                    exact_lines = sum(row.get("lineBreaksEqual") is True for row in cases) if cases else None
+                counts = Counter(row["status"] for row in scores)
+                measured = [row for row in scores if row["status"] == "measured"]
+                lpips = [row["lpips"]["value"] for row in measured
+                         if row.get("lpips", {}).get("status") == "measured"]
+                rows.append({"mode": mode, "counts": counts, "total": len(scores),
+                             "ssim": mean(row["ssim"] for row in measured) if measured else None,
+                             "lpips": mean(lpips) if lpips else None, "exactLines": exact_lines})
+            suites[f"{suite} {platform}"] = rows
+    return suites
 
 def render_index(output, summary):
     scenes = {}
@@ -117,6 +146,7 @@ def render_index(output, summary):
                 files.append({"name": source.name, "url": path(target.relative_to(output))})
             registry.append({**experiment, "evidence": files})
 
-    payload = json.dumps({"labels": LABELS, "modes": list(summary["captures"]), "scenes": scenes, "timing": timing, "registry": registry}, ensure_ascii=False).replace("<", "\\u003c")
+    payload = json.dumps({"labels": LABELS, "modes": list(summary["captures"]), "scenes": scenes, "timing": timing, "registry": registry,
+                          "summaries": summaries(output, summary["captures"]) if registry else {}}, ensure_ascii=False).replace("<", "\\u003c")
     template = Path(__file__).with_name("skparagraph_report.html").read_text()
     (output / "report.html").write_text(template.replace("/* EVIDENCE_DATA */", payload, 1))
