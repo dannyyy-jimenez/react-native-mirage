@@ -13,7 +13,7 @@ index 0f8aca0..7a41f58 100644
      canvas.translate(frame.origin.x, frame.origin.y);
      canvas.clipRect(SkRect::MakeWH(frame.size.width, frame.size.height));
 diff --git a/private/react-native-fantom/tester/src/render/TextLayout.cpp b/private/react-native-fantom/tester/src/render/TextLayout.cpp
-index 969eeaa..a6b2da0 100644
+index 969eeaa..186bc4b 100644
 --- a/private/react-native-fantom/tester/src/render/TextLayout.cpp
 +++ b/private/react-native-fantom/tester/src/render/TextLayout.cpp
 @@ -26,10 +26,22 @@
@@ -40,7 +40,7 @@ index 969eeaa..a6b2da0 100644
  #ifndef FANTOM_SKIA_FACTORY_PROVIDED
  /* static */ sk_sp<SkFontMgr> SkFontMgr::Factory() {
    return SkFontMgr_New_Custom_Empty();
-@@ -570,11 +582,511 @@ static bool hasContentAfter(const TextLayout& layout, int count) {
+@@ -570,11 +582,516 @@ static bool hasContentAfter(const TextLayout& layout, int count) {
    return false;
  }
 
@@ -261,9 +261,14 @@ index 969eeaa..a6b2da0 100644
 +  if (requestedFamily.empty() || style.getFontSize() <= 0) {
 +    return;
 +  }
-+  const auto faces = fonts.findTypefaces(
-+      {SkString(requestedFamily.c_str())}, style.getFontStyle());
++  const SkString requested(requestedFamily.c_str());
++  const auto faces = fonts.findTypefaces({requested}, style.getFontStyle());
 +  if (faces.empty()) {
++    return;
++  }
++  SkString resolved;
++  faces.front()->getFamilyName(&resolved);
++  if (resolved != requested) {
 +    return;
 +  }
 +  SkFont font(faces.front(), style.getFontSize());
@@ -553,7 +558,7 @@ index 969eeaa..a6b2da0 100644
    TextLayout result;
    TextLine line;
    const auto maxLines = paragraph.maximumNumberOfLines > 0
-@@ -779,6 +1291,15 @@ void paintText(SkCanvas* canvas, const TextLayout& layout, Float width) {
+@@ -779,6 +1296,15 @@ void paintText(SkCanvas* canvas, const TextLayout& layout, Float width) {
    if (canvas == nullptr) {
      throw std::invalid_argument("Fantom requires a canvas to paint text");
    }
@@ -569,7 +574,7 @@ index 969eeaa..a6b2da0 100644
    Float y = 0;
    for (const auto& line : layout.lines) {
      const auto offset = getLineOffset(line, width);
-@@ -841,10 +1362,16 @@ LinesMeasurements FantomTextLayoutManager::measureLines(
+@@ -841,10 +1367,16 @@ LinesMeasurements FantomTextLayoutManager::measureLines(
      const AttributedStringBox& text,
      const ParagraphAttributes& paragraph,
      const Size& size) const {
