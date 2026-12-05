@@ -34,6 +34,15 @@ RESEARCH_VARIANTS = {
         "MIRAGE_TEST_SKPARAGRAPH_ROUTE": "complex-or-explicit-font",
     },
 }
+RESEARCH_DIAGNOSTICS = {
+    "android-padding": {"android-first-last-font-padding"},
+    "font-leading": {"font-ascent-descent-height"},
+    "ios-width": {"ios-width-policy"},
+    "hybrid": {"legacy-simple-text"},
+    "registered-font-route": {"explicit-registered-font", "legacy-simple-text"},
+    "integrated": {"explicit-registered-font", "legacy-simple-text",
+                   "android-first-last-font-padding", "font-ascent-descent-height"},
+}
 RESEARCH_FLAG_DEFAULTS = {
     name: "0" for flags in RESEARCH_VARIANTS.values() for name in flags
 }
@@ -493,6 +502,13 @@ def main():
         )
         captures["skparagraphActive"] = active
         failed |= active != uses_paragraph(mode)
+        required = RESEARCH_DIAGNOSTICS.get(mode)
+        if required is not None:
+            observed = {event["reason"] for row in captures.values() if isinstance(row, dict)
+                        for event in row.get("diagnostics", [])}
+            missing = sorted(required - observed)
+            captures["missingResearchDiagnostics"] = missing
+            failed |= bool(missing)
         frozen = [sys.executable, "benchmarks/fidelity/integrated.py", str(directory / "frozen")]
         if mode == "a-default":
             frozen.append("--verify-encoding-only")
