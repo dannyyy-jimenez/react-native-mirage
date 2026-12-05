@@ -48,6 +48,14 @@ RESEARCH_FLAG_DEFAULTS = {
 }
 
 
+def comparison_class(mode):
+    if mode in ("a-default", "c-skparagraph"):
+        return "control"
+    if mode == "integrated":
+        return "acceptance-candidate"
+    return "exploratory"
+
+
 def uses_paragraph(mode):
     return MODES[mode]["MIRAGE_TEST_SKPARAGRAPH"] == "1"
 
@@ -389,6 +397,7 @@ def timings(out, fonts):
             options = [f"{key}={value}" for key, value in environment.items()]
             scenarios.append({
                 **base, "name": f"{workload} 3x {mode}", "workload": workload, "mode": mode,
+                "comparisonClass": comparison_class(mode),
                 "argv": ["env", "-u", "MIRAGE_PNG_LEVEL", "-u", "MIRAGE_PNG_FILTER", *options, *argv],
                 "controlledEnvironment": environment,
                 "buildConfiguration": "Same SkParagraph-capable Release artifact for all variants; paired fast previews.",
@@ -406,6 +415,7 @@ def timings(out, fonts):
             summary = {key: row[key] for key in ("attempted", "passed", "failed", "peakRssKiB")}
             summary["workload"] = row["scenario"]["workload"]
             summary["mode"] = row["scenario"]["mode"]
+            summary["comparisonClass"] = row["scenario"]["comparisonClass"]
             summary["phasesMs"] = {phase: row["phasesMs"].get(phase) for phase in phases}
             summary["encodedPngHashes"] = sorted({
                 sample["pngSha256"] for sample in row["samples"] if sample["pngSha256"] is not None
@@ -478,7 +488,8 @@ def main():
     if lato_native_log.is_file():
         shutil.copyfile(lato_native_log, native / "custom-weights.log")
     summary = {
-        "schemaVersion": 1, "modes": MODES, "encoding": "fast", "shapeTime": "unmeasured",
+        "schemaVersion": 1, "modes": MODES,
+        "comparisonClasses": {mode: comparison_class(mode) for mode in MODES}, "encoding": "fast", "shapeTime": "unmeasured",
         "shapingCache": {"status": "unmeasured"}, "canonicalMergerRuntime": "b594dcee7147fc1c8d4dd6c85f3877bcac2904ef",
         "mirageRevision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "frozenMilestone0Revision": "b4e36efc19a6c5447d506617102dcbc78d112cb2",
@@ -490,6 +501,7 @@ def main():
     }
     failed = False
     for mode in MODES:
+        print(f"Capturing {mode} ({comparison_class(mode)})", flush=True)
         directory = output / mode
         directory.mkdir()
         captures = {}
