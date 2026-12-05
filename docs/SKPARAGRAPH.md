@@ -15,14 +15,12 @@ converge on `layoutText` and `paintText` in Fantom. Existing Latin layout uses
 SkFont advances and a whitespace-oriented breaker. Fantom invokes HarfBuzz
 for an emoji path, while other scripts do not share a general shaper.
 
-The experimental backend should construct one native paragraph from the
-Fabric attributed string and paragraph constraints. Its metrics and line
-callbacks come from the same styled paragraph that is painted on the Skia
-canvas. It should accept the mounted content size as the paint constraint and
-report any case where the final width requires layout again. Preserve
-attachment geometry and editable controls via an explicit legacy fallback
-until these are modeled by the paragraph backend. Do not use legacy
-measurements to place a SkParagraph-painted line.
+The experimental backend uses the same attributed style translation and
+SkParagraph layout entry point for Fabric size, line callbacks, and Skia
+painting. Fabric supplies its measurement constraints and the painter uses
+the final mounted content width. Each call can construct a paragraph, so
+Yoga width rounding may still require layout at a different final width.
+Attachments and editable controls use the legacy backend throughout.
 
 ## Native dependencies and fonts
 
@@ -66,8 +64,9 @@ measurement and paint, measure construction, layout and paint frequency. A
 future retained cache needs bounded memory and keys that cover attributed
 runs, font registry generation, font scale, width constraints, direction,
 locale and paragraph policy. Do not reuse mutable paragraph layout across
-widths or threads without synchronization. Treat cache hit rate and shaping
-attribution as unmeasured until the backend exposes a verifiable counter.
+widths or threads without synchronization. A separate trace counts SkParagraph cache lookups and reports glyph-origin
+extents. The pinned public API exposes neither pure HarfBuzz shaping time
+nor true per-glyph advances.
 
 Compare A (merged legacy defaults), B (legacy opt-in font policy), and C
 (SkParagraph) in the existing Linux worker and under the same PNG settings.
@@ -85,3 +84,22 @@ backend. The ordinary renderer stays on the legacy path. A request using an
 unpatched tester fails before rendering. The same runtime may carry the
 existing optimized PNG encoder. Keep SkParagraph experiments separate from
 the guarded legacy platform metrics when collecting A/B/C evidence.
+
+For optional layout timing, build with the integrated PNG experiment and set
+`MIRAGE_NATIVE_TIMING=1`. `native_skparagraph_layout` includes shaping, cache
+lookup and width fitting, and may overlap rasterization. Use
+`MIRAGE_TEST_SKPARAGRAPH_TRACE=1` in a separate diagnostic run for
+`MIRAGE_SKPARAGRAPH_TRACE` cache-outcome and glyph-origin events.
+
+## Platform coverage
+
+Structured `MIRAGE_SKPARAGRAPH` events report backend use, legacy fallbacks
+and unresolved glyphs. TextInput, inline attachments, auto-fit, head and
+middle ellipsis, font variations and variants, and text shadows use legacy
+fallbacks. Tail ellipsis and explicit direction use SkParagraph. The
+experiment does not reproduce UIKit first-strong paragraph policy, UIKit
+line-height distribution, Android includeFontPadding, Android hyphenation
+or platform-specific line-break strategies. Defaults are SkParagraph's ICU
+breaking and line metrics. Fallback only searches the registered families.
+Native emoji fallback, decoration stroke geometry, font slant synthesis,
+vertical alignment and text effects still require independent evidence.
