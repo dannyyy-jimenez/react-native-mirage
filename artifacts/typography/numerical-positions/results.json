@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "density": 3,
+  "fontSha256": {
+    "DejaVuSans.ttf": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+    "MPLUS1p-Regular.ttf": "2f294ad496432b1608f070d310e3aa2adcf1de4af429f4901df97ec4bd361ed1"
+  },
+  "fixtureSha256": "d771b9bebd1065b2821b564cf5e65bd0809c8a34a9cb9ec4e46f5bdc3724dfa8",
+  "modelLibraries": {
+    "numpy": "2.3.5",
+    "pillow": "13.0.0"
+  },
+  "scope": "Offline model and image counterfactual. No renderer changes, wall-time measurements or acceptance comparison.",
+  "japanese": {
+    "fontMetrics": {
+      "unitsPerEm": 1000,
+      "ascentDp": 21.5,
+      "descentDp": 6.4,
+      "lineGapDp": 1.8,
+      "spanDp": 27.900000000000002
+    },
+    "platforms": {
+      "ios": {
+        "nativePngSha256": "453767f34c1b2a44d5b27f0e96bff37787b8c581ec393207ae26604d3f969b1b",
+        "miragePngSha256": "5a777d70815e72a39d0ab951b07d05ad2bf0a51cac51737022f7462a1f7c16a6",
+        "nativeBaselinesDp": [
+          21.5,
+          49.4,
+          77.3
+        ],
+        "mirageBaselinesDp": [
+          22.700000762939453,
+          52.70000076293945,
+          82.69999694824219
+        ],
+        "mirageMeanBaselineStepDp": 29.999998092651367,
+        "mirageInkBandsPx": [
+          [
+            17,
+            71
+          ],
+          [
+            106,
+            162
+          ],
+          [
+            197,
+            252
+          ]
+        ],
+        "comparisons": {
+          "unmodified": {
+            "verticalTranslationPx": [
+              0,
+              0,
+              0
+            ],
+            "ssim": 0.8139751534522375
+          },
+          "fontSpanSpacingOnly": {
+            "verticalTranslationPx": [
+              0,
+              -6,
+              -13
+            ],
+            "ssim": 0.9412709385592694
+          },
+          "observedBaselineDeltas": {
+            "verticalTranslationPx": [
+              -4,
+              -10,
+              -16
+            ],
+            "ssim": 0.8383467059472958
+          }
+        }
+      },
+      "android": {
+        "nativePngSha256": "c0a633559906bee266c81756c8ffd36b4151ae7460e443c991b45ff9daa52636",
+        "miragePngSha256": "5a777d70815e72a39d0ab951b07d05ad2bf0a51cac51737022f7462a1f7c16a6",
+        "nativeBaselinesDp": [
+          21.66666603088379,
+          49.33333396911621,
+          77.00000190734863
+        ],
+        "mirageBaselinesDp": [
+          22.700000762939453,
+          52.70000076293945,
+          82.69999694824219
+        ],
+        "mirageMeanBaselineStepDp": 29.999998092651367,
+        "mirageInkBandsPx": [
+          [
+            17,
+            71
+          ],
+          [
+            106,
+            162
+          ],
+          [
+            197,
+            252
+          ]
+        ],
+        "comparisons": {
+          "unmodified": {
+            "verticalTranslationPx": [
+              0,
+              0,
+              0
+            ],
+            "ssim": 0.8161136680503581
+          },
+          "fontSpanSpacingOnly": {
+            "verticalTranslationPx": [
+              0,
+              -6,
+              -13
+            ],
+            "ssim": 0.8956368981324332
+          },
+          "observedBaselineDeltas": {
+            "verticalTranslationPx": [
+              -3,
+              -10,
+              -17
+            ],
+            "ssim": 0.8793123119188921
+          }
+        }
+      }
+    }
+  },
+  "androidWidthModels": {
+    "harfbuzz": "10.2.0",
+    "freetype": "2.13.3",
+    "rows": [
+      {
+        "case": "latin-ligatures",
+        "text": "office affine ",
+        "fontSizeDp": 20,
+        "nativeAndroidWidthDp": 123.66666412353516,
+        "shapedWidthsDp": {
+          "opentype": 124.16015625,
+          "floorGlyph": 122.66666666666667,
+          "nearestGlyph": 124.33333333333333,
+          "ceilGlyph": 126.0,
+          "nearestRun": 124.0,
+          "normalHinting": 124.33333333333333,
+          "monoHinting": 123.66666666666667,
+          "noHinting": 124.171875
+        }
+      },
+      {
+        "case": "latin-ligatures",
+        "text": "riffle",
+        "fontSizeDp": 20,
+        "nativeAndroidWidthDp": 45.33333206176758,
+        "shapedWidthsDp": {
+          "opentype": 45.419921875,
+          "floorGlyph": 44.666666666666664,
+          "nearestGlyph": 45.666666666666664,
+          "ceilGlyph": 46.0,
+          "nearestRun": 45.333333333333336,
+          "normalHinting": 45.666666666666664,
+          "monoHinting": 45.333333333333336,
+          "noHinting": 45.427083333333336
+        }
+      },
+      {
+        "case": "combining-marks",
+        "text": "Å é cöte ñ",
+        "fontSizeDp": 20,
+        "nativeAndroidWidthDp": 101.33333587646484,
+        "shapedWidthsDp": {
+          "opentype": 101.11328125,
+          "floorGlyph": 99.66666666666667,
+          "nearestGlyph": 101.33333333333333,
+          "ceilGlyph": 103.0,
+          "nearestRun": 101.0,
+          "normalHinting": 101.33333333333333,
+          "monoHinting": 101.33333333333333,
+          "noHinting": 101.125
+        }
+      },
+      {
+        "case": "arabic-shaping",
+        "text": "مرحبا من محطة ",
+        "fontSizeDp": 20,
+        "nativeAndroidWidthDp": 141.6666717529297,
+        "shapedWidthsDp": {
+          "opentype": 142.001953125,
+          "floorGlyph": 141.0,
+          "nearestGlyph": 141.66666666666666,
+          "ceilGlyph": 145.66666666666666,
+          "nearestRun": 142.0,
+          "normalHinting": 141.66666666666666,
+          "monoHinting": 141.66666666666666,
+          "noHinting": 142.015625
+        }
+      },
+      {
+        "case": "arabic-shaping",
+        "text": "الشمال",
+        "fontSizeDp": 20,
+        "nativeAndroidWidthDp": 62,
+        "shapedWidthsDp": {
+          "opentype": 61.6796875,
+          "floorGlyph": 60.666666666666664,
+          "nearestGlyph": 62.0,
+          "ceilGlyph": 62.666666666666664,
+          "nearestRun": 61.666666666666664,
+          "normalHinting": 62.0,
+          "monoHinting": 62.0,
+          "noHinting": 61.682291666666664
+        }
+      },
+      {
+        "case": "hebrew",
+        "text": "שלום בתחנת צפון",
+        "fontSizeDp": 20,
+        "nativeAndroidWidthDp": 145.6666717529297,
+        "shapedWidthsDp": {
+          "opentype": 151.15234375,
+          "floorGlyph": 149.33333333333334,
+          "nearestGlyph": 150.66666666666666,
+          "ceilGlyph": 154.33333333333334,
+          "nearestRun": 151.0,
+          "normalHinting": 150.66666666666666,
+          "monoHinting": 145.66666666666666,
+          "noHinting": 151.16145833333334
+        }
+      },
+      {
+        "case": "plain-holdout",
+        "text": "Lyon Part-Dieu · ",
+        "fontSizeDp": 17,
+        "nativeAndroidWidthDp": 138.34375,
+        "shapedWidthsDp": {
+          "opentype": 139.5029296875,
+          "floorGlyph": 137.33333333333334,
+          "nearestGlyph": 138.33333333333334,
+          "ceilGlyph": 143.0,
+          "nearestRun": 139.66666666666666,
+          "normalHinting": 138.33854166666666,
+          "monoHinting": 138.33854166666666,
+          "noHinting": 139.51041666666666
+        }
+      },
+      {
+        "case": "plain-holdout",
+        "text": "18:04",
+        "fontSizeDp": 17,
+        "nativeAndroidWidthDp": 48.33333206176758,
+        "shapedWidthsDp": {
+          "opentype": 48.9912109375,
+          "floorGlyph": 48.333333333333336,
+          "nearestGlyph": 48.333333333333336,
+          "ceilGlyph": 50.0,
+          "nearestRun": 49.0,
+          "normalHinting": 48.333333333333336,
+          "monoHinting": 48.333333333333336,
+          "noHinting": 49.0
+        }
+      }
+    ],
+    "meanAbsoluteErrorDp": {
+      "allExceptHebrewAndHoldout": {
+        "opentype": 0.29114608764648436,
+        "floorGlyph": 1.066667429606119,
+        "nearestGlyph": 0.2000022888183608,
+        "ceilGlyph": 1.866665903727211,
+        "nearestRun": 0.26666692097981864,
+        "normalHinting": 0.2000022888183608,
+        "monoHinting": 2.2888183636382565e-06,
+        "noHinting": 0.29479192097981866
+      },
+      "hebrew": {
+        "opentype": 5.4856719970703125,
+        "floorGlyph": 3.6666615804036553,
+        "nearestGlyph": 4.99999491373697,
+        "ceilGlyph": 8.666661580403655,
+        "nearestRun": 5.3333282470703125,
+        "normalHinting": 4.99999491373697,
+        "monoHinting": 5.0862630303072365e-06,
+        "noHinting": 5.494786580403655
+      },
+      "holdout": {
+        "opentype": 0.9085292816162109,
+        "floorGlyph": 0.5052089691162074,
+        "nearestGlyph": 0.005208969116207385,
+        "ceilGlyph": 3.161458969116211,
+        "nearestRun": 0.9947923024495395,
+        "normalHinting": 0.002604802449550192,
+        "monoHinting": 0.002604802449550192,
+        "noHinting": 0.9166673024495395
+      }
+    }
+  }
+}
