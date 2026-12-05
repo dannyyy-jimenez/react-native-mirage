@@ -25,6 +25,11 @@ table{border-collapse:collapse;width:100%} th,td{text-align:left;padding:7px 10p
 </header>
 <main id="panels" aria-live="polite"></main>
 <section class="measure" id="timing" hidden></section>
+<section class="measure" id="research" hidden>
+  <h2>Experiment registry</h2>
+  <label>Experiment <select id="experiment"></select></label>
+  <div id="experiment-details"></div>
+</section>
 <script type="application/json" id="evidence">/* EVIDENCE_DATA */</script>
 <script>
 const data=JSON.parse(document.getElementById("evidence").textContent);
@@ -89,5 +94,24 @@ for(const [value,scene] of Object.entries(data.scenes))option(fixture,value,scen
 fixture.addEventListener("change",()=>{fillRegions();redraw();});
 region.addEventListener("change",redraw);view.addEventListener("change",redraw);
 fillRegions();redraw();
+const research=document.getElementById("research"), experiment=document.getElementById("experiment"), details=document.getElementById("experiment-details");
+function redrawExperiment(){
+  const record=data.registry[Number(experiment.value)];
+  details.replaceChildren(node("h3",record.title));
+  for(const key of ["hypothesis","implementation","result","limitations","recommendation"]){
+    if(record[key]) details.append(node("p",record[key]));
+  }
+  for(const file of record.evidence){
+    const line=node("p"), link=node("a",file.name);
+    link.href=file.url;line.append(link);
+    if(file.name.endsWith(".png")){const img=node("img");img.src=file.url;img.alt=file.name;line.append(img);}
+    details.append(line);
+  }
+}
+if(data.registry.length){
+  for(const [i,record] of data.registry.entries()) option(experiment,String(i),record.title);
+  experiment.addEventListener("change",redrawExperiment);
+  redrawExperiment();research.hidden=false;
+}
 </script>
 </html>

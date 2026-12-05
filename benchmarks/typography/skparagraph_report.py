@@ -2,6 +2,7 @@
 """Build a portable index into the A/B/C evidence archive."""
 
 import json
+import shutil
 from pathlib import Path
 
 
@@ -96,6 +97,22 @@ def render_index(output, summary):
                     "png": path(relative / "captures" / capture["png"]) if capture.get("png") else None,
                     "caseMetrics": metrics,
                 }
-    payload = json.dumps({"labels": LABELS, "modes": list(summary["captures"]), "scenes": scenes, "timing": timing}, ensure_ascii=False).replace("<", "\\u003c")
+    registry = []
+    if "integrated" in summary["captures"]:
+        root = Path.cwd().resolve()
+        folder = output / "research-evidence"
+        for experiment in load(Path(__file__).with_name("research_registry.json")).get("experiments", []):
+            files = []
+            for relative in experiment.get("evidence", []):
+                source = (root / relative).resolve()
+                if not source.is_file() or not source.is_relative_to(root):
+                    continue
+                target = folder / source.relative_to(root)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, target)
+                files.append({"name": source.name, "url": path(target.relative_to(output))})
+            registry.append({**experiment, "evidence": files})
+
+    payload = json.dumps({"labels": LABELS, "modes": list(summary["captures"]), "scenes": scenes, "timing": timing, "registry": registry}, ensure_ascii=False).replace("<", "\\u003c")
     template = Path(__file__).with_name("skparagraph_report.html").read_text()
     (output / "report.html").write_text(template.replace("/* EVIDENCE_DATA */", payload, 1))
