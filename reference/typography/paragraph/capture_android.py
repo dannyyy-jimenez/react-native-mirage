@@ -12,7 +12,13 @@ import xml.etree.ElementTree as ET
 from PIL import Image
 
 
-shared_path = Path(__file__).resolve().parents[2] / "android/capture.py"
+repo = Path(__file__).resolve().parents[3]
+shared_path = repo / "reference/android/capture.py"
+FIXTURE_SOURCES = (
+    "fixtures/typography/paragraph/index.js",
+    "fixtures/typography/paragraph/cases.json",
+    "reference/typography/paragraph/App.js",
+)
 spec = importlib.util.spec_from_file_location("android_capture", shared_path)
 android = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(android)
@@ -68,6 +74,11 @@ def main():
                         "displaySize": android.adb("shell", "wm", "size").decode().strip(),
                         "displayDensity": android.adb("shell", "wm", "density").decode().strip(),
                         "osRelease": android.adb("shell", "getprop", "ro.build.version.release").decode().strip(),
+                        "callbacksSha256": hashlib.sha256((output / "android.log").read_bytes()).hexdigest(),
+                        "sourceSha256": {
+                            name: hashlib.sha256((repo / name).read_bytes()).hexdigest()
+                            for name in FIXTURE_SOURCES
+                        },
                     }
                     (output / "android-capture-metadata.json").write_text(json.dumps(report, indent=2) + "\n")
                     print("Captured the unobstructed Android paragraph sheet", flush=True)
