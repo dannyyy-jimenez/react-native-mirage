@@ -26,6 +26,9 @@ def render_index(output, summary):
                  "paragraph-ios": "Multilingual paragraph · iOS", "paragraph-android": "Multilingual paragraph · Android",
                  "milestone-zero-device": "Frozen Milestone 0 device"}
 
+    if "ios-width" in summary["captures"]:
+        persisted["ios-width-control"] = "iOS intrinsic-width diagnostic"
+
     def path(relative):
         target = output / relative
         if target.is_file() and target.resolve().is_relative_to(output.resolve()):

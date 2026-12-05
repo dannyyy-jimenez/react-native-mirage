@@ -20,7 +20,7 @@
       "result": "Replaying the newer rounding on immutable C0 callbacks changed primary height MAE from 1.542 to 1.458 dp and made the Japanese box worse. Existing stretched fixtures cannot by themselves validate intrinsic-width preservation.",
       "limitations": "The pinned layout engine also floors width internally. Callback replay cannot validate final ink, width-sensitive reflow, or performance.",
       "recommendation": "Keep this policy isolated from the combined candidate and add targeted native width references before promotion.",
-      "evidence": []
+      "evidence": ["docs/NATIVE_TEXT_RESEARCH.md", "artifacts/typography/research/ios-width/replay.json", "artifacts/typography/research/ios-width/c0-intrinsic.png"]
     },
     {
       "id": "hybrid",

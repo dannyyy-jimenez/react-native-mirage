@@ -452,6 +452,7 @@ def main():
     args = parser.parse_args()
     if args.research:
         MODES.update({name: {**MODES["c-skparagraph"], **flags} for name, flags in RESEARCH_VARIANTS.items()})
+        WORKLOADS["ios-width-control"] = ("fixtures/typography/ios-width", "ios")
     scorer = lpips_scorer() if args.lpips else None
     output = args.output.resolve()
     fonts = {"custom-weights": args.lato_manifest.resolve(),
@@ -493,7 +494,14 @@ def main():
         directory.mkdir()
         captures = {}
         for workload in WORKLOADS:
+            if workload == "ios-width-control" and mode not in ("c-skparagraph", "ios-width"):
+                continue
             result = capture(directory / workload, mode, workload, fonts)
+            if workload == "ios-width-control":
+                callbacks = list(messages(directory / workload / "capture.log", "MIRAGE_IOS_WIDTH "))
+                result["callbacks"] = callbacks
+                result["nativeReference"] = {"status": "unmeasured", "reason": "No matched native width-control capture."}
+                failed |= not callbacks
             captures[workload] = result
             failed |= not result.get("encodedRepeatIdentical", False)
         summary["captures"][mode] = captures
