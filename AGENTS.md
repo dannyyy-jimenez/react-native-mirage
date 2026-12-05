@@ -13,10 +13,10 @@ Execute real React Native component code on Linux and produce deterministic PNG 
 - Treat component execution as untrusted: isolate jobs, disable network by default, avoid secrets, and constrain CPU, memory and time.
 
 ## Workflow
-Read README, ROADMAP and docs before implementation. Coordinate independent workstreams on separate branches. Pin dependencies and toolchains. Record decisions, commands, failures and reproducible evidence. Do not modify external production repositories without approval. Open draft PRs; do not merge without review.
+Read README, ROADMAP and docs before implementation. Follow the integrated baseline and stacking policy below. Pin dependencies and toolchains. Record decisions, commands, failures and reproducible evidence. Do not modify external production repositories without approval. Open draft PRs for review before merging.
 
 ## Quality gates
-Every optimization needs before/after measurements. Every fidelity claim needs actual native references. Keep failed fixtures in coverage denominators. Separate cold and warm timings. Do not introduce production CLI, MCP or PR integrations until the rendering POC is demonstrated.
+Every optimization needs before/after measurements. Every fidelity claim needs actual native references. Keep failed fixtures in coverage denominators. Separate cold and warm timings. The installable CLI is part of the integrated runtime. Keep MCP and automated PR integration out of scope unless requested.
 
 ## Integrated baseline
 
@@ -41,3 +41,8 @@ determinism. Surface regressions per fixture and obtain review for trade-offs.
 An encoder-only change must produce identical decoded pixels. Keep optional
 chrome in its own device mode and regressing typography policies opt-in.
 Never attach private fixture identifiers or results to public CI or PRs.
+
+Prioritize native typography parity after integration. Preserve the retained
+Release fast-preview result on the comparable 3× fixture (about 31 ms p50
+in the canonical run). Measure changes side by side on the same runner and
+configuration and document any proposed regression before review.
