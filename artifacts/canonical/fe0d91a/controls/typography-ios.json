@@ -1,0 +1,728 @@
+{
+  "comparisons": [
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "referenceStatus": "captured",
+      "rendererStatus": "captured",
+      "status": "measured",
+      "ssim": 0.9523825998491403,
+      "lpips": {
+        "status": "unmeasured",
+        "reason": "LPIPS disabled"
+      },
+      "changedPixels": 105517,
+      "totalPixels": 3162132,
+      "meanAbsoluteChannelError": 3.693853229403453,
+      "maxAbsoluteChannelError": 251,
+      "sideBySide": "same-font-ios-mirage-side-by-side.png",
+      "heatmap": "same-font-ios-mirage-heatmap.png",
+      "geometry": {
+        "boundsDp": {
+          "arabic": {
+            "status": "measured",
+            "value": 2.09808349609375e-05
+          },
+          "bold": {
+            "status": "measured",
+            "value": 9.5367431640625e-06
+          },
+          "combining-marks": {
+            "status": "measured",
+            "value": 9.5367431640625e-06
+          },
+          "ligatures": {
+            "status": "measured",
+            "value": 9.5367431640625e-06
+          },
+          "line-height": {
+            "status": "measured",
+            "value": 0
+          },
+          "long-word": {
+            "status": "measured",
+            "value": 1.9073486328125e-05
+          },
+          "mixed-direction": {
+            "status": "measured",
+            "value": 2.09808349609375e-05
+          },
+          "no-font-padding": {
+            "status": "measured",
+            "value": 2.288818359375e-05
+          },
+          "regular": {
+            "status": "measured",
+            "value": 9.5367431640625e-06
+          },
+          "wrap": {
+            "status": "measured",
+            "value": 7.62939453125e-06
+          }
+        },
+        "baselineDp": {
+          "arabic/0": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "bold/0": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "combining-marks/0": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "ligatures/0": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "line-height/0": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "line-height/1": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "line-height/2": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "line-height/3": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "long-word/0": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "long-word/1": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "mixed-direction/0": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "no-font-padding/0": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "no-font-padding/1": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "no-font-padding/2": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "no-font-padding/3": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "regular/0": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "wrap/0": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "wrap/1": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "wrap/2": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "wrap/3": {
+            "status": "measured",
+            "value": 1.65087890625
+          }
+        },
+        "lines": {
+          "arabic": {
+            "status": "measured",
+            "value": true
+          },
+          "bold": {
+            "status": "measured",
+            "value": true
+          },
+          "combining-marks": {
+            "status": "measured",
+            "value": true
+          },
+          "ligatures": {
+            "status": "measured",
+            "value": true
+          },
+          "line-height": {
+            "status": "measured",
+            "value": true
+          },
+          "long-word": {
+            "status": "measured",
+            "value": true
+          },
+          "mixed-direction": {
+            "status": "measured",
+            "value": true
+          },
+          "no-font-padding": {
+            "status": "measured",
+            "value": true
+          },
+          "regular": {
+            "status": "measured",
+            "value": true
+          },
+          "wrap": {
+            "status": "measured",
+            "value": true
+          }
+        },
+        "cropSourcePx": {},
+        "solidRGBA": {}
+      }
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "region": "wrap",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "captured",
+      "rendererStatus": "captured",
+      "status": "measured",
+      "ssim": 0.8589503821352029,
+      "lpips": {
+        "status": "unmeasured",
+        "reason": "LPIPS disabled"
+      },
+      "changedPixels": 13966,
+      "totalPixels": 145791,
+      "meanAbsoluteChannelError": 10.304528400244186,
+      "maxAbsoluteChannelError": 232,
+      "sideBySide": "same-font-ios-mirage-region-wrap-side-by-side.png",
+      "heatmap": "same-font-ios-mirage-region-wrap-heatmap.png",
+      "geometry": {
+        "boundsDp": {
+          "wrap": {
+            "status": "measured",
+            "value": 7.62939453125e-06
+          }
+        },
+        "baselineDp": {
+          "wrap/0": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "wrap/1": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "wrap/2": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "wrap/3": {
+            "status": "measured",
+            "value": 1.65087890625
+          }
+        },
+        "lines": {
+          "wrap": {
+            "status": "measured",
+            "value": true
+          }
+        },
+        "cropSourcePx": {},
+        "solidRGBA": {}
+      }
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "region": "line-height",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        348,
+        501,
+        291
+      ],
+      "referenceStatus": "captured",
+      "rendererStatus": "captured",
+      "status": "measured",
+      "ssim": 0.8664343250142061,
+      "lpips": {
+        "status": "unmeasured",
+        "reason": "LPIPS disabled"
+      },
+      "changedPixels": 13309,
+      "totalPixels": 145791,
+      "meanAbsoluteChannelError": 9.687381251243218,
+      "maxAbsoluteChannelError": 232,
+      "sideBySide": "same-font-ios-mirage-region-line-height-side-by-side.png",
+      "heatmap": "same-font-ios-mirage-region-line-height-heatmap.png",
+      "geometry": {
+        "boundsDp": {
+          "line-height": {
+            "status": "measured",
+            "value": 0
+          }
+        },
+        "baselineDp": {
+          "line-height/0": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "line-height/1": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "line-height/2": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "line-height/3": {
+            "status": "measured",
+            "value": 1.65087890625
+          }
+        },
+        "lines": {
+          "line-height": {
+            "status": "measured",
+            "value": true
+          }
+        },
+        "cropSourcePx": {},
+        "solidRGBA": {}
+      }
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "region": "regular",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "captured",
+      "rendererStatus": "captured",
+      "status": "measured",
+      "ssim": 0.9584813410295505,
+      "lpips": {
+        "status": "unmeasured",
+        "reason": "LPIPS disabled"
+      },
+      "changedPixels": 4320,
+      "totalPixels": 145791,
+      "meanAbsoluteChannelError": 3.105081932355221,
+      "maxAbsoluteChannelError": 232,
+      "sideBySide": "same-font-ios-mirage-region-regular-side-by-side.png",
+      "heatmap": "same-font-ios-mirage-region-regular-heatmap.png",
+      "geometry": {
+        "boundsDp": {
+          "regular": {
+            "status": "measured",
+            "value": 9.5367431640625e-06
+          }
+        },
+        "baselineDp": {
+          "regular/0": {
+            "status": "measured",
+            "value": 1.65087890625
+          }
+        },
+        "lines": {
+          "regular": {
+            "status": "measured",
+            "value": true
+          }
+        },
+        "cropSourcePx": {},
+        "solidRGBA": {}
+      }
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "region": "bold",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        774,
+        501,
+        291
+      ],
+      "referenceStatus": "captured",
+      "rendererStatus": "captured",
+      "status": "measured",
+      "ssim": 0.9518094177217438,
+      "lpips": {
+        "status": "unmeasured",
+        "reason": "LPIPS disabled"
+      },
+      "changedPixels": 4891,
+      "totalPixels": 145791,
+      "meanAbsoluteChannelError": 3.8161889279859524,
+      "maxAbsoluteChannelError": 232,
+      "sideBySide": "same-font-ios-mirage-region-bold-side-by-side.png",
+      "heatmap": "same-font-ios-mirage-region-bold-heatmap.png",
+      "geometry": {
+        "boundsDp": {
+          "bold": {
+            "status": "measured",
+            "value": 9.5367431640625e-06
+          }
+        },
+        "baselineDp": {
+          "bold/0": {
+            "status": "measured",
+            "value": 1.65087890625
+          }
+        },
+        "lines": {
+          "bold": {
+            "status": "measured",
+            "value": true
+          }
+        },
+        "cropSourcePx": {},
+        "solidRGBA": {}
+      }
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "region": "ligatures",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "captured",
+      "rendererStatus": "captured",
+      "status": "measured",
+      "ssim": 0.9537692248993641,
+      "lpips": {
+        "status": "unmeasured",
+        "reason": "LPIPS disabled"
+      },
+      "changedPixels": 4490,
+      "totalPixels": 145791,
+      "meanAbsoluteChannelError": 3.356414319128067,
+      "maxAbsoluteChannelError": 232,
+      "sideBySide": "same-font-ios-mirage-region-ligatures-side-by-side.png",
+      "heatmap": "same-font-ios-mirage-region-ligatures-heatmap.png",
+      "geometry": {
+        "boundsDp": {
+          "ligatures": {
+            "status": "measured",
+            "value": 9.5367431640625e-06
+          }
+        },
+        "baselineDp": {
+          "ligatures/0": {
+            "status": "measured",
+            "value": 1.65087890625
+          }
+        },
+        "lines": {
+          "ligatures": {
+            "status": "measured",
+            "value": true
+          }
+        },
+        "cropSourcePx": {},
+        "solidRGBA": {}
+      }
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "region": "combining-marks",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1200,
+        501,
+        291
+      ],
+      "referenceStatus": "captured",
+      "rendererStatus": "captured",
+      "status": "measured",
+      "ssim": 0.9766381375970775,
+      "lpips": {
+        "status": "unmeasured",
+        "reason": "LPIPS disabled"
+      },
+      "changedPixels": 2368,
+      "totalPixels": 145791,
+      "meanAbsoluteChannelError": 1.7325829440774807,
+      "maxAbsoluteChannelError": 232,
+      "sideBySide": "same-font-ios-mirage-region-combining-marks-side-by-side.png",
+      "heatmap": "same-font-ios-mirage-region-combining-marks-heatmap.png",
+      "geometry": {
+        "boundsDp": {
+          "combining-marks": {
+            "status": "measured",
+            "value": 9.5367431640625e-06
+          }
+        },
+        "baselineDp": {
+          "combining-marks/0": {
+            "status": "measured",
+            "value": 1.65087890625
+          }
+        },
+        "lines": {
+          "combining-marks": {
+            "status": "measured",
+            "value": true
+          }
+        },
+        "cropSourcePx": {},
+        "solidRGBA": {}
+      }
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "region": "arabic",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "captured",
+      "rendererStatus": "unsupported",
+      "rendererReason": "General script shaping and bidi are unsupported.",
+      "status": "unsupported"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "region": "mixed-direction",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "captured",
+      "rendererStatus": "unsupported",
+      "rendererReason": "General script shaping and bidi are unsupported.",
+      "status": "unsupported"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "region": "long-word",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "captured",
+      "rendererStatus": "captured",
+      "status": "measured",
+      "ssim": 0.9277122601847584,
+      "lpips": {
+        "status": "unmeasured",
+        "reason": "LPIPS disabled"
+      },
+      "changedPixels": 7436,
+      "totalPixels": 145791,
+      "meanAbsoluteChannelError": 5.297391471352827,
+      "maxAbsoluteChannelError": 232,
+      "sideBySide": "same-font-ios-mirage-region-long-word-side-by-side.png",
+      "heatmap": "same-font-ios-mirage-region-long-word-heatmap.png",
+      "geometry": {
+        "boundsDp": {
+          "long-word": {
+            "status": "measured",
+            "value": 1.9073486328125e-05
+          }
+        },
+        "baselineDp": {
+          "long-word/0": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "long-word/1": {
+            "status": "measured",
+            "value": 1.65087890625
+          }
+        },
+        "lines": {
+          "long-word": {
+            "status": "measured",
+            "value": true
+          }
+        },
+        "cropSourcePx": {},
+        "solidRGBA": {}
+      }
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "region": "no-font-padding",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        2052,
+        501,
+        291
+      ],
+      "referenceStatus": "captured",
+      "rendererStatus": "captured",
+      "status": "measured",
+      "ssim": 0.8589503821352029,
+      "lpips": {
+        "status": "unmeasured",
+        "reason": "LPIPS disabled"
+      },
+      "changedPixels": 13966,
+      "totalPixels": 145791,
+      "meanAbsoluteChannelError": 10.304528400244186,
+      "maxAbsoluteChannelError": 232,
+      "sideBySide": "same-font-ios-mirage-region-no-font-padding-side-by-side.png",
+      "heatmap": "same-font-ios-mirage-region-no-font-padding-heatmap.png",
+      "geometry": {
+        "boundsDp": {
+          "no-font-padding": {
+            "status": "measured",
+            "value": 2.288818359375e-05
+          }
+        },
+        "baselineDp": {
+          "no-font-padding/0": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "no-font-padding/1": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "no-font-padding/2": {
+            "status": "measured",
+            "value": 1.65087890625
+          },
+          "no-font-padding/3": {
+            "status": "measured",
+            "value": 1.65087890625
+          }
+        },
+        "lines": {
+          "no-font-padding": {
+            "status": "measured",
+            "value": true
+          }
+        },
+        "cropSourcePx": {},
+        "solidRGBA": {}
+      }
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "mirage",
+      "region": "arabic",
+      "regionKind": "content",
+      "rectPx": [
+        60,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unsupported",
+      "referenceReason": "capture absent",
+      "rendererReason": "General script shaping and bidi are unsupported.",
+      "status": "unsupported"
+    },
+    {
+      "fixture": "same-font",
+      "referenceSource": "android",
+      "renderer": "mirage",
+      "region": "mixed-direction",
+      "regionKind": "content",
+      "rectPx": [
+        645,
+        1626,
+        501,
+        291
+      ],
+      "referenceStatus": "unmeasured",
+      "rendererStatus": "unsupported",
+      "referenceReason": "capture absent",
+      "rendererReason": "General script shaping and bidi are unsupported.",
+      "status": "unsupported"
+    }
+  ],
+  "summaries": [
+    {
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "fixtureCount": 1,
+      "regionKind": "full-frame",
+      "sampleCount": 1,
+      "statusCounts": {
+        "measured": 1
+      },
+      "meanSSIM": 0.9523825998491403,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 3162132,
+      "changedPixelFraction": 0.033368942219995874
+    },
+    {
+      "referenceSource": "ios",
+      "renderer": "mirage",
+      "fixtureCount": 1,
+      "regionKind": "content",
+      "sampleCount": 10,
+      "statusCounts": {
+        "measured": 8,
+        "unsupported": 2
+      },
+      "meanSSIM": 0.9190931838396383,
+      "lpipsCount": 0,
+      "meanLPIPS": null,
+      "comparedPixels": 1166328,
+      "changedPixelFraction": 0.055512685968269644
+    }
+  ]
+}

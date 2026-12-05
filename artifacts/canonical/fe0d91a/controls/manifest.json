@@ -1,0 +1,30 @@
+{
+  "typography-ios": {
+    "encodedSha256": "a0a4c0440f951c915da63e0fba8966ab75fc72de65814040d4616033807576a3",
+    "rawRgbaSha256": "cae6b4420f0d1345293b833d40825a6dc986fc99428951f93659214393b506c3",
+    "previousRawRgbaSha256": "cae6b4420f0d1345293b833d40825a6dc986fc99428951f93659214393b506c3",
+    "repeatEncodedSha256": "a0a4c0440f951c915da63e0fba8966ab75fc72de65814040d4616033807576a3",
+    "referenceMetrics": "typography-ios.json"
+  },
+  "typography-android": {
+    "encodedSha256": "a0a4c0440f951c915da63e0fba8966ab75fc72de65814040d4616033807576a3",
+    "rawRgbaSha256": "cae6b4420f0d1345293b833d40825a6dc986fc99428951f93659214393b506c3",
+    "previousRawRgbaSha256": "cae6b4420f0d1345293b833d40825a6dc986fc99428951f93659214393b506c3",
+    "repeatEncodedSha256": "a0a4c0440f951c915da63e0fba8966ab75fc72de65814040d4616033807576a3",
+    "referenceMetrics": "typography-android.json"
+  },
+  "raster": {
+    "encodedSha256": "b5095d481754cab7a2786ac0e69c170dc043411a39b4f815af3f197bba654142",
+    "rawRgbaSha256": "b4a5ea9c0f1dbfd361ffb32dfc00290ee63f677ece7484ed85e62e39f83d0c6b",
+    "previousRawRgbaSha256": "b4a5ea9c0f1dbfd361ffb32dfc00290ee63f677ece7484ed85e62e39f83d0c6b",
+    "repeatEncodedSha256": "b5095d481754cab7a2786ac0e69c170dc043411a39b4f815af3f197bba654142",
+    "referenceMetrics": "raster.json"
+  },
+  "raster-expanded": {
+    "encodedSha256": "1baad66a94e851ced4a06b0647d2ffeed409019415ea10a6c8555f3bf8995199",
+    "rawRgbaSha256": "576b6938fc65b90fd2df81de0d9c5814401da470842388b540997fc24f4f1b22",
+    "previousRawRgbaSha256": "576b6938fc65b90fd2df81de0d9c5814401da470842388b540997fc24f4f1b22",
+    "repeatEncodedSha256": "1baad66a94e851ced4a06b0647d2ffeed409019415ea10a6c8555f3bf8995199",
+    "referenceMetrics": "raster-expanded.json"
+  }
+}
