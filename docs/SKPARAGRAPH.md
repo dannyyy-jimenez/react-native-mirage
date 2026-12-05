@@ -162,3 +162,26 @@ code adds a direct reference to `libicuuc.so.70`, which the existing Hermes
 runtime already requires. The resolved library set and required glibc,
 libstdc++, and C++ ABI symbol versions stayed the same.
 [Integrated Release comparison package](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47490738722)
+
+## Compiled smoke results
+
+The final Release tester rendered both public paragraph sheets on Linux.
+All 10 crops per platform are included in these descriptive means, including
+regions marked unsupported in stock Fantom. This smoke check used the
+previous integrated Release package for stock and the new checksummed
+Release package for SkParagraph. The full hosted benchmark separately
+controls for the executable by running A, B and C in one binary.
+
+| Native reference | Stock mean SSIM | SkParagraph mean SSIM | Stock exact line arrays | SkParagraph exact line arrays |
+| --- | ---: | ---: | ---: | ---: |
+| iOS | 0.8545 | 0.9608 | 8/10 | 10/10 |
+| Android | 0.8494 | 0.8817 | 7/10 | 9/10 |
+
+Both candidate captures repeated byte-for-byte. The largest baseline
+deviation among candidate cases with matching line text was 5.40 dp on iOS
+and 7.05 dp on Android. Japanese wrapping matches both native line arrays,
+with SSIM near 0.81 on both. Android Hebrew still paints two lines where
+the native reference fits one. SkParagraph should stay opt-in as these
+layout and fidelity gaps remain.
+
+[Full-resolution renders and difference panels](../artifacts/typography/skparagraph-smoke)
