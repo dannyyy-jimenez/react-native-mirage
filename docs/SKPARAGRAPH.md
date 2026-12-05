@@ -142,3 +142,16 @@ Fantom revision, build type and all five patch digests before running
 on loopback. The visual artifact includes `report.html` and its relative
 PNG assets. Unzip it before opening the report. A separate compact artifact
 carries the machine-readable scores and timing summaries.
+
+## Verified Release package
+
+The opt-in Linux x86-64 Release build from Mirage
+`56f94ab717d0eb6223a088795d0cfe4193614f87` compiled from pinned Fantom source,
+packaged the runtime, and verified its SHA-256 list. The native source-build
+step took 28m33s on a standard Ubuntu 22.04 runner. The earlier stock source
+build took 27m31s on a different hosted runner. These timings include the
+pinned dependencies and do not isolate the cost of SkParagraph.
+
+The Release artifact ZIP is 11,025,470 bytes with SHA-256
+`6a37af5e23a1c254a5da8d8ee763576c2016719bbcae1b09aa29c5361654aecf`.
+[Fantom Release source build and checksums](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47557167574)
