@@ -54,6 +54,13 @@ function card(mode, entry){
     const deltas=score.ink.signedEdgeDeltaDp.map((value,i)=>edges[i]+" "+value.toFixed(2)).join(", ");
     const ink=node("p","Ink-edge deltas (dp): "+deltas);ink.title=score.inkBoundsConvention;result.append(ink);
   }
+  const exact=score?.exactFaceControl?.comparison;
+  if(exact?.status==="measured"){
+    const note=node("p","Native direct-face control SSIM "+exact.ssim.toFixed(4));
+    if(exact.lpips?.status==="measured")note.append(document.createTextNode(" · LPIPS "+exact.lpips.value.toFixed(4)));
+    if(exact.heatmap){const link=node("a"," heatmap");link.href=exact.heatmap;note.append(link);}
+    result.append(note);
+  }
   if(score?.nativeGeometry||score?.geometry||entry.diagnostics?.length){
     const details=node("details");details.append(node("summary","Geometry and diagnostics"));
     details.append(node("pre",JSON.stringify({native:score?.nativeGeometry,mirage:score?.mirageGeometry,comparison:score?.geometry,baselineDeviation:score?.baselineDeviation,ink:score?.ink,diagnostics:entry.diagnostics},null,2)));

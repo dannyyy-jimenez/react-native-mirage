@@ -47,6 +47,8 @@ def render_index(output, summary):
             relative = Path(mode) / fixture
             info = captures.get(fixture, {"status": "failed"})
             paragraph = load(output / relative / "native-comparison.json")
+            if paragraph.get("cases") and not scene["cases"]:
+                scene["cases"] = [row["case"] for row in paragraph["cases"]]
             metric = paragraph.get("reference") if paragraph else info.get("milestone0" if name == "milestone-zero-device" else "native")
             metrics = {row["case"]: score(relative, {
                 **row["comparison"], "rendererCoverage": row["rendererCoverage"], "cohort": row.get("cohort"),
@@ -55,6 +57,8 @@ def render_index(output, summary):
                 "lineCountDelta": row.get("lineCountDelta"),
                 "ink": row.get("ink"), "inkBoundsConvention": paragraph.get("inkBoundsConvention"),
                 "coverageReason": row.get("coverageReason"),
+                "exactFaceControl": {**row["exactFaceControl"], "comparison": score(relative, row["exactFaceControl"]["comparison"])}
+                if row.get("exactFaceControl") else None,
             }) for row in paragraph.get("cases", [])}
             scene["variants"][mode] = {
                 "png": path(relative / "first.png"), "status": info["status"], "reason": info.get("reason"),

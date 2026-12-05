@@ -14,6 +14,7 @@ import numpy as np
 
 from report import platform_report
 from compare import load_pixels, lpips_scorer, ssim, visual_comparison
+from custom_weights import CASES as LATO_CASES, callback_rows as lato_callbacks, crop as lato_crop
 from skparagraph_report import render_index
 
 MODES = {
@@ -298,6 +299,47 @@ def paragraph_reference(output, platform, mode, native, scorer=None):
             "cases": rows}
 
 
+def custom_weight_reference(output, mode, native, scorer=None):
+    native_png = native / "custom-weights.png"
+    native_log = native_png.with_suffix(".log")
+    overall = metrics_against(output / "first.png", native_png, output, "native")
+    overall["scope"] = "Full-frame diagnostic. The native frame includes a direct-face column."
+    candidate = load_pixels(output / "first.png")
+    reference = load_pixels(native_png, normalize_srgb=True) if overall["status"] == "measured" else None
+    before = lato_callbacks(native_log) if native_log.is_file() else {}
+    after = lato_callbacks(output / "capture.log")
+    rows = []
+    for index, case in enumerate(LATO_CASES):
+        family_key, direct_key = f"family-{case}", f"direct-{case}"
+        family_geometry = geometry(before.get(family_key, {}))
+        direct_geometry = geometry(before.get(direct_key, {}))
+        mirage_geometry = geometry(after.get(family_key, {}))
+        comparison = {"status": "unmeasured", "reason": overall.get("reason", "Matched native family crop unavailable.")}
+        direct = {"status": "unmeasured", "reason": overall.get("reason", "Native direct-face crop unavailable.")}
+        controls = {"status": "unmeasured", "reason": overall.get("reason", "Native reference unavailable.")}
+        if reference is not None:
+            crop = lato_crop(candidate, index)
+            family = lato_crop(reference, index)
+            exact = lato_crop(reference, index, left=20)
+            comparison = image_metrics(family, crop, scorer)
+            direct = image_metrics(exact, crop, scorer)
+            controls = image_metrics(exact, family, scorer)
+            for tag, expected, score in (("family", family, comparison), ("direct", exact, direct)):
+                pair, heat, _ = visual_comparison(expected, crop, output, f"{case}-{tag}")
+                score.update({"sideBySide": pair, "heatmap": heat})
+        rows.append({
+            "case": case, "cohort": "primary", "rendererCoverage": "experimental" if mode == "c-skparagraph" else "baseline",
+            "comparison": comparison, "nativeGeometry": family_geometry, "mirageGeometry": mirage_geometry,
+            "exactFaceControl": {"comparison": direct, "nativeGeometry": direct_geometry,
+                                 "nativeDirectVsFamily": controls,
+                                 **compare_geometry(direct_geometry, mirage_geometry)},
+            **compare_geometry(family_geometry, mirage_geometry),
+        })
+    return {"reference": overall, "referenceLogSha256": digest(native_log) if native_log.is_file() else None,
+            "cropScope": "Compare the matching family column and the native direct-face column for each selected row.",
+            "cases": rows}
+
+
 def timings(out, fonts):
     reference = json.loads(Path("benchmarks/persistent-device.json").read_text())
     base = next(row for row in reference["scenarios"]
@@ -397,6 +439,9 @@ def main():
     }.items():
         if path.is_file():
             shutil.copyfile(path, native / f"{name}.png")
+    lato_native_log = Path("artifacts/typography/custom-weights/ios.log")
+    if lato_native_log.is_file():
+        shutil.copyfile(lato_native_log, native / "custom-weights.log")
     summary = {
         "schemaVersion": 1, "modes": MODES, "encoding": "fast", "shapeTime": "unmeasured",
         "shapingCache": {"status": "unmeasured"}, "canonicalMergerRuntime": "b594dcee7147fc1c8d4dd6c85f3877bcac2904ef",
@@ -438,10 +483,13 @@ def main():
         if captures["device"]["status"] == "captured":
             device = directory / "device"
             captures["device"]["milestone0"] = metrics_against(device / "first.png", FROZEN_M0, device, "milestone-zero")
-        for name in ("device", "custom-weights", "same-font-ios", "same-font-android"):
+        for name in ("device", "same-font-ios", "same-font-android"):
             if captures[name]["status"] == "captured":
                 case_dir = directory / name
                 captures[name]["native"] = metrics_against(case_dir / "first.png", native / f"{name}.png", case_dir, "native")
+        if captures["custom-weights"]["status"] == "captured":
+            case_dir = directory / "custom-weights"
+            write(case_dir / "native-comparison.json", custom_weight_reference(case_dir, mode, native, scorer))
 
         same_font = directory / "same-font-inputs"
         same_font.mkdir()
