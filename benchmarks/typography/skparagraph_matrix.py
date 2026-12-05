@@ -27,10 +27,11 @@ RESEARCH_VARIANTS = {
     "font-leading": {"MIRAGE_TEST_SKPARAGRAPH_NO_FONT_LEADING": "1"},
     "ios-width": {"MIRAGE_TEST_SKPARAGRAPH_IOS_WIDTH": "1"},
     "hybrid": {"MIRAGE_TEST_SKPARAGRAPH_ROUTE": "complex"},
+    "registered-font-route": {"MIRAGE_TEST_SKPARAGRAPH_ROUTE": "complex-or-explicit-font"},
     "integrated": {
         "MIRAGE_TEST_SKPARAGRAPH_ANDROID_PADDING": "1",
         "MIRAGE_TEST_SKPARAGRAPH_NO_FONT_LEADING": "1",
-        "MIRAGE_TEST_SKPARAGRAPH_IOS_WIDTH": "1",
+        "MIRAGE_TEST_SKPARAGRAPH_ROUTE": "complex-or-explicit-font",
     },
 }
 RESEARCH_FLAG_DEFAULTS = {

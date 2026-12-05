@@ -9,7 +9,8 @@ from pathlib import Path
 LABELS = {"a-default": "A · Default Fantom", "b-policy": "B · Platform policy",
           "c-skparagraph": "C0 · SkParagraph", "android-padding": "Android font padding",
           "font-leading": "Registered-font leading", "ios-width": "iOS measurement width",
-          "hybrid": "Selective dispatch", "integrated": "Combined metric policies", "native": "Native reference"}
+          "hybrid": "Script-selective dispatch", "registered-font-route": "Script and registered-font dispatch",
+          "integrated": "Registered-font route and metric policies", "native": "Native reference"}
 
 
 def load(path):
