@@ -13,10 +13,10 @@ index 0f8aca0..7a41f58 100644
      canvas.translate(frame.origin.x, frame.origin.y);
      canvas.clipRect(SkRect::MakeWH(frame.size.width, frame.size.height));
 diff --git a/private/react-native-fantom/tester/src/render/TextLayout.cpp b/private/react-native-fantom/tester/src/render/TextLayout.cpp
-index 969eeaa..f8bceb0 100644
+index 969eeaa..52bf4d7 100644
 --- a/private/react-native-fantom/tester/src/render/TextLayout.cpp
 +++ b/private/react-native-fantom/tester/src/render/TextLayout.cpp
-@@ -26,10 +26,25 @@
+@@ -26,10 +26,27 @@
  #include <memory>
  #include <mutex>
  #include <span>
@@ -25,7 +25,9 @@ index 969eeaa..f8bceb0 100644
  #include <string_view>
  
 +#ifdef MIRAGE_SKPARAGRAPH_BACKEND
++#include <cstdint>
 +#include <cstdio>
++#include <limits>
 +#include <unordered_set>
 +#include <utility>
 +#include <unicode/uchar.h>
@@ -43,7 +45,7 @@ index 969eeaa..f8bceb0 100644
  #ifndef FANTOM_SKIA_FACTORY_PROVIDED
  /* static */ sk_sp<SkFontMgr> SkFontMgr::Factory() {
    return SkFontMgr_New_Custom_Empty();
-@@ -570,11 +585,580 @@ static bool hasContentAfter(const TextLayout& layout, int count) {
+@@ -570,11 +587,608 @@ static bool hasContentAfter(const TextLayout& layout, int count) {
    return false;
  }
  
@@ -423,12 +425,33 @@ index 969eeaa..f8bceb0 100644
 +  return false;
 +}
 +
++bool hasExplicitParagraphFont(const AttributedString& text) {
++  auto& registry = fontRegistry();
++  const auto& fragments = text.getFragments();
++  if (std::none_of(fragments.begin(), fragments.end(), [](const auto& fragment) {
++        return !fragment.textAttributes.fontFamily.empty();
++      })) {
++    return false;
++  }
++  std::lock_guard lock(registry.mutex);
++  for (const auto& fragment : fragments) {
++    const auto& family = fragment.textAttributes.fontFamily;
++    if (!family.empty() &&
++        std::any_of(registry.fonts.begin(), registry.fonts.end(), [&](const auto& font) {
++          return font.family == family;
++        })) {
++      return true;
++    }
++  }
++  return false;
++}
++
 +bool routeToSkParagraph(const AttributedString& text) {
-+  static const bool complexOnly = [] {
++  static const auto route = [] {
 +    const auto* value = std::getenv("MIRAGE_TEST_SKPARAGRAPH_ROUTE");
-+    return value != nullptr && std::string_view(value) == "complex";
++    return value == nullptr ? std::string_view{} : std::string_view(value);
 +  }();
-+  if (!complexOnly) {
++  if (route != "complex" && route != "complex-or-explicit-font") {
 +    return true;
 +  }
 +  for (const auto& fragment : text.getFragments()) {
@@ -438,6 +461,13 @@ index 969eeaa..f8bceb0 100644
 +        needsComplexText(fragment.string)) {
 +      return true;
 +    }
++  }
++  if (route == "complex-or-explicit-font" && hasExplicitParagraphFont(text)) {
++    static std::once_flag reported;
++    std::call_once(reported, [] {
++      reportSkParagraph("route", "explicit-registered-font");
++    });
++    return true;
 +  }
 +  static std::once_flag reported;
 +  std::call_once(reported, [] {
@@ -625,7 +655,7 @@ index 969eeaa..f8bceb0 100644
    TextLayout result;
    TextLine line;
    const auto maxLines = paragraph.maximumNumberOfLines > 0
-@@ -779,6 +1363,15 @@ void paintText(SkCanvas* canvas, const TextLayout& layout, Float width) {
+@@ -779,6 +1393,15 @@ void paintText(SkCanvas* canvas, const TextLayout& layout, Float width) {
    if (canvas == nullptr) {
      throw std::invalid_argument("Fantom requires a canvas to paint text");
    }
@@ -641,7 +671,7 @@ index 969eeaa..f8bceb0 100644
    Float y = 0;
    for (const auto& line : layout.lines) {
      const auto offset = getLineOffset(line, width);
-@@ -841,10 +1434,16 @@ LinesMeasurements FantomTextLayoutManager::measureLines(
+@@ -841,10 +1464,16 @@ LinesMeasurements FantomTextLayoutManager::measureLines(
      const AttributedStringBox& text,
      const ParagraphAttributes& paragraph,
      const Size& size) const {
