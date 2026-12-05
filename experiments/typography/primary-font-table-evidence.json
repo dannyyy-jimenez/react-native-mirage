@@ -40,5 +40,52 @@
         "yMax": 1815
       }
     }
+  },
+  "hebrewWrapControl": {
+    "font": "DejaVuSans.ttf",
+    "text": "שלום בתחנת צפון",
+    "fontSizeDp": 20,
+    "density": 3,
+    "availableWidthDp": 150,
+    "hmtxAdvancesFontUnits": [
+      1451,
+      1164,
+      558,
+      1359,
+      651,
+      1184,
+      1346,
+      1338,
+      820,
+      1346,
+      651,
+      1215,
+      1279,
+      558,
+      558
+    ],
+    "nominalUnroundedWidthDp": 151.15234375,
+    "syntheticNearestPixelPerAdvanceWidthDp": 150.66666666666666,
+    "syntheticFloorPixelPerAdvanceWidthDp": 149.33333333333334,
+    "localPillowRaqm": {
+      "pillowVersion": "13.0.0",
+      "raqmVersion": "0.11.0",
+      "measuredWidthDp": 151.16145833333334
+    },
+    "native": {
+      "ios": {
+        "file": "artifacts/typography/paragraph-native/ios.log",
+        "reportedLineWidthsDp": [
+          115.8984375,
+          35.25390625
+        ]
+      },
+      "android": {
+        "file": "artifacts/typography/paragraph-native/android.log",
+        "reportedLineWidthsDp": [
+          145.6666717529297
+        ]
+      }
+    }
   }
 }
