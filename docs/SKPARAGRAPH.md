@@ -1,0 +1,77 @@
+# SkParagraph checkpoint
+
+This experiment starts from merged Mirage `b8a16bf`, with Fantom
+`d1204acd5c8fce70bcb53c76dbf304a78fd22887` and Skia
+`3f8fc145ba678f3bd47af50f8fb51bcde474ef9c`. It keeps the existing renderer
+as the default and retains the persistent session and the fast PNG path.
+
+## Integration boundary
+
+Fantom's `TesterMountingManager` provides `FantomTextLayoutManager` to Fabric.
+Fabric calls `measure` for the Yoga size and inline attachment positions, and
+`measureLines` for text and line geometry. The CPU image renderer paints
+paragraph and simulated editable text nodes. Those entry points currently
+converge on `layoutText` and `paintText` in Fantom. Existing Latin layout uses
+SkFont advances and a whitespace-oriented breaker. Fantom invokes HarfBuzz
+for an emoji path, while other scripts do not share a general shaper.
+
+The experimental backend should construct one native paragraph from the
+Fabric attributed string and paragraph constraints. Its metrics and line
+callbacks come from the same styled paragraph that is painted on the Skia
+canvas. It should accept the mounted content size as the paint constraint and
+report any case where the final width requires layout again. Preserve
+attachment geometry and editable controls via an explicit legacy fallback
+until these are modeled by the paragraph backend. Do not use legacy
+measurements to place a SkParagraph-painted line.
+
+## Native dependencies and fonts
+
+Pinned SkParagraph uses SkShaper, SkUnicode, and an ICU Unicode backend.
+The shaping path uses HarfBuzz OpenType font data. Skia's pinned FreeType
+port supplies rasterization and typefaces. The existing Fantom GN target
+disables Skia's ICU and HarfBuzz and links a separate HarfBuzz for its
+legacy emoji path. Enable the upstream paragraph stack in an experimental
+build, audit duplicate linkage and licensing, and record which libraries
+become shared runtime requirements. Keep GPU and platform raster backends
+disabled.
+
+Seed SkParagraph's FontCollection from registered native typefaces,
+including the runtime-registered DejaVu and Noto families. The CLI manifest
+stages files by checksum before registration. Font lookup should use
+embedded family and actual face style, with explicit family ordering and
+deterministic fallback. Avoid using a system-wide font manager or substituting
+non-distributable platform fonts. An exact font file may still give different
+line breaks, baselines, and pixels on native OS text stacks.
+
+## Policies and alternatives
+
+Start with font metrics and text style mappings provided by the library.
+Keep the existing guarded iOS baseline and Android padding experiments
+separate until their system-font regressions are resolved. UIKit and Android
+can disagree on padding, line-height distribution, bidi defaults, truncation,
+and fallback. Use matched font controls to isolate font selection and shaping,
+then use unmodified system-font captures to judge the resulting platform
+policy. Report approximations for unsupported Fabric styling or controls.
+
+A standalone HarfBuzz and ICU path would add shaping and break facilities to
+the existing painter but still require ownership of clusters, fragment
+segmentation, fallback, width fitting, bidi ordering and truncation. Prefer
+SkParagraph for those coupled responsibilities. Existing legacy metrics
+remain available for default behavior and unsupported inputs.
+
+## Caching and evidence
+
+Start with SkParagraph's own caches. Before sharing objects between
+measurement and paint, measure construction, layout and paint frequency. A
+future retained cache needs bounded memory and keys that cover attributed
+runs, font registry generation, font scale, width constraints, direction,
+locale and paragraph policy. Do not reuse mutable paragraph layout across
+widths or threads without synchronization. Treat cache hit rate and shaping
+attribution as unmeasured until the backend exposes a verifiable counter.
+
+Compare A (merged legacy defaults), B (legacy opt-in font policy), and C
+(SkParagraph) in the existing Linux worker and under the same PNG settings.
+Keep prior fixture coverage and immutable native reference bytes. Separate
+source-build cost, installed/runtime size, process memory, retained latency,
+text geometry, decoded determinism and native similarity. Classify missing
+glyphs, attachments, editable text, and other differences explicitly.
