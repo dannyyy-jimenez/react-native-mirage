@@ -23,6 +23,10 @@ on:
           - off
           - skparagraph
         default: 'off'
+      native_png_experiment:
+        description: Include the integrated fast PNG encoder and capture timing
+        type: boolean
+        default: false
   workflow_call:
     inputs:
       configuration:

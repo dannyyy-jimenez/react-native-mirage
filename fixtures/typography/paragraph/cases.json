@@ -1,0 +1,16 @@
+{
+  "viewport": {"width": 402, "height": 874},
+  "cases": [
+    {"id": "latin-ligatures", "x": 20, "y": 100},
+    {"id": "combining-marks", "x": 216, "y": 100},
+    {"id": "arabic-shaping", "x": 20, "y": 242},
+    {"id": "hebrew", "x": 216, "y": 242},
+    {"id": "mixed-french-arabic", "x": 20, "y": 384},
+    {"id": "japanese-wrap", "x": 216, "y": 384},
+    {"id": "emoji-zwj", "x": 20, "y": 526},
+    {"id": "nested-attributes", "x": 216, "y": 526},
+    {"id": "plain-holdout", "x": 20, "y": 668},
+    {"id": "mixed-holdout", "x": 216, "y": 668}
+  ],
+  "regionDp": {"x": 8, "y": 25, "width": 150, "height": 98}
+}

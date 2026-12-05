@@ -8,6 +8,14 @@ on:
       - 'reference/android/**'
       - 'fixtures/fidelity/**'
   workflow_dispatch:
+    inputs:
+      specimen:
+        description: Public native reference specimen
+        type: choice
+        options:
+          - fidelity
+          - paragraph
+        default: fidelity
 
 permissions:
   contents: read
@@ -20,6 +28,7 @@ jobs:
       ANDROID_HOME: ${{ github.workspace }}/.build/reference-sdk
       ANDROID_SDK_ROOT: ${{ github.workspace }}/.build/reference-sdk
       ANDROID_AVD_HOME: ${{ github.workspace }}/.build/reference-avd
+      MIRAGE_NATIVE_SPECIMEN: ${{ inputs.specimen || 'fidelity' }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -56,8 +65,14 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/reference-app" android-reference-output
-          cp fixtures/fidelity/{Sheet.js,suite.json,asset.js} "$RUNNER_TEMP/reference-app/"
-          cp reference/android/{App.js,package.json,index.js} "$RUNNER_TEMP/reference-app/"
+          if [[ "$MIRAGE_NATIVE_SPECIMEN" == paragraph ]]; then
+            bash reference/typography/paragraph/stage.sh "$RUNNER_TEMP/reference-app"
+            cp "$RUNNER_TEMP/reference-app/font-files.sha256" "$GITHUB_WORKSPACE/android-reference-output/"
+            cp "$RUNNER_TEMP/reference-app/fonts/manifest.json" "$GITHUB_WORKSPACE/android-reference-output/font-manifest.json"
+          else
+            cp fixtures/fidelity/{Sheet.js,suite.json,asset.js} "$RUNNER_TEMP/reference-app/"
+            cp reference/android/{App.js,package.json,index.js} "$RUNNER_TEMP/reference-app/"
+          fi
           cd "$RUNNER_TEMP/reference-app"
           npm install --ignore-scripts --no-audit --no-fund
           npm ls --depth=0 --json > "$GITHUB_WORKSPACE/android-reference-output/packages.json"
@@ -96,7 +111,11 @@ jobs:
           adb reverse tcp:8793 tcp:8793
           adb reverse tcp:8794 tcp:8794
           adb shell am start -W -a android.intent.action.VIEW -d exp://127.0.0.1:8793/--/ host.exp.exponent
-          python3 reference/android/capture.py "$out"
+          if [[ "$MIRAGE_NATIVE_SPECIMEN" == paragraph ]]; then
+            python3 reference/typography/paragraph/capture_android.py "$out"
+          else
+            python3 reference/android/capture.py "$out"
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:

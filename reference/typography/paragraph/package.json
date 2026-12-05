@@ -1,0 +1,13 @@
+{
+  "name": "mirage-skparagraph-reference",
+  "private": true,
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "expo": "53.0.27",
+    "expo-asset": "11.1.7",
+    "expo-font": "13.3.2",
+    "react": "19.0.0",
+    "react-native": "0.79.6"
+  }
+}
