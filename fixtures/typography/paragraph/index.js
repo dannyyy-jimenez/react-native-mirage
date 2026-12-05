@@ -28,7 +28,7 @@ const specimens = {
   },
   'japanese-wrap': {
     style: {...ltr, fontFamily: 'M PLUS 1p'},
-    content: '北口のホームから電車に乗ります。次の停車駅を確認します。',
+    content: '北口のホームから電車に乗り、次の駅へ。',
   },
   'emoji-zwj': {
     style: {...ltr, fontFamily: 'Noto Emoji', fontSize: 23},
