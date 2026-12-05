@@ -1,0 +1,1630 @@
+{
+  "scope": "Compiled same-binary local smoke, fixed native crop and encoder, no acceptance timing.",
+  "runtimeSourceRevision": "fcd62f073e4396ac82b9132ac99f683d8b191afe",
+  "artifactId": 15957329031,
+  "testerSha256": "f0db90e16b2e034bad570abab3326d968e7d71ea44aabc61829a7b9bf7c89e14",
+  "platforms": {
+    "ios": {
+      "nativePngSha256": "453767f34c1b2a44d5b27f0e96bff37787b8c581ec393207ae26604d3f969b1b",
+      "control": {
+        "capture": {
+          "diagnostics": [
+            {
+              "status": "active",
+              "reason": "skparagraph"
+            }
+          ],
+          "configuration": {
+            "environment": {
+              "MIRAGE_PREVIEW_ENCODING": "fast",
+              "MIRAGE_RENDER_MODE": "device",
+              "MIRAGE_NATIVE_TIMING": "1",
+              "MIRAGE_TEST_EXACT_FONT_WEIGHT": "0",
+              "MIRAGE_TEST_SKPARAGRAPH_TRACE": "0",
+              "MIRAGE_TEST_SKPARAGRAPH_ANDROID_PADDING": "0",
+              "MIRAGE_TEST_SKPARAGRAPH_NO_FONT_LEADING": "0",
+              "MIRAGE_TEST_SKPARAGRAPH_IOS_WIDTH": "0",
+              "MIRAGE_TEST_SKPARAGRAPH_ROUTE": "0",
+              "MIRAGE_TEST_TEXT_POLICY": "0",
+              "MIRAGE_TEST_SKPARAGRAPH": "1",
+              "MIRAGE_DEVICE_PROFILE": "/workspace/mirage-research-integration/profiles/iphone-16-pro.json",
+              "MIRAGE_PIXEL_DENSITY": "3",
+              "MIRAGE_FLUSH_NATIVE_EVENTS": "1",
+              "MIRAGE_FONT_MANIFEST": "/tmp/mirage-paragraph-fonts/manifest.json",
+              "MIRAGE_TIMEOUT": "90s"
+            },
+            "profileSha256": "9efb29491c6501ce8f1d727a4396b6c59691add71cde1d787dc6d9824aacacca",
+            "fontManifestSha256": "7f5338ccaac64be9c0d729d3b479aed87057df9bfb4ced8de5fbef1f372e84b7"
+          },
+          "status": "captured",
+          "pngSha256": "5a777d70815e72a39d0ab951b07d05ad2bf0a51cac51737022f7462a1f7c16a6",
+          "repeatPngSha256": "5a777d70815e72a39d0ab951b07d05ad2bf0a51cac51737022f7462a1f7c16a6",
+          "encodedRepeatIdentical": true,
+          "decodedRgbaSha256": "afa3fc5d4fbe1b887cee2b9c079570363493fe52acd6acd77569ead2fa4cde9d",
+          "pixelSize": [
+            1206,
+            2622
+          ],
+          "encoder": {
+            "requested": "fast",
+            "selected": "fast",
+            "controlsAvailable": true,
+            "level": 1,
+            "filter": "none"
+          }
+        },
+        "descriptiveMeanSsim": 0.9608236511561117,
+        "cases": [
+          {
+            "case": "latin-ligatures",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.28125,
+                -0.5625
+              ],
+              "maxAbsoluteDp": 0.5625
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                1.0,
+                3.3333333333333335,
+                116.66666666666667,
+                42.333333333333336
+              ],
+              "mirageBoundsDp": [
+                1.0,
+                3.6666666666666665,
+                117.0,
+                42.333333333333336
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.33333333333333304,
+                0.3333333333333286,
+                0.0
+              ]
+            },
+            "ssim": 0.9772985126113496
+          },
+          {
+            "case": "combining-marks",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.28125
+              ],
+              "maxAbsoluteDp": 0.28125
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                0.0,
+                0.0,
+                99.33333333333333,
+                19.0
+              ],
+              "mirageBoundsDp": [
+                0.0,
+                0.3333333333333333,
+                99.66666666666667,
+                19.333333333333332
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.3333333333333333,
+                0.3333333333333428,
+                0.33333333333333215
+              ]
+            },
+            "ssim": 0.9881187946008443
+          },
+          {
+            "case": "arabic-shaping",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.28125,
+                -0.5625
+              ],
+              "maxAbsoluteDp": 0.5625
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                15.666666666666666,
+                3.3333333333333335,
+                148.33333333333334,
+                45.333333333333336
+              ],
+              "mirageBoundsDp": [
+                15.666666666666666,
+                3.6666666666666665,
+                148.66666666666666,
+                45.0
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.33333333333333304,
+                0.3333333333333144,
+                -0.3333333333333357
+              ]
+            },
+            "ssim": 0.9782019750161283
+          },
+          {
+            "case": "hebrew",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.28125,
+                -0.5625
+              ],
+              "maxAbsoluteDp": 0.5625
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                40.333333333333336,
+                4.0,
+                149.0,
+                46.333333333333336
+              ],
+              "mirageBoundsDp": [
+                40.666666666666664,
+                4.333333333333333,
+                149.33333333333334,
+                46.0
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.3333333333333286,
+                0.33333333333333304,
+                0.3333333333333428,
+                -0.3333333333333357
+              ]
+            },
+            "ssim": 0.9825576514611484
+          },
+          {
+            "case": "mixed-french-arabic",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.28125,
+                -0.5625,
+                -0.84375
+              ],
+              "maxAbsoluteDp": 0.84375
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                0.3333333333333333,
+                2.6666666666666665,
+                126.0,
+                65.66666666666667
+              ],
+              "mirageBoundsDp": [
+                0.3333333333333333,
+                2.6666666666666665,
+                126.0,
+                65.33333333333333
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.0,
+                0.0,
+                -0.3333333333333428
+              ]
+            },
+            "ssim": 0.9715433317434646
+          },
+          {
+            "case": "japanese-wrap",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                1.2000007629394531,
+                3.3000007629394545,
+                5.39999694824219
+              ],
+              "maxAbsoluteDp": 5.39999694824219
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                0.6666666666666666,
+                5.333333333333333,
+                139.33333333333334,
+                79.0
+              ],
+              "mirageBoundsDp": [
+                0.6666666666666666,
+                5.666666666666667,
+                139.33333333333334,
+                84.0
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.3333333333333339,
+                0.0,
+                5.0
+              ]
+            },
+            "ssim": 0.8139751534522375
+          },
+          {
+            "case": "emoji-zwj",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                0.046875
+              ],
+              "maxAbsoluteDp": 0.046875
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                1.3333333333333333,
+                2.0,
+                87.0,
+                25.666666666666668
+              ],
+              "mirageBoundsDp": [
+                1.3333333333333333,
+                1.3333333333333333,
+                87.0,
+                25.0
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                -0.6666666666666667,
+                0.0,
+                -0.6666666666666679
+              ]
+            },
+            "ssim": 0.9675466075270193
+          },
+          {
+            "case": "nested-attributes",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.11572265625,
+                0.671875
+              ],
+              "maxAbsoluteDp": 0.671875
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                0.6666666666666666,
+                5.333333333333333,
+                123.66666666666667,
+                57.333333333333336
+              ],
+              "mirageBoundsDp": [
+                0.6666666666666666,
+                5.666666666666667,
+                123.66666666666667,
+                57.333333333333336
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.3333333333333339,
+                0.0,
+                0.0
+              ]
+            },
+            "ssim": 0.9624360790277675
+          },
+          {
+            "case": "plain-holdout",
+            "cohort": "holdout",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                0.2109375,
+                0.421875
+              ],
+              "maxAbsoluteDp": 0.421875
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                1.6666666666666667,
+                3.0,
+                132.33333333333334,
+                36.0
+              ],
+              "mirageBoundsDp": [
+                1.6666666666666667,
+                3.0,
+                132.33333333333334,
+                36.333333333333336
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.0,
+                0.0,
+                0.3333333333333357
+              ]
+            },
+            "ssim": 0.9860210050216331
+          },
+          {
+            "case": "mixed-holdout",
+            "cohort": "holdout",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.28125,
+                -0.5625
+              ],
+              "maxAbsoluteDp": 0.5625
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                0.0,
+                3.3333333333333335,
+                135.66666666666666,
+                42.333333333333336
+              ],
+              "mirageBoundsDp": [
+                0.0,
+                3.6666666666666665,
+                136.0,
+                42.333333333333336
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.33333333333333304,
+                0.3333333333333428,
+                0.0
+              ]
+            },
+            "ssim": 0.9805374010995246
+          }
+        ]
+      },
+      "integrated": {
+        "capture": {
+          "diagnostics": [
+            {
+              "status": "route",
+              "reason": "explicit-registered-font"
+            },
+            {
+              "status": "active",
+              "reason": "skparagraph"
+            },
+            {
+              "status": "active",
+              "reason": "font-ascent-descent-height"
+            }
+          ],
+          "configuration": {
+            "environment": {
+              "MIRAGE_PREVIEW_ENCODING": "fast",
+              "MIRAGE_RENDER_MODE": "device",
+              "MIRAGE_NATIVE_TIMING": "1",
+              "MIRAGE_TEST_EXACT_FONT_WEIGHT": "0",
+              "MIRAGE_TEST_SKPARAGRAPH_TRACE": "0",
+              "MIRAGE_TEST_SKPARAGRAPH_ANDROID_PADDING": "1",
+              "MIRAGE_TEST_SKPARAGRAPH_NO_FONT_LEADING": "1",
+              "MIRAGE_TEST_SKPARAGRAPH_IOS_WIDTH": "0",
+              "MIRAGE_TEST_SKPARAGRAPH_ROUTE": "complex-or-explicit-font",
+              "MIRAGE_TEST_TEXT_POLICY": "0",
+              "MIRAGE_TEST_SKPARAGRAPH": "1",
+              "MIRAGE_DEVICE_PROFILE": "/workspace/mirage-research-integration/profiles/iphone-16-pro.json",
+              "MIRAGE_PIXEL_DENSITY": "3",
+              "MIRAGE_FLUSH_NATIVE_EVENTS": "1",
+              "MIRAGE_FONT_MANIFEST": "/tmp/mirage-paragraph-fonts/manifest.json",
+              "MIRAGE_TIMEOUT": "90s"
+            },
+            "profileSha256": "9efb29491c6501ce8f1d727a4396b6c59691add71cde1d787dc6d9824aacacca",
+            "fontManifestSha256": "7f5338ccaac64be9c0d729d3b479aed87057df9bfb4ced8de5fbef1f372e84b7"
+          },
+          "status": "captured",
+          "pngSha256": "5d0f5d4073926bc0242878955609d31d19c5fe80801560da773ee8f255e3c5d7",
+          "repeatPngSha256": "5d0f5d4073926bc0242878955609d31d19c5fe80801560da773ee8f255e3c5d7",
+          "encodedRepeatIdentical": true,
+          "decodedRgbaSha256": "e4c022d702b3cba27fea124855d2f68966a3636ade17aa75e4cde0af2383d7a1",
+          "pixelSize": [
+            1206,
+            2622
+          ],
+          "encoder": {
+            "requested": "fast",
+            "selected": "fast",
+            "controlsAvailable": true,
+            "level": 1,
+            "filter": "none"
+          }
+        },
+        "descriptiveMeanSsim": 0.9720205696434148,
+        "cases": [
+          {
+            "case": "latin-ligatures",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.28125,
+                -0.5625
+              ],
+              "maxAbsoluteDp": 0.5625
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                1.0,
+                3.3333333333333335,
+                116.66666666666667,
+                42.333333333333336
+              ],
+              "mirageBoundsDp": [
+                1.0,
+                3.6666666666666665,
+                117.0,
+                42.333333333333336
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.33333333333333304,
+                0.3333333333333286,
+                0.0
+              ]
+            },
+            "ssim": 0.9772985126113496
+          },
+          {
+            "case": "combining-marks",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.28125
+              ],
+              "maxAbsoluteDp": 0.28125
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                0.0,
+                0.0,
+                99.33333333333333,
+                19.0
+              ],
+              "mirageBoundsDp": [
+                0.0,
+                0.3333333333333333,
+                99.66666666666667,
+                19.333333333333332
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.3333333333333333,
+                0.3333333333333428,
+                0.33333333333333215
+              ]
+            },
+            "ssim": 0.9881187946008443
+          },
+          {
+            "case": "arabic-shaping",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.28125,
+                -0.5625
+              ],
+              "maxAbsoluteDp": 0.5625
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                15.666666666666666,
+                3.3333333333333335,
+                148.33333333333334,
+                45.333333333333336
+              ],
+              "mirageBoundsDp": [
+                15.666666666666666,
+                3.6666666666666665,
+                148.66666666666666,
+                45.0
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.33333333333333304,
+                0.3333333333333144,
+                -0.3333333333333357
+              ]
+            },
+            "ssim": 0.9782019750161283
+          },
+          {
+            "case": "hebrew",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.28125,
+                -0.5625
+              ],
+              "maxAbsoluteDp": 0.5625
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                40.333333333333336,
+                4.0,
+                149.0,
+                46.333333333333336
+              ],
+              "mirageBoundsDp": [
+                40.666666666666664,
+                4.333333333333333,
+                149.33333333333334,
+                46.0
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.3333333333333286,
+                0.33333333333333304,
+                0.3333333333333428,
+                -0.3333333333333357
+              ]
+            },
+            "ssim": 0.9825576514611484
+          },
+          {
+            "case": "mixed-french-arabic",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.28125,
+                -0.5625,
+                -0.84375
+              ],
+              "maxAbsoluteDp": 0.84375
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                0.3333333333333333,
+                2.6666666666666665,
+                126.0,
+                65.66666666666667
+              ],
+              "mirageBoundsDp": [
+                0.3333333333333333,
+                2.6666666666666665,
+                126.0,
+                65.33333333333333
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.0,
+                0.0,
+                -0.3333333333333428
+              ]
+            },
+            "ssim": 0.9715433317434646
+          },
+          {
+            "case": "japanese-wrap",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                0.10000038146972656,
+                0.19999847412109517,
+                0.2999984741210966
+              ],
+              "maxAbsoluteDp": 0.2999984741210966
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                0.6666666666666666,
+                5.333333333333333,
+                139.33333333333334,
+                79.0
+              ],
+              "mirageBoundsDp": [
+                0.6666666666666666,
+                5.666666666666667,
+                139.33333333333334,
+                80.0
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.3333333333333339,
+                0.0,
+                1.0
+              ]
+            },
+            "ssim": 0.9259443383252682
+          },
+          {
+            "case": "emoji-zwj",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                0.046875
+              ],
+              "maxAbsoluteDp": 0.046875
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                1.3333333333333333,
+                2.0,
+                87.0,
+                25.666666666666668
+              ],
+              "mirageBoundsDp": [
+                1.3333333333333333,
+                1.3333333333333333,
+                87.0,
+                25.0
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                -0.6666666666666667,
+                0.0,
+                -0.6666666666666679
+              ]
+            },
+            "ssim": 0.9675466075270193
+          },
+          {
+            "case": "nested-attributes",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.11572265625,
+                0.671875
+              ],
+              "maxAbsoluteDp": 0.671875
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                0.6666666666666666,
+                5.333333333333333,
+                123.66666666666667,
+                57.333333333333336
+              ],
+              "mirageBoundsDp": [
+                0.6666666666666666,
+                5.666666666666667,
+                123.66666666666667,
+                57.333333333333336
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.3333333333333339,
+                0.0,
+                0.0
+              ]
+            },
+            "ssim": 0.9624360790277675
+          },
+          {
+            "case": "plain-holdout",
+            "cohort": "holdout",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                0.2109375,
+                0.421875
+              ],
+              "maxAbsoluteDp": 0.421875
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                1.6666666666666667,
+                3.0,
+                132.33333333333334,
+                36.0
+              ],
+              "mirageBoundsDp": [
+                1.6666666666666667,
+                3.0,
+                132.33333333333334,
+                36.333333333333336
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.0,
+                0.0,
+                0.3333333333333357
+              ]
+            },
+            "ssim": 0.9860210050216331
+          },
+          {
+            "case": "mixed-holdout",
+            "cohort": "holdout",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.28125,
+                -0.5625
+              ],
+              "maxAbsoluteDp": 0.5625
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                0.0,
+                3.3333333333333335,
+                135.66666666666666,
+                42.333333333333336
+              ],
+              "mirageBoundsDp": [
+                0.0,
+                3.6666666666666665,
+                136.0,
+                42.333333333333336
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.33333333333333304,
+                0.3333333333333428,
+                0.0
+              ]
+            },
+            "ssim": 0.9805374010995246
+          }
+        ]
+      }
+    },
+    "android": {
+      "nativePngSha256": "c0a633559906bee266c81756c8ffd36b4151ae7460e443c991b45ff9daa52636",
+      "control": {
+        "capture": {
+          "diagnostics": [
+            {
+              "status": "active",
+              "reason": "skparagraph"
+            }
+          ],
+          "configuration": {
+            "environment": {
+              "MIRAGE_PREVIEW_ENCODING": "fast",
+              "MIRAGE_RENDER_MODE": "device",
+              "MIRAGE_NATIVE_TIMING": "1",
+              "MIRAGE_TEST_EXACT_FONT_WEIGHT": "0",
+              "MIRAGE_TEST_SKPARAGRAPH_TRACE": "0",
+              "MIRAGE_TEST_SKPARAGRAPH_ANDROID_PADDING": "0",
+              "MIRAGE_TEST_SKPARAGRAPH_NO_FONT_LEADING": "0",
+              "MIRAGE_TEST_SKPARAGRAPH_IOS_WIDTH": "0",
+              "MIRAGE_TEST_SKPARAGRAPH_ROUTE": "0",
+              "MIRAGE_TEST_TEXT_POLICY": "0",
+              "MIRAGE_TEST_SKPARAGRAPH": "1",
+              "MIRAGE_DEVICE_PROFILE": "/workspace/mirage-research-integration/profiles/android-15-reference.json",
+              "MIRAGE_PIXEL_DENSITY": "3",
+              "MIRAGE_FLUSH_NATIVE_EVENTS": "1",
+              "MIRAGE_FONT_MANIFEST": "/tmp/mirage-paragraph-fonts/manifest.json",
+              "MIRAGE_TIMEOUT": "90s"
+            },
+            "profileSha256": "965294c53970a96a25c347b750f34f91e55e19bf52bdadc72de0b2f65dc1f3e9",
+            "fontManifestSha256": "7f5338ccaac64be9c0d729d3b479aed87057df9bfb4ced8de5fbef1f372e84b7"
+          },
+          "status": "captured",
+          "pngSha256": "5a777d70815e72a39d0ab951b07d05ad2bf0a51cac51737022f7462a1f7c16a6",
+          "repeatPngSha256": "5a777d70815e72a39d0ab951b07d05ad2bf0a51cac51737022f7462a1f7c16a6",
+          "encodedRepeatIdentical": true,
+          "decodedRgbaSha256": "afa3fc5d4fbe1b887cee2b9c079570363493fe52acd6acd77569ead2fa4cde9d",
+          "pixelSize": [
+            1206,
+            2622
+          ],
+          "encoder": {
+            "requested": "fast",
+            "selected": "fast",
+            "controlsAvailable": true,
+            "level": 1,
+            "filter": "none"
+          }
+        },
+        "descriptiveMeanSsim": 0.8816805647883045,
+        "cases": [
+          {
+            "case": "latin-ligatures",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -6.383462905883789,
+                -6.716796875
+              ],
+              "maxAbsoluteDp": 6.716796875
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                1.0,
+                9.333333333333334,
+                116.0,
+                48.333333333333336
+              ],
+              "mirageBoundsDp": [
+                1.0,
+                3.6666666666666665,
+                117.0,
+                42.333333333333336
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                -5.666666666666668,
+                1.0,
+                -6.0
+              ]
+            },
+            "ssim": 0.8766390883227684
+          },
+          {
+            "case": "combining-marks",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -6.383462905883789
+              ],
+              "maxAbsoluteDp": 6.383462905883789
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                0.0,
+                6.333333333333333,
+                99.33333333333333,
+                25.0
+              ],
+              "mirageBoundsDp": [
+                0.0,
+                0.3333333333333333,
+                99.66666666666667,
+                19.333333333333332
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                -6.0,
+                0.3333333333333428,
+                -5.666666666666668
+              ]
+            },
+            "ssim": 0.9279525662136734
+          },
+          {
+            "case": "arabic-shaping",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -6.383462905883789,
+                -6.716796875
+              ],
+              "maxAbsoluteDp": 6.716796875
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                16.0,
+                9.333333333333334,
+                148.66666666666666,
+                51.333333333333336
+              ],
+              "mirageBoundsDp": [
+                15.666666666666666,
+                3.6666666666666665,
+                148.66666666666666,
+                45.0
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                -0.3333333333333339,
+                -5.666666666666668,
+                0.0,
+                -6.333333333333336
+              ]
+            },
+            "ssim": 0.8735949220195054
+          },
+          {
+            "case": "hebrew",
+            "cohort": "primary",
+            "lineBreaksEqual": false,
+            "baselineDeviation": {
+              "status": "unmeasured",
+              "reason": "Missing line metrics or unmatched text line breaks."
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                6.0,
+                10.0,
+                149.0,
+                28.666666666666668
+              ],
+              "mirageBoundsDp": [
+                40.666666666666664,
+                4.333333333333333,
+                149.33333333333334,
+                46.0
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                34.666666666666664,
+                -5.666666666666667,
+                0.3333333333333428,
+                17.333333333333332
+              ]
+            },
+            "ssim": 0.8816960067538981
+          },
+          {
+            "case": "mixed-french-arabic",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -6.383462905883789,
+                -6.716796875,
+                -7.050130844116211
+              ],
+              "maxAbsoluteDp": 7.050130844116211
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                0.6666666666666666,
+                8.666666666666666,
+                126.0,
+                71.66666666666667
+              ],
+              "mirageBoundsDp": [
+                0.3333333333333333,
+                2.6666666666666665,
+                126.0,
+                65.33333333333333
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                -0.3333333333333333,
+                -6.0,
+                0.0,
+                -6.333333333333343
+              ]
+            },
+            "ssim": 0.7925585610986642
+          },
+          {
+            "case": "japanese-wrap",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                1.033334732055664,
+                3.366666793823242,
+                5.699995040893555
+              ],
+              "maxAbsoluteDp": 5.699995040893555
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                0.6666666666666666,
+                5.333333333333333,
+                139.33333333333334,
+                78.66666666666667
+              ],
+              "mirageBoundsDp": [
+                0.6666666666666666,
+                5.666666666666667,
+                139.33333333333334,
+                84.0
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.3333333333333339,
+                0.0,
+                5.333333333333329
+              ]
+            },
+            "ssim": 0.8161136680503581
+          },
+          {
+            "case": "emoji-zwj",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                0.05143165588378906
+              ],
+              "maxAbsoluteDp": 0.05143165588378906
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                1.3333333333333333,
+                1.6666666666666667,
+                87.33333333333333,
+                25.333333333333332
+              ],
+              "mirageBoundsDp": [
+                1.3333333333333333,
+                1.3333333333333333,
+                87.0,
+                25.0
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                -0.3333333333333335,
+                -0.3333333333333286,
+                -0.33333333333333215
+              ]
+            },
+            "ssim": 0.9820517347588198
+          },
+          {
+            "case": "nested-attributes",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.30712890625,
+                2.757162094116211
+              ],
+              "maxAbsoluteDp": 2.757162094116211
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                1.0,
+                5.666666666666667,
+                123.66666666666667,
+                54.666666666666664
+              ],
+              "mirageBoundsDp": [
+                0.6666666666666666,
+                5.666666666666667,
+                123.66666666666667,
+                57.333333333333336
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                -0.33333333333333337,
+                0.0,
+                0.0,
+                2.6666666666666714
+              ]
+            },
+            "ssim": 0.9254680399229946
+          },
+          {
+            "case": "plain-holdout",
+            "cohort": "holdout",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -5.00927734375,
+                -4.6759443283081055
+              ],
+              "maxAbsoluteDp": 5.00927734375
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                1.6666666666666667,
+                8.0,
+                131.0,
+                41.0
+              ],
+              "mirageBoundsDp": [
+                1.6666666666666667,
+                3.0,
+                132.33333333333334,
+                36.333333333333336
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                -5.0,
+                1.3333333333333428,
+                -4.666666666666664
+              ]
+            },
+            "ssim": 0.8780419554336888
+          },
+          {
+            "case": "mixed-holdout",
+            "cohort": "holdout",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -6.383462905883789,
+                -6.716796875
+              ],
+              "maxAbsoluteDp": 6.716796875
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                0.0,
+                9.333333333333334,
+                133.66666666666666,
+                48.333333333333336
+              ],
+              "mirageBoundsDp": [
+                0.0,
+                3.6666666666666665,
+                136.0,
+                42.333333333333336
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                -5.666666666666668,
+                2.333333333333343,
+                -6.0
+              ]
+            },
+            "ssim": 0.862689105308674
+          }
+        ]
+      },
+      "integrated": {
+        "capture": {
+          "diagnostics": [
+            {
+              "status": "route",
+              "reason": "explicit-registered-font"
+            },
+            {
+              "status": "active",
+              "reason": "android-first-last-font-padding"
+            },
+            {
+              "status": "active",
+              "reason": "skparagraph"
+            },
+            {
+              "status": "active",
+              "reason": "font-ascent-descent-height"
+            }
+          ],
+          "configuration": {
+            "environment": {
+              "MIRAGE_PREVIEW_ENCODING": "fast",
+              "MIRAGE_RENDER_MODE": "device",
+              "MIRAGE_NATIVE_TIMING": "1",
+              "MIRAGE_TEST_EXACT_FONT_WEIGHT": "0",
+              "MIRAGE_TEST_SKPARAGRAPH_TRACE": "0",
+              "MIRAGE_TEST_SKPARAGRAPH_ANDROID_PADDING": "1",
+              "MIRAGE_TEST_SKPARAGRAPH_NO_FONT_LEADING": "1",
+              "MIRAGE_TEST_SKPARAGRAPH_IOS_WIDTH": "0",
+              "MIRAGE_TEST_SKPARAGRAPH_ROUTE": "complex-or-explicit-font",
+              "MIRAGE_TEST_TEXT_POLICY": "0",
+              "MIRAGE_TEST_SKPARAGRAPH": "1",
+              "MIRAGE_DEVICE_PROFILE": "/workspace/mirage-research-integration/profiles/android-15-reference.json",
+              "MIRAGE_PIXEL_DENSITY": "3",
+              "MIRAGE_FLUSH_NATIVE_EVENTS": "1",
+              "MIRAGE_FONT_MANIFEST": "/tmp/mirage-paragraph-fonts/manifest.json",
+              "MIRAGE_TIMEOUT": "90s"
+            },
+            "profileSha256": "965294c53970a96a25c347b750f34f91e55e19bf52bdadc72de0b2f65dc1f3e9",
+            "fontManifestSha256": "7f5338ccaac64be9c0d729d3b479aed87057df9bfb4ced8de5fbef1f372e84b7"
+          },
+          "status": "captured",
+          "pngSha256": "5a1bd62237152ab3be931274e01e60645e6b15352a9c285bf1e056f4080fcfa6",
+          "repeatPngSha256": "5a1bd62237152ab3be931274e01e60645e6b15352a9c285bf1e056f4080fcfa6",
+          "encodedRepeatIdentical": true,
+          "decodedRgbaSha256": "544317f254ea06343d73434f0e54acb30afac35820766d7d3189b849dbdb560f",
+          "pixelSize": [
+            1206,
+            2622
+          ],
+          "encoder": {
+            "requested": "fast",
+            "selected": "fast",
+            "controlsAvailable": true,
+            "level": 1,
+            "filter": "none"
+          }
+        },
+        "descriptiveMeanSsim": 0.9426278954239259,
+        "cases": [
+          {
+            "case": "latin-ligatures",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.018228530883789062,
+                -0.3515625
+              ],
+              "maxAbsoluteDp": 0.3515625
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                1.0,
+                9.333333333333334,
+                116.0,
+                48.333333333333336
+              ],
+              "mirageBoundsDp": [
+                1.0,
+                10.0,
+                117.0,
+                48.666666666666664
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.6666666666666661,
+                1.0,
+                0.3333333333333286
+              ]
+            },
+            "ssim": 0.9465027952931602
+          },
+          {
+            "case": "combining-marks",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.018228530883789062
+              ],
+              "maxAbsoluteDp": 0.018228530883789062
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                0.0,
+                6.333333333333333,
+                99.33333333333333,
+                25.0
+              ],
+              "mirageBoundsDp": [
+                0.0,
+                6.666666666666667,
+                99.66666666666667,
+                25.666666666666668
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.3333333333333339,
+                0.3333333333333428,
+                0.6666666666666679
+              ]
+            },
+            "ssim": 0.9707862174147339
+          },
+          {
+            "case": "arabic-shaping",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.018228530883789062,
+                -0.3515625
+              ],
+              "maxAbsoluteDp": 0.3515625
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                16.0,
+                9.333333333333334,
+                148.66666666666666,
+                51.333333333333336
+              ],
+              "mirageBoundsDp": [
+                15.666666666666666,
+                10.0,
+                148.66666666666666,
+                51.333333333333336
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                -0.3333333333333339,
+                0.6666666666666661,
+                0.0,
+                0.0
+              ]
+            },
+            "ssim": 0.9585412431527981
+          },
+          {
+            "case": "hebrew",
+            "cohort": "primary",
+            "lineBreaksEqual": false,
+            "baselineDeviation": {
+              "status": "unmeasured",
+              "reason": "Missing line metrics or unmatched text line breaks."
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                6.0,
+                10.0,
+                149.0,
+                28.666666666666668
+              ],
+              "mirageBoundsDp": [
+                40.666666666666664,
+                10.666666666666666,
+                149.33333333333334,
+                52.333333333333336
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                34.666666666666664,
+                0.6666666666666661,
+                0.3333333333333428,
+                23.666666666666668
+              ]
+            },
+            "ssim": 0.9045428485749217
+          },
+          {
+            "case": "mixed-french-arabic",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.018228530883789062,
+                -0.3515625,
+                -0.6848964691162109
+              ],
+              "maxAbsoluteDp": 0.6848964691162109
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                0.6666666666666666,
+                8.666666666666666,
+                126.0,
+                71.66666666666667
+              ],
+              "mirageBoundsDp": [
+                0.3333333333333333,
+                9.0,
+                126.0,
+                71.66666666666667
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                -0.3333333333333333,
+                0.3333333333333339,
+                0.0,
+                0.0
+              ]
+            },
+            "ssim": 0.946744146485234
+          },
+          {
+            "case": "japanese-wrap",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.0666656494140625,
+                0.2666645050048828,
+                0.5999965667724609
+              ],
+              "maxAbsoluteDp": 0.5999965667724609
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                0.6666666666666666,
+                5.333333333333333,
+                139.33333333333334,
+                78.66666666666667
+              ],
+              "mirageBoundsDp": [
+                0.6666666666666666,
+                5.666666666666667,
+                139.33333333333334,
+                80.0
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.3333333333333339,
+                0.0,
+                1.3333333333333286
+              ]
+            },
+            "ssim": 0.8829125877256427
+          },
+          {
+            "case": "emoji-zwj",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                0.05143165588378906
+              ],
+              "maxAbsoluteDp": 0.05143165588378906
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                1.3333333333333333,
+                1.6666666666666667,
+                87.33333333333333,
+                25.333333333333332
+              ],
+              "mirageBoundsDp": [
+                1.3333333333333333,
+                1.3333333333333333,
+                87.0,
+                25.0
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                -0.3333333333333335,
+                -0.3333333333333286,
+                -0.33333333333333215
+              ]
+            },
+            "ssim": 0.9820517347588198
+          },
+          {
+            "case": "nested-attributes",
+            "cohort": "primary",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.30712890625,
+                2.757162094116211
+              ],
+              "maxAbsoluteDp": 2.757162094116211
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                1.0,
+                5.666666666666667,
+                123.66666666666667,
+                54.666666666666664
+              ],
+              "mirageBoundsDp": [
+                0.6666666666666666,
+                5.666666666666667,
+                123.66666666666667,
+                57.333333333333336
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                -0.33333333333333337,
+                0.0,
+                0.0,
+                2.6666666666666714
+              ]
+            },
+            "ssim": 0.9254680399229946
+          },
+          {
+            "case": "plain-holdout",
+            "cohort": "holdout",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.048828125,
+                0.28450489044189453
+              ],
+              "maxAbsoluteDp": 0.28450489044189453
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                1.6666666666666667,
+                8.0,
+                131.0,
+                41.0
+              ],
+              "mirageBoundsDp": [
+                1.6666666666666667,
+                8.0,
+                132.33333333333334,
+                41.333333333333336
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.0,
+                1.3333333333333428,
+                0.3333333333333357
+              ]
+            },
+            "ssim": 0.9660186304002494
+          },
+          {
+            "case": "mixed-holdout",
+            "cohort": "holdout",
+            "lineBreaksEqual": true,
+            "baselineDeviation": {
+              "status": "measured",
+              "signedDp": [
+                -0.018228530883789062,
+                -0.3515625
+              ],
+              "maxAbsoluteDp": 0.3515625
+            },
+            "ink": {
+              "nativeBoundsDp": [
+                0.0,
+                9.333333333333334,
+                133.66666666666666,
+                48.333333333333336
+              ],
+              "mirageBoundsDp": [
+                0.0,
+                10.0,
+                136.0,
+                48.666666666666664
+              ],
+              "status": "measured",
+              "signedEdgeDeltaDp": [
+                0.0,
+                0.6666666666666661,
+                2.333333333333343,
+                0.3333333333333286
+              ]
+            },
+            "ssim": 0.9427107105107049
+          }
+        ]
+      }
+    }
+  }
+}
