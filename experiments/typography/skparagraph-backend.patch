@@ -13,7 +13,7 @@ index 0f8aca0..7a41f58 100644
      canvas.translate(frame.origin.x, frame.origin.y);
      canvas.clipRect(SkRect::MakeWH(frame.size.width, frame.size.height));
 diff --git a/private/react-native-fantom/tester/src/render/TextLayout.cpp b/private/react-native-fantom/tester/src/render/TextLayout.cpp
-index 969eeaa..319aa15 100644
+index 969eeaa..a7f9688 100644
 --- a/private/react-native-fantom/tester/src/render/TextLayout.cpp
 +++ b/private/react-native-fantom/tester/src/render/TextLayout.cpp
 @@ -26,10 +26,22 @@
@@ -40,7 +40,7 @@ index 969eeaa..319aa15 100644
  #ifndef FANTOM_SKIA_FACTORY_PROVIDED
  /* static */ sk_sp<SkFontMgr> SkFontMgr::Factory() {
    return SkFontMgr_New_Custom_Empty();
-@@ -570,11 +582,405 @@ static bool hasContentAfter(const TextLayout& layout, int count) {
+@@ -570,11 +582,417 @@ static bool hasContentAfter(const TextLayout& layout, int count) {
    return false;
  }
 
@@ -225,6 +225,17 @@ index 969eeaa..319aa15 100644
 +  }
 +}
 +
++SkFontStyle::Slant paragraphFontSlant(FontStyle style) {
++  switch (style) {
++    case FontStyle::Normal:
++      return SkFontStyle::kUpright_Slant;
++    case FontStyle::Italic:
++      return SkFontStyle::kItalic_Slant;
++    case FontStyle::Oblique:
++      return SkFontStyle::kOblique_Slant;
++  }
++}
++
 +skp::TextStyle paragraphTextStyle(
 +    const TextAttributes& attributes,
 +    const std::vector<SkString>& fallbacks) {
@@ -239,8 +250,7 @@ index 969eeaa..319aa15 100644
 +  style.setFontStyle(SkFontStyle(
 +      static_cast<int>(attributes.fontWeight.value_or(FontWeight::Regular)),
 +      SkFontStyle::kNormal_Width,
-+      attributes.fontStyle == FontStyle::Italic ? SkFontStyle::kItalic_Slant
-+                                               : SkFontStyle::kUpright_Slant));
++      paragraphFontSlant(attributes.fontStyle.value_or(FontStyle::Normal))));
 +
 +  const auto multiplier = getFontSizeMultiplier(attributes);
 +  const auto size =
@@ -311,7 +321,9 @@ index 969eeaa..319aa15 100644
 +    }
 +    const auto& attributes = fragment.textAttributes;
 +    if (attributes.fontVariant || attributes.fontVariationSettings ||
-+        attributes.textShadowColor) {
++        attributes.textShadowOffset || attributes.textShadowColor ||
++        std::isfinite(attributes.textShadowRadius) ||
++        !attributes.textEffects.empty()) {
 +      return "unsupported-style";
 +    }
 +  }
@@ -447,7 +459,7 @@ index 969eeaa..319aa15 100644
    TextLayout result;
    TextLine line;
    const auto maxLines = paragraph.maximumNumberOfLines > 0
-@@ -779,6 +1185,15 @@ void paintText(SkCanvas* canvas, const TextLayout& layout, Float width) {
+@@ -779,6 +1197,15 @@ void paintText(SkCanvas* canvas, const TextLayout& layout, Float width) {
    if (canvas == nullptr) {
      throw std::invalid_argument("Fantom requires a canvas to paint text");
    }
@@ -463,7 +475,7 @@ index 969eeaa..319aa15 100644
    Float y = 0;
    for (const auto& line : layout.lines) {
      const auto offset = getLineOffset(line, width);
-@@ -841,10 +1256,16 @@ LinesMeasurements FantomTextLayoutManager::measureLines(
+@@ -841,10 +1268,16 @@ LinesMeasurements FantomTextLayoutManager::measureLines(
      const AttributedStringBox& text,
      const ParagraphAttributes& paragraph,
      const Size& size) const {
