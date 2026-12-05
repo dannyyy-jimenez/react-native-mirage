@@ -485,3 +485,20 @@ custom-empty Skia font manager would also need a populated FontCollection
 using the same pinned registry. Adding SkParagraph now would introduce a
 second measurement and paint path for a change limited to registered face
 selection. [Pinned SkParagraph GN target and dependencies](https://github.com/google/skia/blob/3f8fc145ba678f3bd47af50f8fb51bcde474ef9c/modules/skparagraph/BUILD.gn)
+
+The exact-face code remains disabled unless
+`MIRAGE_TEST_EXACT_FONT_WEIGHT=1` is applied to a runtime built with the
+M2.1 patch. Stock artifacts reject the requested flag rather than silently
+applying legacy matching. The public release default preserves the original
+resolver. Set the flag on the retained process before launching it.
+
+A separate HarfBuzz 10.2.0 diagnostic with the exact Lato files at 24 dp
+matched all four native widths at the reported precision. Its glyph stream
+contains an `ffi` substitution and preserves the corresponding UTF-8
+cluster. The stock Linux renderer's Medium and SemiBold singleton runs
+were each 3.577 dp wider than their iOS references. The rendered
+same-font crop scores were mixed: 0.80294 to 0.79870 for the exact
+Medium face and 0.79034 to 0.79424 for the exact SemiBold face.
+These singleton renders isolate face identity using the unmodified
+renderer. They provide no evidence of native-equivalent shaping in Fantom.
+[Independent HarfBuzz diagnostic](artifacts/typography/custom-weights/shaping-diagnostic.json)
