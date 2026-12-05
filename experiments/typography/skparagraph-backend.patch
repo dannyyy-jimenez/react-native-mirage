@@ -13,7 +13,7 @@ index 0f8aca0..7a41f58 100644
      canvas.translate(frame.origin.x, frame.origin.y);
      canvas.clipRect(SkRect::MakeWH(frame.size.width, frame.size.height));
 diff --git a/private/react-native-fantom/tester/src/render/TextLayout.cpp b/private/react-native-fantom/tester/src/render/TextLayout.cpp
-index 969eeaa..b5e5f42 100644
+index 969eeaa..bc26f3e 100644
 --- a/private/react-native-fantom/tester/src/render/TextLayout.cpp
 +++ b/private/react-native-fantom/tester/src/render/TextLayout.cpp
 @@ -26,10 +26,23 @@
@@ -396,7 +396,7 @@ index 969eeaa..b5e5f42 100644
 +bool useIosParagraphWidth() {
 +  static const bool enabled = [] {
 +    const auto* setting = std::getenv("MIRAGE_TEST_SKPARAGRAPH_IOS_WIDTH");
-+    const auto* platform = std::getenv("MIRAGE_TEST_TEXT_PLATFORM");
++    const auto* platform = std::getenv("MIRAGE_METRO_PLATFORM");
 +    return setting != nullptr && std::string_view(setting) == "1" &&
 +        platform != nullptr && std::string_view(platform) == "ios";
 +  }();
