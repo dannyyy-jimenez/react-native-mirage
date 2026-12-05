@@ -54,6 +54,12 @@ upstream source archive. Skia's preparation applies upstream Fantom patches to
 Skia and zlib source copies. Keep upstream headers and record these
 modifications if distributing those files.
 
+The opt-in paragraph build links SkParagraph, SkShaper and SkUnicode from
+the same pinned Skia source and uses the same pinned HarfBuzz target. It uses
+Ubuntu 22.04 ICU 70.1 (Unicode License and package-specific notices). Preserve
+the terms from the installed libicu70 package when redistributing that library.
+https://unicode-org.github.io/icu/userguide/icu/icu_license.html
+
 Fonts
 -----
 
@@ -66,6 +72,12 @@ dejavu-fonts-ttf 2.37.3
   Noto Color Emoji. SIL Open Font License 1.1. Preserve the full OFL and
   copyright packaged with the font and observe the reserved-name rules.
   https://github.com/googlefonts/noto-emoji
+
+Multilingual paragraph specimens
+  M PLUS 1p and monochrome Noto Emoji are staged from Google Fonts commit
+  4662aa00aa3cbe69de11428b65ead922c2ab9683. SIL Open Font License 1.1.
+  The staging script verifies the font and notice hashes and keeps each OFL
+  with its font. The experiment also stages the existing DejaVu Sans Regular.
 
 Inter (Mirage Clock subset)
   Copyright 2020 The Inter Project Authors. SIL Open Font License 1.1.
