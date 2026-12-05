@@ -1,0 +1,1379 @@
+{
+  "schemaVersion": 1,
+  "status": "counterfactual-only",
+  "archiveSha256": "897fb291051d59eac5e6eb54ad4681d4043dbcc4b30abb9912ffb47beb8d925d",
+  "predicateChecks": {
+    "office affine": false,
+    "Départ — 07 · Ø": false,
+    "Μιράζ Текст": false,
+    "": false,
+    "مَرحَبًا": true,
+    "עברית": true,
+    "Å": true,
+    "日": true,
+    "ไทย": true,
+    "“A‮B”": true,
+    "👩‍💻": true,
+    "🇯🇵": true,
+    "👍🏽": true
+  },
+  "registryAndDirectionChecks": 15,
+  "nativeHybridCapture": "unmeasured",
+  "newRuntimeLatency": "unmeasured",
+  "results": {
+    "ios": {
+      "frozen": {
+        "A": {
+          "counts": {
+            "measured": 27,
+            "unsupported": 3
+          },
+          "meanSsim": 0.9426905582473378,
+          "meanLpips": 0.06905063431434057
+        },
+        "C0": {
+          "counts": {
+            "measured": 27,
+            "unsupported": 3
+          },
+          "meanSsim": 0.9315581099431501,
+          "meanLpips": 0.08125829682857902
+        },
+        "H_replay": {
+          "counts": {
+            "measured": 27,
+            "unsupported": 3
+          },
+          "meanSsim": 0.9426905582473378,
+          "meanLpips": 0.06905063431434057
+        },
+        "H2_replay": {
+          "counts": {
+            "measured": 27,
+            "unsupported": 3
+          },
+          "meanSsim": 0.9426905582473378,
+          "meanLpips": 0.06905063431434057
+        },
+        "note": "Static fixture source inspection predicts legacy on measured cases. No hybrid screenshot was rendered."
+      },
+      "paragraph": {
+        "A": {
+          "counts": {
+            "measured": 10
+          },
+          "meanSsim": 0.8545018987602195,
+          "meanLpips": 0.20504868999123574,
+          "exactLineArrays": 8,
+          "holdoutMeanSsim": 0.8797645514176333
+        },
+        "C0": {
+          "counts": {
+            "measured": 10
+          },
+          "meanSsim": 0.9608236511561117,
+          "meanLpips": 0.02964795185253024,
+          "exactLineArrays": 10,
+          "holdoutMeanSsim": 0.9832792030605788
+        },
+        "H_replay": {
+          "counts": {
+            "measured": 10
+          },
+          "meanSsim": 0.9324161601137809,
+          "meanLpips": 0.05551214031875133,
+          "exactLineArrays": 10,
+          "holdoutMeanSsim": 0.9319320019186459
+        },
+        "H2_replay": {
+          "counts": {
+            "measured": 10
+          },
+          "meanSsim": 0.9608236511561117,
+          "meanLpips": 0.02964795185253024,
+          "exactLineArrays": 10,
+          "holdoutMeanSsim": 0.9832792030605788
+        }
+      },
+      "paragraphSelection": [
+        {
+          "case": "latin-ligatures",
+          "holdout": false,
+          "selectedArchivedModes": {
+            "H_replay": "A",
+            "H2_replay": "C0"
+          },
+          "archivedComparisons": {
+            "A": {
+              "status": "measured",
+              "ssim": 0.8893528246852102,
+              "changedPixelFraction": 0.07854119425547997,
+              "lpips": {
+                "status": "measured",
+                "value": 0.0856984406709671
+              },
+              "sideBySide": "latin-ligatures-native-side-by-side.png",
+              "heatmap": "latin-ligatures-native-heatmap.png"
+            },
+            "C0": {
+              "status": "measured",
+              "ssim": 0.9772985126113495,
+              "changedPixelFraction": 0.031746031746031744,
+              "lpips": {
+                "status": "measured",
+                "value": 0.011767366901040077
+              },
+              "sideBySide": "latin-ligatures-native-side-by-side.png",
+              "heatmap": "latin-ligatures-native-heatmap.png"
+            },
+            "H_replay": {
+              "status": "measured",
+              "ssim": 0.8893528246852102,
+              "changedPixelFraction": 0.07854119425547997,
+              "lpips": {
+                "status": "measured",
+                "value": 0.0856984406709671
+              },
+              "sideBySide": "latin-ligatures-native-side-by-side.png",
+              "heatmap": "latin-ligatures-native-heatmap.png"
+            },
+            "H2_replay": {
+              "status": "measured",
+              "ssim": 0.9772985126113495,
+              "changedPixelFraction": 0.031746031746031744,
+              "lpips": {
+                "status": "measured",
+                "value": 0.011767366901040077
+              },
+              "sideBySide": "latin-ligatures-native-side-by-side.png",
+              "heatmap": "latin-ligatures-native-heatmap.png"
+            }
+          },
+          "lineBreaksEqual": {
+            "A": true,
+            "C0": true,
+            "H_replay": true,
+            "H2_replay": true
+          }
+        },
+        {
+          "case": "combining-marks",
+          "holdout": false,
+          "selectedArchivedModes": {
+            "H_replay": "C0",
+            "H2_replay": "C0"
+          },
+          "archivedComparisons": {
+            "A": {
+              "status": "measured",
+              "ssim": 0.9375983884631744,
+              "changedPixelFraction": 0.04419501133786848,
+              "lpips": {
+                "status": "measured",
+                "value": 0.04790797084569931
+              },
+              "sideBySide": "combining-marks-native-side-by-side.png",
+              "heatmap": "combining-marks-native-heatmap.png"
+            },
+            "C0": {
+              "status": "measured",
+              "ssim": 0.9881187946008443,
+              "changedPixelFraction": 0.01780801209372638,
+              "lpips": {
+                "status": "measured",
+                "value": 0.007285909727215767
+              },
+              "sideBySide": "combining-marks-native-side-by-side.png",
+              "heatmap": "combining-marks-native-heatmap.png"
+            },
+            "H_replay": {
+              "status": "measured",
+              "ssim": 0.9881187946008443,
+              "changedPixelFraction": 0.01780801209372638,
+              "lpips": {
+                "status": "measured",
+                "value": 0.007285909727215767
+              },
+              "sideBySide": "combining-marks-native-side-by-side.png",
+              "heatmap": "combining-marks-native-heatmap.png"
+            },
+            "H2_replay": {
+              "status": "measured",
+              "ssim": 0.9881187946008443,
+              "changedPixelFraction": 0.01780801209372638,
+              "lpips": {
+                "status": "measured",
+                "value": 0.007285909727215767
+              },
+              "sideBySide": "combining-marks-native-side-by-side.png",
+              "heatmap": "combining-marks-native-heatmap.png"
+            }
+          },
+          "lineBreaksEqual": {
+            "A": true,
+            "C0": true,
+            "H_replay": true,
+            "H2_replay": true
+          }
+        },
+        {
+          "case": "arabic-shaping",
+          "holdout": false,
+          "selectedArchivedModes": {
+            "H_replay": "C0",
+            "H2_replay": "C0"
+          },
+          "archivedComparisons": {
+            "A": {
+              "status": "measured",
+              "ssim": 0.8538324725676978,
+              "changedPixelFraction": 0.09775510204081633,
+              "lpips": {
+                "status": "measured",
+                "value": 0.3386164903640747
+              },
+              "sideBySide": "arabic-shaping-native-side-by-side.png",
+              "heatmap": "arabic-shaping-native-heatmap.png"
+            },
+            "C0": {
+              "status": "measured",
+              "ssim": 0.9782019750161283,
+              "changedPixelFraction": 0.02764172335600907,
+              "lpips": {
+                "status": "measured",
+                "value": 0.014292370527982712
+              },
+              "sideBySide": "arabic-shaping-native-side-by-side.png",
+              "heatmap": "arabic-shaping-native-heatmap.png"
+            },
+            "H_replay": {
+              "status": "measured",
+              "ssim": 0.9782019750161283,
+              "changedPixelFraction": 0.02764172335600907,
+              "lpips": {
+                "status": "measured",
+                "value": 0.014292370527982712
+              },
+              "sideBySide": "arabic-shaping-native-side-by-side.png",
+              "heatmap": "arabic-shaping-native-heatmap.png"
+            },
+            "H2_replay": {
+              "status": "measured",
+              "ssim": 0.9782019750161283,
+              "changedPixelFraction": 0.02764172335600907,
+              "lpips": {
+                "status": "measured",
+                "value": 0.014292370527982712
+              },
+              "sideBySide": "arabic-shaping-native-side-by-side.png",
+              "heatmap": "arabic-shaping-native-heatmap.png"
+            }
+          },
+          "lineBreaksEqual": {
+            "A": false,
+            "C0": true,
+            "H_replay": true,
+            "H2_replay": true
+          }
+        },
+        {
+          "case": "hebrew",
+          "holdout": false,
+          "selectedArchivedModes": {
+            "H_replay": "C0",
+            "H2_replay": "C0"
+          },
+          "archivedComparisons": {
+            "A": {
+              "status": "measured",
+              "ssim": 0.8916135601805778,
+              "changedPixelFraction": 0.07350718065003779,
+              "lpips": {
+                "status": "measured",
+                "value": 0.1431191861629486
+              },
+              "sideBySide": "hebrew-native-side-by-side.png",
+              "heatmap": "hebrew-native-heatmap.png"
+            },
+            "C0": {
+              "status": "measured",
+              "ssim": 0.9825576514611484,
+              "changedPixelFraction": 0.022456538170823884,
+              "lpips": {
+                "status": "measured",
+                "value": 0.016474755480885506
+              },
+              "sideBySide": "hebrew-native-side-by-side.png",
+              "heatmap": "hebrew-native-heatmap.png"
+            },
+            "H_replay": {
+              "status": "measured",
+              "ssim": 0.9825576514611484,
+              "changedPixelFraction": 0.022456538170823884,
+              "lpips": {
+                "status": "measured",
+                "value": 0.016474755480885506
+              },
+              "sideBySide": "hebrew-native-side-by-side.png",
+              "heatmap": "hebrew-native-heatmap.png"
+            },
+            "H2_replay": {
+              "status": "measured",
+              "ssim": 0.9825576514611484,
+              "changedPixelFraction": 0.022456538170823884,
+              "lpips": {
+                "status": "measured",
+                "value": 0.016474755480885506
+              },
+              "sideBySide": "hebrew-native-side-by-side.png",
+              "heatmap": "hebrew-native-heatmap.png"
+            }
+          },
+          "lineBreaksEqual": {
+            "A": true,
+            "C0": true,
+            "H_replay": true,
+            "H2_replay": true
+          }
+        },
+        {
+          "case": "mixed-french-arabic",
+          "holdout": false,
+          "selectedArchivedModes": {
+            "H_replay": "C0",
+            "H2_replay": "C0"
+          },
+          "archivedComparisons": {
+            "A": {
+              "status": "measured",
+              "ssim": 0.8131539916757085,
+              "changedPixelFraction": 0.13133030990173847,
+              "lpips": {
+                "status": "measured",
+                "value": 0.24322158098220825
+              },
+              "sideBySide": "mixed-french-arabic-native-side-by-side.png",
+              "heatmap": "mixed-french-arabic-native-heatmap.png"
+            },
+            "C0": {
+              "status": "measured",
+              "ssim": 0.9715433317434645,
+              "changedPixelFraction": 0.0437490551776266,
+              "lpips": {
+                "status": "measured",
+                "value": 0.01828550174832344
+              },
+              "sideBySide": "mixed-french-arabic-native-side-by-side.png",
+              "heatmap": "mixed-french-arabic-native-heatmap.png"
+            },
+            "H_replay": {
+              "status": "measured",
+              "ssim": 0.9715433317434645,
+              "changedPixelFraction": 0.0437490551776266,
+              "lpips": {
+                "status": "measured",
+                "value": 0.01828550174832344
+              },
+              "sideBySide": "mixed-french-arabic-native-side-by-side.png",
+              "heatmap": "mixed-french-arabic-native-heatmap.png"
+            },
+            "H2_replay": {
+              "status": "measured",
+              "ssim": 0.9715433317434645,
+              "changedPixelFraction": 0.0437490551776266,
+              "lpips": {
+                "status": "measured",
+                "value": 0.01828550174832344
+              },
+              "sideBySide": "mixed-french-arabic-native-side-by-side.png",
+              "heatmap": "mixed-french-arabic-native-heatmap.png"
+            }
+          },
+          "lineBreaksEqual": {
+            "A": true,
+            "C0": true,
+            "H_replay": true,
+            "H2_replay": true
+          }
+        },
+        {
+          "case": "japanese-wrap",
+          "holdout": false,
+          "selectedArchivedModes": {
+            "H_replay": "C0",
+            "H2_replay": "C0"
+          },
+          "archivedComparisons": {
+            "A": {
+              "status": "measured",
+              "ssim": 0.7046175823613345,
+              "changedPixelFraction": 0.19745275888133032,
+              "lpips": {
+                "status": "measured",
+                "value": 0.38194379210472107
+              },
+              "sideBySide": "japanese-wrap-native-side-by-side.png",
+              "heatmap": "japanese-wrap-native-heatmap.png"
+            },
+            "C0": {
+              "status": "measured",
+              "ssim": 0.8139751534522375,
+              "changedPixelFraction": 0.14392290249433107,
+              "lpips": {
+                "status": "measured",
+                "value": 0.16555602848529816
+              },
+              "sideBySide": "japanese-wrap-native-side-by-side.png",
+              "heatmap": "japanese-wrap-native-heatmap.png"
+            },
+            "H_replay": {
+              "status": "measured",
+              "ssim": 0.8139751534522375,
+              "changedPixelFraction": 0.14392290249433107,
+              "lpips": {
+                "status": "measured",
+                "value": 0.16555602848529816
+              },
+              "sideBySide": "japanese-wrap-native-side-by-side.png",
+              "heatmap": "japanese-wrap-native-heatmap.png"
+            },
+            "H2_replay": {
+              "status": "measured",
+              "ssim": 0.8139751534522375,
+              "changedPixelFraction": 0.14392290249433107,
+              "lpips": {
+                "status": "measured",
+                "value": 0.16555602848529816
+              },
+              "sideBySide": "japanese-wrap-native-side-by-side.png",
+              "heatmap": "japanese-wrap-native-heatmap.png"
+            }
+          },
+          "lineBreaksEqual": {
+            "A": true,
+            "C0": true,
+            "H_replay": true,
+            "H2_replay": true
+          }
+        },
+        {
+          "case": "emoji-zwj",
+          "holdout": false,
+          "selectedArchivedModes": {
+            "H_replay": "C0",
+            "H2_replay": "C0"
+          },
+          "archivedComparisons": {
+            "A": {
+              "status": "measured",
+              "ssim": 0.8263198060187601,
+              "changedPixelFraction": 0.21855631141345427,
+              "lpips": {
+                "status": "measured",
+                "value": 0.4139919877052307
+              },
+              "sideBySide": "emoji-zwj-native-side-by-side.png",
+              "heatmap": "emoji-zwj-native-heatmap.png"
+            },
+            "C0": {
+              "status": "measured",
+              "ssim": 0.9675466075270193,
+              "changedPixelFraction": 0.027913832199546487,
+              "lpips": {
+                "status": "measured",
+                "value": 0.017160288989543915
+              },
+              "sideBySide": "emoji-zwj-native-side-by-side.png",
+              "heatmap": "emoji-zwj-native-heatmap.png"
+            },
+            "H_replay": {
+              "status": "measured",
+              "ssim": 0.9675466075270193,
+              "changedPixelFraction": 0.027913832199546487,
+              "lpips": {
+                "status": "measured",
+                "value": 0.017160288989543915
+              },
+              "sideBySide": "emoji-zwj-native-side-by-side.png",
+              "heatmap": "emoji-zwj-native-heatmap.png"
+            },
+            "H2_replay": {
+              "status": "measured",
+              "ssim": 0.9675466075270193,
+              "changedPixelFraction": 0.027913832199546487,
+              "lpips": {
+                "status": "measured",
+                "value": 0.017160288989543915
+              },
+              "sideBySide": "emoji-zwj-native-side-by-side.png",
+              "heatmap": "emoji-zwj-native-heatmap.png"
+            }
+          },
+          "lineBreaksEqual": {
+            "A": false,
+            "C0": true,
+            "H_replay": true,
+            "H2_replay": true
+          }
+        },
+        {
+          "case": "nested-attributes",
+          "holdout": false,
+          "selectedArchivedModes": {
+            "H_replay": "A",
+            "H2_replay": "C0"
+          },
+          "archivedComparisons": {
+            "A": {
+              "status": "measured",
+              "ssim": 0.8690012588144651,
+              "changedPixelFraction": 0.09362055933484505,
+              "lpips": {
+                "status": "measured",
+                "value": 0.13579778373241425
+              },
+              "sideBySide": "nested-attributes-native-side-by-side.png",
+              "heatmap": "nested-attributes-native-heatmap.png"
+            },
+            "C0": {
+              "status": "measured",
+              "ssim": 0.9624360790277675,
+              "changedPixelFraction": 0.04185185185185185,
+              "lpips": {
+                "status": "measured",
+                "value": 0.024859199300408363
+              },
+              "sideBySide": "nested-attributes-native-side-by-side.png",
+              "heatmap": "nested-attributes-native-heatmap.png"
+            },
+            "H_replay": {
+              "status": "measured",
+              "ssim": 0.8690012588144651,
+              "changedPixelFraction": 0.09362055933484505,
+              "lpips": {
+                "status": "measured",
+                "value": 0.13579778373241425
+              },
+              "sideBySide": "nested-attributes-native-side-by-side.png",
+              "heatmap": "nested-attributes-native-heatmap.png"
+            },
+            "H2_replay": {
+              "status": "measured",
+              "ssim": 0.9624360790277675,
+              "changedPixelFraction": 0.04185185185185185,
+              "lpips": {
+                "status": "measured",
+                "value": 0.024859199300408363
+              },
+              "sideBySide": "nested-attributes-native-side-by-side.png",
+              "heatmap": "nested-attributes-native-heatmap.png"
+            }
+          },
+          "lineBreaksEqual": {
+            "A": true,
+            "C0": true,
+            "H_replay": true,
+            "H2_replay": true
+          }
+        },
+        {
+          "case": "plain-holdout",
+          "holdout": true,
+          "selectedArchivedModes": {
+            "H_replay": "A",
+            "H2_replay": "C0"
+          },
+          "archivedComparisons": {
+            "A": {
+              "status": "measured",
+              "ssim": 0.8833266027377672,
+              "changedPixelFraction": 0.08027210884353742,
+              "lpips": {
+                "status": "measured",
+                "value": 0.08062098920345306
+              },
+              "sideBySide": "plain-holdout-native-side-by-side.png",
+              "heatmap": "plain-holdout-native-heatmap.png"
+            },
+            "C0": {
+              "status": "measured",
+              "ssim": 0.9860210050216331,
+              "changedPixelFraction": 0.0254421768707483,
+              "lpips": {
+                "status": "measured",
+                "value": 0.00684876274317503
+              },
+              "sideBySide": "plain-holdout-native-side-by-side.png",
+              "heatmap": "plain-holdout-native-heatmap.png"
+            },
+            "H_replay": {
+              "status": "measured",
+              "ssim": 0.8833266027377672,
+              "changedPixelFraction": 0.08027210884353742,
+              "lpips": {
+                "status": "measured",
+                "value": 0.08062098920345306
+              },
+              "sideBySide": "plain-holdout-native-side-by-side.png",
+              "heatmap": "plain-holdout-native-heatmap.png"
+            },
+            "H2_replay": {
+              "status": "measured",
+              "ssim": 0.9860210050216331,
+              "changedPixelFraction": 0.0254421768707483,
+              "lpips": {
+                "status": "measured",
+                "value": 0.00684876274317503
+              },
+              "sideBySide": "plain-holdout-native-side-by-side.png",
+              "heatmap": "plain-holdout-native-heatmap.png"
+            }
+          },
+          "lineBreaksEqual": {
+            "A": true,
+            "C0": true,
+            "H_replay": true,
+            "H2_replay": true
+          }
+        },
+        {
+          "case": "mixed-holdout",
+          "holdout": true,
+          "selectedArchivedModes": {
+            "H_replay": "C0",
+            "H2_replay": "C0"
+          },
+          "archivedComparisons": {
+            "A": {
+              "status": "measured",
+              "ssim": 0.8762025000974994,
+              "changedPixelFraction": 0.08982615268329554,
+              "lpips": {
+                "status": "measured",
+                "value": 0.17956867814064026
+              },
+              "sideBySide": "mixed-holdout-native-side-by-side.png",
+              "heatmap": "mixed-holdout-native-heatmap.png"
+            },
+            "C0": {
+              "status": "measured",
+              "ssim": 0.9805374010995246,
+              "changedPixelFraction": 0.02928193499622071,
+              "lpips": {
+                "status": "measured",
+                "value": 0.013949334621429443
+              },
+              "sideBySide": "mixed-holdout-native-side-by-side.png",
+              "heatmap": "mixed-holdout-native-heatmap.png"
+            },
+            "H_replay": {
+              "status": "measured",
+              "ssim": 0.9805374010995246,
+              "changedPixelFraction": 0.02928193499622071,
+              "lpips": {
+                "status": "measured",
+                "value": 0.013949334621429443
+              },
+              "sideBySide": "mixed-holdout-native-side-by-side.png",
+              "heatmap": "mixed-holdout-native-heatmap.png"
+            },
+            "H2_replay": {
+              "status": "measured",
+              "ssim": 0.9805374010995246,
+              "changedPixelFraction": 0.02928193499622071,
+              "lpips": {
+                "status": "measured",
+                "value": 0.013949334621429443
+              },
+              "sideBySide": "mixed-holdout-native-side-by-side.png",
+              "heatmap": "mixed-holdout-native-heatmap.png"
+            }
+          },
+          "lineBreaksEqual": {
+            "A": true,
+            "C0": true,
+            "H_replay": true,
+            "H2_replay": true
+          }
+        }
+      ]
+    },
+    "android": {
+      "frozen": {
+        "A": {
+          "counts": {
+            "measured": 27,
+            "unsupported": 3
+          },
+          "meanSsim": 0.9169422172091998,
+          "meanLpips": 0.1319638174717073
+        },
+        "C0": {
+          "counts": {
+            "measured": 27,
+            "unsupported": 3
+          },
+          "meanSsim": 0.912065132508631,
+          "meanLpips": 0.15087077131977789
+        },
+        "H_replay": {
+          "counts": {
+            "measured": 27,
+            "unsupported": 3
+          },
+          "meanSsim": 0.9169422172091998,
+          "meanLpips": 0.1319638174717073
+        },
+        "H2_replay": {
+          "counts": {
+            "measured": 27,
+            "unsupported": 3
+          },
+          "meanSsim": 0.9169422172091998,
+          "meanLpips": 0.1319638174717073
+        },
+        "note": "Static fixture source inspection predicts legacy on measured cases. No hybrid screenshot was rendered."
+      },
+      "paragraph": {
+        "A": {
+          "counts": {
+            "measured": 10
+          },
+          "meanSsim": 0.8493514558639984,
+          "meanLpips": 0.2418423153460026,
+          "exactLineArrays": 7,
+          "holdoutMeanSsim": 0.8728344353140816
+        },
+        "C0": {
+          "counts": {
+            "measured": 10
+          },
+          "meanSsim": 0.8816805647883045,
+          "meanLpips": 0.18273689057677983,
+          "exactLineArrays": 9,
+          "holdoutMeanSsim": 0.8703655303711815
+        },
+        "H_replay": {
+          "counts": {
+            "measured": 10
+          },
+          "meanSsim": 0.8757041734929132,
+          "meanLpips": 0.18070921283215285,
+          "exactLineArrays": 9,
+          "holdoutMeanSsim": 0.8705022945470378
+        },
+        "H2_replay": {
+          "counts": {
+            "measured": 10
+          },
+          "meanSsim": 0.8816805647883045,
+          "meanLpips": 0.18273689057677983,
+          "exactLineArrays": 9,
+          "holdoutMeanSsim": 0.8703655303711815
+        }
+      },
+      "paragraphSelection": [
+        {
+          "case": "latin-ligatures",
+          "holdout": false,
+          "selectedArchivedModes": {
+            "H_replay": "A",
+            "H2_replay": "C0"
+          },
+          "archivedComparisons": {
+            "A": {
+              "status": "measured",
+              "ssim": 0.8859837571364259,
+              "changedPixelFraction": 0.0747694633408919,
+              "lpips": {
+                "status": "measured",
+                "value": 0.13814106583595276
+              },
+              "sideBySide": "latin-ligatures-native-side-by-side.png",
+              "heatmap": "latin-ligatures-native-heatmap.png"
+            },
+            "C0": {
+              "status": "measured",
+              "ssim": 0.8766390883227684,
+              "changedPixelFraction": 0.08089191232048375,
+              "lpips": {
+                "status": "measured",
+                "value": 0.19638776779174805
+              },
+              "sideBySide": "latin-ligatures-native-side-by-side.png",
+              "heatmap": "latin-ligatures-native-heatmap.png"
+            },
+            "H_replay": {
+              "status": "measured",
+              "ssim": 0.8859837571364259,
+              "changedPixelFraction": 0.0747694633408919,
+              "lpips": {
+                "status": "measured",
+                "value": 0.13814106583595276
+              },
+              "sideBySide": "latin-ligatures-native-side-by-side.png",
+              "heatmap": "latin-ligatures-native-heatmap.png"
+            },
+            "H2_replay": {
+              "status": "measured",
+              "ssim": 0.8766390883227684,
+              "changedPixelFraction": 0.08089191232048375,
+              "lpips": {
+                "status": "measured",
+                "value": 0.19638776779174805
+              },
+              "sideBySide": "latin-ligatures-native-side-by-side.png",
+              "heatmap": "latin-ligatures-native-heatmap.png"
+            }
+          },
+          "lineBreaksEqual": {
+            "A": true,
+            "C0": true,
+            "H_replay": true,
+            "H2_replay": true
+          }
+        },
+        {
+          "case": "combining-marks",
+          "holdout": false,
+          "selectedArchivedModes": {
+            "H_replay": "C0",
+            "H2_replay": "C0"
+          },
+          "archivedComparisons": {
+            "A": {
+              "status": "measured",
+              "ssim": 0.9335902802423597,
+              "changedPixelFraction": 0.0444822373393802,
+              "lpips": {
+                "status": "measured",
+                "value": 0.09200838208198547
+              },
+              "sideBySide": "combining-marks-native-side-by-side.png",
+              "heatmap": "combining-marks-native-heatmap.png"
+            },
+            "C0": {
+              "status": "measured",
+              "ssim": 0.9279525662136734,
+              "changedPixelFraction": 0.04842025699168556,
+              "lpips": {
+                "status": "measured",
+                "value": 0.1238253265619278
+              },
+              "sideBySide": "combining-marks-native-side-by-side.png",
+              "heatmap": "combining-marks-native-heatmap.png"
+            },
+            "H_replay": {
+              "status": "measured",
+              "ssim": 0.9279525662136734,
+              "changedPixelFraction": 0.04842025699168556,
+              "lpips": {
+                "status": "measured",
+                "value": 0.1238253265619278
+              },
+              "sideBySide": "combining-marks-native-side-by-side.png",
+              "heatmap": "combining-marks-native-heatmap.png"
+            },
+            "H2_replay": {
+              "status": "measured",
+              "ssim": 0.9279525662136734,
+              "changedPixelFraction": 0.04842025699168556,
+              "lpips": {
+                "status": "measured",
+                "value": 0.1238253265619278
+              },
+              "sideBySide": "combining-marks-native-side-by-side.png",
+              "heatmap": "combining-marks-native-heatmap.png"
+            }
+          },
+          "lineBreaksEqual": {
+            "A": true,
+            "C0": true,
+            "H_replay": true,
+            "H2_replay": true
+          }
+        },
+        {
+          "case": "arabic-shaping",
+          "holdout": false,
+          "selectedArchivedModes": {
+            "H_replay": "C0",
+            "H2_replay": "C0"
+          },
+          "archivedComparisons": {
+            "A": {
+              "status": "measured",
+              "ssim": 0.8525055026500254,
+              "changedPixelFraction": 0.09993197278911564,
+              "lpips": {
+                "status": "measured",
+                "value": 0.33919671177864075
+              },
+              "sideBySide": "arabic-shaping-native-side-by-side.png",
+              "heatmap": "arabic-shaping-native-heatmap.png"
+            },
+            "C0": {
+              "status": "measured",
+              "ssim": 0.8735949220195054,
+              "changedPixelFraction": 0.09056689342403629,
+              "lpips": {
+                "status": "measured",
+                "value": 0.23786987364292145
+              },
+              "sideBySide": "arabic-shaping-native-side-by-side.png",
+              "heatmap": "arabic-shaping-native-heatmap.png"
+            },
+            "H_replay": {
+              "status": "measured",
+              "ssim": 0.8735949220195054,
+              "changedPixelFraction": 0.09056689342403629,
+              "lpips": {
+                "status": "measured",
+                "value": 0.23786987364292145
+              },
+              "sideBySide": "arabic-shaping-native-side-by-side.png",
+              "heatmap": "arabic-shaping-native-heatmap.png"
+            },
+            "H2_replay": {
+              "status": "measured",
+              "ssim": 0.8735949220195054,
+              "changedPixelFraction": 0.09056689342403629,
+              "lpips": {
+                "status": "measured",
+                "value": 0.23786987364292145
+              },
+              "sideBySide": "arabic-shaping-native-side-by-side.png",
+              "heatmap": "arabic-shaping-native-heatmap.png"
+            }
+          },
+          "lineBreaksEqual": {
+            "A": false,
+            "C0": true,
+            "H_replay": true,
+            "H2_replay": true
+          }
+        },
+        {
+          "case": "hebrew",
+          "holdout": false,
+          "selectedArchivedModes": {
+            "H_replay": "C0",
+            "H2_replay": "C0"
+          },
+          "archivedComparisons": {
+            "A": {
+              "status": "measured",
+              "ssim": 0.8829877347076291,
+              "changedPixelFraction": 0.07189720332577476,
+              "lpips": {
+                "status": "measured",
+                "value": 0.25913605093955994
+              },
+              "sideBySide": "hebrew-native-side-by-side.png",
+              "heatmap": "hebrew-native-heatmap.png"
+            },
+            "C0": {
+              "status": "measured",
+              "ssim": 0.8816960067538981,
+              "changedPixelFraction": 0.07294028722600152,
+              "lpips": {
+                "status": "measured",
+                "value": 0.2691711485385895
+              },
+              "sideBySide": "hebrew-native-side-by-side.png",
+              "heatmap": "hebrew-native-heatmap.png"
+            },
+            "H_replay": {
+              "status": "measured",
+              "ssim": 0.8816960067538981,
+              "changedPixelFraction": 0.07294028722600152,
+              "lpips": {
+                "status": "measured",
+                "value": 0.2691711485385895
+              },
+              "sideBySide": "hebrew-native-side-by-side.png",
+              "heatmap": "hebrew-native-heatmap.png"
+            },
+            "H2_replay": {
+              "status": "measured",
+              "ssim": 0.8816960067538981,
+              "changedPixelFraction": 0.07294028722600152,
+              "lpips": {
+                "status": "measured",
+                "value": 0.2691711485385895
+              },
+              "sideBySide": "hebrew-native-side-by-side.png",
+              "heatmap": "hebrew-native-heatmap.png"
+            }
+          },
+          "lineBreaksEqual": {
+            "A": false,
+            "C0": false,
+            "H_replay": false,
+            "H2_replay": false
+          }
+        },
+        {
+          "case": "mixed-french-arabic",
+          "holdout": false,
+          "selectedArchivedModes": {
+            "H_replay": "C0",
+            "H2_replay": "C0"
+          },
+          "archivedComparisons": {
+            "A": {
+              "status": "measured",
+              "ssim": 0.8010144891358879,
+              "changedPixelFraction": 0.1363718820861678,
+              "lpips": {
+                "status": "measured",
+                "value": 0.2978192865848541
+              },
+              "sideBySide": "mixed-french-arabic-native-side-by-side.png",
+              "heatmap": "mixed-french-arabic-native-heatmap.png"
+            },
+            "C0": {
+              "status": "measured",
+              "ssim": 0.7925585610986642,
+              "changedPixelFraction": 0.14222222222222222,
+              "lpips": {
+                "status": "measured",
+                "value": 0.32989174127578735
+              },
+              "sideBySide": "mixed-french-arabic-native-side-by-side.png",
+              "heatmap": "mixed-french-arabic-native-heatmap.png"
+            },
+            "H_replay": {
+              "status": "measured",
+              "ssim": 0.7925585610986642,
+              "changedPixelFraction": 0.14222222222222222,
+              "lpips": {
+                "status": "measured",
+                "value": 0.32989174127578735
+              },
+              "sideBySide": "mixed-french-arabic-native-side-by-side.png",
+              "heatmap": "mixed-french-arabic-native-heatmap.png"
+            },
+            "H2_replay": {
+              "status": "measured",
+              "ssim": 0.7925585610986642,
+              "changedPixelFraction": 0.14222222222222222,
+              "lpips": {
+                "status": "measured",
+                "value": 0.32989174127578735
+              },
+              "sideBySide": "mixed-french-arabic-native-side-by-side.png",
+              "heatmap": "mixed-french-arabic-native-heatmap.png"
+            }
+          },
+          "lineBreaksEqual": {
+            "A": true,
+            "C0": true,
+            "H_replay": true,
+            "H2_replay": true
+          }
+        },
+        {
+          "case": "japanese-wrap",
+          "holdout": false,
+          "selectedArchivedModes": {
+            "H_replay": "C0",
+            "H2_replay": "C0"
+          },
+          "archivedComparisons": {
+            "A": {
+              "status": "measured",
+              "ssim": 0.7082604987138237,
+              "changedPixelFraction": 0.19650037792894937,
+              "lpips": {
+                "status": "measured",
+                "value": 0.3929268717765808
+              },
+              "sideBySide": "japanese-wrap-native-side-by-side.png",
+              "heatmap": "japanese-wrap-native-heatmap.png"
+            },
+            "C0": {
+              "status": "measured",
+              "ssim": 0.816113668050358,
+              "changedPixelFraction": 0.14407407407407408,
+              "lpips": {
+                "status": "measured",
+                "value": 0.17870549857616425
+              },
+              "sideBySide": "japanese-wrap-native-side-by-side.png",
+              "heatmap": "japanese-wrap-native-heatmap.png"
+            },
+            "H_replay": {
+              "status": "measured",
+              "ssim": 0.816113668050358,
+              "changedPixelFraction": 0.14407407407407408,
+              "lpips": {
+                "status": "measured",
+                "value": 0.17870549857616425
+              },
+              "sideBySide": "japanese-wrap-native-side-by-side.png",
+              "heatmap": "japanese-wrap-native-heatmap.png"
+            },
+            "H2_replay": {
+              "status": "measured",
+              "ssim": 0.816113668050358,
+              "changedPixelFraction": 0.14407407407407408,
+              "lpips": {
+                "status": "measured",
+                "value": 0.17870549857616425
+              },
+              "sideBySide": "japanese-wrap-native-side-by-side.png",
+              "heatmap": "japanese-wrap-native-heatmap.png"
+            }
+          },
+          "lineBreaksEqual": {
+            "A": true,
+            "C0": true,
+            "H_replay": true,
+            "H2_replay": true
+          }
+        },
+        {
+          "case": "emoji-zwj",
+          "holdout": false,
+          "selectedArchivedModes": {
+            "H_replay": "C0",
+            "H2_replay": "C0"
+          },
+          "archivedComparisons": {
+            "A": {
+              "status": "measured",
+              "ssim": 0.8274174956219571,
+              "changedPixelFraction": 0.21882842025699167,
+              "lpips": {
+                "status": "measured",
+                "value": 0.41441261768341064
+              },
+              "sideBySide": "emoji-zwj-native-side-by-side.png",
+              "heatmap": "emoji-zwj-native-heatmap.png"
+            },
+            "C0": {
+              "status": "measured",
+              "ssim": 0.9820517347588198,
+              "changedPixelFraction": 0.023386243386243386,
+              "lpips": {
+                "status": "measured",
+                "value": 0.011150261387228966
+              },
+              "sideBySide": "emoji-zwj-native-side-by-side.png",
+              "heatmap": "emoji-zwj-native-heatmap.png"
+            },
+            "H_replay": {
+              "status": "measured",
+              "ssim": 0.9820517347588198,
+              "changedPixelFraction": 0.023386243386243386,
+              "lpips": {
+                "status": "measured",
+                "value": 0.011150261387228966
+              },
+              "sideBySide": "emoji-zwj-native-side-by-side.png",
+              "heatmap": "emoji-zwj-native-heatmap.png"
+            },
+            "H2_replay": {
+              "status": "measured",
+              "ssim": 0.9820517347588198,
+              "changedPixelFraction": 0.023386243386243386,
+              "lpips": {
+                "status": "measured",
+                "value": 0.011150261387228966
+              },
+              "sideBySide": "emoji-zwj-native-side-by-side.png",
+              "heatmap": "emoji-zwj-native-heatmap.png"
+            }
+          },
+          "lineBreaksEqual": {
+            "A": false,
+            "C0": true,
+            "H_replay": true,
+            "H2_replay": true
+          }
+        },
+        {
+          "case": "nested-attributes",
+          "holdout": false,
+          "selectedArchivedModes": {
+            "H_replay": "A",
+            "H2_replay": "C0"
+          },
+          "archivedComparisons": {
+            "A": {
+              "status": "measured",
+              "ssim": 0.856085929803712,
+              "changedPixelFraction": 0.09721088435374149,
+              "lpips": {
+                "status": "measured",
+                "value": 0.1657513976097107
+              },
+              "sideBySide": "nested-attributes-native-side-by-side.png",
+              "heatmap": "nested-attributes-native-heatmap.png"
+            },
+            "C0": {
+              "status": "measured",
+              "ssim": 0.9254680399229946,
+              "changedPixelFraction": 0.058314436885865455,
+              "lpips": {
+                "status": "measured",
+                "value": 0.08003003895282745
+              },
+              "sideBySide": "nested-attributes-native-side-by-side.png",
+              "heatmap": "nested-attributes-native-heatmap.png"
+            },
+            "H_replay": {
+              "status": "measured",
+              "ssim": 0.856085929803712,
+              "changedPixelFraction": 0.09721088435374149,
+              "lpips": {
+                "status": "measured",
+                "value": 0.1657513976097107
+              },
+              "sideBySide": "nested-attributes-native-side-by-side.png",
+              "heatmap": "nested-attributes-native-heatmap.png"
+            },
+            "H2_replay": {
+              "status": "measured",
+              "ssim": 0.9254680399229946,
+              "changedPixelFraction": 0.058314436885865455,
+              "lpips": {
+                "status": "measured",
+                "value": 0.08003003895282745
+              },
+              "sideBySide": "nested-attributes-native-side-by-side.png",
+              "heatmap": "nested-attributes-native-heatmap.png"
+            }
+          },
+          "lineBreaksEqual": {
+            "A": true,
+            "C0": true,
+            "H_replay": true,
+            "H2_replay": true
+          }
+        },
+        {
+          "case": "plain-holdout",
+          "holdout": true,
+          "selectedArchivedModes": {
+            "H_replay": "A",
+            "H2_replay": "C0"
+          },
+          "archivedComparisons": {
+            "A": {
+              "status": "measured",
+              "ssim": 0.8783154837854016,
+              "changedPixelFraction": 0.07967498110355253,
+              "lpips": {
+                "status": "measured",
+                "value": 0.12024175375699997
+              },
+              "sideBySide": "plain-holdout-native-side-by-side.png",
+              "heatmap": "plain-holdout-native-heatmap.png"
+            },
+            "C0": {
+              "status": "measured",
+              "ssim": 0.8780419554336888,
+              "changedPixelFraction": 0.07617535903250189,
+              "lpips": {
+                "status": "measured",
+                "value": 0.1679931879043579
+              },
+              "sideBySide": "plain-holdout-native-side-by-side.png",
+              "heatmap": "plain-holdout-native-heatmap.png"
+            },
+            "H_replay": {
+              "status": "measured",
+              "ssim": 0.8783154837854016,
+              "changedPixelFraction": 0.07967498110355253,
+              "lpips": {
+                "status": "measured",
+                "value": 0.12024175375699997
+              },
+              "sideBySide": "plain-holdout-native-side-by-side.png",
+              "heatmap": "plain-holdout-native-heatmap.png"
+            },
+            "H2_replay": {
+              "status": "measured",
+              "ssim": 0.8780419554336888,
+              "changedPixelFraction": 0.07617535903250189,
+              "lpips": {
+                "status": "measured",
+                "value": 0.1679931879043579
+              },
+              "sideBySide": "plain-holdout-native-side-by-side.png",
+              "heatmap": "plain-holdout-native-heatmap.png"
+            }
+          },
+          "lineBreaksEqual": {
+            "A": true,
+            "C0": true,
+            "H_replay": true,
+            "H2_replay": true
+          }
+        },
+        {
+          "case": "mixed-holdout",
+          "holdout": true,
+          "selectedArchivedModes": {
+            "H_replay": "C0",
+            "H2_replay": "C0"
+          },
+          "archivedComparisons": {
+            "A": {
+              "status": "measured",
+              "ssim": 0.8673533868427614,
+              "changedPixelFraction": 0.09400604686318972,
+              "lpips": {
+                "status": "measured",
+                "value": 0.19878901541233063
+              },
+              "sideBySide": "mixed-holdout-native-side-by-side.png",
+              "heatmap": "mixed-holdout-native-heatmap.png"
+            },
+            "C0": {
+              "status": "measured",
+              "ssim": 0.862689105308674,
+              "changedPixelFraction": 0.09346938775510204,
+              "lpips": {
+                "status": "measured",
+                "value": 0.23234406113624573
+              },
+              "sideBySide": "mixed-holdout-native-side-by-side.png",
+              "heatmap": "mixed-holdout-native-heatmap.png"
+            },
+            "H_replay": {
+              "status": "measured",
+              "ssim": 0.862689105308674,
+              "changedPixelFraction": 0.09346938775510204,
+              "lpips": {
+                "status": "measured",
+                "value": 0.23234406113624573
+              },
+              "sideBySide": "mixed-holdout-native-side-by-side.png",
+              "heatmap": "mixed-holdout-native-heatmap.png"
+            },
+            "H2_replay": {
+              "status": "measured",
+              "ssim": 0.862689105308674,
+              "changedPixelFraction": 0.09346938775510204,
+              "lpips": {
+                "status": "measured",
+                "value": 0.23234406113624573
+              },
+              "sideBySide": "mixed-holdout-native-side-by-side.png",
+              "heatmap": "mixed-holdout-native-heatmap.png"
+            }
+          },
+          "lineBreaksEqual": {
+            "A": true,
+            "C0": true,
+            "H_replay": true,
+            "H2_replay": true
+          }
+        }
+      ]
+    }
+  }
+}
