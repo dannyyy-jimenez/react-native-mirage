@@ -40,3 +40,13 @@ cumulative draft after integration. Keep private evidence outside Git.
 - Reserve the final held-out and complete suite runs for the cumulative
   candidate. Use full native references unchanged and keep private
   production captures, inventory and scores in authorized storage.
+
+## Experiment registry
+
+The [machine-readable registry](../benchmarks/typography/research_registry.json)
+records the five lanes, evidence, and unsuccessful approaches. The hosted
+research report embeds the registry and its public artifacts next to the
+actual renderer comparison. The numerical advance prototype remains on its
+own branch. The combined candidate tests registered-font dispatch with
+Android outer padding and the registered-face line metric policy. It
+leaves the isolated iOS width policy off.

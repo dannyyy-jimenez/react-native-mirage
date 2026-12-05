@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "base": "2abfd47d107d6001f9b38b870d66719de60cab6b",
+  "experiments": [
+    {
+      "id": "platform-metrics",
+      "title": "Primary · Android outer padding and registered-face line height",
+      "hypothesis": "Native Android uses a larger outer font envelope, while the native Japanese line step tracks the font ascent plus descent with no positive line gap.",
+      "implementation": "Separate Android padding and registered-font leading flags preserve explicit line height and the existing default paths.",
+      "result": "The pinned M PLUS 1p font at 20 dp has a 27.9 dp ascent–descent span. Native iOS line steps are 27.9 dp, while C0 approaches 30 dp.",
+      "limitations": "Font tables alone do not establish native policy. Padding is applied to first and last lines and leaves explicit line heights alone. Font leading uses a requested registered face and does not independently calibrate fallback runs.",
+      "recommendation": "Evaluate both knobs independently and together with registered-font dispatch in the rendered comparison.",
+      "evidence": ["docs/SKPARAGRAPH_PLATFORM_METRICS.md", "experiments/typography/primary-font-table-evidence.json"]
+    },
+    {
+      "id": "ios-width",
+      "title": "Native-source research · TextKit width and pixel ceiling",
+      "hypothesis": "Fabric should preserve TextKit's container width after soft wrapping in Auto mode and apply the upstream physical-pixel ceiling.",
+      "implementation": "Experimental iOS-only Fabric measure policy. The source replay also compares React Native 0.79.6 with the newer pinned pixel-ceiling implementation.",
+      "result": "Replaying the newer rounding on immutable C0 callbacks changed primary height MAE from 1.542 to 1.458 dp and made the Japanese box worse. Existing stretched fixtures cannot by themselves validate intrinsic-width preservation.",
+      "limitations": "The pinned layout engine also floors width internally. Callback replay cannot validate final ink, width-sensitive reflow, or performance.",
+      "recommendation": "Keep this policy isolated from the combined candidate and add targeted native width references before promotion.",
+      "evidence": []
+    },
+    {
+      "id": "hybrid",
+      "title": "Alternative architecture · Selective paragraph dispatch",
+      "hypothesis": "Keep the integrated stock path for ordinary system-font text while using paragraph shaping where it adds measurable value.",
+      "implementation": "Script-selective routing and a second route that also selects explicitly registered font families use the same decision in measurement and painting.",
+      "result": "Pinned ICU router controls passed. Historical A/C image replay predicted that script-only routing gives up some licensed Western-font gains, while registered-font routing recovers those gains.",
+      "limitations": "Historical image selection cannot predict a mixed-backend render, shared view geometry, or latency. The hosted runtime matrix measures both routes.",
+      "recommendation": "Compare both routes directly and evaluate the registered-font route in combination with the primary metric changes.",
+      "evidence": ["docs/TYPOGRAPHY_HYBRID.md", "artifacts/typography/research-hybrid/route-counterfactual.json"]
+    },
+    {
+      "id": "numerical",
+      "title": "Numerical probe · Font advances and Japanese line positions",
+      "hypothesis": "A density-scaled advance policy may change the Android Hebrew wrap without moving the visual glyph strike.",
+      "implementation": "Independent HarfBuzz/FreeType shaping controls, plus a position-only counterfactual made from the immutable Japanese captures.",
+      "result": "At 3×, standard hinting yielded 150.67 dp and missed the 150 dp Hebrew width. A monochrome-target advance probe matched the native 145.67 dp. The Japanese line-step-only edit raised iOS SSIM from 0.8140 to 0.9413 and Android SSIM from 0.8161 to 0.8956.",
+      "limitations": "This does not establish Android uses monochrome hinting. The separate Skia advance prototype has no compiled validation. Pixel relocation measures a counterfactual only.",
+      "recommendation": "Keep the advance prototype separate. Use the native Minikin advance callback as the next controlled implementation lead.",
+      "evidence": ["artifacts/typography/numerical-positions/results.json", "artifacts/typography/numerical-positions/ios-japanese-counterfactual.png", "artifacts/typography/numerical-positions/android-japanese-counterfactual.png"]
+    },
+    {
+      "id": "raqm",
+      "title": "Independent architecture · RAQM raster and ICU line breaks",
+      "hypothesis": "An independent CPU raster path can isolate platform geometry from glyph painting and show whether a framework replacement is necessary.",
+      "implementation": "A single-style raster probe uses RAQM with FreeType, HarfBuzz, and FriBidi plus ICU greedy wrapping. An independent line-gap ablation and native-callback oracle test different hypotheses.",
+      "result": "Removing positive line gap raised Japanese SSIM from 0.7973 to 0.9577 on iOS and from 0.7983 to 0.9700 on Android with unchanged line breaks. Using the native iOS callback x-coordinate made Arabic and Hebrew worse.",
+      "limitations": "The probe covers six primary single-style crops per platform and keeps four attributed and holdout cases outside its coverage. It does not execute Fabric or measure retained latency. The callback oracle consumes native geometry and cannot qualify for acceptance.",
+      "recommendation": "Use this probe to corroborate the line-metric hypothesis. Keep the independent raster path out of the cumulative runtime.",
+      "evidence": ["docs/research/raqm-platform-control.md", "artifacts/typography/research-raqm/raw.json", "artifacts/typography/research-raqm/ios-crop-comparison.png", "artifacts/typography/research-raqm/android-crop-comparison.png"]
+    }
+  ]
+}
