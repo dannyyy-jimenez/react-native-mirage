@@ -1,7 +1,6 @@
 {
   "schemaVersion": 1,
   "scope": "Unmodified face resolver with all faces registered vs singleton registered face",
-  "rendererMirageRevision": "b594dcee",
   "runtimeConfiguration": "Release",
   "runtimeFantomRevision": "d1204acd5c8fce70bcb53c76dbf304a78fd22887",
   "runtimeTesterSha256": "652f70068137f5fd6debf9ee162637fb13ba9eef69a6f2da38c108b0d6415123",
@@ -94,7 +93,8 @@
           }
         }
       },
-      "parityPanel": "500-parity.png"
+      "allFacesSideBySide": "500-all-faces-side-by-side.png",
+      "singletonSideBySide": "500-singleton-side-by-side.png"
     },
     "600": {
       "singletonFace": "SemiBold",
@@ -171,7 +171,9 @@
           }
         }
       },
-      "parityPanel": "600-parity.png"
+      "allFacesSideBySide": "600-all-faces-side-by-side.png",
+      "singletonSideBySide": "600-singleton-side-by-side.png"
     }
-  }
+  },
+  "rendererSourcesMatchBaseline": "b594dcee"
 }
