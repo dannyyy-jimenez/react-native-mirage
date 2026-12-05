@@ -13,10 +13,10 @@ index 0f8aca0..7a41f58 100644
      canvas.translate(frame.origin.x, frame.origin.y);
      canvas.clipRect(SkRect::MakeWH(frame.size.width, frame.size.height));
 diff --git a/private/react-native-fantom/tester/src/render/TextLayout.cpp b/private/react-native-fantom/tester/src/render/TextLayout.cpp
-index 969eeaa..a7f9688 100644
+index 969eeaa..bc60f65 100644
 --- a/private/react-native-fantom/tester/src/render/TextLayout.cpp
 +++ b/private/react-native-fantom/tester/src/render/TextLayout.cpp
-@@ -26,10 +26,22 @@
+@@ -26,10 +26,25 @@
  #include <memory>
  #include <mutex>
  #include <span>
@@ -28,6 +28,9 @@ index 969eeaa..a7f9688 100644
 +#include <cstdio>
 +#include <unordered_set>
 +#include <utility>
++#include <unicode/uchar.h>
++#include <unicode/uscript.h>
++#include <unicode/utf8.h>
 +#include <modules/skparagraph/include/ParagraphBuilder.h>
 +#include <modules/skparagraph/include/TypefaceFontProvider.h>
 +#include <modules/skunicode/include/SkUnicode.h>
@@ -40,7 +43,7 @@ index 969eeaa..a7f9688 100644
  #ifndef FANTOM_SKIA_FACTORY_PROVIDED
  /* static */ sk_sp<SkFontMgr> SkFontMgr::Factory() {
    return SkFontMgr_New_Custom_Empty();
-@@ -570,11 +582,417 @@ static bool hasContentAfter(const TextLayout& layout, int count) {
+@@ -570,11 +585,481 @@ static bool hasContentAfter(const TextLayout& layout, int count) {
    return false;
  }
 
@@ -330,6 +333,68 @@ index 969eeaa..a7f9688 100644
 +  return {};
 +}
 +
++// Keep the route invariant across measurement and paint constraints.
++bool needsComplexText(std::string_view text) {
++  if (text.size() > static_cast<size_t>(std::numeric_limits<int32_t>::max())) {
++    return true;
++  }
++  const auto* bytes = reinterpret_cast<const uint8_t*>(text.data());
++  const auto size = static_cast<int32_t>(text.size());
++  for (int32_t offset = 0; offset < size;) {
++    if (bytes[offset] < 0x80) {
++      ++offset;
++      continue;
++    }
++    UChar32 scalar;
++    U8_NEXT(bytes, offset, size, scalar);
++    if (scalar < 0) {
++      return true;
++    }
++    const auto category = u_charType(scalar);
++    const auto direction = u_charDirection(scalar);
++    if (direction == U_RIGHT_TO_LEFT || direction == U_RIGHT_TO_LEFT_ARABIC ||
++        u_hasBinaryProperty(scalar, UCHAR_BIDI_CONTROL) ||
++        u_hasBinaryProperty(scalar, UCHAR_JOIN_CONTROL) ||
++        category == U_NON_SPACING_MARK || category == U_COMBINING_SPACING_MARK ||
++        category == U_ENCLOSING_MARK ||
++        u_hasBinaryProperty(scalar, UCHAR_EMOJI_MODIFIER) ||
++        direction == U_ARABIC_NUMBER ||
++        u_hasBinaryProperty(scalar, UCHAR_REGIONAL_INDICATOR)) {
++      return true;
++    }
++    const auto script = u_getIntPropertyValue(scalar, UCHAR_SCRIPT);
++    if (script != USCRIPT_COMMON && script != USCRIPT_INHERITED &&
++        script != USCRIPT_LATIN && script != USCRIPT_GREEK &&
++        script != USCRIPT_CYRILLIC && script != USCRIPT_UNKNOWN) {
++      return true;
++    }
++  }
++  return false;
++}
++
++bool routeToSkParagraph(const AttributedString& text) {
++  static const bool complexOnly = [] {
++    const auto* value = std::getenv("MIRAGE_TEST_SKPARAGRAPH_ROUTE");
++    return value != nullptr && std::string_view(value) == "complex";
++  }();
++  if (!complexOnly) {
++    return true;
++  }
++  for (const auto& fragment : text.getFragments()) {
++    if (fragment.textAttributes.baseWritingDirection ==
++            WritingDirection::RightToLeft ||
++        fragment.textAttributes.layoutDirection == LayoutDirection::RightToLeft ||
++        needsComplexText(fragment.string)) {
++      return true;
++    }
++  }
++  static std::once_flag reported;
++  std::call_once(reported, [] {
++    reportSkParagraph("route", "legacy-simple-text");
++  });
++  return false;
++}
++
 +std::optional<TextLayout> layoutWithSkParagraph(
 +    const AttributedString& text,
 +    const ParagraphAttributes& paragraph,
@@ -451,15 +516,17 @@ index 969eeaa..a7f9688 100644
 +  if (skParagraphEnabled()) {
 +    if (!allowSkParagraph) {
 +      reportSkParagraph("fallback", "text-input");
-+    } else if (auto shaped = layoutWithSkParagraph(text, paragraph, maximumWidth)) {
-+      return std::move(*shaped);
++    } else if (routeToSkParagraph(text)) {
++      if (auto shaped = layoutWithSkParagraph(text, paragraph, maximumWidth)) {
++        return std::move(*shaped);
++      }
 +    }
 +  }
 +#endif
    TextLayout result;
    TextLine line;
    const auto maxLines = paragraph.maximumNumberOfLines > 0
-@@ -779,6 +1197,15 @@ void paintText(SkCanvas* canvas, const TextLayout& layout, Float width) {
+@@ -779,6 +1264,15 @@ void paintText(SkCanvas* canvas, const TextLayout& layout, Float width) {
    if (canvas == nullptr) {
      throw std::invalid_argument("Fantom requires a canvas to paint text");
    }
@@ -475,7 +542,7 @@ index 969eeaa..a7f9688 100644
    Float y = 0;
    for (const auto& line : layout.lines) {
      const auto offset = getLineOffset(line, width);
-@@ -841,10 +1268,16 @@ LinesMeasurements FantomTextLayoutManager::measureLines(
+@@ -841,10 +1335,16 @@ LinesMeasurements FantomTextLayoutManager::measureLines(
      const AttributedStringBox& text,
      const ParagraphAttributes& paragraph,
      const Size& size) const {
