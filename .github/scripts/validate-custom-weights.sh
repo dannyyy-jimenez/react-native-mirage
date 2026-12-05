@@ -9,9 +9,9 @@ export MIRAGE_RUNTIME_ROOT="$MIRAGE_FANTOM_RELEASE_DIR"
 export MIRAGE_RENDER_MODE=device MIRAGE_PREVIEW_ENCODING=fast MIRAGE_FLUSH_NATIVE_EVENTS=1
 export MIRAGE_FONT_MANIFEST="$fonts/manifest.json"
 for mode in legacy candidate repeat; do
-  legacy=0
-  [[ $mode != legacy ]] || legacy=1
-  MIRAGE_TEST_LEGACY_FONT_WEIGHT=$legacy scripts/render.sh "$out/$mode.png" "$fixture" > "$out/$mode.log" 2>&1
+  exact=1
+  [[ $mode != legacy ]] || exact=0
+  MIRAGE_TEST_EXACT_FONT_WEIGHT=$exact scripts/render.sh "$out/$mode.png" "$fixture" > "$out/$mode.log" 2>&1
 done
 cmp "$out/candidate.png" "$out/repeat.png"
 python - "$fonts" <<'PY'
@@ -47,7 +47,7 @@ const variants = [false, true].flatMap(custom =>
     return {
       ...base,
       name: base.name + ', ' + (custom ? 'Lato fixture, ' : 'canonical device fixture, ') + name,
-      argv: ['env', 'MIRAGE_TEST_LEGACY_FONT_WEIGHT=' + (1 - index), ...argv],
+      argv: ['env', 'MIRAGE_TEST_EXACT_FONT_WEIGHT=' + index, ...argv],
     };
   }));
 fs.writeFileSync(process.argv[2], JSON.stringify({scenarios: variants}, null, 2) + '\n');

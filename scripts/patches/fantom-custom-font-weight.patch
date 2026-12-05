@@ -32,11 +32,11 @@
 +    // Keep the existing fallback score when an exact custom face is absent.
 +    if (exactCustomWeight && !slantMismatch &&
 +        style.weight() == static_cast<int>(requestedWeight)) {
-+      static const bool legacyOnly = [] {
-+        const auto* legacy = std::getenv("MIRAGE_TEST_LEGACY_FONT_WEIGHT");
-+        return legacy != nullptr && std::string_view(legacy) == "1";
++      static const bool enabled = [] {
++        const auto* value = std::getenv("MIRAGE_TEST_EXACT_FONT_WEIGHT");
++        return value != nullptr && std::string_view(value) == "1";
 +      }();
-+      if (!legacyOnly) {
++      if (enabled) {
 +        return font.face;
 +      }
 +    }
