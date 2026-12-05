@@ -107,7 +107,7 @@
 +  # and the single pinned HarfBuzz target as a group.
 +  list(JOIN SKIA_LIBRARIES "," SKIA_ARCHIVE_LINK_GROUP)
 +  add_library(fantom_skia INTERFACE)
-+  target_include_directories(fantom_skia INTERFACE "${SKIA_SOURCE_DIR}")
++  target_include_directories(fantom_skia SYSTEM INTERFACE "${SKIA_SOURCE_DIR}")
 +  target_compile_definitions(fantom_skia INTERFACE
 +    FANTOM_SKIA_FACTORY_PROVIDED MIRAGE_SKPARAGRAPH_BACKEND)
 +  target_link_libraries(fantom_skia INTERFACE
