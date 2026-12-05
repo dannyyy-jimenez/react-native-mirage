@@ -197,6 +197,21 @@ def compare_geometry(reference, candidate):
     return result
 
 
+def ink_bounds(pixels):
+    y, x = np.nonzero(np.any(pixels[:, :, :3] < 245, axis=2))
+    if len(x) == 0:
+        return None
+    return [float(edge) / 3 for edge in (x.min(), y.min(), x.max() + 1, y.max() + 1)]
+
+
+def ink_comparison(reference, candidate):
+    before, after = ink_bounds(reference), ink_bounds(candidate)
+    result = {"nativeBoundsDp": before, "mirageBoundsDp": after}
+    if before is None or after is None:
+        return {**result, "status": "unmeasured", "reason": "At least one crop has no ink under the fixed threshold."}
+    return {**result, "status": "measured", "signedEdgeDeltaDp": [b - a for a, b in zip(before, after)]}
+
+
 def stage_paragraph_reference(output, platform, font_manifest):
     alternate = os.environ.get("MIRAGE_PARAGRAPH_ANDROID_REFERENCE_ROOT")
     root = Path(alternate) if platform == "android" and alternate else PARAGRAPH_NATIVE
@@ -260,22 +275,26 @@ def paragraph_reference(output, platform, mode, native, scorer=None):
         width, height = 3 * offset["width"], 3 * offset["height"]
         name = case["id"]
         before, after = geometry(expected.get(name, {})), geometry(metadata.get(name, {}))
+        ink = {"status": "unmeasured", "reason": "Matched native crop unavailable."}
         if native_pixels is None:
             comparison = {"status": "unmeasured", "reason": overall["reason"]}
-        elif mode != "c-skparagraph" and name in scripts:
-            comparison = {"status": "unsupported", "reason": "Fantom lacks general bidi and shaping for this case."}
         else:
             box = np.s_[y:y+height, x:x+width]
             comparison = image_metrics(native_pixels[box], linux_pixels[box], scorer)
             pair, heat, _ = visual_comparison(native_pixels[box], linux_pixels[box], output, f"{name}-native")
             comparison.update({"sideBySide": pair, "heatmap": heat})
+            ink = ink_comparison(native_pixels[box], linux_pixels[box])
+        unsupported = mode != "c-skparagraph" and name in scripts
         rows.append({"case": name, "cohort": "holdout" if name.endswith("-holdout") else "primary",
                      "rectPx": [x, y, width, height], "comparison": comparison,
-                     "rendererCoverage": "unsupported" if mode != "c-skparagraph" and name in scripts
+                     "rendererCoverage": "unsupported" if unsupported
                      else "experimental" if mode == "c-skparagraph" else "baseline",
+                     "coverageReason": "General shaping and bidi are unsupported in this mode." if unsupported else None,
+                     "ink": ink,
                      "nativeGeometry": before, "mirageGeometry": after,
                      **compare_geometry(before, after)})
     return {"reference": overall, "referenceLogSha256": digest(native_log) if native_log.is_file() else None,
+            "inkBoundsConvention": "Any RGB channel <245 in the fixed white crop. Left, top, exclusive right and bottom edges are relative to the crop and divided by 3 to report dp.",
             "cases": rows}
 
 

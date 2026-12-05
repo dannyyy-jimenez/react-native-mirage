@@ -45,13 +45,18 @@ function card(mode, entry){
   if(score?.ssim!=null)result.append(node("p","SSIM "+score.ssim.toFixed(4)+(score.changedPixelFraction!=null?" · "+(100*score.changedPixelFraction).toFixed(2)+"% changed pixels":"")));
   if(score?.lpips?.status==="measured")result.append(node("p","LPIPS "+score.lpips.value.toFixed(4)));
   if(src&&score?.status&&score.status!=="measured")result.append(node("p",score.status+(score.reason?": "+score.reason:"")));
-  if(score?.rendererCoverage)result.append(node("p","Renderer coverage: "+score.rendererCoverage));
+  if(score?.rendererCoverage)result.append(node("p","Renderer coverage: "+score.rendererCoverage+(score.coverageReason?". "+score.coverageReason:"")));
   if(score?.cohort==="holdout"||score?.cohort==="reserved")result.append(node("p","Holdout region"));
   if(score?.lineBreaksEqual!=null)result.append(node("p","Line breaks "+(score.lineBreaksEqual?"match":"differ")));
   if(score?.lineCountDelta!=null&&score.lineCountDelta!==0)result.append(node("p","Mirage line count difference: "+score.lineCountDelta));
+  if(score?.ink?.status==="measured"){
+    const edges=["left","top","right","bottom"];
+    const deltas=score.ink.signedEdgeDeltaDp.map((value,i)=>edges[i]+" "+value.toFixed(2)).join(", ");
+    const ink=node("p","Ink-edge deltas (dp): "+deltas);ink.title=score.inkBoundsConvention;result.append(ink);
+  }
   if(score?.nativeGeometry||score?.geometry||entry.diagnostics?.length){
     const details=node("details");details.append(node("summary","Geometry and diagnostics"));
-    details.append(node("pre",JSON.stringify({native:score?.nativeGeometry,mirage:score?.mirageGeometry,comparison:score?.geometry,baselineDeviation:score?.baselineDeviation,diagnostics:entry.diagnostics},null,2)));
+    details.append(node("pre",JSON.stringify({native:score?.nativeGeometry,mirage:score?.mirageGeometry,comparison:score?.geometry,baselineDeviation:score?.baselineDeviation,ink:score?.ink,diagnostics:entry.diagnostics},null,2)));
     result.append(details);
   }
   return result;

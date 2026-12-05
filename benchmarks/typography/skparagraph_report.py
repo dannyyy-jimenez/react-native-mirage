@@ -53,6 +53,8 @@ def render_index(output, summary):
                 "lineBreaksEqual": row["lineBreaksEqual"], "nativeGeometry": row["nativeGeometry"],
                 "mirageGeometry": row["mirageGeometry"], "baselineDeviation": row.get("baselineDeviation"),
                 "lineCountDelta": row.get("lineCountDelta"),
+                "ink": row.get("ink"), "inkBoundsConvention": paragraph.get("inkBoundsConvention"),
+                "coverageReason": row.get("coverageReason"),
             }) for row in paragraph.get("cases", [])}
             scene["variants"][mode] = {
                 "png": path(relative / "first.png"), "status": info["status"], "reason": info.get("reason"),
