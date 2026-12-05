@@ -1,0 +1,49 @@
+--- a/private/react-native-fantom/tester/src/render/TextLayout.cpp
++++ b/private/react-native-fantom/tester/src/render/TextLayout.cpp
+@@ -22,6 +22,7 @@
+ #include <algorithm>
+ #include <array>
+ #include <cmath>
++#include <cstdlib>
+ #include <memory>
+ #include <mutex>
+ #include <span>
+@@ -190,8 +191,12 @@
+   std::lock_guard lock(registry.mutex);
+   const auto family =
+       attributes.fontFamily.empty() ? defaultFontFamily : attributes.fontFamily;
+-  const bool bold = attributes.fontWeight.value_or(FontWeight::Regular) >=
+-      FontWeight::Semibold;
++  const auto requestedWeight =
++      attributes.fontWeight.value_or(FontWeight::Regular);
++  const auto legacyWeight = requestedWeight >= FontWeight::Semibold ? 700 : 400;
++  const bool exactCustomWeight =
++      static_cast<int>(requestedWeight) != legacyWeight &&
++      family != defaultFontFamily && family != emojiFontFamily;
+   const bool italic = attributes.fontStyle == FontStyle::Italic;
+   sk_sp<SkTypeface> closest;
+   int closestDistance = std::numeric_limits<int>::max();
+@@ -200,8 +205,21 @@
+       continue;
+     }
+     const auto style = font.face->fontStyle();
+-    const auto distance = std::abs(style.weight() - (bold ? 700 : 400)) +
+-        ((style.slant() != SkFontStyle::kUpright_Slant) != italic ? 1000 : 0);
++    const bool slantMismatch =
++        (style.slant() != SkFontStyle::kUpright_Slant) != italic;
++    // Keep the existing fallback score when an exact custom face is absent.
++    if (exactCustomWeight && !slantMismatch &&
++        style.weight() == static_cast<int>(requestedWeight)) {
++      static const bool legacyOnly = [] {
++        const auto* legacy = std::getenv("MIRAGE_TEST_LEGACY_FONT_WEIGHT");
++        return legacy != nullptr && std::string_view(legacy) == "1";
++      }();
++      if (!legacyOnly) {
++        return font.face;
++      }
++    }
++    const auto distance = std::abs(style.weight() - legacyWeight) +
++        (slantMismatch ? 1000 : 0);
+     if (distance < closestDistance) {
+       closest = font.face;
+       closestDistance = distance;
