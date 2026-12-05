@@ -1,6 +1,8 @@
 # Roadmap
 
-The Linux render proof and the public iOS viewport comparison are available in the Milestone 0 draft. Clean Debug and Release source builds passed on standard hosted Ubuntu. The public draft omits private fixture metadata and is ready for review after hosted validation.
+Milestones 0 and 1 are merged. The current baseline includes the CPU Fantom
+runtime, retained sessions and worker pooling, the installable CLI, and the
+canonical native comparison suite. [Integration review](https://github.com/dannyyy-jimenez/react-native-mirage/pull/12)
 
 ## M0 — Feasibility
 - Audit Fantom source, screenshot support, dependencies and licenses; pin revision and toolchain.
@@ -15,19 +17,38 @@ Exit includes a real external component PNG, measured rendering, a clean hosted 
 ## M1 — Speed and coverage
 Keep Hermes and Metro alive across host requests. Measure dispatch, incremental bundling, invalidation, isolation, memory growth, and pooling. Compare Debug and Release at 1×, 2×, and 3× using at least 100 requests per scenario. Track host-to-PNG latency separately from in-runtime timings.
 
-## M2 — Fidelity and iOS parity
-Expand the full-resolution iOS and Android reference suite to at least 30 public synthetic fixtures. Compare app content independently of system chrome. Prioritize typography, text baselines, pixel rounding, layout, images, SVG, borders, clipping and shadows. Record runtime-version and Fantom host-module differences.
+## M2 — Native rendering parity and production compatibility
 
-## M3 — Developer and agent tooling
-After Milestone 0, start a minimal CLI around precompiled runtimes, external fixtures, device profiles, assets, providers, PNGs, layout metadata and machine-readable diagnostics. MCP, dashboards and automated PR comments can follow once the CLI and runtime are reliable.
+1. Start with typography. Measure explicit font faces and fallback,
+   platform-specific line metrics, shaping, wrapping, attributed text and
+   editable fields. Use licensed fonts, frozen native references, and
+   independent holdouts. Evaluate SkParagraph before expanding the native
+   layout implementation.
+2. Improve raster and native control behavior where the unchanged native
+   fixtures expose a measurable gap. Preserve matched primitives and emit
+   structured coverage diagnostics.
+3. Exercise eligible unchanged production components and screens under
+   their providers. Keep fixture source, images, and measurements private.
+4. Publish cumulative performance, geometry, native fidelity, coverage and
+   evidence from a pinned runtime. Preserve the M0 and M1 artifacts.
+
+The initial gates are iOS mean SSIM ≥ 0.98, Android mean SSIM ≥ 0.97,
+no supported case below 0.95, text bounds and baselines within 1 dp,
+exact supported wrapping, all 30 public cases supported, deterministic pixels,
+and full-resolution retained p50 ≤ 35 ms on the comparable fast fixture.
+The M1 baseline remains 31.02 ms, 0.9427 iOS SSIM and 0.9169 Android SSIM
+with 27 of 30 cases measured per platform.
+
+## Future tooling
+
+Defer MCP, dashboards and automated PR comments while native rendering and
+production compatibility mature.
 
 ## Review
 Each milestone requires reproducible artifacts and a draft PR with limitations, benchmark evidence and unresolved issues.
 
 ## Cumulative review
 
-M0 is merged. The cumulative integration draft includes runtime, CLI, fidelity,
-fast encoding, optional chrome and guarded text work. Native raster controls
-are evidence for future changes. Further optimization PRs should use this
-baseline or explicitly stack on an unmerged dependency. After review and
-merge, the new main commit becomes the target. [PR disposition and benchmark policy](docs/INTEGRATION.md)
+Use the latest `main` for new work. Explicitly stack on any required unmerged
+PR. Archive experimental and cumulative measurements separately.
+[Historical PR disposition](docs/INTEGRATION.md) · [Canonical M1 evidence](artifacts/canonical/fe0d91a/README.md)
