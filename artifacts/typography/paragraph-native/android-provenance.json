@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "workflowRunId": 47554805462,
+  "artifactId": 15947546784,
+  "device": "Android 15 Pixel 6 AVD, 402 × 874 dp override",
+  "sourceRevision": "1f441438b8ac42eb58ae898373d6e1e3f43f361c",
+  "sourceSha256": {
+    "fixtures/typography/paragraph/index.js": "d7b0d02430706058af2f8bc4dfefdee407780c5ee633badf53be2240c0eaa9f4",
+    "fixtures/typography/paragraph/cases.json": "d771b9bebd1065b2821b564cf5e65bd0809c8a34a9cb9ec4e46f5bdc3724dfa8",
+    "reference/typography/paragraph/App.js": "1e657d6c3a8a8499dc0ec337ebdb753d1f28580ef89a736c6c0a011b94bff7a8"
+  },
+  "profile": {
+    "platform": "android",
+    "os": 35,
+    "reactNative": {
+      "minor": 79,
+      "prerelease": null,
+      "major": 0,
+      "patch": 6
+    },
+    "viewport": {
+      "width": 402,
+      "height": 874,
+      "scale": 3,
+      "fontScale": 1
+    },
+    "screen": {
+      "width": 402,
+      "height": 874,
+      "scale": 3,
+      "fontScale": 1
+    },
+    "density": 3,
+    "fontScale": 1,
+    "fabric": true,
+    "fonts": [
+      "DejaVu Sans",
+      "M PLUS 1p",
+      "Noto Emoji"
+    ]
+  },
+  "expoGo": {
+    "version": "2.33.22",
+    "archiveSha256": "a194ab6c85685d2b6fb9443dc760e903952cb429066445e4dc0682e468aa2c15"
+  },
+  "capture": {
+    "command": "adb exec-out screencap -p",
+    "width": 1206,
+    "height": 2622,
+    "pngSha256": "c0a633559906bee266c81756c8ffd36b4151ae7460e443c991b45ff9daa52636",
+    "repeatedPngSha256": "c0a633559906bee266c81756c8ffd36b4151ae7460e443c991b45ff9daa52636",
+    "repeatedAppContentExact": true,
+    "displaySize": "Physical size: 1080x2400\nOverride size: 1206x2622",
+    "displayDensity": "Physical density: 420\nOverride density: 480",
+    "osRelease": "15",
+    "callbacksSha256": "b8895cd3e03b42722da4a2f5d3182500a30107b9fed627850b36b11f4db1cc0b"
+  },
+  "fontFilesSha256": {
+    "DejaVu-LICENSE": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93",
+    "DejaVuSans.ttf": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+    "MPLUS1p-OFL.txt": "da15da6b1496d4de18f97e2ad1b722ef8a1c121149c2c93b2cf7eac6ac27b35c",
+    "MPLUS1p-Regular.ttf": "2f294ad496432b1608f070d310e3aa2adcf1de4af429f4901df97ec4bd361ed1",
+    "NotoEmoji-OFL.txt": "500bb1ccf43df7bbb522112f9133a52b16e1c35e809632f5d8609b179152de5b",
+    "NotoEmoji.ttf": "de6c18832938afc99caf132b39d6a30a19bac7f2e812e28db2535b4608d27551"
+  }
+}
