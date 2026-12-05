@@ -52,6 +52,11 @@ if [[ ${MIRAGE_TEST_CENTER_FULL_FONT_METRICS:-0} == 1 ]] &&
   echo 'The staged Fantom runtime does not include the experimental baseline correction.' >&2
   exit 1
 fi
+if [[ ${MIRAGE_TEST_SKPARAGRAPH:-0} == 1 ]] &&
+   ! grep -aFq MIRAGE_TEST_SKPARAGRAPH "$tester/fantom_tester"; then
+  echo 'The staged Fantom runtime does not include the experimental SkParagraph backend.' >&2
+  exit 1
+fi
 if [[ $session == 1 ]]; then mkdir -p -- "$output"; else mkdir -p -- "$(dirname "$output")"; fi
 job=$(mktemp -d "$upstream/mirage-job-XXXXXXXX")
 publish=''

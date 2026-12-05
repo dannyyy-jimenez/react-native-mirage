@@ -75,3 +75,13 @@ Keep prior fixture coverage and immutable native reference bytes. Separate
 source-build cost, installed/runtime size, process memory, retained latency,
 text geometry, decoded determinism and native similarity. Classify missing
 glyphs, attachments, editable text, and other differences explicitly.
+
+## Explicit activation
+
+Build an isolated Linux checkout with
+`MIRAGE_NATIVE_TEXT_EXPERIMENT=skparagraph scripts/build-linux.sh --configuration Release`.
+Use the built tester with `MIRAGE_TEST_SKPARAGRAPH=1` to select the paragraph
+backend. The ordinary renderer stays on the legacy path. A request using an
+unpatched tester fails before rendering. The same runtime may carry the
+existing optimized PNG encoder. Keep SkParagraph experiments separate from
+the guarded legacy platform metrics when collecting A/B/C evidence.

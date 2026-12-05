@@ -1,0 +1,124 @@
+--- a/private/react-native-fantom/build.gradle.kts
++++ b/private/react-native-fantom/build.gradle.kts
+@@ -23,6 +23,8 @@
+ val cmakeBinaryPath = "${cmakePath}/bin/cmake"
+ val ndkBuildJobs = Runtime.getRuntime().availableProcessors().toString()
+ val testerBuildType = providers.environmentVariable("MIRAGE_FANTOM_BUILD_TYPE").orElse("Debug")
++val testerSkParagraph =
++    providers.environmentVariable("MIRAGE_NATIVE_TEXT_EXPERIMENT").map { it == "skparagraph" }.orElse(false)
+-
++
+ fun getSDKPath(): String {
+   val androidSdkRoot = System.getenv("ANDROID_SDK_ROOT")
+@@ -221,6 +223,12 @@
+                   "    if (!blitter && !paint.getMaskFilter()) {",
+                   "#endif\n    if (!blitter && !paint.getMaskFilter()) {",
+               )
++        }
++      }
++      // The GN target imports headers from the same pinned HarfBuzz that CMake links.
++      filesMatching("**/harfbuzz/BUILD.gn") {
++        filter { line ->
++          line.replace("\"/usr/include/harfbuzz\"", "\"../externals/harfbuzz/src\"")
+         }
+       }
+       includeEmptyDirs = false
+@@ -320,6 +328,7 @@
+       workingDir(testerDir)
+       inputs.dir(testerDir)
+       inputs.property("testerBuildType", testerBuildType)
++      inputs.property("testerSkParagraph", testerSkParagraph)
+       outputs.files(testerBuildOutputFileTree)
+       val cmdArgs =
+           mutableListOf(
+@@ -331,6 +340,7 @@
+               "-B",
+               testerBuildDir.toString(),
+               "-DCMAKE_BUILD_TYPE=${testerBuildType.get()}",
++              "-DMIRAGE_ENABLE_SKPARAGRAPH=${testerSkParagraph.get()}",
+               "-DFANTOM_CODEGEN_DIR=$buildDir/codegen",
+               "-DFANTOM_THIRD_PARTY_DIR=$buildDir/third-party",
+               "-DFANTOM_NINJA=$cmakePath/bin/ninja",
+--- a/private/react-native-fantom/tester/third-party/skia/CMakeLists.txt
++++ b/private/react-native-fantom/tester/third-party/skia/CMakeLists.txt
+@@ -24,6 +24,19 @@
+   find_program(FANTOM_NINJA ninja REQUIRED)
+ endif()
+-
++
++option(MIRAGE_ENABLE_SKPARAGRAPH "Build the experimental SkParagraph text backend" OFF)
++set(SKIA_TEXT_MODULES false)
++set(SKIA_LIBRARIES "${SKIA_BUILD_DIR}/libskia.a")
++set(SKIA_NINJA_TARGETS skia)
++if(MIRAGE_ENABLE_SKPARAGRAPH)
++  # Ubuntu 22.04 uses ICU 70.1, which is already a host Hermes dependency.
++  find_package(ICU 70.1 EXACT REQUIRED COMPONENTS uc)
++  set(SKIA_TEXT_MODULES true)
++  foreach(module skparagraph skshaper skunicode)
++    list(APPEND SKIA_NINJA_TARGETS "lib${module}.a")
++    list(APPEND SKIA_LIBRARIES "${SKIA_BUILD_DIR}/lib${module}.a")
++  endforeach()
++endif()
+ set(SKIA_GN_ARGS
+   "is_official_build=true is_debug=false is_component_build=false"
+   "skia_enable_gpu=false skia_enable_graphite=false skia_enable_pdf=false"
+@@ -31,7 +44,7 @@
+   "skia_use_fontconfig=false skia_use_fonthost_mac=false skia_use_freetype=true"
+   "skia_enable_fontmgr_custom_directory=false skia_enable_fontmgr_custom_embedded=false"
+   "skia_enable_fontmgr_custom_empty=true skia_enable_fontmgr_win=false"
+-  "skia_enable_fontmgr_win_gdi=false skia_use_harfbuzz=false skia_use_icu=false"
++  "skia_enable_fontmgr_win_gdi=false skia_use_harfbuzz=${SKIA_TEXT_MODULES} skia_use_icu=${SKIA_TEXT_MODULES}"
+   "skia_use_fixed_gamma_text=false"
+   "extra_cflags=[\"-DSK_GAMMA_EXPONENT=1.0\",\"-DSK_GAMMA_CONTRAST=0.0\",\"-DSK_DISABLE_LEGACY_SHADERCONTEXT\",\"-DSK_DISABLE_LOWP_RASTER_PIPELINE\",\"-DSK_FORCE_RASTER_PIPELINE_BLITTER\",\"-DSK_RASTER_PIPELINE_FORCE_SCALAR\",\"-ffp-contract=off\"]"
+   "skia_use_expat=false skia_use_piex=false skia_use_dng_sdk=false"
+@@ -45,6 +58,11 @@
+ else()
+   list(APPEND SKIA_GN_ARGS "is_clang=false")
+ endif()
++if(MIRAGE_ENABLE_SKPARAGRAPH)
++  list(APPEND SKIA_GN_ARGS
++    "skia_enable_skparagraph=true skia_enable_skshaper=true"
++    "skia_use_system_icu=true skia_use_runtime_icu=false skia_use_system_harfbuzz=true")
++endif()
+ string(JOIN " " SKIA_GN_ARGS ${SKIA_GN_ARGS})
+-
++
+ set(FANTOM_SKIA_JOB_ARGS)
+@@ -55,16 +73,28 @@
+   SOURCE_DIR "${SKIA_SOURCE_DIR}"
+   DOWNLOAD_COMMAND "${Python3_EXECUTABLE}" "${SKIA_SOURCE_DIR}/bin/fetch-gn"
+   CONFIGURE_COMMAND "${SKIA_SOURCE_DIR}/bin/gn" gen "${SKIA_BUILD_DIR}" "--root=${SKIA_SOURCE_DIR}" "--args=${SKIA_GN_ARGS}"
+-  BUILD_COMMAND "${FANTOM_NINJA}" ${FANTOM_SKIA_JOB_ARGS} -C "${SKIA_BUILD_DIR}" skia
++  BUILD_COMMAND "${FANTOM_NINJA}" ${FANTOM_SKIA_JOB_ARGS} -C "${SKIA_BUILD_DIR}" ${SKIA_NINJA_TARGETS}
+   INSTALL_COMMAND ""
+-  BUILD_BYPRODUCTS "${SKIA_BUILD_DIR}/libskia.a"
++  BUILD_BYPRODUCTS ${SKIA_LIBRARIES}
+ )
+ target_include_directories(harfbuzz INTERFACE "${SKIA_SOURCE_DIR}/third_party/externals/harfbuzz/src")
+-add_library(fantom_skia STATIC IMPORTED GLOBAL)
+-set_target_properties(fantom_skia PROPERTIES
+-  IMPORTED_LOCATION "${SKIA_BUILD_DIR}/libskia.a"
+-  INTERFACE_INCLUDE_DIRECTORIES "${SKIA_SOURCE_DIR}"
+-  INTERFACE_COMPILE_DEFINITIONS FANTOM_SKIA_FACTORY_PROVIDED
+-  INTERFACE_LINK_LIBRARIES "Threads::Threads;harfbuzz"
+-)
++if(MIRAGE_ENABLE_SKPARAGRAPH)
++  # Skia's static modules share symbols. Let GNU ld rescan the Skia archives
++  # and the single pinned HarfBuzz target as a group.
++  list(JOIN SKIA_LIBRARIES "," SKIA_ARCHIVE_LINK_GROUP)
++  add_library(fantom_skia INTERFACE)
++  target_include_directories(fantom_skia INTERFACE "${SKIA_SOURCE_DIR}")
++  target_compile_definitions(fantom_skia INTERFACE
++    FANTOM_SKIA_FACTORY_PROVIDED MIRAGE_SKPARAGRAPH_BACKEND)
++  target_link_libraries(fantom_skia INTERFACE
++    "$<LINK_GROUP:RESCAN,${SKIA_ARCHIVE_LINK_GROUP},harfbuzz>"
++    ICU::uc Threads::Threads)
++else()
++  add_library(fantom_skia STATIC IMPORTED GLOBAL)
++  set_target_properties(fantom_skia PROPERTIES
++    IMPORTED_LOCATION "${SKIA_BUILD_DIR}/libskia.a"
++    INTERFACE_INCLUDE_DIRECTORIES "${SKIA_SOURCE_DIR}"
++    INTERFACE_COMPILE_DEFINITIONS FANTOM_SKIA_FACTORY_PROVIDED
++    INTERFACE_LINK_LIBRARIES "Threads::Threads;harfbuzz")
++endif()
+ add_dependencies(fantom_skia fantom_skia_build)
