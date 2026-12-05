@@ -31,6 +31,11 @@ tester=$(realpath -m -- "${MIRAGE_RUNTIME_ROOT:-$default_tester}")
 if [[ $session == 1 ]]; then
   tester=$(realpath -m -- "${MIRAGE_FANTOM_TESTER_DIR:-$tester}")
 fi
+if [[ $session == 0 && "$tester" != "$default_tester" ]] &&
+   ! grep -qF 'process.env.MIRAGE_FANTOM_EXECUTABLE' "$upstream/private/react-native-fantom/repl/runRepl.js"; then
+  echo 'An external Fantom tester requires runtime/fantom-runtime-path.patch in the pinned React Native checkout.' >&2
+  exit 1
+fi
 [[ -x "$tester/fantom_tester" && -f "$tester/libhermesvm.so" ]] || { echo 'Fantom runtime is missing. Install the precompiled runtime or run scripts/build-linux.sh.' >&2; exit 1; }
 if [[ ${MIRAGE_TEST_EXACT_FONT_WEIGHT:-0} == 1 ]] &&
    ! grep -aFq MIRAGE_TEST_EXACT_FONT_WEIGHT "$tester/fantom_tester"; then
