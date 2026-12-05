@@ -67,6 +67,12 @@ dejavu-fonts-ttf 2.37.3
   copyright packaged with the font and observe the reserved-name rules.
   https://github.com/googlefonts/noto-emoji
 
+Inter (Mirage Clock subset)
+  Copyright 2020 The Inter Project Authors. SIL Open Font License 1.1.
+  Source: https://github.com/google/fonts/tree/ea38d571f5afd617cab890d5e86377c75ced3e99/ofl/inter
+  Mirage Clock is a renamed static subset (weight 600, optical size 17,
+  digits and colon only). See runtime/chrome-assets/OFL-Inter.txt.
+
 Distribution scope
 ------------------
 

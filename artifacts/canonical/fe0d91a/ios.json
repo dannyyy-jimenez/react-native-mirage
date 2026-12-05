@@ -1,0 +1,1753 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "previousManifestSha256": "db949f7047abca8efecf3d2cfa97dcb33cf3b041aab3f5d255fa929bbfadc1e4",
+  "updatedManifestSha256": "9ec46054c1be61ba67b84331a09bff217b6242de7699c8f25bc978ffebed5a25",
+  "captures": {
+    "structure": {
+      "nativePngSha256": "ceaa646633ba154411e06ef4826750e36945d2fd820022d05052b279576ec9f5",
+      "previous": {
+        "status": "captured",
+        "pixelHash": "3fc8c473826136bd6fb781733ef25b57f34e341acf1fe6c40acfe9d39fc418b6",
+        "determinism": {
+          "status": "measured",
+          "hashes": [
+            "3fc8c473826136bd6fb781733ef25b57f34e341acf1fe6c40acfe9d39fc418b6",
+            "3fc8c473826136bd6fb781733ef25b57f34e341acf1fe6c40acfe9d39fc418b6"
+          ],
+          "identical": true
+        }
+      },
+      "updated": {
+        "status": "captured",
+        "pixelHash": "3fc8c473826136bd6fb781733ef25b57f34e341acf1fe6c40acfe9d39fc418b6",
+        "determinism": {
+          "status": "measured",
+          "hashes": [
+            "3fc8c473826136bd6fb781733ef25b57f34e341acf1fe6c40acfe9d39fc418b6",
+            "3fc8c473826136bd6fb781733ef25b57f34e341acf1fe6c40acfe9d39fc418b6"
+          ],
+          "identical": true
+        }
+      }
+    },
+    "typography": {
+      "nativePngSha256": "82fa3960fde3d4156e798fd9f8e754867bcf086c3f7668a7070cf1af0050857c",
+      "previous": {
+        "status": "captured",
+        "pixelHash": "e6df107e0ad0d1ecbf962d7740f8dce35a9a751ed3dfee25d7b38296b0c725d3",
+        "determinism": {
+          "status": "measured",
+          "hashes": [
+            "e6df107e0ad0d1ecbf962d7740f8dce35a9a751ed3dfee25d7b38296b0c725d3",
+            "e6df107e0ad0d1ecbf962d7740f8dce35a9a751ed3dfee25d7b38296b0c725d3"
+          ],
+          "identical": true
+        }
+      },
+      "updated": {
+        "status": "captured",
+        "pixelHash": "e6df107e0ad0d1ecbf962d7740f8dce35a9a751ed3dfee25d7b38296b0c725d3",
+        "determinism": {
+          "status": "measured",
+          "hashes": [
+            "e6df107e0ad0d1ecbf962d7740f8dce35a9a751ed3dfee25d7b38296b0c725d3",
+            "e6df107e0ad0d1ecbf962d7740f8dce35a9a751ed3dfee25d7b38296b0c725d3"
+          ],
+          "identical": true
+        }
+      }
+    },
+    "components": {
+      "nativePngSha256": "97734fceba0c4c317aa26698d9ad76bb1aba167096f3fcfd90344c29bd7f47b1",
+      "previous": {
+        "status": "captured",
+        "pixelHash": "e3b71b2ef6ba33f065f2b06caa116be217ed5ea3a7c3a5e4b05400b7c48f970c",
+        "determinism": {
+          "status": "measured",
+          "hashes": [
+            "e3b71b2ef6ba33f065f2b06caa116be217ed5ea3a7c3a5e4b05400b7c48f970c",
+            "e3b71b2ef6ba33f065f2b06caa116be217ed5ea3a7c3a5e4b05400b7c48f970c"
+          ],
+          "identical": true
+        }
+      },
+      "updated": {
+        "status": "captured",
+        "pixelHash": "e3b71b2ef6ba33f065f2b06caa116be217ed5ea3a7c3a5e4b05400b7c48f970c",
+        "determinism": {
+          "status": "measured",
+          "hashes": [
+            "e3b71b2ef6ba33f065f2b06caa116be217ed5ea3a7c3a5e4b05400b7c48f970c",
+            "e3b71b2ef6ba33f065f2b06caa116be217ed5ea3a7c3a5e4b05400b7c48f970c"
+          ],
+          "identical": true
+        }
+      }
+    }
+  },
+  "summaries": {
+    "all": {
+      "declared": 30,
+      "previous": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSSIM": 0.9426905582473378,
+        "minimumSSIM": 0.8480754712775943
+      },
+      "updated": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSSIM": 0.9426905582473378,
+        "minimumSSIM": 0.8480754712775943
+      }
+    },
+    "tuning": {
+      "declared": 24,
+      "previous": {
+        "statusCounts": {
+          "measured": 21,
+          "unsupported": 3
+        },
+        "meanSSIM": 0.9358513300902551,
+        "minimumSSIM": 0.8480754712775943
+      },
+      "updated": {
+        "statusCounts": {
+          "measured": 21,
+          "unsupported": 3
+        },
+        "meanSSIM": 0.9358513300902551,
+        "minimumSSIM": 0.8480754712775943
+      }
+    },
+    "reserved": {
+      "declared": 6,
+      "previous": {
+        "statusCounts": {
+          "measured": 6
+        },
+        "meanSSIM": 0.9666278567971278,
+        "minimumSSIM": 0.9393636325893785
+      },
+      "updated": {
+        "statusCounts": {
+          "measured": 6
+        },
+        "meanSSIM": 0.9666278567971278,
+        "minimumSSIM": 0.9393636325893785
+      }
+    }
+  },
+  "rows": [
+    {
+      "fixture": "structure",
+      "region": "solid-fill",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9790708419813962,
+        "lpips": {
+          "status": "measured",
+          "value": 0.032905034720897675,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 1344,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 1.1155289421157684,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "ios-structure-solid-fill-previous-side-by-side.png",
+        "heatmap": "ios-structure-solid-fill-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9790708419813962,
+        "lpips": {
+          "status": "measured",
+          "value": 0.032905034720897675,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 1344,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 1.1155289421157684,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "ios-structure-solid-fill-updated-side-by-side.png",
+        "heatmap": "ios-structure-solid-fill-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-structure-solid-fill-overlay.png",
+      "comparison": "ios-structure-solid-fill-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "structure",
+      "region": "nested-view",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9756913388393311,
+        "lpips": {
+          "status": "measured",
+          "value": 0.02347864769399166,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 2484,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 0.5803592814371258,
+        "maxAbsoluteChannelError": 182,
+        "sideBySide": "ios-structure-nested-view-previous-side-by-side.png",
+        "heatmap": "ios-structure-nested-view-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9756913388393311,
+        "lpips": {
+          "status": "measured",
+          "value": 0.02347864769399166,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 2484,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 0.5803592814371258,
+        "maxAbsoluteChannelError": 182,
+        "sideBySide": "ios-structure-nested-view-updated-side-by-side.png",
+        "heatmap": "ios-structure-nested-view-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-structure-nested-view-overlay.png",
+      "comparison": "ios-structure-nested-view-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "structure",
+      "region": "row-flex",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9749642350481854,
+        "lpips": {
+          "status": "measured",
+          "value": 0.035737428814172745,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 1932,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 1.1322488356620093,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "ios-structure-row-flex-previous-side-by-side.png",
+        "heatmap": "ios-structure-row-flex-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9749642350481854,
+        "lpips": {
+          "status": "measured",
+          "value": 0.035737428814172745,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 1932,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 1.1322488356620093,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "ios-structure-row-flex-updated-side-by-side.png",
+        "heatmap": "ios-structure-row-flex-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-structure-row-flex-overlay.png",
+      "comparison": "ios-structure-row-flex-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "structure",
+      "region": "column-flex",
+      "cohort": "reserved",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9893448348758127,
+        "lpips": {
+          "status": "measured",
+          "value": 0.014836150221526623,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 756,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 0.49293413173652695,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "ios-structure-column-flex-previous-side-by-side.png",
+        "heatmap": "ios-structure-column-flex-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9893448348758127,
+        "lpips": {
+          "status": "measured",
+          "value": 0.014836150221526623,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 756,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 0.49293413173652695,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "ios-structure-column-flex-updated-side-by-side.png",
+        "heatmap": "ios-structure-column-flex-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-structure-column-flex-overlay.png",
+      "comparison": "ios-structure-column-flex-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "structure",
+      "region": "absolute-offset",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9756913388548379,
+        "lpips": {
+          "status": "measured",
+          "value": 0.02696436643600464,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 2484,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 0.5803592814371258,
+        "maxAbsoluteChannelError": 182,
+        "sideBySide": "ios-structure-absolute-offset-previous-side-by-side.png",
+        "heatmap": "ios-structure-absolute-offset-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9756913388548379,
+        "lpips": {
+          "status": "measured",
+          "value": 0.02696436643600464,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 2484,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 0.5803592814371258,
+        "maxAbsoluteChannelError": 182,
+        "sideBySide": "ios-structure-absolute-offset-updated-side-by-side.png",
+        "heatmap": "ios-structure-absolute-offset-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-structure-absolute-offset-overlay.png",
+      "comparison": "ios-structure-absolute-offset-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "structure",
+      "region": "uniform-border",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9688899548080963,
+        "lpips": {
+          "status": "measured",
+          "value": 0.05097760632634163,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 2304,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 1.2877445109780439,
+        "maxAbsoluteChannelError": 208,
+        "sideBySide": "ios-structure-uniform-border-previous-side-by-side.png",
+        "heatmap": "ios-structure-uniform-border-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9688899548080963,
+        "lpips": {
+          "status": "measured",
+          "value": 0.05097760632634163,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 2304,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 1.2877445109780439,
+        "maxAbsoluteChannelError": 208,
+        "sideBySide": "ios-structure-uniform-border-updated-side-by-side.png",
+        "heatmap": "ios-structure-uniform-border-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-structure-uniform-border-overlay.png",
+      "comparison": "ios-structure-uniform-border-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "structure",
+      "region": "rounded-border",
+      "cohort": "reserved",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9632499561103534,
+        "lpips": {
+          "status": "measured",
+          "value": 0.021013323217630386,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 3034,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 1.3458266799733865,
+        "maxAbsoluteChannelError": 208,
+        "sideBySide": "ios-structure-rounded-border-previous-side-by-side.png",
+        "heatmap": "ios-structure-rounded-border-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9632499561103534,
+        "lpips": {
+          "status": "measured",
+          "value": 0.021013323217630386,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 3034,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 1.3458266799733865,
+        "maxAbsoluteChannelError": 208,
+        "sideBySide": "ios-structure-rounded-border-updated-side-by-side.png",
+        "heatmap": "ios-structure-rounded-border-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-structure-rounded-border-overlay.png",
+      "comparison": "ios-structure-rounded-border-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "structure",
+      "region": "overflow-hidden",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9787049940592727,
+        "lpips": {
+          "status": "measured",
+          "value": 0.036572229117155075,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 2128,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 0.826957751164338,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "ios-structure-overflow-hidden-previous-side-by-side.png",
+        "heatmap": "ios-structure-overflow-hidden-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9787049940592727,
+        "lpips": {
+          "status": "measured",
+          "value": 0.036572229117155075,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 2128,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 0.826957751164338,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "ios-structure-overflow-hidden-updated-side-by-side.png",
+        "heatmap": "ios-structure-overflow-hidden-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-structure-overflow-hidden-overlay.png",
+      "comparison": "ios-structure-overflow-hidden-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "structure",
+      "region": "opacity-group",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9620021000562636,
+        "lpips": {
+          "status": "measured",
+          "value": 0.04306000843644142,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 2988,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 1.4034131736526947,
+        "maxAbsoluteChannelError": 208,
+        "sideBySide": "ios-structure-opacity-group-previous-side-by-side.png",
+        "heatmap": "ios-structure-opacity-group-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9620021000562636,
+        "lpips": {
+          "status": "measured",
+          "value": 0.04306000843644142,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 2988,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 1.4034131736526947,
+        "maxAbsoluteChannelError": 208,
+        "sideBySide": "ios-structure-opacity-group-updated-side-by-side.png",
+        "heatmap": "ios-structure-opacity-group-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-structure-opacity-group-overlay.png",
+      "comparison": "ios-structure-opacity-group-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "structure",
+      "region": "transform-rotate",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9887896911312104,
+        "lpips": {
+          "status": "measured",
+          "value": 0.02544884756207466,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 846,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 0.48400365934797074,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "ios-structure-transform-rotate-previous-side-by-side.png",
+        "heatmap": "ios-structure-transform-rotate-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9887896911312104,
+        "lpips": {
+          "status": "measured",
+          "value": 0.02544884756207466,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 846,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 0.48400365934797074,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "ios-structure-transform-rotate-updated-side-by-side.png",
+        "heatmap": "ios-structure-transform-rotate-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-structure-transform-rotate-overlay.png",
+      "comparison": "ios-structure-transform-rotate-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "typography",
+      "region": "font-weight",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9118854301894621,
+        "lpips": {
+          "status": "measured",
+          "value": 0.09729966521263123,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 9909,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 7.5782418496340656,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "ios-typography-font-weight-previous-side-by-side.png",
+        "heatmap": "ios-typography-font-weight-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9118854301894621,
+        "lpips": {
+          "status": "measured",
+          "value": 0.09729966521263123,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 9909,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 7.5782418496340656,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "ios-typography-font-weight-updated-side-by-side.png",
+        "heatmap": "ios-typography-font-weight-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-typography-font-weight-overlay.png",
+      "comparison": "ios-typography-font-weight-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "typography",
+      "region": "line-wrap",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.8567174097821255,
+        "lpips": {
+          "status": "measured",
+          "value": 0.18603476881980896,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 14331,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 10.606927811044578,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "ios-typography-line-wrap-previous-side-by-side.png",
+        "heatmap": "ios-typography-line-wrap-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {
+            "line-wrap": {
+              "status": "measured",
+              "value": 14.333335876464844
+            }
+          },
+          "baselineDp": {
+            "line-wrap/0": {
+              "status": "measured",
+              "value": 0.31591796875
+            },
+            "line-wrap/1": {
+              "status": "measured",
+              "value": 0.09423828125
+            },
+            "line-wrap/2": {
+              "status": "measured",
+              "value": 0.50439453125
+            },
+            "line-wrap/3": {
+              "status": "unmeasured"
+            }
+          },
+          "lines": {
+            "line-wrap": {
+              "status": "measured",
+              "value": false
+            }
+          },
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.8567174097821255,
+        "lpips": {
+          "status": "measured",
+          "value": 0.18603476881980896,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 14331,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 10.606927811044578,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "ios-typography-line-wrap-updated-side-by-side.png",
+        "heatmap": "ios-typography-line-wrap-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {
+            "line-wrap": {
+              "status": "measured",
+              "value": 14.333335876464844
+            }
+          },
+          "baselineDp": {
+            "line-wrap/0": {
+              "status": "measured",
+              "value": 0.31591796875
+            },
+            "line-wrap/1": {
+              "status": "measured",
+              "value": 0.09423828125
+            },
+            "line-wrap/2": {
+              "status": "measured",
+              "value": 0.50439453125
+            },
+            "line-wrap/3": {
+              "status": "unmeasured"
+            }
+          },
+          "lines": {
+            "line-wrap": {
+              "status": "measured",
+              "value": false
+            }
+          },
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-typography-line-wrap-overlay.png",
+      "comparison": "ios-typography-line-wrap-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "typography",
+      "region": "line-height",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.8664176777315993,
+        "lpips": {
+          "status": "measured",
+          "value": 0.20911386609077454,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 13929,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 10.00105123087159,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "ios-typography-line-height-previous-side-by-side.png",
+        "heatmap": "ios-typography-line-height-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {
+            "line-height": {
+              "status": "measured",
+              "value": 22
+            }
+          },
+          "baselineDp": {
+            "line-height/0": {
+              "status": "measured",
+              "value": 0.52099609375
+            },
+            "line-height/1": {
+              "status": "measured",
+              "value": 0.52099609375
+            },
+            "line-height/2": {
+              "status": "measured",
+              "value": 0.52099609375
+            },
+            "line-height/3": {
+              "status": "unmeasured"
+            }
+          },
+          "lines": {
+            "line-height": {
+              "status": "measured",
+              "value": false
+            }
+          },
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.8664176777315993,
+        "lpips": {
+          "status": "measured",
+          "value": 0.20911386609077454,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 13929,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 10.00105123087159,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "ios-typography-line-height-updated-side-by-side.png",
+        "heatmap": "ios-typography-line-height-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {
+            "line-height": {
+              "status": "measured",
+              "value": 22
+            }
+          },
+          "baselineDp": {
+            "line-height/0": {
+              "status": "measured",
+              "value": 0.52099609375
+            },
+            "line-height/1": {
+              "status": "measured",
+              "value": 0.52099609375
+            },
+            "line-height/2": {
+              "status": "measured",
+              "value": 0.52099609375
+            },
+            "line-height/3": {
+              "status": "unmeasured"
+            }
+          },
+          "lines": {
+            "line-height": {
+              "status": "measured",
+              "value": false
+            }
+          },
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-typography-line-height-overlay.png",
+      "comparison": "ios-typography-line-height-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "typography",
+      "region": "letter-spacing",
+      "cohort": "reserved",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9393636325893785,
+        "lpips": {
+          "status": "measured",
+          "value": 0.08755405992269516,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 6525,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 5.224213240186294,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "ios-typography-letter-spacing-previous-side-by-side.png",
+        "heatmap": "ios-typography-letter-spacing-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9393636325893785,
+        "lpips": {
+          "status": "measured",
+          "value": 0.08755405992269516,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 6525,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 5.224213240186294,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "ios-typography-letter-spacing-updated-side-by-side.png",
+        "heatmap": "ios-typography-letter-spacing-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-typography-letter-spacing-overlay.png",
+      "comparison": "ios-typography-letter-spacing-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "typography",
+      "region": "center-alignment",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9412759650332043,
+        "lpips": {
+          "status": "measured",
+          "value": 0.03097989782691002,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 7110,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 3.1330172987358615,
+        "maxAbsoluteChannelError": 196,
+        "sideBySide": "ios-typography-center-alignment-previous-side-by-side.png",
+        "heatmap": "ios-typography-center-alignment-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9412759650332043,
+        "lpips": {
+          "status": "measured",
+          "value": 0.03097989782691002,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 7110,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 3.1330172987358615,
+        "maxAbsoluteChannelError": 196,
+        "sideBySide": "ios-typography-center-alignment-updated-side-by-side.png",
+        "heatmap": "ios-typography-center-alignment-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-typography-center-alignment-overlay.png",
+      "comparison": "ios-typography-center-alignment-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "typography",
+      "region": "right-alignment",
+      "cohort": "reserved",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.940760307957815,
+        "lpips": {
+          "status": "measured",
+          "value": 0.04436172544956207,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 7117,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 3.184738855622089,
+        "maxAbsoluteChannelError": 196,
+        "sideBySide": "ios-typography-right-alignment-previous-side-by-side.png",
+        "heatmap": "ios-typography-right-alignment-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.940760307957815,
+        "lpips": {
+          "status": "measured",
+          "value": 0.04436172544956207,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 7117,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 3.184738855622089,
+        "maxAbsoluteChannelError": 196,
+        "sideBySide": "ios-typography-right-alignment-updated-side-by-side.png",
+        "heatmap": "ios-typography-right-alignment-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-typography-right-alignment-overlay.png",
+      "comparison": "ios-typography-right-alignment-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "typography",
+      "region": "nested-text",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9066105709983971,
+        "lpips": {
+          "status": "measured",
+          "value": 0.1932884305715561,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 9466,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 6.205014970059881,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "ios-typography-nested-text-previous-side-by-side.png",
+        "heatmap": "ios-typography-nested-text-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9066105709983971,
+        "lpips": {
+          "status": "measured",
+          "value": 0.1932884305715561,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 9466,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 6.205014970059881,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "ios-typography-nested-text-updated-side-by-side.png",
+        "heatmap": "ios-typography-nested-text-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-typography-nested-text-overlay.png",
+      "comparison": "ios-typography-nested-text-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "typography",
+      "region": "text-ellipsis",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.959664726918128,
+        "lpips": {
+          "status": "measured",
+          "value": 0.06108265370130539,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 4138,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 2.9599983366600133,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "ios-typography-text-ellipsis-previous-side-by-side.png",
+        "heatmap": "ios-typography-text-ellipsis-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {
+            "text-ellipsis": {
+              "status": "measured",
+              "value": 1.333333969116211
+            }
+          },
+          "baselineDp": {
+            "text-ellipsis/0": {
+              "status": "measured",
+              "value": 0.31591796875
+            }
+          },
+          "lines": {
+            "text-ellipsis": {
+              "status": "measured",
+              "value": false
+            }
+          },
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.959664726918128,
+        "lpips": {
+          "status": "measured",
+          "value": 0.06108265370130539,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 4138,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 2.9599983366600133,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "ios-typography-text-ellipsis-updated-side-by-side.png",
+        "heatmap": "ios-typography-text-ellipsis-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {
+            "text-ellipsis": {
+              "status": "measured",
+              "value": 1.333333969116211
+            }
+          },
+          "baselineDp": {
+            "text-ellipsis/0": {
+              "status": "measured",
+              "value": 0.31591796875
+            }
+          },
+          "lines": {
+            "text-ellipsis": {
+              "status": "measured",
+              "value": false
+            }
+          },
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-typography-text-ellipsis-overlay.png",
+      "comparison": "ios-typography-text-ellipsis-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "typography",
+      "region": "rtl-text",
+      "cohort": "tuning",
+      "previous": {
+        "status": "unsupported",
+        "reason": "Upstream Fantom does not implement general bidirectional script shaping."
+      },
+      "updated": {
+        "status": "unsupported",
+        "reason": "Upstream Fantom does not implement general bidirectional script shaping."
+      }
+    },
+    {
+      "fixture": "typography",
+      "region": "text-decoration",
+      "cohort": "tuning",
+      "previous": {
+        "status": "unsupported",
+        "reason": "Upstream Fantom does not paint these text decorations."
+      },
+      "updated": {
+        "status": "unsupported",
+        "reason": "Upstream Fantom does not paint these text decorations."
+      }
+    },
+    {
+      "fixture": "components",
+      "region": "image-cover",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9885475554870454,
+        "lpips": {
+          "status": "measured",
+          "value": 0.02094549685716629,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 13562,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 0.8877727877578176,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "ios-components-image-cover-previous-side-by-side.png",
+        "heatmap": "ios-components-image-cover-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9885475554870454,
+        "lpips": {
+          "status": "measured",
+          "value": 0.02094549685716629,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 13562,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 0.8877727877578176,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "ios-components-image-cover-updated-side-by-side.png",
+        "heatmap": "ios-components-image-cover-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-components-image-cover-overlay.png",
+      "comparison": "ios-components-image-cover-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "components",
+      "region": "image-contain",
+      "cohort": "reserved",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.985065197476613,
+        "lpips": {
+          "status": "measured",
+          "value": 0.012513302266597748,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 4336,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 0.5913473053892215,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "ios-components-image-contain-previous-side-by-side.png",
+        "heatmap": "ios-components-image-contain-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.985065197476613,
+        "lpips": {
+          "status": "measured",
+          "value": 0.012513302266597748,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 4336,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 0.5913473053892215,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "ios-components-image-contain-updated-side-by-side.png",
+        "heatmap": "ios-components-image-contain-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-components-image-contain-overlay.png",
+      "comparison": "ios-components-image-contain-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "components",
+      "region": "product-card",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9134801671163897,
+        "lpips": {
+          "status": "measured",
+          "value": 0.0968015193939209,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 14334,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 5.324431137724551,
+        "maxAbsoluteChannelError": 196,
+        "sideBySide": "ios-components-product-card-previous-side-by-side.png",
+        "heatmap": "ios-components-product-card-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9134801671163897,
+        "lpips": {
+          "status": "measured",
+          "value": 0.0968015193939209,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 14334,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 5.324431137724551,
+        "maxAbsoluteChannelError": 196,
+        "sideBySide": "ios-components-product-card-updated-side-by-side.png",
+        "heatmap": "ios-components-product-card-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-components-product-card-overlay.png",
+      "comparison": "ios-components-product-card-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "components",
+      "region": "form-field",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.8480754712775943,
+        "lpips": {
+          "status": "measured",
+          "value": 0.16085852682590485,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 16088,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 10.23728875582169,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "ios-components-form-field-previous-side-by-side.png",
+        "heatmap": "ios-components-form-field-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.8480754712775943,
+        "lpips": {
+          "status": "measured",
+          "value": 0.16085852682590485,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 16088,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 10.23728875582169,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "ios-components-form-field-updated-side-by-side.png",
+        "heatmap": "ios-components-form-field-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-components-form-field-overlay.png",
+      "comparison": "ios-components-form-field-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "components",
+      "region": "list-row",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9175979662832799,
+        "lpips": {
+          "status": "measured",
+          "value": 0.06081222742795944,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 9756,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 4.80649866932801,
+        "maxAbsoluteChannelError": 196,
+        "sideBySide": "ios-components-list-row-previous-side-by-side.png",
+        "heatmap": "ios-components-list-row-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9175979662832799,
+        "lpips": {
+          "status": "measured",
+          "value": 0.06081222742795944,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 9756,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 4.80649866932801,
+        "maxAbsoluteChannelError": 196,
+        "sideBySide": "ios-components-list-row-updated-side-by-side.png",
+        "heatmap": "ios-components-list-row-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-components-list-row-overlay.png",
+      "comparison": "ios-components-list-row-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "components",
+      "region": "error-state",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.8716973881101966,
+        "lpips": {
+          "status": "measured",
+          "value": 0.12622526288032532,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 15025,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 7.129279773785762,
+        "maxAbsoluteChannelError": 231,
+        "sideBySide": "ios-components-error-state-previous-side-by-side.png",
+        "heatmap": "ios-components-error-state-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.8716973881101966,
+        "lpips": {
+          "status": "measured",
+          "value": 0.12622526288032532,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 15025,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 7.129279773785762,
+        "maxAbsoluteChannelError": 231,
+        "sideBySide": "ios-components-error-state-updated-side-by-side.png",
+        "heatmap": "ios-components-error-state-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-components-error-state-overlay.png",
+      "comparison": "ios-components-error-state-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "components",
+      "region": "loading-state",
+      "cohort": "reserved",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9819832117727944,
+        "lpips": {
+          "status": "measured",
+          "value": 0.011726448312401772,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 2446,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 0.2422787757817698,
+        "maxAbsoluteChannelError": 36,
+        "sideBySide": "ios-components-loading-state-previous-side-by-side.png",
+        "heatmap": "ios-components-loading-state-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9819832117727944,
+        "lpips": {
+          "status": "measured",
+          "value": 0.011726448312401772,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 2446,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 0.2422787757817698,
+        "maxAbsoluteChannelError": 36,
+        "sideBySide": "ios-components-loading-state-updated-side-by-side.png",
+        "heatmap": "ios-components-loading-state-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-components-loading-state-overlay.png",
+      "comparison": "ios-components-loading-state-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "components",
+      "region": "segmented-control",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9222632075731868,
+        "lpips": {
+          "status": "measured",
+          "value": 0.07611466944217682,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 8975,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 4.105856620093147,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "ios-components-segmented-control-previous-side-by-side.png",
+        "heatmap": "ios-components-segmented-control-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9222632075731868,
+        "lpips": {
+          "status": "measured",
+          "value": 0.07611466944217682,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 8975,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 4.105856620093147,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "ios-components-segmented-control-updated-side-by-side.png",
+        "heatmap": "ios-components-segmented-control-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-components-segmented-control-overlay.png",
+      "comparison": "ios-components-segmented-control-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "components",
+      "region": "complex-grid",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9448399006161518,
+        "lpips": {
+          "status": "measured",
+          "value": 0.0776609256863594,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 3768,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 2.782022621423819,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "ios-components-complex-grid-previous-side-by-side.png",
+        "heatmap": "ios-components-complex-grid-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9448399006161518,
+        "lpips": {
+          "status": "measured",
+          "value": 0.0776609256863594,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 3768,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 2.782022621423819,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "ios-components-complex-grid-updated-side-by-side.png",
+        "heatmap": "ios-components-complex-grid-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "ios-components-complex-grid-overlay.png",
+      "comparison": "ios-components-complex-grid-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "components",
+      "region": "native-switch",
+      "cohort": "tuning",
+      "previous": {
+        "status": "unsupported",
+        "reason": "Mirage does not register a native Switch capture adapter."
+      },
+      "updated": {
+        "status": "unsupported",
+        "reason": "Mirage does not register a native Switch capture adapter."
+      }
+    }
+  ],
+  "currentLpipsInheritedFromIdenticalPixels": 27
+}

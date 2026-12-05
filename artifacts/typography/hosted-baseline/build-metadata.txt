@@ -1,0 +1,20 @@
+react_native_revision=d1204acd5c8fce70bcb53c76dbf304a78fd22887
+configuration=Debug
+native_runtime_requires=Ubuntu 22.04 glibc/libstdc++ and libicu70 or ABI-compatible equivalents
+Linux x86_64
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+
+String dump of section '.comment':
+  [     0]  GCC: (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  [    2d]  Ubuntu clang version 14.0.0-1ubuntu1.1

@@ -1,0 +1,238 @@
+{
+  "scenarios": [
+    {
+      "name": "iPhone 16 Pro profile at 1x, persistent debug",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_SESSION_PHASES=1",
+        "MIRAGE_PIXEL_DENSITY=1",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "debug"
+      ],
+      "samples": 3,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        402,
+        874
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "Three new sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+      "buildConfiguration": "Clean Fantom debug CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+      "requiredPhases": [
+        "session_host_startup",
+        "session_first_host_to_png",
+        "session_host_to_png",
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
+      ]
+    },
+    {
+      "name": "iPhone 16 Pro profile at 2x, persistent debug",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_SESSION_PHASES=1",
+        "MIRAGE_PIXEL_DENSITY=2",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "debug"
+      ],
+      "samples": 3,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        804,
+        1748
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "Three new sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+      "buildConfiguration": "Clean Fantom debug CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+      "requiredPhases": [
+        "session_host_startup",
+        "session_first_host_to_png",
+        "session_host_to_png",
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
+      ]
+    },
+    {
+      "name": "iPhone 16 Pro profile at 3x, persistent debug",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_SESSION_PHASES=1",
+        "MIRAGE_PIXEL_DENSITY=3",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "debug"
+      ],
+      "samples": 3,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        1206,
+        2622
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "Three new sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+      "buildConfiguration": "Clean Fantom debug CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+      "requiredPhases": [
+        "session_host_startup",
+        "session_first_host_to_png",
+        "session_host_to_png",
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
+      ]
+    },
+    {
+      "name": "iPhone 16 Pro profile at 1x, persistent release",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_SESSION_PHASES=1",
+        "MIRAGE_PIXEL_DENSITY=1",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "release"
+      ],
+      "samples": 3,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        402,
+        874
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "Three new sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+      "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+      "requiredPhases": [
+        "session_host_startup",
+        "session_first_host_to_png",
+        "session_host_to_png",
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
+      ]
+    },
+    {
+      "name": "iPhone 16 Pro profile at 2x, persistent release",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_SESSION_PHASES=1",
+        "MIRAGE_PIXEL_DENSITY=2",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "release"
+      ],
+      "samples": 3,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        804,
+        1748
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "Three new sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+      "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+      "requiredPhases": [
+        "session_host_startup",
+        "session_first_host_to_png",
+        "session_host_to_png",
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
+      ]
+    },
+    {
+      "name": "iPhone 16 Pro profile at 3x, persistent release",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_SESSION_PHASES=1",
+        "MIRAGE_PIXEL_DENSITY=3",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "release"
+      ],
+      "samples": 3,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        1206,
+        2622
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "Three new sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+      "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+      "requiredPhases": [
+        "session_host_startup",
+        "session_first_host_to_png",
+        "session_host_to_png",
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mirage native fidelity</title>
+<style>
+  :root{color-scheme:light; font:16px system-ui; color:#19302e; background:#f4f6f5}
+  body{margin:0} main{max-width:1240px; margin:auto; padding:3rem clamp(1rem,4vw,3.5rem)}
+  h1{margin:0; font-size:clamp(2rem,5vw,3.3rem); letter-spacing:-.05em}
+  p{margin:.7rem 0 1.4rem; line-height:1.55} section{padding:1.25rem 0}
+  .toolbar{display:flex; align-items:end; gap:1rem; flex-wrap:wrap; padding:1.25rem; background:#e4eeeb}
+  label{display:grid; gap:.35rem; font-weight:650} select{font:inherit; padding:.45rem; border:1px solid #75918a; border-radius:.3rem; background:white}
+  img{display:block; width:100%; height:auto; background:white} [hidden]{display:none!important}
+  table{border-collapse:collapse; width:100%; min-width:32rem; background:white}
+  th,td{text-align:left; padding:.6rem; border-bottom:1px solid #cfddd7}
+  .scroll{overflow:auto} caption{text-align:left; padding:.5rem 0; font-weight:650}
+  th{font-size:.85rem} button{font:inherit; color:#185955; cursor:pointer; border:0; padding:0; background:none; text-align:left; text-decoration:underline}
+  pre{white-space:pre-wrap; overflow-wrap:anywhere} details{margin:1rem 0}
+</style>
+<main>
+<h1>Mirage native fidelity</h1>
+<p>Retained Linux renders compared with the frozen iOS and Android references. All declared content cases are counted, including unsupported cases.</p>
+<p><strong>Capture scope.</strong> Current Mirage uses the integrated persistent renderer and fast PNG encoding with the standard system-font policy. These content crops omit the status-bar and gesture-indicator bands. The system-chrome and matched-font experiments use separate captures.</p>
+<div class="toolbar">
+  <label>Platform<select id="platform"><option value="ios">iOS</option><option value="android">Android</option></select></label>
+  <label>Case<select id="fixture"></select></label>
+  <label>View<select id="view"><option value="overlay">Color overlay</option><option value="comparison">Side by side and heatmaps</option></select></label>
+</div>
+<section aria-live="polite">
+  <h2 id="heading">Selected case</h2>
+  <p id="metrics"></p>
+  <p id="legend" hidden><strong style="color:#0067ac">Blue</strong> marks darker native pixels.
+  <strong style="color:#c04707">Orange</strong> marks darker Mirage pixels.
+  Purple marks color differences at equal brightness. Boxes and horizontal lines show reported text bounds and baselines when available.</p>
+  <img id="comparison" alt="Native reference, previous Mirage, current Mirage, and their two difference heatmaps">
+  <details id="details"><summary>Geometry and diagnostics</summary><pre id="geometry"></pre></details>
+</section>
+<div class="scroll">
+  <table><caption id="coverage"></caption><thead><tr><th>Case</th><th>Cohort</th><th>Previous SSIM</th><th>Current SSIM</th><th>Change</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<section id="benchmark" hidden>
+  <h2>Canonical benchmark</h2>
+  <p id="benchmark-revision"></p>
+  <div class="scroll"><table><caption>Linux performance</caption>
+  <thead><tr><th>Scenario</th><th>Passed / failed</th><th>p50 ms</th><th>p95 ms</th><th>p99 ms</th></tr></thead>
+  <tbody id="performance-rows"></tbody></table></div>
+  <details><summary>Runtime provenance and Milestone 0 comparisons</summary><pre id="benchmark-detail"></pre></details>
+</section>
+</main>
+<script type="application/json" id="report-data">/* MIRAGE_REPORT_DATA */</script>
+<script>
+  const report = JSON.parse(document.getElementById('report-data').textContent);
+  const byId = id => document.getElementById(id);
+  const platform = byId('platform'), fixture = byId('fixture');
+  const score = sample => sample.ssim?.toFixed(4) ?? sample.status;
+  const delta = value => value === undefined ? 'Unmeasured' : value > 0 ? '+' + value.toFixed(4) : value.toFixed(4);
+  function selectCase() {
+    const item = report[platform.value].rows[Number(fixture.value)];
+    byId('heading').textContent = item.region;
+    byId('metrics').textContent = 'Previous ' + score(item.previous) + ' · Current ' + score(item.updated) + ' · Change ' + delta(item.ssimDelta);
+    const image = byId('comparison');
+    const view = byId('view').value;
+    const pixels = item[view + 'Image'];
+    byId('legend').hidden = view !== 'overlay' || !pixels;
+    image.alt = view === 'overlay' ? 'Native and Mirage directional pixel differences' :
+      'Native reference, previous Mirage, current Mirage, and their two difference heatmaps';
+    image.hidden = !pixels;
+    if (pixels) image.src = 'data:image/png;base64,' + pixels;
+    else image.removeAttribute('src');
+    byId('geometry').textContent = JSON.stringify({
+      previous: item.previous.geometry ?? item.previous.reason ?? item.previous.status,
+      current: item.updated.geometry ?? item.updated.reason ?? item.updated.status,
+      lpips: {previous: item.previous.lpips, current: item.updated.lpips, delta: item.lpipsDelta},
+    }, null, 2);
+  }
+  function selectPlatform() {
+    const data = report[platform.value];
+    fixture.replaceChildren();
+    byId('rows').replaceChildren();
+    const all = data.summaries.all, held = data.summaries.reserved;
+    byId('coverage').textContent = (all.updated.statusCounts.measured ?? 0) + ' / ' +
+      all.declared + ' cases measured · mean SSIM ' + (all.updated.meanSSIM?.toFixed(4) ?? 'unmeasured') +
+      ' · reserved mean ' + (held.updated.meanSSIM?.toFixed(4) ?? 'unmeasured');
+    data.rows.forEach((item, index) => {
+      fixture.add(new Option(item.region, index));
+      const tr = byId('rows').insertRow();
+      const button = document.createElement('button');
+      button.textContent = item.region;
+      button.onclick = () => { fixture.value = index; selectCase(); byId('heading').scrollIntoView(); };
+      tr.insertCell().append(button);
+      for (const value of [item.cohort, score(item.previous), score(item.updated), delta(item.ssimDelta)]) {
+        tr.insertCell().textContent = value;
+      }
+    });
+    selectCase();
+  }
+  if (report.provenance) {
+    byId('benchmark').hidden = false;
+    byId('benchmark-revision').textContent = 'Mirage commit ' + report.provenance.mirageCommit;
+    const format = value => Number.isFinite(value) ? value.toFixed(2) : 'Unmeasured';
+    for (const entry of report.performance) {
+      const tr = byId('performance-rows').insertRow();
+      for (const value of [entry.scenario, entry.passed + ' / ' + entry.failed,
+        ...['p50', 'p95', 'p99'].map(key => format(entry.latency?.[key]))]) tr.insertCell().textContent = value;
+    }
+    byId('benchmark-detail').textContent = JSON.stringify({
+      environment: report.provenance, milestoneZero: report.milestoneZero,
+    }, null, 2);
+  }
+  platform.onchange = selectPlatform;
+  fixture.onchange = selectCase;
+  byId('view').onchange = selectCase;
+  selectPlatform();
+</script>
+</html>

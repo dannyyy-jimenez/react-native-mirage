@@ -61,6 +61,51 @@ See [feature coverage](SUPPORTED_FEATURES.md), [performance](BENCHMARKS.md),
 For the clean GitHub-hosted build, validation artifacts, and draft package
 workflow, see the [CI procedure](docs/CI.md).
 
+For repeated captures of a single fixture, [run a persistent Fantom session](docs/PERSISTENT_RENDERING.md).
+### Developer CLI with a precompiled runtime
+
+On Linux x86-64, use Node 22.14.0 with Corepack, Git, Python 3, curl, and Ubuntu
+22.04's `libicu70` and `libstdc++6` runtime libraries. Installation prepares
+the pinned Fantom JavaScript checkout and verifies the release archive SHA-256
+and its internal file manifest. Native compilation, the JDK, and Android SDK
+are unnecessary for this workflow.
+
+```sh
+# From the Mirage checkout. Alternatively download the CLI tarball from CI.
+npm pack
+
+# In the consumer project.
+npm install /path/to/react-native-mirage-0.1.0-dev.0.tgz
+
+# After a reviewed version is published, substitute its release tag.
+npx --no-install mirage install --version v0.1.0
+
+# Or install a trusted archive and its accompanying SHA-256 file.
+npx --no-install mirage install --archive /path/to/mirage-runtime-linux-x86_64.tar.gz \
+  --checksum /path/to/mirage-runtime-linux-x86_64.tar.gz.sha256
+
+npx --no-install mirage render --fixture device --output results/device.png \
+  --layout results/device.json --diagnostics results/device.diagnostics.json
+
+npx --no-install mirage render --fixture /path/to/fixture --output results/component.png \
+  --profile profiles/iphone-16-pro.json --mode component --size 320x240
+```
+
+The fixture directory contains an `index.js` that default-exports a React
+component. It may import app source copied into the fixture directory and use
+explicit providers or native module adapters. `--layout` writes Fantom's
+mounted Fabric tree and reports a missing layout if its metrics are unavailable.
+The CLI reports Fantom's missing or unsupported image errors and lists the
+coverage limits on successful captures. Pass `--diagnostics` to write a JSON
+report with the render status and diagnostic codes. See [device profiles](DEVICE_PROFILES.md)
+and [supported features](SUPPORTED_FEATURES.md).
+
+The default paths are `.build/react-native` for the pinned checkout and
+`.build/runtimes` for verified packages. Set `MIRAGE_RN_ROOT` to reuse a pinned
+checkout and `MIRAGE_RUNTIME_HOME` to share an installed runtime between
+Mirage clones. Rendering private or untrusted fixture code still requires an
+isolated environment with loopback available for Metro.
+
 ### Run the exact upstream CI build
 
 The initial captures and timings use the Debug runner produced by React Native's
@@ -83,3 +128,28 @@ quota. GitHub Actions has since completed clean Debug and Release source builds
 on standard Ubuntu. The original upstream CI binary ran the unchanged production fixture on Debian 13 and in an offline
 Ubuntu 24.04 container. Independent captures matched byte for byte.
 [Upstream Ubuntu CI run](https://github.com/react/react-native/actions/runs/47040398688)
+
+## Integrated preview draft
+
+The combined runtime includes the installable CLI and retained Fantom
+worker, with the frozen native-fidelity suite as a regression check.
+
+```sh
+printf '%s\n' '{"id":"first"}' '{"id":"second"}' | \
+  mirage session --fixture ./my-fixture --output ./preview-pngs
+```
+
+The command uses the installed Linux runtime and emits one JSON-lines
+response per request. Packaged runtimes with encoder controls default to
+Level 1 / None for sessions. Select `--encoding baseline` for the upstream
+PNG settings. Runtimes without the encoder patch continue using their native
+settings. Use `mirage render` for one-shot PNG, Fabric layout
+metadata, and diagnostics.
+
+[Consolidated offline fidelity report](artifacts/integrated-fidelity/report.html)
+contains native, previous, current, and diff images for declared cases on both
+platforms. The color overlay uses blue where native is darker and orange where
+Mirage is darker. It annotates measured text bounds and baselines where present.
+It covers the integrated default system-font renderer. The optional modeled
+chrome and matched-font typography experiments have their own captures. Download and open it locally. Its two JSON documents preserve
+unsupported rows and flag LPIPS inherited from matching decoded pixels.

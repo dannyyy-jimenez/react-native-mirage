@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Mirage Fidelity</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f3f5f6;
+    --surface: #fff;
+    --ink: #142622;
+    --muted: #47635c;
+    --line: #c9d5d0;
+    --accent: #125c47;
+    --selection: #40d7a9;
+    --warning: #863515;
+    font: 15px/1.45 system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  header, main { width: min(1320px, calc(100% - 40px)); margin-inline: auto; }
+  header { padding-block: 28px 18px; }
+  h1 { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1; letter-spacing: -.055em; margin: 0; }
+  h2 { font-size: 1.2rem; line-height: 1.15; margin: 0; }
+  h3 { margin: 14px 0 4px; font-size: .93rem; }
+  p { margin: 8px 0; }
+  .muted { color: var(--muted); }
+  button, select, input { font: inherit; }
+  button, select {
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    padding: 8px 12px;
+  }
+  button { cursor: pointer; }
+  button[aria-pressed="true"] { color: white; background: var(--accent); border-color: var(--accent); }
+  :focus-visible { outline: 3px solid #255aa8; outline-offset: 3px; }
+  .toolbar {
+    display: flex;
+    gap: 12px 22px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: end;
+    border-block: 1px solid var(--line);
+    padding: 13px 0;
+    margin-block-end: 24px;
+  }
+  .controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  label { display: flex; align-items: center; gap: 8px; }
+  #opacity { accent-color: var(--accent); width: 125px; }
+  [hidden] { display: none !important; }
+  .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+  .views { display: flex; justify-content: center; gap: 16px; align-items: start; }
+  figure { width: min(100%, 310px); margin: 0; min-width: 0; }
+  figcaption { font-weight: 650; color: var(--muted); margin-bottom: 9px; }
+  .screen { position: relative; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+  .screen img { display: block; width: 100%; height: auto; }
+  .screen .overlay { position: absolute; inset: 0; }
+  .marker {
+    position: absolute;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    color: inherit;
+    background: transparent;
+    padding: 0;
+  }
+  .marker:hover { border-color: #387bb4; background: #6dbdff1c; }
+  .marker.active { border: 2px solid var(--selection); box-shadow: inset 0 0 0 1px #122f28; background: transparent; }
+  aside { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .selector { display: block; margin: 16px 0; }
+  .selector select { width: 100%; margin-top: 5px; }
+  dl { margin: 12px 0 0; display: grid; gap: 6px 15px; grid-template-columns: 1fr auto; }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-variant-numeric: tabular-nums; }
+  #metrics { border-top: 1px solid var(--line); padding-top: 14px; }
+  #guidance { padding: 0 0 14px; }
+  .warn { color: var(--warning); }
+  .line-list { margin: 3px 0; padding-left: 24px; }
+  .line-list code { white-space: break-spaces; overflow-wrap: anywhere; }
+  .caption { margin-top: 12px; }
+  details { margin-bottom: 16px; }
+  details summary { cursor: pointer; }
+  details code { overflow-wrap: anywhere; }
+  .geometry { margin-top: 12px; }
+  .geometry table { width: 100%; border-spacing: 0; font-variant-numeric: tabular-nums; }
+  .geometry td, .geometry th { padding: 4px; text-align: start; border-bottom: 1px solid var(--line); }
+  @media (max-width: 860px) {
+    .workspace { grid-template-columns: 1fr; }
+    aside { grid-row: 1; }
+  }
+  @media (max-width: 500px) {
+    header, main { width: calc(100% - 24px); }
+    header { padding-top: 20px; }
+    .toolbar { gap: 10px; }
+    .views { gap: 7px; }
+    button, select { padding: 7px 9px; }
+  }
+</style>
+<body>
+<header>
+  <h1>Mirage fidelity</h1>
+  <p class="muted" id="provenance"></p>
+</header>
+<main>
+  <section class="toolbar" aria-label="Comparison controls">
+    <div class="controls" id="platforms" aria-label="Native platform"></div>
+    <label>Fixture sheet <select id="pages"></select></label>
+    <div class="controls" id="modes" aria-label="Display mode">
+      <button type="button" data-mode="pair">Side by side</button>
+      <button type="button" data-mode="overlay">Overlay</button>
+      <button type="button" data-mode="heatmap">Heatmap</button>
+    </div>
+    <label id="opacity-control" hidden>Linux opacity
+      <input id="opacity" type="range" min="0" max="100" value="50">
+      <output id="opacity-value">50%</output>
+    </label>
+  </section>
+  <div class="workspace">
+    <section aria-label="Screenshot comparison">
+      <div class="views" id="views"></div>
+      <p class="caption muted" id="caption"></p>
+    </section>
+    <aside aria-labelledby="annotation-title">
+      <h2 id="annotation-title">Regions</h2>
+      <p id="coverage" class="muted"></p>
+      <label class="selector">Selected region <select id="regions"></select></label>
+      <section id="metrics" aria-live="polite"></section>
+    </aside>
+  </div>
+  <p id="guidance" class="muted">Full-frame comparisons include system chrome. Content scores cover only the named component regions.</p>
+  <details class="muted">
+    <summary>Capture and metric provenance</summary>
+    <p>Native and Linux captures are aligned by device pixels. Scores reflect differences in fonts, framework versions, layout, and rasterization.</p>
+    <p>CPU Fantom revision <code id="fantom-revision"></code></p>
+    <p>LPIPS 0.1.4 on CPU with AlexNet. Model SHA-256 <code id="model-digest"></code></p>
+  </details>
+</main>
+<noscript>This offline report needs JavaScript to switch captures and inspect regions.</noscript>
+<script type="application/json" id="evidence"><!-- MIRAGE_EVIDENCE --></script>
+<script>
+  'use strict';
+  const evidence = JSON.parse(document.querySelector('#evidence').textContent);
+  const {sources, fantomRevision, alexnetSha256} = evidence;
+  const byId = name => document.getElementById(name);
+  byId('fantom-revision').textContent = fantomRevision;
+  byId('model-digest').textContent = alexnetSha256;
+  const state = {platform: 'ios', page: 'typography', region: 'line-wrap', mode: 'pair'};
+  const labels = {'system-top': 'Top safe area', 'system-bottom': 'Bottom safe area'};
+  const viewModes = {
+    pair: ['Native reference', 'Linux Fantom'],
+    overlay: ['Native reference + Linux Fantom'],
+    heatmap: ['Maximum RGBA difference'],
+  };
+
+  function title(id) {
+    if (!id) return 'Full frame';
+    return labels[id] ?? id[0].toUpperCase() + id.slice(1).replaceAll('-', ' ');
+  }
+
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function options(select, items, selected) {
+    select.replaceChildren(...items.map(([id, name]) => {
+      const option = element('option', name);
+      option.value = id;
+      return option;
+    }));
+    select.value = selected;
+  }
+
+  function describe(panel, entries) {
+    const list = element('dl');
+    for (const [key, value] of entries) list.append(element('dt', key), element('dd', value));
+    panel.append(list);
+  }
+
+  function selection() {
+    const source = sources.find(entry => entry.id === state.platform);
+    return [source, source.pages.find(page => page.id === state.page)];
+  }
+
+  function screenshot(page, kind, caption) {
+    const figure = element('figure');
+    const screen = element('div', undefined, 'screen');
+    const [width, height] = page.size;
+    const image = element('img');
+    image.alt = caption;
+    image.src = page.images[kind];
+    image.width = width;
+    image.height = height;
+    screen.append(image);
+    if (state.mode === 'overlay') {
+      const overlay = element('img', undefined, 'overlay');
+      overlay.alt = '';
+      overlay.src = page.images.mirage;
+      overlay.style.opacity = byId('opacity').value / 100;
+      screen.append(overlay);
+    }
+    for (const [id, region] of Object.entries(page.regions)) {
+      const [x, y, w, h] = region.rectPx;
+      const marker = element('button', undefined, 'marker');
+      marker.type = 'button';
+      marker.tabIndex = -1;
+      marker.dataset.region = id;
+      marker.title = title(id);
+      marker.setAttribute('aria-label', title(id));
+      marker.style.left = x / width * 100 + '%';
+      marker.style.top = y / height * 100 + '%';
+      marker.style.width = w / width * 100 + '%';
+      marker.style.height = h / height * 100 + '%';
+      marker.addEventListener('click', () => pickRegion(id));
+      screen.append(marker);
+    }
+    figure.append(element('figcaption', caption), screen);
+    return figure;
+  }
+
+  function geometry(panel, page, row) {
+    const reported = row.geometry;
+    if (!row.region || !reported || !Object.values(reported).some(value => Object.keys(value).length)) return;
+    const summary = [];
+    for (const [, value] of Object.entries(reported.boundsDp)) {
+      summary.push(['Max bounds edge Δ', value.status === 'measured' ? value.value.toFixed(2) + ' dp' : 'Unmeasured']);
+    }
+    const baseline = Object.values(reported.baselineDp).filter(value => value.status === 'measured');
+    if (baseline.length) {
+      summary.push(['Max shared line baseline Δ', Math.max(...baseline.map(value => value.value)).toFixed(2) + ' dp']);
+    }
+    if (summary.length) describe(panel, summary);
+    addBaselineDetails(panel, page, reported.baselineDp);
+    for (const [key, value] of Object.entries(reported.lines)) {
+      panel.append(element('p', value.status !== 'measured' ? 'Line comparison unmeasured'
+        : value.value ? 'Reported line strings match' : 'Reported line strings differ', 'muted'));
+      for (const [system, name] of [['native', 'Native callback'], ['mirage', 'Fantom callback']]) {
+        const lines = page.geometry[system].lines?.[key];
+        if (!lines) continue;
+        panel.append(element('h3', name));
+        const list = element('ol', undefined, 'line-list');
+        for (const line of lines) {
+          const item = element('li');
+          item.append(element('code', line));
+          list.append(item);
+        }
+        panel.append(list);
+      }
+    }
+    if (row.region === 'text-ellipsis') panel.append(element('p',
+      'The native callback can report source text outside the visibly truncated line.', 'muted'));
+  }
+
+  function addBaselineDetails(panel, page, baselines) {
+    if (!Object.keys(baselines).length) return;
+    const details = element('details', undefined, 'geometry');
+    details.append(element('summary', 'Baselines by line index (dp)'));
+    const table = element('table');
+    const head = element('tr');
+    for (const name of ['Line', 'Native', 'Fantom', 'Δ']) {
+      const column = element('th', name);
+      column.scope = 'col';
+      head.append(column);
+    }
+    table.createTHead().append(head);
+    const body = table.createTBody();
+    const display = value => value === undefined ? '—' : value.toFixed(2);
+    for (const [key, result] of Object.entries(baselines)) {
+      const line = body.insertRow();
+      const values = [
+        Number(key.split('/').at(-1)) + 1,
+        display(page.geometry.native.baselineDp?.[key]),
+        display(page.geometry.mirage.baselineDp?.[key]),
+        display(result.value),
+      ];
+      for (const value of values) line.insertCell().textContent = value;
+    }
+    details.append(table, element('p', 'Matching indices can contain different words.', 'muted'));
+    panel.append(details);
+  }
+
+  function pickRegion(id) {
+    const [, page] = selection();
+    state.region = id;
+    byId('regions').value = id;
+    const row = page.regions[id] ?? page.frame;
+    for (const marker of document.querySelectorAll('.marker')) {
+      marker.classList.toggle('active', marker.dataset.region === id);
+    }
+    const panel = byId('metrics');
+    panel.replaceChildren(element('h2', title(id)));
+    if (id) {
+      const [x, y, w, h] = row.rectPx;
+      const kind = row.regionKind === 'system-chrome' ? 'System chrome' : 'Content';
+      panel.append(element('p', `${kind} · ${x}, ${y} · ${w} × ${h} px`, 'muted'));
+    }
+    if (row.status !== 'measured') {
+      panel.append(element('h3', title(row.status), 'warn'));
+      for (const reason of [row.rendererReason, row.referenceReason]) {
+        if (reason) panel.append(element('p', reason, 'muted'));
+      }
+      return;
+    }
+    describe(panel, [
+      ['SSIM', row.ssim.toFixed(4)],
+      ['LPIPS', row.lpips.status === 'measured' ? row.lpips.value.toFixed(4) : 'Unmeasured'],
+      ['Changed pixels', `${(100 * row.changedPixels / row.totalPixels).toFixed(2)}%`],
+    ]);
+    panel.append(element('p', `${row.changedPixels.toLocaleString('en-US')} of ${row.totalPixels.toLocaleString('en-US')} pixels`, 'muted'));
+    geometry(panel, page, row);
+  }
+
+  function redraw() {
+    const [source, page] = selection();
+    byId('provenance').textContent = source.provenance + ` · ${page.size.join(' × ')} px`;
+    for (const button of byId('platforms').children) {
+      button.setAttribute('aria-pressed', String(button.dataset.platform === state.platform));
+    }
+    for (const button of byId('modes').children) {
+      button.setAttribute('aria-pressed', String(button.dataset.mode === state.mode));
+    }
+    const coverage = source.coverage;
+    byId('coverage').textContent = `${coverage.statusCounts.measured} of ${coverage.sampleCount} content regions measured · SSIM ${coverage.meanSSIM.toFixed(4)} · LPIPS ${coverage.meanLPIPS.toFixed(4)}`;
+    options(byId('pages'), source.pages.map(value => [value.id, title(value.id)]), state.page);
+    if (state.region && !page.regions[state.region]) state.region = '';
+    options(byId('regions'), [['', 'Full frame'], ...Object.entries(page.regions).map(([id, row]) => [
+      id, title(id) + (row.status === 'measured' ? '' : ` · ${row.status}`),
+    ])], state.region);
+    const captions = viewModes[state.mode];
+    const kinds = state.mode === 'pair' ? ['native', 'mirage'] : [state.mode === 'heatmap' ? 'heatmap' : 'native'];
+    byId('views').replaceChildren(...kinds.map((kind, index) => screenshot(page, kind, captions[index])));
+    byId('opacity-control').hidden = state.mode !== 'overlay';
+    byId('caption').textContent = state.mode === 'heatmap'
+      ? 'Brighter red pixels have a larger channel difference. Select a region to see its measured values.'
+      : 'Select a region on either image to inspect its scores and annotations.';
+    pickRegion(state.region);
+  }
+
+  for (const source of sources) {
+    const button = element('button', source.label);
+    button.type = 'button';
+    button.dataset.platform = source.id;
+    button.addEventListener('click', () => { state.platform = source.id; redraw(); });
+    byId('platforms').append(button);
+  }
+  for (const button of byId('modes').children) {
+    button.addEventListener('click', () => { state.mode = button.dataset.mode; redraw(); });
+  }
+  byId('pages').addEventListener('change', event => { state.page = event.target.value; redraw(); });
+  byId('regions').addEventListener('change', event => pickRegion(event.target.value));
+  byId('opacity').addEventListener('input', event => {
+    byId('opacity-value').value = event.target.value + '%';
+    const overlay = document.querySelector('.overlay');
+    if (overlay) overlay.style.opacity = event.target.value / 100;
+  });
+  redraw();
+</script>
+</body>
+</html>

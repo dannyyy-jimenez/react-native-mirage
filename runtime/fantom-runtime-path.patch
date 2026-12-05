@@ -1,0 +1,9 @@
+--- a/private/react-native-fantom/repl/runRepl.js
++++ b/private/react-native-fantom/repl/runRepl.js
+@@ -106,5 +106,5 @@
+ function spawnTester(args: ReadonlyArray<string>): AsyncCommandResult {
+   if (isOSS) {
+-    const ossPath = path.resolve(
++    const ossPath = process.env.MIRAGE_FANTOM_EXECUTABLE ?? path.resolve(
+       __dirname,
+       '..',

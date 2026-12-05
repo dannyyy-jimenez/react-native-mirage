@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "android-15-reference-portrait",
+  "platform": "android",
+  "osVersion": "15",
+  "androidApiLevel": 35,
+  "screen": {"width": 402, "height": 874},
+  "window": {"x": 0, "y": 0, "width": 402, "height": 874},
+  "pixelDensity": 3,
+  "fontScale": 1,
+  "safeAreaInsets": {"top": 24, "right": 0, "bottom": 24, "left": 0},
+  "orientation": "portrait",
+  "appearance": "light",
+  "locale": "en-US",
+  "layoutDirection": "ltr",
+  "statusBar": {"visible": true, "height": 24, "style": "dark-content"},
+  "systemChrome": {"rendering": "transparent"},
+  "provenance": "Measured with Expo Go SDK 53 on Android 15 API 35 with a 1206 x 2622 emulator framebuffer at 480 dpi."
+}

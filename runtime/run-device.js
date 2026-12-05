@@ -1,6 +1,7 @@
 const React = require('react');
 const RN = require('react-native');
 const Fantom = require('@react-native/fantom');
+const {DeviceChrome, registerClockFont} = require('./mirage-device-chrome');
 const {SafeAreaProvider} = require('./mirage-safe-area');
 
 const zeroInsets = {top: 0, right: 0, bottom: 0, left: 0};
@@ -35,13 +36,19 @@ function setDimensions(profile) {
   });
 }
 
-exports.createCapture = function createCapture({profile, mode, viewport}, getFixture) {
+exports.createCapture = function createCapture({profile, mode, viewport}, getFixture, flushNativeEvents = false) {
   configure(profile);
   setDimensions(profile);
+  if (mode === 'device' && profile.platform === 'ios' &&
+      profile.systemChrome.rendering === 'modeled' && profile.statusBar.visible) {
+    registerClockFont();
+  }
   const Fixture = getFixture();
-  return output => {
+  return (output, record, reportLayout = false) => {
+    let started = record ? performance.now() : 0;
     const root = Fantom.createRoot({viewportWidth: viewport.width, viewportHeight: viewport.height,
       devicePixelRatio: profile.pixelDensity, fontScale: profile.fontScale});
+    if (record) record('surface_prepare', performance.now() - started);
     try {
       setDimensions(profile);
       const modeFrame = mode === 'component' ? {x: 0, y: 0, ...viewport} : profile.window;
@@ -51,14 +58,34 @@ exports.createCapture = function createCapture({profile, mode, viewport}, getFix
         width: profile.window.width, height: profile.window.height,
       } : {flex: 1};
       // The root scope sets Yoga direction. The window wrapper keeps its physical screen origin.
+      if (record) started = performance.now();
       Fantom.runTask(() => root.render(
         React.createElement(RN.View, {style: {flex: 1, direction: 'ltr'}},
           React.createElement(RN.View, {style: [windowStyle, {direction: profile.layoutDirection}]},
             React.createElement(SafeAreaProvider, {initialMetrics: {insets, frame: modeFrame}},
-              React.createElement(Fixture, {deviceProfile: profile, renderMode: mode}))))));
-      root.takeScreenshot().saveToFile(output);
+              React.createElement(Fixture, {deviceProfile: profile, renderMode: mode}))),
+          mode === 'device' && profile.systemChrome.rendering === 'modeled'
+            ? React.createElement(DeviceChrome, {profile}) : null)));
+      if (flushNativeEvents) Fantom.flushAllNativeEvents();
+      if (record) {
+        record('sync_render_and_mount', performance.now() - started);
+        started = performance.now();
+      }
+      const screenshot = root.takeScreenshot();
+      if (record) {
+        record('rasterization', performance.now() - started);
+        started = performance.now();
+      }
+      screenshot.saveToFile(output);
+      if (record) record('png_encode_and_write', performance.now() - started);
+      if (reportLayout) {
+        const tree = root.getRenderedOutput({includeRoot: true, includeLayoutMetrics: true}).toJSON();
+        console.log('MIRAGE_LAYOUT ' + JSON.stringify(tree));
+      }
     } finally {
+      if (record) started = performance.now();
       root.destroy();
+      if (record) record('surface_teardown', performance.now() - started);
     }
   };
 };

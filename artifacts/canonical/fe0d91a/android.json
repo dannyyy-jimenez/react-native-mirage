@@ -1,0 +1,1762 @@
+{
+  "schemaVersion": 1,
+  "platform": "android",
+  "previousManifestSha256": "75da31e4705294bdd12a53423bb59fbae7bbff7b71d23c2b6c5dc8aa59778ce4",
+  "updatedManifestSha256": "ff1c2694f3e57e334055ca60da8b26d0311ca65d152dd60f0a257dc1b4924de1",
+  "captures": {
+    "structure": {
+      "nativePngSha256": "6b4969a6fd7faa18075141ba4994ad4ac2914e88c790f6dade35f6cbccf73c6f",
+      "previous": {
+        "status": "captured",
+        "pixelHash": "4106fea966d7398ca2bbe789b0770ee9e1077db4309ce562c5736f909cf882ad",
+        "determinism": {
+          "status": "unmeasured",
+          "hashes": [
+            "4106fea966d7398ca2bbe789b0770ee9e1077db4309ce562c5736f909cf882ad"
+          ],
+          "identical": null
+        }
+      },
+      "updated": {
+        "status": "captured",
+        "pixelHash": "4106fea966d7398ca2bbe789b0770ee9e1077db4309ce562c5736f909cf882ad",
+        "determinism": {
+          "status": "measured",
+          "hashes": [
+            "4106fea966d7398ca2bbe789b0770ee9e1077db4309ce562c5736f909cf882ad",
+            "4106fea966d7398ca2bbe789b0770ee9e1077db4309ce562c5736f909cf882ad"
+          ],
+          "identical": true
+        }
+      }
+    },
+    "typography": {
+      "nativePngSha256": "c7cab1f5e743d49e2b316d1acb28f51cef2ef78bb0794561ffb5455d3968c451",
+      "previous": {
+        "status": "captured",
+        "pixelHash": "804236862b3c66139d2bdaf509955194d095cd9a93ee9b3bc3ea794853c8d9c8",
+        "determinism": {
+          "status": "unmeasured",
+          "hashes": [
+            "804236862b3c66139d2bdaf509955194d095cd9a93ee9b3bc3ea794853c8d9c8"
+          ],
+          "identical": null
+        }
+      },
+      "updated": {
+        "status": "captured",
+        "pixelHash": "804236862b3c66139d2bdaf509955194d095cd9a93ee9b3bc3ea794853c8d9c8",
+        "determinism": {
+          "status": "measured",
+          "hashes": [
+            "804236862b3c66139d2bdaf509955194d095cd9a93ee9b3bc3ea794853c8d9c8",
+            "804236862b3c66139d2bdaf509955194d095cd9a93ee9b3bc3ea794853c8d9c8"
+          ],
+          "identical": true
+        }
+      }
+    },
+    "components": {
+      "nativePngSha256": "a929e05dd6b020a1ec527bc0164fea33dbb31ae9cf7355dacce9ac1c8163cae7",
+      "previous": {
+        "status": "captured",
+        "pixelHash": "fe1544d91da95469fdd5ba04a046e1e4ff79db2b14bd15e21eafc03512474b3e",
+        "determinism": {
+          "status": "unmeasured",
+          "hashes": [
+            "fe1544d91da95469fdd5ba04a046e1e4ff79db2b14bd15e21eafc03512474b3e"
+          ],
+          "identical": null
+        }
+      },
+      "updated": {
+        "status": "captured",
+        "pixelHash": "fe1544d91da95469fdd5ba04a046e1e4ff79db2b14bd15e21eafc03512474b3e",
+        "determinism": {
+          "status": "measured",
+          "hashes": [
+            "fe1544d91da95469fdd5ba04a046e1e4ff79db2b14bd15e21eafc03512474b3e",
+            "fe1544d91da95469fdd5ba04a046e1e4ff79db2b14bd15e21eafc03512474b3e"
+          ],
+          "identical": true
+        }
+      }
+    }
+  },
+  "summaries": {
+    "all": {
+      "declared": 30,
+      "previous": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSSIM": 0.9169422172092,
+        "minimumSSIM": 0.8249134581632764
+      },
+      "updated": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSSIM": 0.9169422172092,
+        "minimumSSIM": 0.8249134581632764
+      }
+    },
+    "tuning": {
+      "declared": 24,
+      "previous": {
+        "statusCounts": {
+          "measured": 21,
+          "unsupported": 3
+        },
+        "meanSSIM": 0.9080582093708605,
+        "minimumSSIM": 0.8249134581632764
+      },
+      "updated": {
+        "statusCounts": {
+          "measured": 21,
+          "unsupported": 3
+        },
+        "meanSSIM": 0.9080582093708605,
+        "minimumSSIM": 0.8249134581632764
+      }
+    },
+    "reserved": {
+      "declared": 6,
+      "previous": {
+        "statusCounts": {
+          "measured": 6
+        },
+        "meanSSIM": 0.9480362446433883,
+        "minimumSSIM": 0.9241007796819993
+      },
+      "updated": {
+        "statusCounts": {
+          "measured": 6
+        },
+        "meanSSIM": 0.9480362446433883,
+        "minimumSSIM": 0.9241007796819993
+      }
+    }
+  },
+  "rows": [
+    {
+      "fixture": "structure",
+      "region": "solid-fill",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9558291677196944,
+        "lpips": {
+          "status": "measured",
+          "value": 0.1047406867146492,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 5376,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 4.4621157684630735,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "android-structure-solid-fill-previous-side-by-side.png",
+        "heatmap": "android-structure-solid-fill-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9558291677196944,
+        "lpips": {
+          "status": "measured",
+          "value": 0.1047406867146492,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 5376,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 4.4621157684630735,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "android-structure-solid-fill-updated-side-by-side.png",
+        "heatmap": "android-structure-solid-fill-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-structure-solid-fill-overlay.png",
+      "comparison": "android-structure-solid-fill-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "structure",
+      "region": "nested-view",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9515941838126508,
+        "lpips": {
+          "status": "measured",
+          "value": 0.07611419260501862,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 9936,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 2.321437125748503,
+        "maxAbsoluteChannelError": 182,
+        "sideBySide": "android-structure-nested-view-previous-side-by-side.png",
+        "heatmap": "android-structure-nested-view-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9515941838126508,
+        "lpips": {
+          "status": "measured",
+          "value": 0.07611419260501862,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 9936,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 2.321437125748503,
+        "maxAbsoluteChannelError": 182,
+        "sideBySide": "android-structure-nested-view-updated-side-by-side.png",
+        "heatmap": "android-structure-nested-view-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-structure-nested-view-overlay.png",
+      "comparison": "android-structure-nested-view-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "structure",
+      "region": "row-flex",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9481542208247492,
+        "lpips": {
+          "status": "measured",
+          "value": 0.10672957450151443,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 7728,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 4.528995342648037,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "android-structure-row-flex-previous-side-by-side.png",
+        "heatmap": "android-structure-row-flex-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9481542208247492,
+        "lpips": {
+          "status": "measured",
+          "value": 0.10672957450151443,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 7728,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 4.528995342648037,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "android-structure-row-flex-updated-side-by-side.png",
+        "heatmap": "android-structure-row-flex-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-structure-row-flex-overlay.png",
+      "comparison": "android-structure-row-flex-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "structure",
+      "region": "column-flex",
+      "cohort": "reserved",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9775809253179403,
+        "lpips": {
+          "status": "measured",
+          "value": 0.04324336349964142,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 3024,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 1.9717365269461078,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "android-structure-column-flex-previous-side-by-side.png",
+        "heatmap": "android-structure-column-flex-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9775809253179403,
+        "lpips": {
+          "status": "measured",
+          "value": 0.04324336349964142,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 3024,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 1.9717365269461078,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "android-structure-column-flex-updated-side-by-side.png",
+        "heatmap": "android-structure-column-flex-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-structure-column-flex-overlay.png",
+      "comparison": "android-structure-column-flex-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "structure",
+      "region": "absolute-offset",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9515941838138604,
+        "lpips": {
+          "status": "measured",
+          "value": 0.07658617198467255,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 9936,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 2.321437125748503,
+        "maxAbsoluteChannelError": 182,
+        "sideBySide": "android-structure-absolute-offset-previous-side-by-side.png",
+        "heatmap": "android-structure-absolute-offset-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9515941838138604,
+        "lpips": {
+          "status": "measured",
+          "value": 0.07658617198467255,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 9936,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 2.321437125748503,
+        "maxAbsoluteChannelError": 182,
+        "sideBySide": "android-structure-absolute-offset-updated-side-by-side.png",
+        "heatmap": "android-structure-absolute-offset-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-structure-absolute-offset-overlay.png",
+      "comparison": "android-structure-absolute-offset-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "structure",
+      "region": "uniform-border",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9394219466152449,
+        "lpips": {
+          "status": "measured",
+          "value": 0.09547225385904312,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 9216,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 5.1509780439121755,
+        "maxAbsoluteChannelError": 208,
+        "sideBySide": "android-structure-uniform-border-previous-side-by-side.png",
+        "heatmap": "android-structure-uniform-border-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9394219466152449,
+        "lpips": {
+          "status": "measured",
+          "value": 0.09547225385904312,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 9216,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 5.1509780439121755,
+        "maxAbsoluteChannelError": 208,
+        "sideBySide": "android-structure-uniform-border-updated-side-by-side.png",
+        "heatmap": "android-structure-uniform-border-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-structure-uniform-border-overlay.png",
+      "comparison": "android-structure-uniform-border-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "structure",
+      "region": "rounded-border",
+      "cohort": "reserved",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9366250097335638,
+        "lpips": {
+          "status": "measured",
+          "value": 0.08477199077606201,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 46387,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 5.351501996007984,
+        "maxAbsoluteChannelError": 208,
+        "sideBySide": "android-structure-rounded-border-previous-side-by-side.png",
+        "heatmap": "android-structure-rounded-border-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9366250097335638,
+        "lpips": {
+          "status": "measured",
+          "value": 0.08477199077606201,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 46387,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 5.351501996007984,
+        "maxAbsoluteChannelError": 208,
+        "sideBySide": "android-structure-rounded-border-updated-side-by-side.png",
+        "heatmap": "android-structure-rounded-border-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-structure-rounded-border-overlay.png",
+      "comparison": "android-structure-rounded-border-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "structure",
+      "region": "overflow-hidden",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9533793132641107,
+        "lpips": {
+          "status": "measured",
+          "value": 0.09165748208761215,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 7259,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 3.3136360612109117,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "android-structure-overflow-hidden-previous-side-by-side.png",
+        "heatmap": "android-structure-overflow-hidden-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9533793132641107,
+        "lpips": {
+          "status": "measured",
+          "value": 0.09165748208761215,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 7259,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 3.3136360612109117,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "android-structure-overflow-hidden-updated-side-by-side.png",
+        "heatmap": "android-structure-overflow-hidden-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-structure-overflow-hidden-overlay.png",
+      "comparison": "android-structure-overflow-hidden-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "structure",
+      "region": "opacity-group",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9218942520987132,
+        "lpips": {
+          "status": "measured",
+          "value": 0.12521296739578247,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 22284,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 5.644670658682634,
+        "maxAbsoluteChannelError": 208,
+        "sideBySide": "android-structure-opacity-group-previous-side-by-side.png",
+        "heatmap": "android-structure-opacity-group-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9218942520987132,
+        "lpips": {
+          "status": "measured",
+          "value": 0.12521296739578247,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 22284,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 5.644670658682634,
+        "maxAbsoluteChannelError": 208,
+        "sideBySide": "android-structure-opacity-group-updated-side-by-side.png",
+        "heatmap": "android-structure-opacity-group-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-structure-opacity-group-overlay.png",
+      "comparison": "android-structure-opacity-group-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "structure",
+      "region": "transform-rotate",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9738524325627259,
+        "lpips": {
+          "status": "measured",
+          "value": 0.038924671709537506,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 2768,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 1.9090435795076515,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "android-structure-transform-rotate-previous-side-by-side.png",
+        "heatmap": "android-structure-transform-rotate-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9738524325627259,
+        "lpips": {
+          "status": "measured",
+          "value": 0.038924671709537506,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 2768,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 1.9090435795076515,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "android-structure-transform-rotate-updated-side-by-side.png",
+        "heatmap": "android-structure-transform-rotate-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-structure-transform-rotate-overlay.png",
+      "comparison": "android-structure-transform-rotate-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "typography",
+      "region": "font-weight",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.874663790778245,
+        "lpips": {
+          "status": "measured",
+          "value": 0.2138095200061798,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 13135,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 10.848045575515636,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "android-typography-font-weight-previous-side-by-side.png",
+        "heatmap": "android-typography-font-weight-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.874663790778245,
+        "lpips": {
+          "status": "measured",
+          "value": 0.2138095200061798,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 13135,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 10.848045575515636,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "android-typography-font-weight-updated-side-by-side.png",
+        "heatmap": "android-typography-font-weight-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-typography-font-weight-overlay.png",
+      "comparison": "android-typography-font-weight-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "typography",
+      "region": "line-wrap",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.8249134581632764,
+        "lpips": {
+          "status": "measured",
+          "value": 0.23551051318645477,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 16557,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 12.593271789753826,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "android-typography-line-wrap-previous-side-by-side.png",
+        "heatmap": "android-typography-line-wrap-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {
+            "line-wrap": {
+              "status": "measured",
+              "value": 10.999992370605469
+            }
+          },
+          "baselineDp": {
+            "line-wrap/0": {
+              "status": "measured",
+              "value": 3.35400390625
+            },
+            "line-wrap/1": {
+              "status": "measured",
+              "value": 3.390462875366211
+            },
+            "line-wrap/2": {
+              "status": "measured",
+              "value": 3.426921844482422
+            },
+            "line-wrap/3": {
+              "status": "unmeasured"
+            }
+          },
+          "lines": {
+            "line-wrap": {
+              "status": "measured",
+              "value": false
+            }
+          },
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.8249134581632764,
+        "lpips": {
+          "status": "measured",
+          "value": 0.23551051318645477,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 16557,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 12.593271789753826,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "android-typography-line-wrap-updated-side-by-side.png",
+        "heatmap": "android-typography-line-wrap-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {
+            "line-wrap": {
+              "status": "measured",
+              "value": 10.999992370605469
+            }
+          },
+          "baselineDp": {
+            "line-wrap/0": {
+              "status": "measured",
+              "value": 3.35400390625
+            },
+            "line-wrap/1": {
+              "status": "measured",
+              "value": 3.390462875366211
+            },
+            "line-wrap/2": {
+              "status": "measured",
+              "value": 3.426921844482422
+            },
+            "line-wrap/3": {
+              "status": "unmeasured"
+            }
+          },
+          "lines": {
+            "line-wrap": {
+              "status": "measured",
+              "value": false
+            }
+          },
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-typography-line-wrap-overlay.png",
+      "comparison": "android-typography-line-wrap-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "typography",
+      "region": "line-height",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.8411073802017749,
+        "lpips": {
+          "status": "measured",
+          "value": 0.23291927576065063,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 15702,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 11.742601463739188,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "android-typography-line-height-previous-side-by-side.png",
+        "heatmap": "android-typography-line-height-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {
+            "line-height": {
+              "status": "measured",
+              "value": 20
+            }
+          },
+          "baselineDp": {
+            "line-height/0": {
+              "status": "measured",
+              "value": 1.335775375366211
+            },
+            "line-height/1": {
+              "status": "measured",
+              "value": 1.335775375366211
+            },
+            "line-height/2": {
+              "status": "measured",
+              "value": 1.335775375366211
+            },
+            "line-height/3": {
+              "status": "unmeasured"
+            }
+          },
+          "lines": {
+            "line-height": {
+              "status": "measured",
+              "value": false
+            }
+          },
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.8411073802017749,
+        "lpips": {
+          "status": "measured",
+          "value": 0.23291927576065063,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 15702,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 11.742601463739188,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "android-typography-line-height-updated-side-by-side.png",
+        "heatmap": "android-typography-line-height-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {
+            "line-height": {
+              "status": "measured",
+              "value": 20
+            }
+          },
+          "baselineDp": {
+            "line-height/0": {
+              "status": "measured",
+              "value": 1.335775375366211
+            },
+            "line-height/1": {
+              "status": "measured",
+              "value": 1.335775375366211
+            },
+            "line-height/2": {
+              "status": "measured",
+              "value": 1.335775375366211
+            },
+            "line-height/3": {
+              "status": "unmeasured"
+            }
+          },
+          "lines": {
+            "line-height": {
+              "status": "measured",
+              "value": false
+            }
+          },
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-typography-line-height-overlay.png",
+      "comparison": "android-typography-line-height-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "typography",
+      "region": "letter-spacing",
+      "cohort": "reserved",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9268003903591426,
+        "lpips": {
+          "status": "measured",
+          "value": 0.1513359099626541,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 7419,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 6.124737192282103,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "android-typography-letter-spacing-previous-side-by-side.png",
+        "heatmap": "android-typography-letter-spacing-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9268003903591426,
+        "lpips": {
+          "status": "measured",
+          "value": 0.1513359099626541,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 7419,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 6.124737192282103,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "android-typography-letter-spacing-updated-side-by-side.png",
+        "heatmap": "android-typography-letter-spacing-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-typography-letter-spacing-overlay.png",
+      "comparison": "android-typography-letter-spacing-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "typography",
+      "region": "center-alignment",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9255473010640043,
+        "lpips": {
+          "status": "measured",
+          "value": 0.09297554194927216,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 14366,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 4.600189620758483,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "android-typography-center-alignment-previous-side-by-side.png",
+        "heatmap": "android-typography-center-alignment-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9255473010640043,
+        "lpips": {
+          "status": "measured",
+          "value": 0.09297554194927216,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 14366,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 4.600189620758483,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "android-typography-center-alignment-updated-side-by-side.png",
+        "heatmap": "android-typography-center-alignment-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-typography-center-alignment-overlay.png",
+      "comparison": "android-typography-center-alignment-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "typography",
+      "region": "right-alignment",
+      "cohort": "reserved",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9241007796819993,
+        "lpips": {
+          "status": "measured",
+          "value": 0.1056588664650917,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 14523,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 4.762200598802395,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "android-typography-right-alignment-previous-side-by-side.png",
+        "heatmap": "android-typography-right-alignment-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9241007796819993,
+        "lpips": {
+          "status": "measured",
+          "value": 0.1056588664650917,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 14523,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 4.762200598802395,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "android-typography-right-alignment-updated-side-by-side.png",
+        "heatmap": "android-typography-right-alignment-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-typography-right-alignment-overlay.png",
+      "comparison": "android-typography-right-alignment-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "typography",
+      "region": "nested-text",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.8980668251871249,
+        "lpips": {
+          "status": "measured",
+          "value": 0.21097883582115173,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 10095,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 6.833682634730539,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "android-typography-nested-text-previous-side-by-side.png",
+        "heatmap": "android-typography-nested-text-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.8980668251871249,
+        "lpips": {
+          "status": "measured",
+          "value": 0.21097883582115173,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 10095,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 6.833682634730539,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "android-typography-nested-text-updated-side-by-side.png",
+        "heatmap": "android-typography-nested-text-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-typography-nested-text-overlay.png",
+      "comparison": "android-typography-nested-text-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "typography",
+      "region": "text-ellipsis",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9437488691929605,
+        "lpips": {
+          "status": "measured",
+          "value": 0.10339091718196869,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 5355,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 4.066417165668662,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "android-typography-text-ellipsis-previous-side-by-side.png",
+        "heatmap": "android-typography-text-ellipsis-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {
+            "text-ellipsis": {
+              "status": "measured",
+              "value": 4.666646957397461
+            }
+          },
+          "baselineDp": {
+            "text-ellipsis/0": {
+              "status": "measured",
+              "value": 3.35400390625
+            },
+            "text-ellipsis/1": {
+              "status": "unmeasured"
+            },
+            "text-ellipsis/2": {
+              "status": "unmeasured"
+            }
+          },
+          "lines": {
+            "text-ellipsis": {
+              "status": "measured",
+              "value": false
+            }
+          },
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9437488691929605,
+        "lpips": {
+          "status": "measured",
+          "value": 0.10339091718196869,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 5355,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 4.066417165668662,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "android-typography-text-ellipsis-updated-side-by-side.png",
+        "heatmap": "android-typography-text-ellipsis-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {
+            "text-ellipsis": {
+              "status": "measured",
+              "value": 4.666646957397461
+            }
+          },
+          "baselineDp": {
+            "text-ellipsis/0": {
+              "status": "measured",
+              "value": 3.35400390625
+            },
+            "text-ellipsis/1": {
+              "status": "unmeasured"
+            },
+            "text-ellipsis/2": {
+              "status": "unmeasured"
+            }
+          },
+          "lines": {
+            "text-ellipsis": {
+              "status": "measured",
+              "value": false
+            }
+          },
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-typography-text-ellipsis-overlay.png",
+      "comparison": "android-typography-text-ellipsis-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "typography",
+      "region": "rtl-text",
+      "cohort": "tuning",
+      "previous": {
+        "status": "unsupported",
+        "reason": "Upstream Fantom does not implement general bidirectional script shaping."
+      },
+      "updated": {
+        "status": "unsupported",
+        "reason": "Upstream Fantom does not implement general bidirectional script shaping."
+      }
+    },
+    {
+      "fixture": "typography",
+      "region": "text-decoration",
+      "cohort": "tuning",
+      "previous": {
+        "status": "unsupported",
+        "reason": "Upstream Fantom does not paint these text decorations."
+      },
+      "updated": {
+        "status": "unsupported",
+        "reason": "Upstream Fantom does not paint these text decorations."
+      }
+    },
+    {
+      "fixture": "components",
+      "region": "image-cover",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9648977602156381,
+        "lpips": {
+          "status": "measured",
+          "value": 0.05245507135987282,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 16477,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 3.7451497005988026,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "android-components-image-cover-previous-side-by-side.png",
+        "heatmap": "android-components-image-cover-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9648977602156381,
+        "lpips": {
+          "status": "measured",
+          "value": 0.05245507135987282,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 16477,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 3.7451497005988026,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "android-components-image-cover-updated-side-by-side.png",
+        "heatmap": "android-components-image-cover-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-components-image-cover-overlay.png",
+      "comparison": "android-components-image-cover-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "components",
+      "region": "image-contain",
+      "cohort": "reserved",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9593124821685173,
+        "lpips": {
+          "status": "measured",
+          "value": 0.044363174587488174,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 9049,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 2.3617049234863607,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "android-components-image-contain-previous-side-by-side.png",
+        "heatmap": "android-components-image-contain-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9593124821685173,
+        "lpips": {
+          "status": "measured",
+          "value": 0.044363174587488174,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 9049,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 2.3617049234863607,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "android-components-image-contain-updated-side-by-side.png",
+        "heatmap": "android-components-image-contain-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-components-image-contain-overlay.png",
+      "comparison": "android-components-image-contain-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "components",
+      "region": "product-card",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.8700548789467446,
+        "lpips": {
+          "status": "measured",
+          "value": 0.17625872790813446,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 23397,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 7.798577844311377,
+        "maxAbsoluteChannelError": 196,
+        "sideBySide": "android-components-product-card-previous-side-by-side.png",
+        "heatmap": "android-components-product-card-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.8700548789467446,
+        "lpips": {
+          "status": "measured",
+          "value": 0.17625872790813446,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 23397,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 7.798577844311377,
+        "maxAbsoluteChannelError": 196,
+        "sideBySide": "android-components-product-card-updated-side-by-side.png",
+        "heatmap": "android-components-product-card-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-components-product-card-overlay.png",
+      "comparison": "android-components-product-card-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "components",
+      "region": "form-field",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.827548095141186,
+        "lpips": {
+          "status": "measured",
+          "value": 0.28733766078948975,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 28667,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 12.106621756487026,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "android-components-form-field-previous-side-by-side.png",
+        "heatmap": "android-components-form-field-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.827548095141186,
+        "lpips": {
+          "status": "measured",
+          "value": 0.28733766078948975,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 28667,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 12.106621756487026,
+        "maxAbsoluteChannelError": 232,
+        "sideBySide": "android-components-form-field-updated-side-by-side.png",
+        "heatmap": "android-components-form-field-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-components-form-field-overlay.png",
+      "comparison": "android-components-form-field-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "components",
+      "region": "list-row",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.8868058523380696,
+        "lpips": {
+          "status": "measured",
+          "value": 0.17655211687088013,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 21591,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 7.214006986027944,
+        "maxAbsoluteChannelError": 196,
+        "sideBySide": "android-components-list-row-previous-side-by-side.png",
+        "heatmap": "android-components-list-row-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.8868058523380696,
+        "lpips": {
+          "status": "measured",
+          "value": 0.17655211687088013,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 21591,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 7.214006986027944,
+        "maxAbsoluteChannelError": 196,
+        "sideBySide": "android-components-list-row-updated-side-by-side.png",
+        "heatmap": "android-components-list-row-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-components-list-row-overlay.png",
+      "comparison": "android-components-list-row-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "components",
+      "region": "error-state",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.8335223215712395,
+        "lpips": {
+          "status": "measured",
+          "value": 0.28790706396102905,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 30356,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 9.903348303393214,
+        "maxAbsoluteChannelError": 231,
+        "sideBySide": "android-components-error-state-previous-side-by-side.png",
+        "heatmap": "android-components-error-state-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.8335223215712395,
+        "lpips": {
+          "status": "measured",
+          "value": 0.28790706396102905,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 30356,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 9.903348303393214,
+        "maxAbsoluteChannelError": 231,
+        "sideBySide": "android-components-error-state-updated-side-by-side.png",
+        "heatmap": "android-components-error-state-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-components-error-state-overlay.png",
+      "comparison": "android-components-error-state-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "components",
+      "region": "loading-state",
+      "cohort": "reserved",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.9637978805991663,
+        "lpips": {
+          "status": "measured",
+          "value": 0.03633760288357735,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 9018,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 0.9678193612774451,
+        "maxAbsoluteChannelError": 36,
+        "sideBySide": "android-components-loading-state-previous-side-by-side.png",
+        "heatmap": "android-components-loading-state-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.9637978805991663,
+        "lpips": {
+          "status": "measured",
+          "value": 0.03633760288357735,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 9018,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 0.9678193612774451,
+        "maxAbsoluteChannelError": 36,
+        "sideBySide": "android-components-loading-state-updated-side-by-side.png",
+        "heatmap": "android-components-loading-state-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-components-loading-state-overlay.png",
+      "comparison": "android-components-loading-state-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "components",
+      "region": "segmented-control",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.8958321740392091,
+        "lpips": {
+          "status": "measured",
+          "value": 0.16240671277046204,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 29638,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 7.59062874251497,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "android-components-segmented-control-previous-side-by-side.png",
+        "heatmap": "android-components-segmented-control-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.8958321740392091,
+        "lpips": {
+          "status": "measured",
+          "value": 0.16240671277046204,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 29638,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 7.59062874251497,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "android-components-segmented-control-updated-side-by-side.png",
+        "heatmap": "android-components-segmented-control-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-components-segmented-control-overlay.png",
+      "comparison": "android-components-segmented-control-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "components",
+      "region": "complex-grid",
+      "cohort": "tuning",
+      "previous": {
+        "status": "measured",
+        "ssim": 0.8867939892368413,
+        "lpips": {
+          "status": "measured",
+          "value": 0.14937220513820648,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 15888,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 11.128191949434465,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "android-components-complex-grid-previous-side-by-side.png",
+        "heatmap": "android-components-complex-grid-previous-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "updated": {
+        "status": "measured",
+        "ssim": 0.8867939892368413,
+        "lpips": {
+          "status": "measured",
+          "value": 0.14937220513820648,
+          "provenance": "Frozen hosted CPU LPIPS"
+        },
+        "changedPixels": 15888,
+        "totalPixels": 150300,
+        "meanAbsoluteChannelError": 11.128191949434465,
+        "maxAbsoluteChannelError": 218,
+        "sideBySide": "android-components-complex-grid-updated-side-by-side.png",
+        "heatmap": "android-components-complex-grid-updated-heatmap.png",
+        "geometry": {
+          "boundsDp": {},
+          "baselineDp": {},
+          "lines": {},
+          "cropSourcePx": {},
+          "solidRGBA": {}
+        }
+      },
+      "ssimDelta": 0.0,
+      "overlay": "android-components-complex-grid-overlay.png",
+      "comparison": "android-components-complex-grid-parity.png",
+      "lpipsDelta": 0
+    },
+    {
+      "fixture": "components",
+      "region": "native-switch",
+      "cohort": "tuning",
+      "previous": {
+        "status": "unsupported",
+        "reason": "Mirage does not register a native Switch capture adapter."
+      },
+      "updated": {
+        "status": "unsupported",
+        "reason": "Mirage does not register a native Switch capture adapter."
+      }
+    }
+  ],
+  "currentLpipsInheritedFromIdenticalPixels": 27
+}

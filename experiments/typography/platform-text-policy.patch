@@ -1,0 +1,192 @@
+--- a/private/react-native-fantom/tester/src/render/TextLayout.h
++++ b/private/react-native-fantom/tester/src/render/TextLayout.h
+@@ -32,6 +32,13 @@
+   Float width{};
+   Float height{};
+   Float ascent{};
++  Float descentAndLeading{};
++  Float topOverhang{};
++  Float bottomOverhang{};
++  Float topPadding{};
++  Float bottomPadding{};
++  bool hasExplicitHeight{};
++  bool hasAttachment{};
+   Float capHeight{};
+   Float xHeight{};
+   // The style of a line ended by a hard break before any text.
+--- a/private/react-native-fantom/tester/src/render/TextLayout.cpp
++++ b/private/react-native-fantom/tester/src/render/TextLayout.cpp
+@@ -22,6 +22,7 @@
+ #include <algorithm>
+ #include <array>
+ #include <cmath>
++#include <cstdlib>
+ #include <memory>
+ #include <mutex>
+ #include <span>
+@@ -39,6 +40,41 @@
+
+ constexpr auto defaultFontFamily = "DejaVu Sans";
+ constexpr auto emojiFontFamily = "Noto Color Emoji";
++
++enum class TextPolicy { Default, Ios, Android };
++
++static TextPolicy getTextPolicy() {
++  static const auto policy = [] {
++    const auto* enabled = std::getenv("MIRAGE_TEST_TEXT_POLICY");
++    const auto* platform = std::getenv("MIRAGE_TEST_TEXT_PLATFORM");
++    if (enabled == nullptr || std::string_view(enabled) != "1" ||
++        platform == nullptr) {
++      return TextPolicy::Default;
++    }
++    if (std::string_view(platform) == "ios") {
++      return TextPolicy::Ios;
++    }
++    return std::string_view(platform) == "android"
++        ? TextPolicy::Android
++        : TextPolicy::Default;
++  }();
++  return policy;
++}
++
++static Float getTextScale() {
++  static const auto scale = [] {
++    const auto* value = std::getenv("MIRAGE_TEST_TEXT_SCALE");
++    if (value == nullptr) {
++      return 1.0f;
++    }
++    char* end = nullptr;
++    const auto result = std::strtof(value, &end);
++    return end != value && *end == '\0' && std::isfinite(result) && result > 0
++        ? result
++        : 1.0f;
++  }();
++  return scale;
++}
+
+ struct RegisteredFont {
+   std::string family;
+@@ -475,18 +511,19 @@
+       [](const TextRun& run) { return run.blob != nullptr; });
+ }
+
+-// A line a hard break ends before any text keeps the break's height, ascent
+-// and style.
++// An empty line keeps the hard break's height, font metrics and style.
+ static void endWithHardBreak(
+     TextLine& line,
+     Float height,
+     Float ascent,
++    Float descentAndLeading,
+     const TextAttributes& attributes) {
+   line.height = std::max(line.height, height);
+   if (!line.runs.empty()) {
+     return;
+   }
+   line.ascent = std::max(line.ascent, ascent);
++  line.descentAndLeading = std::max(line.descentAndLeading, descentAndLeading);
+   line.breakAttributes = attributes;
+ }
+
+@@ -538,10 +575,21 @@
+     const auto selectedFont = applyFont(canvas, fragment.textAttributes);
+     SkFontMetrics font{};
+     selectedFont.getMetrics(&font);
+-    const auto height = std::isfinite(fragment.textAttributes.lineHeight)
++    const bool explicitHeight = std::isfinite(fragment.textAttributes.lineHeight);
++    const bool usePixelMetrics = getTextPolicy() == TextPolicy::Android;
++    const auto scale = usePixelMetrics ? getTextScale() : 1.0f;
++    const auto metric = [usePixelMetrics, scale](Float value) {
++      return usePixelMetrics ? std::ceil(value * scale) / scale : value;
++    };
++    const auto ascent = metric(-font.fAscent);
++    const auto descentAndLeading = metric(font.fDescent + font.fLeading);
++    const auto topOverhang = metric(-font.fTop) - ascent;
++    const auto bottomOverhang = metric(font.fBottom) - descentAndLeading;
++    const auto height = explicitHeight
+         ? fragment.textAttributes.lineHeight *
+             getFontSizeMultiplier(fragment.textAttributes)
+-        : static_cast<Float>((font.fDescent - font.fAscent + font.fLeading));
++        : (usePixelMetrics ? (ascent + descentAndLeading)
++                           : static_cast<Float>(font.fDescent - font.fAscent + font.fLeading));
+     const auto measure = [&](const std::string& token) -> ShapedText {
+       if (fragment.textAttributes.fontFamily == emojiFontFamily &&
+           SkUTF::CountUTF8(token.data(), token.size()) > 1) {
+@@ -558,11 +606,15 @@
+            fragment.textAttributes,
+            line.width,
+            shaped.width,
+-           static_cast<Float>(-font.fAscent),
++           ascent,
+            std::move(shaped.blob)});
+       line.width += shaped.width;
+       line.height = std::max(line.height, height);
+-      line.ascent = std::max(line.ascent, static_cast<Float>(-font.fAscent));
++      line.ascent = std::max(line.ascent, ascent);
++      line.descentAndLeading = std::max(line.descentAndLeading, descentAndLeading);
++      line.topOverhang = std::max(line.topOverhang, topOverhang);
++      line.bottomOverhang = std::max(line.bottomOverhang, bottomOverhang);
++      line.hasExplicitHeight |= explicitHeight;
+       line.capHeight =
+           std::max(line.capHeight, static_cast<Float>(font.fCapHeight));
+       line.xHeight = std::max(line.xHeight, static_cast<Float>(font.fXHeight));
+@@ -581,6 +633,7 @@
+            .isClipped = static_cast<int>(result.lines.size()) >= maxLines});
+       line.width += size.width;
+       line.height = std::max(line.height, size.height);
++      line.hasAttachment = true;
+       continue;
+     }
+
+@@ -590,7 +643,13 @@
+         endWithHardBreak(
+             line,
+             height,
+-            static_cast<Float>(-font.fAscent),
++            ascent,
++            descentAndLeading,
+             fragment.textAttributes);
++        line.hasExplicitHeight |= explicitHeight;
++        if (line.runs.empty()) {
++          line.topOverhang = std::max(line.topOverhang, topOverhang);
++          line.bottomOverhang = std::max(line.bottomOverhang, bottomOverhang);
++        }
+         finishLine();
+         ++start;
+@@ -652,12 +711,35 @@
+     }
+   }
+
++  if (getTextPolicy() == TextPolicy::Android && paragraph.includeFontPadding &&
++      !result.lines.empty() &&
++      std::none_of(result.lines.begin(), result.lines.end(), [](const auto& row) {
++        return row.hasExplicitHeight || row.hasAttachment;
++      })) {
++    auto& first = result.lines.front();
++    auto& last = result.lines.back();
++    first.topPadding = first.topOverhang;
++    last.bottomPadding = last.bottomOverhang;
++    first.height += first.topPadding;
++    last.height += last.bottomPadding;
++    result.measurement.size.height += first.topPadding + last.bottomPadding;
++  }
++
+   return result;
+ }
+
+ // How far below the line's top `paintText` puts its baseline.
+ static Float getLineBaseline(const TextLine& line) {
+-  return (line.height - line.ascent) / 2 + line.ascent;
++  static const bool centerFullMetrics = [] {
++    const auto* enabled = std::getenv("MIRAGE_TEST_CENTER_FULL_FONT_METRICS");
++    return enabled != nullptr && std::string_view(enabled) == "1";
++  }();
++  if (!centerFullMetrics && getTextPolicy() == TextPolicy::Default) {
++    return (line.height - line.ascent) / 2 + line.ascent;
++  }
++  const auto bodyHeight = line.height - line.topPadding - line.bottomPadding;
++  return (bodyHeight - line.ascent - line.descentAndLeading) / 2 +
++      line.ascent + line.topPadding;
+ }
+
+ // Where a line starts in a paragraph `width` wide, from its alignment.

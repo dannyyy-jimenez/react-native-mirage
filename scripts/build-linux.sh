@@ -34,13 +34,37 @@ export LC_ALL=C.UTF-8 TZ=UTC
 corepack yarn install --ignore-scripts --frozen-lockfile --non-interactive
 [[ "$deps_only" == false ]] || exit 0
 
-patch="$script_dir/patches/fantom-build-type.patch"
-if git apply --check "$patch"; then
-  git apply "$patch"
-elif ! git apply --reverse --check "$patch"; then
-  echo 'The Fantom source-build patch does not match the pinned checkout.' >&2
+apply_fantom_patch() {
+  local patch="$script_dir/patches/$1"
+  if git apply --check "$patch"; then
+    git apply "$patch"
+  elif ! git apply --reverse --check "$patch"; then
+    printf 'Fantom patch %s does not match the pinned checkout.\n' "$1" >&2
+    exit 1
+  fi
+}
+apply_fantom_patch fantom-build-type.patch
+if [[ ${MIRAGE_NATIVE_PNG_EXPERIMENT:-0} == 1 ]]; then
+  apply_fantom_patch fantom-native-png-experiment.patch
+elif git apply --reverse --check --quiet "$script_dir/patches/fantom-native-png-experiment.patch"; then
+  echo 'Use an unpatched React Native checkout for the default build.' >&2
   exit 1
 fi
+case "${MIRAGE_NATIVE_TEXT_EXPERIMENT:-off}" in
+  off) ;;
+  platform|baseline)
+    choice="${MIRAGE_NATIVE_TEXT_EXPERIMENT}"
+    text_patch=platform-text-policy.patch
+    [[ "$choice" != baseline ]] || text_patch=ios-baseline.patch
+    patch="$script_dir/../experiments/typography/$text_patch"
+    if git apply --check "$patch"; then
+      git apply "$patch"
+    elif ! git apply --reverse --check "$patch"; then
+      printf 'Fantom typography patch %s does not match this checkout.\n' "$text_patch" >&2
+      exit 1
+    fi ;;
+  *) echo 'Expected off, platform, or baseline for MIRAGE_NATIVE_TEXT_EXPERIMENT.' >&2; exit 2 ;;
+esac
 export MIRAGE_FANTOM_BUILD_TYPE="$configuration"
 export MIRAGE_BUILD_JOBS=${MIRAGE_BUILD_JOBS:-4}
 [[ "$MIRAGE_BUILD_JOBS" =~ ^[1-9][0-9]*$ ]] || {

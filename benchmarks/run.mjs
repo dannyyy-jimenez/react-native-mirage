@@ -10,6 +10,7 @@ import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 
 const phasePrefix = 'MIRAGE_BENCHMARK ';
+const gaugePrefix = 'MIRAGE_BENCHMARK_GAUGE ';
 const pngSignature = Buffer.from('89504e470d0a1a0a', 'hex');
 const standardPhases = [
   'metro_cold_bundling', 'metro_incremental_bundling', 'runtime_initialization',
@@ -61,6 +62,7 @@ async function execute(binary, scenario, index, temporaryRoot) {
   const stderrFile = await open(path.join(temporary, 'stderr.log'), 'w+');
   const argv = scenario.argv.map(arg => arg.replaceAll('{output}', () => output).replaceAll('{index}', String(index)));
   const phases = [];
+  const gauges = [];
   const errors = [];
   let timedOut = false;
   let usage = null;
@@ -98,6 +100,19 @@ async function execute(binary, scenario, index, temporaryRoot) {
   const stderr = stderrTail.toString('utf8');
   const lines = createInterface({ input: createReadStream(stdoutPath), crlfDelay: Infinity });
   for await (const line of lines) {
+    if (line.startsWith(gaugePrefix)) {
+      try {
+        const {metric, value, afterRequest} = JSON.parse(line.slice(gaugePrefix.length));
+        if (typeof metric !== 'string' || !metric.trim() || !Number.isFinite(value) || value < 0 ||
+            !Number.isSafeInteger(afterRequest) || afterRequest < 0) {
+          throw new Error('invalid metric, value or request count');
+        }
+        gauges.push({metric, value, afterRequest});
+      } catch (error) {
+        errors.push(`invalid gauge telemetry: ${error.message}`);
+      }
+      continue;
+    }
     if (!line.startsWith(phasePrefix)) {
       continue;
     }
@@ -148,6 +163,7 @@ async function execute(binary, scenario, index, temporaryRoot) {
     index, status: errors.length ? 'failed' : 'passed', ...result, errors, stderr, phases, wallMs,
     ...usage, cpuPercentOfOneCore: usage ? (usage.userCpuMs + usage.systemCpuMs) / wallMs * 100 : null,
     pngSize, pngBytes, pngSha256,
+    ...(gauges.length ? {gauges} : {}),
   };
 }
 

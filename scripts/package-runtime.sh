@@ -16,6 +16,11 @@ install -m 644 "$upstream/LICENSE" "$output/licenses/React-Native-LICENSE"
 install -m 644 "$script_dir/../THIRD_PARTY_NOTICES" "$output/licenses/Mirage-THIRD_PARTY_NOTICES"
 {
   printf 'react_native_revision=%s\nconfiguration=%s\n' "$FANTOM_REVISION" "$configuration"
+  if [[ ${MIRAGE_NATIVE_PNG_EXPERIMENT:-0} == 1 ]]; then
+    patch="${script_dir}/patches/fantom-native-png-experiment.patch"
+    git -C "$upstream" apply --reverse --check "$patch"
+    printf 'native_png_patch_sha256=%s\n' "$(sha256sum "$patch" | cut -d' ' -f1)"
+  fi
   printf 'native_runtime_requires=Ubuntu 22.04 glibc/libstdc++ and libicu70 or ABI-compatible equivalents\n'
   uname -sm
   cat /etc/os-release

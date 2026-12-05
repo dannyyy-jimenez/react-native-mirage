@@ -22,3 +22,30 @@ Unmodified Fantom, Mirage, React Native Web/Playwright and rn-quick-render where
 
 ## Results
 Machine-readable JSON plus human-readable report: revision, environment, fixture ID, backend, input configuration, status, timings, memory, fidelity metrics, warnings and artifact references. Public reports contain only approved non-sensitive material. See [current baseline](../BENCHMARKS.md) and [fidelity results](../FIDELITY.md).
+
+## Native parity experiments
+
+Freeze the native PNG bytes, fixture definitions, profile, crop rectangles,
+and manifest used for the M1 baseline. Use equivalent inputs to score previous
+and updated Mirage. When an experiment requires different input fonts or a
+different native React Native version, capture a separate controlled dataset
+and report results alongside the unchanged baseline.
+
+Run the paired comparator separately for iOS and Android:
+
+```sh
+python3 benchmarks/fidelity/parity_delta.py previous/captures.json \
+  updated/captures.json results/ios --platform ios
+```
+
+The tool checks unchanged native PNGs and region definitions, preserves
+unsupported and failed statuses, and produces a five-panel image for each
+measured region with native, previous, updated, and both native-reference
+heatmaps. Add `--lpips` in the pinned LPIPS environment to include perceptual
+deltas. Include repeat captures in both manifests to report pixel determinism.
+
+The frozen public regression cohort comprises column flex, rounded borders,
+letter spacing, right alignment, image contain, and loading state. Keep
+these cases out of iterative tuning and report them separately. This cohort
+comes from the published suite and has known baseline results. A blind
+holdout requires separate fixtures whose renders are withheld until evaluation.

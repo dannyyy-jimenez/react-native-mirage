@@ -1,0 +1,135 @@
+name: Validate precompiled consumer install
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/validate-consumer.yml'
+      - 'package.json'
+      - 'scripts/**'
+      - 'fixtures/**'
+      - 'runtime/**'
+      - 'profiles/**'
+      - 'tests/fixtures/external-component/**'
+  workflow_dispatch:
+    inputs:
+      runtime_run_id:
+        description: Optional earlier workflow run with a verified Release runtime artifact
+        type: string
+        default: ''
+
+permissions:
+  actions: read
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release-runtime:
+    if: ${{ !inputs.runtime_run_id }}
+    uses: ./.github/workflows/build-runtime.yml
+    with:
+      configuration: Release
+      native_png_experiment: true
+
+  consumer:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    needs: release-runtime
+    if: ${{ !cancelled() && (inputs.runtime_run_id || needs.release-runtime.result == 'success') }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22.14.0'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: fantom-runtime-Release
+          path: ${{ runner.temp }}/distribution
+          github-token: ${{ inputs.runtime_run_id && github.token || '' }}
+          run-id: ${{ inputs.runtime_run_id || github.run_id }}
+      - name: Package the CLI and runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libicu70 python3-pil
+          npm pack --pack-destination "$RUNNER_TEMP"
+          distribution="$RUNNER_TEMP/distribution"
+          (cd "$distribution" && sha256sum --strict -c SHA256SUMS)
+          source scripts/fantom.env
+          grep -Fxq "react_native_revision=$FANTOM_REVISION" "$distribution/build-metadata.txt"
+          grep -Fxq 'configuration=Release' "$distribution/build-metadata.txt"
+          install -m 644 LICENSE THIRD_PARTY_NOTICES "$distribution/"
+          chmod 755 "$distribution/fantom_tester"
+          archive="$RUNNER_TEMP/mirage-runtime-linux-x86_64.tar.gz"
+          tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner \
+            -C "$distribution" -cf - . | gzip -n > "$archive"
+          sha256sum "$archive" > "$archive.sha256"
+      - name: Install in a clean consumer project
+        run: |
+          mkdir "$RUNNER_TEMP/mirage-consumer"
+          cp -R tests/fixtures/external-component "$RUNNER_TEMP/mirage-consumer/fixture"
+          cp profiles/iphone-16-pro.json "$RUNNER_TEMP/mirage-consumer/profile.json"
+          cd "$RUNNER_TEMP/mirage-consumer"
+          printf '%s\n' '{"name":"mirage-test-consumer","private":true}' > package.json
+          npm install --offline --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP"/react-native-mirage-*.tgz
+          test ! -e .build
+          archive="$RUNNER_TEMP/mirage-runtime-linux-x86_64.tar.gz"
+          ./node_modules/.bin/mirage install --archive "$archive" --checksum "$archive.sha256"
+          test ! -e .build/react-native/private/react-native-fantom/build/tester/fantom_tester
+      - name: Render twice without network access beyond loopback
+        run: |
+          cd "$RUNNER_TEMP/mirage-consumer"
+          sudo env -i "PATH=$PATH" "HOME=$HOME" unshare --net bash -eu -c '
+            ip link set lo up
+            exec setpriv --reuid "$1" --regid "$2" --init-groups --no-new-privs bash -eu -c "
+              for capture in first repeat; do
+                ./node_modules/.bin/mirage render --fixture fixture --profile profile.json \
+                  --mode component --size 160x80 --density 2 --output \"results/\$capture.png\" \
+                  --layout \"results/\$capture.layout.json\" --diagnostics \"results/\$capture.diagnostics.json\"
+              done
+            "
+          ' bash "$(id -u)" "$(id -g)"
+          printf '%s\n' '{"id":"first"}' '{"id":"repeat"}' | \
+            sudo env -i "PATH=$PATH" "HOME=$HOME" unshare --net bash -eu -c '
+              ip link set lo up
+              exec setpriv --reuid "$1" --regid "$2" --init-groups --no-new-privs \
+                ./node_modules/.bin/mirage session --fixture fixture --profile profile.json \
+                  --mode component --size 160x80 --density 2 --output results/session
+            ' bash "$(id -u)" "$(id -g)" > results/session.jsonl
+          jq -s -e 'map(.type) == ["ready", "rendered", "rendered"]' results/session.jsonl >/dev/null
+          cmp results/session/first.png results/session/repeat.png
+          python3 - <<'PYTHON'
+          from PIL import Image
+          with Image.open("results/first.png") as one, Image.open("results/session/first.png") as session:
+              assert one.size == session.size
+              assert one.convert("RGBA").tobytes() == session.convert("RGBA").tobytes()
+          PYTHON
+          cmp results/first.png results/repeat.png
+          cmp results/first.layout.json results/repeat.layout.json
+          sha256sum results/*.png results/*.layout.json > results/SHA256SUMS
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const png = fs.readFileSync('results/first.png');
+          assert.equal(png.readUInt32BE(16), 320);
+          assert.equal(png.readUInt32BE(20), 160);
+          const layout = JSON.parse(fs.readFileSync('results/first.layout.json'));
+          assert.ok(layout.props['layoutMetrics-frame']);
+          assert.match(JSON.stringify(layout), /Green Line/);
+          const diagnostics = JSON.parse(fs.readFileSync('results/first.diagnostics.json'));
+          assert.equal(diagnostics.status, 'rendered');
+          assert.equal(diagnostics.diagnostics[0].code, 'PARTIAL_NATIVE_COVERAGE');
+          NODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: mirage-consumer-install
+          path: |
+            ${{ runner.temp }}/react-native-mirage-*.tgz
+            ${{ runner.temp }}/mirage-runtime-linux-x86_64.tar.gz*
+            ${{ runner.temp }}/mirage-consumer/results
+          if-no-files-found: error

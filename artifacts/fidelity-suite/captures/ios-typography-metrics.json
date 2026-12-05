@@ -1,0 +1,137 @@
+{
+  "evidence": {
+    "device": "iPhone 16 Pro",
+    "os": "iOS 27.0 (24A434)",
+    "framework": "React Native 0.79.6",
+    "units": "logical points",
+    "fixtureSha256": "9b6c12a10515732113b6fd9b4ed4e472f0d2418844c1c5257492a2e5a1bffddf",
+    "typographyPngSha256": "82fa3960fde3d4156e798fd9f8e754867bcf086c3f7668a7070cf1af0050857c"
+  },
+  "events": [
+    {
+      "kind": "lines",
+      "name": "line-wrap",
+      "value": [
+        {
+          "text": "Walk north past ",
+          "x": 0,
+          "y": 0,
+          "width": 104.986328125,
+          "height": 16.70703125,
+          "descender": 3.376953125,
+          "capHeight": 9.8642578125,
+          "ascender": 13.330078125,
+          "xHeight": 7.369140625
+        },
+        {
+          "text": "track four and ",
+          "x": 0,
+          "y": 16.70703125,
+          "width": 94.158203125,
+          "height": 16.70703125,
+          "descender": 3.376953125,
+          "capHeight": 9.8642578125,
+          "ascender": 13.330078125,
+          "xHeight": 7.369140625
+        },
+        {
+          "text": "take the ramp.",
+          "x": 0,
+          "y": 33.4140625,
+          "width": 92.9619140625,
+          "height": 16.70703125,
+          "descender": 3.376953125,
+          "capHeight": 9.8642578125,
+          "ascender": 13.330078125,
+          "xHeight": 7.369140625
+        }
+      ]
+    },
+    {
+      "kind": "lines",
+      "name": "line-height",
+      "value": [
+        {
+          "text": "Walk north past ",
+          "x": 0,
+          "y": 0,
+          "width": 104.986328125,
+          "height": 23,
+          "descender": 6.5234375,
+          "capHeight": 9.8642578125,
+          "ascender": 16.4765625,
+          "xHeight": 7.369140625
+        },
+        {
+          "text": "track four and ",
+          "x": 0,
+          "y": 23,
+          "width": 94.158203125,
+          "height": 23,
+          "descender": 6.5234375,
+          "capHeight": 9.8642578125,
+          "ascender": 16.4765625,
+          "xHeight": 7.369140625
+        },
+        {
+          "text": "take the ramp.",
+          "x": 0,
+          "y": 46,
+          "width": 92.9619140625,
+          "height": 23,
+          "descender": 6.5234375,
+          "capHeight": 9.8642578125,
+          "ascender": 16.4765625,
+          "xHeight": 7.369140625
+        }
+      ]
+    },
+    {
+      "kind": "lines",
+      "name": "text-ellipsis",
+      "value": [
+        {
+          "text": "Walk north past track four and take the ramp.",
+          "x": 0,
+          "y": 0,
+          "width": 107.37890625,
+          "height": 16.70703125,
+          "descender": 3.376953125,
+          "capHeight": 9.8642578125,
+          "ascender": 13.330078125,
+          "xHeight": 7.369140625
+        }
+      ]
+    },
+    {
+      "kind": "layout",
+      "name": "line-wrap",
+      "value": {
+        "x": 11,
+        "y": 36,
+        "width": 108,
+        "height": 50.33332824707031
+      }
+    },
+    {
+      "kind": "layout",
+      "name": "line-height",
+      "value": {
+        "x": 11,
+        "y": 36,
+        "width": 108,
+        "height": 69
+      }
+    },
+    {
+      "kind": "layout",
+      "name": "text-ellipsis",
+      "value": {
+        "x": 11,
+        "y": 36,
+        "width": 108,
+        "height": 17
+      }
+    }
+  ]
+}

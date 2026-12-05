@@ -1,0 +1,16 @@
+Starting project at /home/runner/work/_temp/reference-app
+Metro is running in CI mode, reloads are disabled. Remove CI=true to enable watch mode.
+Starting Metro Bundler
+Waiting on http://localhost:8793
+Logs for your project will appear below.
+Android ./index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Android ./index.js ▓▓▓░░░░░░░░░░░░░ 24.0% (140/286)
+Android ./index.js ▓▓▓▓▓▓▓▓▓▓▓▓▓░░░ 86.7% (488/526)
+Android Bundled 10372ms index.js (681 modules)
+ LOG  MIRAGE_ANDROID_REFERENCE {"platform":"android","apiLevel":35,"release":"15","screen":{"width":402,"height":874,"scale":3,"fontScale":1},"window":{"width":402,"height":874,"scale":3,"fontScale":1},"frame":{"x":0,"y":0,"width":402,"height":874},"insets":{"top":24,"right":0,"bottom":24,"left":0},"density":3,"fontScale":1,"fabric":true}
+ LOG  MIRAGE_FIDELITY {"kind":"lines","name":"line-wrap","value":[{"text":"Walk north past ","x":0,"y":0,"width":100.78385162353516,"height":18.33333396911621,"descender":3.3333332538604736,"capHeight":10.063333511352539,"ascender":15,"xHeight":7.440000057220459},{"text":"track four and ","x":0,"y":18.33333396911621,"width":89.7265625,"height":16.33333396911621,"descender":3.3333332538604736,"capHeight":10.063333511352539,"ascender":13,"xHeight":7.440000057220459},{"text":"take the ramp.","x":0,"y":34.66666793823242,"width":88.92317962646484,"height":17,"descender":4,"capHeight":10.063333511352539,"ascender":13,"xHeight":7.440000057220459}]}
+ LOG  MIRAGE_FIDELITY {"kind":"lines","name":"line-height","value":[{"text":"Walk north past ","x":0,"y":0,"width":100.78385162353516,"height":23,"descender":6.666666507720947,"capHeight":10.063333511352539,"ascender":16.33333396911621,"xHeight":7.440000057220459},{"text":"track four and ","x":0,"y":23,"width":89.7265625,"height":23,"descender":6.666666507720947,"capHeight":10.063333511352539,"ascender":16.33333396911621,"xHeight":7.440000057220459},{"text":"take the ramp.","x":0,"y":46,"width":88.92317962646484,"height":23,"descender":6.666666507720947,"capHeight":10.063333511352539,"ascender":16.33333396911621,"xHeight":7.440000057220459}]}
+ LOG  MIRAGE_FIDELITY {"kind":"lines","name":"text-ellipsis","value":[{"text":"Walk north past ","x":0,"y":0,"width":100.78385162353516,"height":18.33333396911621,"descender":3.3333332538604736,"capHeight":10.063333511352539,"ascender":15,"xHeight":7.440000057220459},{"text":"track four and ","x":0,"y":18.33333396911621,"width":89.7265625,"height":16.33333396911621,"descender":3.3333332538604736,"capHeight":10.063333511352539,"ascender":13,"xHeight":7.440000057220459},{"text":"take the ramp.","x":0,"y":34.66666793823242,"width":88.92317962646484,"height":17,"descender":4,"capHeight":10.063333511352539,"ascender":13,"xHeight":7.440000057220459}]}
+ LOG  MIRAGE_FIDELITY {"kind":"layout","name":"line-wrap","value":{"x":11,"y":38,"width":108,"height":51.66667175292969}}
+ LOG  MIRAGE_FIDELITY {"kind":"layout","name":"line-height","value":{"x":11,"y":38,"width":108,"height":69}}
+ LOG  MIRAGE_FIDELITY {"kind":"layout","name":"text-ellipsis","value":{"x":11,"y":38,"width":108,"height":18.33331298828125}}

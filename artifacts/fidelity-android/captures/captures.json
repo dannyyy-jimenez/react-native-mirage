@@ -1,0 +1,526 @@
+{
+  "schemaVersion": 1,
+  "fixtures": [
+    {
+      "id": "structure",
+      "regions": [
+        {
+          "id": "solid-fill",
+          "kind": "content",
+          "rectPx": [
+            60,
+            276,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "nested-view",
+          "kind": "content",
+          "rectPx": [
+            645,
+            276,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "row-flex",
+          "kind": "content",
+          "rectPx": [
+            60,
+            696,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "column-flex",
+          "kind": "content",
+          "rectPx": [
+            645,
+            696,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "absolute-offset",
+          "kind": "content",
+          "rectPx": [
+            60,
+            1116,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "uniform-border",
+          "kind": "content",
+          "rectPx": [
+            645,
+            1116,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "rounded-border",
+          "kind": "content",
+          "rectPx": [
+            60,
+            1536,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "overflow-hidden",
+          "kind": "content",
+          "rectPx": [
+            645,
+            1536,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "opacity-group",
+          "kind": "content",
+          "rectPx": [
+            60,
+            1956,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "transform-rotate",
+          "kind": "content",
+          "rectPx": [
+            645,
+            1956,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "system-top",
+          "kind": "system-chrome",
+          "rectPx": [
+            0,
+            0,
+            1206,
+            72
+          ]
+        },
+        {
+          "id": "system-bottom",
+          "kind": "system-chrome",
+          "rectPx": [
+            0,
+            2550,
+            1206,
+            72
+          ]
+        }
+      ],
+      "captures": {
+        "mirage": {
+          "status": "captured",
+          "png": "mirage-structure.png"
+        },
+        "android": {
+          "status": "captured",
+          "png": "android-structure.png"
+        }
+      }
+    },
+    {
+      "id": "typography",
+      "regions": [
+        {
+          "id": "font-weight",
+          "kind": "content",
+          "rectPx": [
+            60,
+            276,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "line-wrap",
+          "kind": "content",
+          "rectPx": [
+            645,
+            276,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "line-height",
+          "kind": "content",
+          "rectPx": [
+            60,
+            696,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "letter-spacing",
+          "kind": "content",
+          "rectPx": [
+            645,
+            696,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "center-alignment",
+          "kind": "content",
+          "rectPx": [
+            60,
+            1116,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "right-alignment",
+          "kind": "content",
+          "rectPx": [
+            645,
+            1116,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "nested-text",
+          "kind": "content",
+          "rectPx": [
+            60,
+            1536,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "text-ellipsis",
+          "kind": "content",
+          "rectPx": [
+            645,
+            1536,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "rtl-text",
+          "kind": "content",
+          "rectPx": [
+            60,
+            1956,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "text-decoration",
+          "kind": "content",
+          "rectPx": [
+            645,
+            1956,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "system-top",
+          "kind": "system-chrome",
+          "rectPx": [
+            0,
+            0,
+            1206,
+            72
+          ]
+        },
+        {
+          "id": "system-bottom",
+          "kind": "system-chrome",
+          "rectPx": [
+            0,
+            2550,
+            1206,
+            72
+          ]
+        }
+      ],
+      "captures": {
+        "mirage": {
+          "status": "captured",
+          "png": "mirage-typography.png",
+          "geometry": {
+            "boundsDp": {
+              "line-wrap": [
+                216,
+                95,
+                324,
+                160.66666412353516
+              ],
+              "line-height": [
+                21,
+                235,
+                129,
+                327
+              ],
+              "text-ellipsis": [
+                216,
+                515,
+                324,
+                531.6666660308838
+              ]
+            },
+            "baselineDp": {
+              "line-wrap/0": 109.64599609375,
+              "line-wrap/1": 125.94287109375,
+              "line-wrap/2": 142.23974609375,
+              "line-wrap/3": 158.53662109375,
+              "line-height/0": 252.99755859375,
+              "line-height/1": 275.99755859375,
+              "line-height/2": 298.99755859375,
+              "line-height/3": 321.99755859375,
+              "text-ellipsis/0": 529.64599609375
+            },
+            "lines": {
+              "line-wrap": [
+                "Walk north ",
+                "past track four ",
+                "and take the ",
+                "ramp."
+              ],
+              "line-height": [
+                "Walk north ",
+                "past track four ",
+                "and take the ",
+                "ramp."
+              ],
+              "text-ellipsis": [
+                "Walk north \u2026"
+              ]
+            }
+          },
+          "regions": {
+            "rtl-text": {
+              "status": "unsupported",
+              "reason": "Upstream Fantom does not implement general bidirectional script shaping."
+            },
+            "text-decoration": {
+              "status": "unsupported",
+              "reason": "Upstream Fantom does not paint these text decorations."
+            }
+          }
+        },
+        "android": {
+          "status": "captured",
+          "png": "android-typography.png",
+          "geometry": {
+            "boundsDp": {
+              "line-wrap": [
+                216,
+                98,
+                324,
+                149.6666717529297
+              ],
+              "line-height": [
+                21,
+                238,
+                129,
+                307
+              ],
+              "text-ellipsis": [
+                216,
+                518,
+                324,
+                536.3333129882812
+              ]
+            },
+            "baselineDp": {
+              "line-wrap/0": 113,
+              "line-wrap/1": 129.3333339691162,
+              "line-wrap/2": 145.66666793823242,
+              "line-height/0": 254.3333339691162,
+              "line-height/1": 277.3333339691162,
+              "line-height/2": 300.3333339691162,
+              "text-ellipsis/0": 533,
+              "text-ellipsis/1": 549.3333339691162,
+              "text-ellipsis/2": 565.6666679382324
+            },
+            "lines": {
+              "line-wrap": [
+                "Walk north past ",
+                "track four and ",
+                "take the ramp."
+              ],
+              "line-height": [
+                "Walk north past ",
+                "track four and ",
+                "take the ramp."
+              ],
+              "text-ellipsis": [
+                "Walk north past ",
+                "track four and ",
+                "take the ramp."
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "components",
+      "regions": [
+        {
+          "id": "image-cover",
+          "kind": "content",
+          "rectPx": [
+            60,
+            276,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "image-contain",
+          "kind": "content",
+          "rectPx": [
+            645,
+            276,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "product-card",
+          "kind": "content",
+          "rectPx": [
+            60,
+            696,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "form-field",
+          "kind": "content",
+          "rectPx": [
+            645,
+            696,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "list-row",
+          "kind": "content",
+          "rectPx": [
+            60,
+            1116,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "error-state",
+          "kind": "content",
+          "rectPx": [
+            645,
+            1116,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "loading-state",
+          "kind": "content",
+          "rectPx": [
+            60,
+            1536,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "segmented-control",
+          "kind": "content",
+          "rectPx": [
+            645,
+            1536,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "complex-grid",
+          "kind": "content",
+          "rectPx": [
+            60,
+            1956,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "native-switch",
+          "kind": "content",
+          "rectPx": [
+            645,
+            1956,
+            501,
+            300
+          ]
+        },
+        {
+          "id": "system-top",
+          "kind": "system-chrome",
+          "rectPx": [
+            0,
+            0,
+            1206,
+            72
+          ]
+        },
+        {
+          "id": "system-bottom",
+          "kind": "system-chrome",
+          "rectPx": [
+            0,
+            2550,
+            1206,
+            72
+          ]
+        }
+      ],
+      "captures": {
+        "mirage": {
+          "status": "captured",
+          "png": "mirage-components.png",
+          "regions": {
+            "native-switch": {
+              "status": "unsupported",
+              "reason": "Mirage does not register a native Switch capture adapter."
+            }
+          }
+        },
+        "android": {
+          "status": "captured",
+          "png": "android-components.png"
+        }
+      }
+    }
+  ]
+}

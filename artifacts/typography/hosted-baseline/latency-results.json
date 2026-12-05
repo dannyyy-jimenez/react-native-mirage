@@ -1,0 +1,2511 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-04T09:15:37.718Z",
+  "hardware": {
+    "architecture": "x64",
+    "kernel": "6.8.0-1073-azure",
+    "cpuModels": [
+      "AMD EPYC 7763 64-Core Processor"
+    ],
+    "logicalCpus": 4,
+    "availableParallelism": 4,
+    "totalMemoryBytes": 16765374464,
+    "cpuAffinity": "0-3"
+  },
+  "nodeVersion": "v22.14.0",
+  "supervisorCompiler": "c++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "results": [
+    {
+      "scenario": {
+        "name": "same-font iOS 1x, candidate off",
+        "argv": [
+          "env",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_PIXEL_DENSITY=1",
+          "MIRAGE_FLUSH_NATIVE_EVENTS=1",
+          "MIRAGE_WARM_RENDERS=21",
+          "MIRAGE_TEST_CENTER_FULL_FONT_METRICS=0",
+          "./scripts/render.sh",
+          "{output}",
+          "fixtures/typography"
+        ],
+        "samples": 5,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          402,
+          874
+        ],
+        "cacheState": "warm",
+        "cacheDetails": "Five independent Fantom processes, each with one untimed render and twenty timed retained captures. Metro disk caches persist. Variant runs are sequential.",
+        "buildConfiguration": "Same experimental Ubuntu 22.04 Debug Fantom tester, only baseline guard differs",
+        "requiredPhases": [
+          "warm_end_to_end"
+        ]
+      },
+      "attempted": 5,
+      "passed": 5,
+      "failed": 0,
+      "successfulInvocationsPerSecond": 0.09373915553269647,
+      "batchWallMs": 53339.503344000004,
+      "wallMs": {
+        "count": 5,
+        "p50": 8343.601126999998,
+        "p95": 18614.54295,
+        "p99": 18614.54295
+      },
+      "peakRssKiB": {
+        "count": 5,
+        "p50": 402856,
+        "p95": 413876,
+        "p99": 413876
+      },
+      "cpuPercentOfOneCore": {
+        "count": 5,
+        "p50": 109.47946205535641,
+        "p95": 111.80963540804223,
+        "p99": 111.80963540804223
+      },
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 100,
+          "p50": 38.271155999973416,
+          "p95": 41.19532100006472,
+          "p99": 43.76922200003173
+        }
+      },
+      "warmups": [],
+      "samples": [
+        {
+          "index": 0,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.59320900007151
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.404097000020556
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.52497100003529
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.82308599993121
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.527907000039704
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.82278499996755
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.52149499999359
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.58525400003418
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.437829999951646
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.838805000064895
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.941906999913044
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.60869800008368
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.582248999970034
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.00875400006771
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.912994000012986
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.480810999986716
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.54917899996508
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 41.19532100006472
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 47.569142999942414
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.376004999969155
+            }
+          ],
+          "wallMs": 18614.54295,
+          "userCpuMs": 7833.94,
+          "systemCpuMs": 3382.52,
+          "peakRssKiB": 413876,
+          "cpuPercentOfOneCore": 60.25643514389915,
+          "pngSize": [
+            402,
+            874
+          ],
+          "pngBytes": 40040,
+          "pngSha256": "701008eb66a6c65b1f7e7e1b2e7cbc6716c7bd800aaac680cd2177d376c1127b"
+        },
+        {
+          "index": 1,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.62677200010512
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.50043699995149
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.348913999972865
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.32487000001129
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.751323999953456
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.72541600000113
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.291568999993615
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.33234500000253
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.2831030000234
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.18880799994804
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.40179400006309
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.15532500005793
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.700810999958776
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.9064720000606
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 40.073243999970146
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.161235000006855
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.10115300002508
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.867638999945484
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.62020900007337
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.19850599998608
+            }
+          ],
+          "wallMs": 8017.631650000003,
+          "userCpuMs": 5913.52,
+          "systemCpuMs": 2864.14,
+          "peakRssKiB": 346660,
+          "cpuPercentOfOneCore": 109.47946205535641,
+          "pngSize": [
+            402,
+            874
+          ],
+          "pngBytes": 40040,
+          "pngSha256": "701008eb66a6c65b1f7e7e1b2e7cbc6716c7bd800aaac680cd2177d376c1127b"
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.671726000029594
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.77872499998193
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.67835699999705
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.91308600001503
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.43267999996897
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.741823999909684
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.419647000031546
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.06587799999397
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.763224999886006
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.285115999984555
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.32213500002399
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.61695299996063
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.02978099999018
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.992691999999806
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.467004999984056
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.239090999937616
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.29781100002583
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 42.48357899999246
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.779697999940254
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.45591599994805
+            }
+          ],
+          "wallMs": 8343.601126999998,
+          "userCpuMs": 6285.35,
+          "systemCpuMs": 3043.6,
+          "peakRssKiB": 405956,
+          "cpuPercentOfOneCore": 111.80963540804223,
+          "pngSize": [
+            402,
+            874
+          ],
+          "pngBytes": 40040,
+          "pngSha256": "701008eb66a6c65b1f7e7e1b2e7cbc6716c7bd800aaac680cd2177d376c1127b"
+        },
+        {
+          "index": 3,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.77862100000493
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.768883000011556
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.48455199995078
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.35220800002571
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 40.325605999911204
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 42.42855299997609
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.22569200000726
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.9883700000355
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.863667999976315
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.36904899997171
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.27847999997903
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.093104999978095
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.7002639999846
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.68218100001104
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.7524310000008
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.88413599994965
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.756719000055455
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.80538900010288
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.88185300002806
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.271155999973416
+            }
+          ],
+          "wallMs": 8151.179479999999,
+          "userCpuMs": 5974.59,
+          "systemCpuMs": 3012.18,
+          "peakRssKiB": 402856,
+          "cpuPercentOfOneCore": 110.2511608540854,
+          "pngSize": [
+            402,
+            874
+          ],
+          "pngBytes": 40040,
+          "pngSha256": "701008eb66a6c65b1f7e7e1b2e7cbc6716c7bd800aaac680cd2177d376c1127b"
+        },
+        {
+          "index": 4,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.584002000046894
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.38995199999772
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.26265400007833
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.66048600000795
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 40.83407899993472
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.39659399993252
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 42.24361299991142
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 43.76922200003173
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.1656339999754
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.76158100005705
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.60834699997213
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.508490999927744
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.4875320000574
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.14157900004648
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.96887800004333
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.01586499996483
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.039378999965265
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.68197399994824
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.92248099995777
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.48973599995952
+            }
+          ],
+          "wallMs": 10187.960781999995,
+          "userCpuMs": 7216.36,
+          "systemCpuMs": 2924.41,
+          "peakRssKiB": 355460,
+          "cpuPercentOfOneCore": 99.53679855066413,
+          "pngSize": [
+            402,
+            874
+          ],
+          "pngBytes": 40040,
+          "pngSha256": "701008eb66a6c65b1f7e7e1b2e7cbc6716c7bd800aaac680cd2177d376c1127b"
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "name": "same-font iOS 1x, candidate on",
+        "argv": [
+          "env",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_PIXEL_DENSITY=1",
+          "MIRAGE_FLUSH_NATIVE_EVENTS=1",
+          "MIRAGE_WARM_RENDERS=21",
+          "MIRAGE_TEST_CENTER_FULL_FONT_METRICS=1",
+          "./scripts/render.sh",
+          "{output}",
+          "fixtures/typography"
+        ],
+        "samples": 5,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          402,
+          874
+        ],
+        "cacheState": "warm",
+        "cacheDetails": "Five independent Fantom processes, each with one untimed render and twenty timed retained captures. Metro disk caches persist. Variant runs are sequential.",
+        "buildConfiguration": "Same experimental Ubuntu 22.04 Debug Fantom tester, only baseline guard differs",
+        "requiredPhases": [
+          "warm_end_to_end"
+        ]
+      },
+      "attempted": 5,
+      "passed": 5,
+      "failed": 0,
+      "successfulInvocationsPerSecond": 0.11630634849644052,
+      "batchWallMs": 42989.914692,
+      "wallMs": {
+        "count": 5,
+        "p50": 8252.440846000005,
+        "p95": 10313.717416000014,
+        "p99": 10313.717416000014
+      },
+      "peakRssKiB": {
+        "count": 5,
+        "p50": 401080,
+        "p95": 403940,
+        "p99": 403940
+      },
+      "cpuPercentOfOneCore": {
+        "count": 5,
+        "p50": 110.08797202899432,
+        "p95": 112.86046933837434,
+        "p99": 112.86046933837434
+      },
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 100,
+          "p50": 38.981170000042766,
+          "p95": 39.68180199991912,
+          "p99": 40.69542000000365
+        }
+      },
+      "warmups": [],
+      "samples": [
+        {
+          "index": 0,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 40.69542000000365
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.78965400008019
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.08339100005105
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.86369200004265
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.12670000002254
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 41.34483899991028
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.252765999990515
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.38747600000352
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.6564270000672
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.44687700003851
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.58479399990756
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.557522999937646
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.83859499997925
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.610198999987915
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.59159600001294
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.1874039999675
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.41187199996784
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.988904000027105
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.66998100001365
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.82523000007495
+            }
+          ],
+          "wallMs": 8077.794364000001,
+          "userCpuMs": 5929.71,
+          "systemCpuMs": 2962.97,
+          "peakRssKiB": 401080,
+          "cpuPercentOfOneCore": 110.08797202899432,
+          "pngSize": [
+            402,
+            874
+          ],
+          "pngBytes": 40663,
+          "pngSha256": "17f9f5d4c865987071585509d747314118ebe546ffd1bc3f225287b8039b2368"
+        },
+        {
+          "index": 1,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.61041199997999
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.934533999999985
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.30022299999837
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.8490649999585
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.363761999993585
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.60990999999922
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.8523409999907
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.4970500000054
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.84357399994042
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.72997300000861
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.60524099995382
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.88500100001693
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.26614000007976
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.54785500001162
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.64806099992711
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.69403599994257
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.77381400007289
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.50766000000294
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.06381500000134
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.88446000008844
+            }
+          ],
+          "wallMs": 8252.440846000005,
+          "userCpuMs": 6343.52,
+          "systemCpuMs": 2941.56,
+          "peakRssKiB": 401264,
+          "cpuPercentOfOneCore": 112.51313609234195,
+          "pngSize": [
+            402,
+            874
+          ],
+          "pngBytes": 40663,
+          "pngSha256": "17f9f5d4c865987071585509d747314118ebe546ffd1bc3f225287b8039b2368"
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.918682000017725
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.60771300003398
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.78530300001148
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.39880499988794
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.01587199990172
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.191838999977335
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.39165200002026
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.0244080000557
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.967260999954306
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.8388730000006
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.95123199990485
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.05017599998973
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.74822499998845
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.786015000077896
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.68180199991912
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.89004800003022
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.87568099994678
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.68904399999883
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.143289000028744
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.709661999950185
+            }
+          ],
+          "wallMs": 10313.717416000014,
+          "userCpuMs": 7381.06,
+          "systemCpuMs": 2975.37,
+          "peakRssKiB": 355384,
+          "cpuPercentOfOneCore": 100.41413374321972,
+          "pngSize": [
+            402,
+            874
+          ],
+          "pngBytes": 40663,
+          "pngSha256": "17f9f5d4c865987071585509d747314118ebe546ffd1bc3f225287b8039b2368"
+        },
+        {
+          "index": 3,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.14584599994123
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.07986399997026
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.62170999997761
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.358543000067584
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.981170000042766
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.14962400007062
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.02638399996795
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.313087999937125
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.98839399998542
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.275507999933325
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.166436000028625
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.90608099999372
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.55639099993277
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.21232000004966
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.935055000009015
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.14977300004102
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.231647000066005
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.64555599994492
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.88983100000769
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.09395999996923
+            }
+          ],
+          "wallMs": 8031.223079000003,
+          "userCpuMs": 5898.4,
+          "systemCpuMs": 2923.09,
+          "peakRssKiB": 403940,
+          "cpuPercentOfOneCore": 109.8399323892071,
+          "pngSize": [
+            402,
+            874
+          ],
+          "pngBytes": 40663,
+          "pngSha256": "17f9f5d4c865987071585509d747314118ebe546ffd1bc3f225287b8039b2368"
+        },
+        {
+          "index": 4,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.415809000027366
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.63198100007139
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.46798499999568
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.92192900006194
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.89481900003739
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.65069499996025
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.58499100001063
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 37.74425800004974
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.29608499992173
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.58306899992749
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.05362400005106
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.15850900008809
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.304140999913216
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.465441000065766
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.451364999986254
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.954349000006914
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 38.90788299997803
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.219241999904625
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.38588199997321
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 39.32419800001662
+            }
+          ],
+          "wallMs": 8296.536471,
+          "userCpuMs": 6336.89,
+          "systemCpuMs": 3026.62,
+          "peakRssKiB": 384988,
+          "cpuPercentOfOneCore": 112.86046933837434,
+          "pngSize": [
+            402,
+            874
+          ],
+          "pngBytes": 40663,
+          "pngSha256": "17f9f5d4c865987071585509d747314118ebe546ffd1bc3f225287b8039b2368"
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "name": "same-font iOS 3x, candidate off",
+        "argv": [
+          "env",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_PIXEL_DENSITY=3",
+          "MIRAGE_FLUSH_NATIVE_EVENTS=1",
+          "MIRAGE_WARM_RENDERS=21",
+          "MIRAGE_TEST_CENTER_FULL_FONT_METRICS=0",
+          "./scripts/render.sh",
+          "{output}",
+          "fixtures/typography"
+        ],
+        "samples": 5,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          1206,
+          2622
+        ],
+        "cacheState": "warm",
+        "cacheDetails": "Five independent Fantom processes, each with one untimed render and twenty timed retained captures. Metro disk caches persist. Variant runs are sequential.",
+        "buildConfiguration": "Same experimental Ubuntu 22.04 Debug Fantom tester, only baseline guard differs",
+        "requiredPhases": [
+          "warm_end_to_end"
+        ]
+      },
+      "attempted": 5,
+      "passed": 5,
+      "failed": 0,
+      "successfulInvocationsPerSecond": 0.09231838739003088,
+      "batchWallMs": 54160.39146,
+      "wallMs": {
+        "count": 5,
+        "p50": 10819.399722999995,
+        "p95": 10981.997795000003,
+        "p99": 10981.997795000003
+      },
+      "peakRssKiB": {
+        "count": 5,
+        "p50": 381948,
+        "p95": 401348,
+        "p99": 401348
+      },
+      "cpuPercentOfOneCore": {
+        "count": 5,
+        "p50": 84.34967420209313,
+        "p95": 84.72838019106756,
+        "p99": 84.72838019106756
+      },
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 100,
+          "p50": 163.24591099994723,
+          "p95": 169.86134900001343,
+          "p99": 173.79365200002212
+        }
+      },
+      "warmups": [],
+      "samples": [
+        {
+          "index": 0,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 168.30315499997232
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 166.4712559999898
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.79628700006288
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.44711699988693
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.291077000089
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.00595700007398
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.78726000001188
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.81319899996743
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.1276539999526
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.7234719999833
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.74996100005228
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.47333600011189
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.95294099999592
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 169.12474299990572
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.95509399997536
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 173.79365200002212
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.9041379999835
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.63672000006773
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.5951440000208
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.50279099994805
+            }
+          ],
+          "wallMs": 10819.399722999995,
+          "userCpuMs": 5986.03,
+          "systemCpuMs": 2927.39,
+          "peakRssKiB": 382476,
+          "cpuPercentOfOneCore": 82.38368327451437,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 162855,
+          "pngSha256": "a0a4c0440f951c915da63e0fba8966ab75fc72de65814040d4616033807576a3"
+        },
+        {
+          "index": 1,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 172.39569399994798
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 169.27710099995602
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.31266099994536
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.32231999991927
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.23731200001203
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 167.71400099992752
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.58275499998126
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.766915999935
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 165.50151099998038
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.2797600000631
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.4907729999395
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 166.28283999999985
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.80075000005309
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 165.13764900004026
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.88350400002673
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 169.86134900001343
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 167.0105329999933
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.9094520000508
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 165.2076990000205
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.7685000000056
+            }
+          ],
+          "wallMs": 10763.052449999988,
+          "userCpuMs": 6090.39,
+          "systemCpuMs": 3028.97,
+          "peakRssKiB": 401348,
+          "cpuPercentOfOneCore": 84.72838019106756,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 162855,
+          "pngSha256": "a0a4c0440f951c915da63e0fba8966ab75fc72de65814040d4616033807576a3"
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 170.46309900004417
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 166.41056000010576
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 160.65247400000226
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 160.85869799996726
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 160.92316800006665
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.30327699996997
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.63915299996734
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.96237299998756
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.5942179999547
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.1261490000179
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.05907199997455
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.87250599998515
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.6923330000136
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.8397240000777
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.24591099994723
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.76628799992613
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.27007600001525
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.41740899998695
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 160.68467400001828
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.06967100000475
+            }
+          ],
+          "wallMs": 10827.340897000002,
+          "userCpuMs": 6042.93,
+          "systemCpuMs": 2976.62,
+          "peakRssKiB": 363352,
+          "cpuPercentOfOneCore": 83.30346375719178,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 162855,
+          "pngSha256": "a0a4c0440f951c915da63e0fba8966ab75fc72de65814040d4616033807576a3"
+        },
+        {
+          "index": 3,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 168.8745339999441
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 167.90275499993004
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.95461700006854
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.98580499994569
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.3899070000043
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.2202709999401
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.80544999998529
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.6299219999928
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.54412199999206
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.74027800001204
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.1450499999337
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.3256560000591
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.19247000000905
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.26169000007212
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 166.00657700002193
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.0210299999453
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.6932899999665
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.5506259999238
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.733574999962
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.5414700000547
+            }
+          ],
+          "wallMs": 10752.987590999997,
+          "userCpuMs": 6102.22,
+          "systemCpuMs": 2967.89,
+          "peakRssKiB": 380012,
+          "cpuPercentOfOneCore": 84.34967420209313,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 162855,
+          "pngSha256": "a0a4c0440f951c915da63e0fba8966ab75fc72de65814040d4616033807576a3"
+        },
+        {
+          "index": 4,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 170.82550999999512
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 168.9239720000187
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.06566099997144
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 166.37099100009073
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.53233799990267
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.26055200002156
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.54960099991877
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 165.3386500000488
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 165.79267400002573
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.6361409999663
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 166.03060800000094
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.54573200002778
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 169.48048699996434
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.73063599993475
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.02175900002476
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.0005179999862
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.96773699996993
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 211.49819499999285
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.43366400001105
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.92686100001447
+            }
+          ],
+          "wallMs": 10981.997795000003,
+          "userCpuMs": 6284.76,
+          "systemCpuMs": 3014.61,
+          "peakRssKiB": 381948,
+          "cpuPercentOfOneCore": 84.67830875210987,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 162855,
+          "pngSha256": "a0a4c0440f951c915da63e0fba8966ab75fc72de65814040d4616033807576a3"
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "name": "same-font iOS 3x, candidate on",
+        "argv": [
+          "env",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_PIXEL_DENSITY=3",
+          "MIRAGE_FLUSH_NATIVE_EVENTS=1",
+          "MIRAGE_WARM_RENDERS=21",
+          "MIRAGE_TEST_CENTER_FULL_FONT_METRICS=1",
+          "./scripts/render.sh",
+          "{output}",
+          "fixtures/typography"
+        ],
+        "samples": 5,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          1206,
+          2622
+        ],
+        "cacheState": "warm",
+        "cacheDetails": "Five independent Fantom processes, each with one untimed render and twenty timed retained captures. Metro disk caches persist. Variant runs are sequential.",
+        "buildConfiguration": "Same experimental Ubuntu 22.04 Debug Fantom tester, only baseline guard differs",
+        "requiredPhases": [
+          "warm_end_to_end"
+        ]
+      },
+      "attempted": 5,
+      "passed": 5,
+      "failed": 0,
+      "successfulInvocationsPerSecond": 0.09137887258561019,
+      "batchWallMs": 54717.24325900001,
+      "wallMs": {
+        "count": 5,
+        "p50": 10941.529867999983,
+        "p95": 11116.539990999998,
+        "p99": 11116.539990999998
+      },
+      "peakRssKiB": {
+        "count": 5,
+        "p50": 378668,
+        "p95": 385020,
+        "p99": 385020
+      },
+      "cpuPercentOfOneCore": {
+        "count": 5,
+        "p50": 86.33720835404785,
+        "p95": 87.45032184358202,
+        "p99": 87.45032184358202
+      },
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 100,
+          "p50": 163.75893599994015,
+          "p95": 170.37624999997206,
+          "p99": 171.42648100003134
+        }
+      },
+      "warmups": [],
+      "samples": [
+        {
+          "index": 0,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 170.28937299991958
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 170.77547799993772
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.16719399997965
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.9663710000459
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.60591000004206
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 165.3371310000075
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.21656500000972
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.6083230000222
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.4846729999408
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.83549600001425
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.1515950000612
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.04505600000266
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.8787869999651
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 165.24708300002385
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 168.02143399999477
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.84359200007748
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 166.71542400005274
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.95945800002664
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 168.3738599999342
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.80239500000607
+            }
+          ],
+          "wallMs": 11116.539990999998,
+          "userCpuMs": 6770.46,
+          "systemCpuMs": 2950.99,
+          "peakRssKiB": 326352,
+          "cpuPercentOfOneCore": 87.45032184358202,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 165210,
+          "pngSha256": "f80e07202ccdfbd28fc353dc58ff2cedb200260348a4d46004a8221a4d840f77"
+        },
+        {
+          "index": 1,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 170.37624999997206
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 168.7862309999764
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.3483830000041
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.65124499995727
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.0779399999883
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.6655510000419
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.92698799993377
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.36584400001448
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.75893599994015
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.68499899993185
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.40494799998123
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.24659299990162
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 166.33450899994932
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 168.8098450000398
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 169.01768199994694
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.33600000001024
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 166.90969900006894
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 167.2636760000605
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 166.22718699998222
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.4571419999702
+            }
+          ],
+          "wallMs": 10992.78503900001,
+          "userCpuMs": 6519.15,
+          "systemCpuMs": 2991.03,
+          "peakRssKiB": 385020,
+          "cpuPercentOfOneCore": 86.51292612618141,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 165210,
+          "pngSha256": "f80e07202ccdfbd28fc353dc58ff2cedb200260348a4d46004a8221a4d840f77"
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 171.42648100003134
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 171.0897170000244
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.86360599996988
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.3997930000769
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.40684800001327
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.47753799997736
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.136443000054
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.67190899990965
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.99043500004336
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.43236500001512
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.23772099998314
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.84282699995674
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.9172859999817
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.5245710000163
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.4542450000299
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.87300299992785
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.66638899990357
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.92103299999144
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.2199580000015
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.84467999998014
+            }
+          ],
+          "wallMs": 10771.057088000001,
+          "userCpuMs": 6306.87,
+          "systemCpuMs": 2992.56,
+          "peakRssKiB": 322604,
+          "cpuPercentOfOneCore": 86.33720835404785,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 165210,
+          "pngSha256": "f80e07202ccdfbd28fc353dc58ff2cedb200260348a4d46004a8221a4d840f77"
+        },
+        {
+          "index": 3,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 168.9801730000181
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 167.9160039999988
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.5084499999648
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.48473599995486
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.7487980000442
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.4732050000457
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.71298099996056
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.6612159999786
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.92319200001657
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.04299400001764
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 167.7913609999232
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 165.0363040000666
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.61453900008928
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.0286400000332
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.1915100000333
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.9320969999535
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.09244600008242
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.5805039999541
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.64069699996617
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 161.7794630000135
+            }
+          ],
+          "wallMs": 10880.042919,
+          "userCpuMs": 6135.82,
+          "systemCpuMs": 2900.32,
+          "peakRssKiB": 378668,
+          "cpuPercentOfOneCore": 83.05242973095297,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 165210,
+          "pngSha256": "f80e07202ccdfbd28fc353dc58ff2cedb200260348a4d46004a8221a4d840f77"
+        },
+        {
+          "index": 4,
+          "status": "passed",
+          "exitCode": 0,
+          "signal": null,
+          "errors": [],
+          "stderr": "",
+          "phases": [
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 171.74655099993106
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 170.8527270000195
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.93837899994105
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 165.3202820000006
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 165.10923999990337
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 165.35209199995734
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.8138499999186
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.90478899993468
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 166.84297599992715
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.1890859999694
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 165.17565300001297
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 167.7917319999542
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.9739670000272
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.81225700001232
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.47427600005176
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 164.22319900000002
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.31505899992771
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.17710199998692
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 163.60841500002425
+            },
+            {
+              "phase": "warm_end_to_end",
+              "durationMs": 162.4356029999908
+            }
+          ],
+          "wallMs": 10941.529867999983,
+          "userCpuMs": 6113.91,
+          "systemCpuMs": 2937.58,
+          "peakRssKiB": 382144,
+          "cpuPercentOfOneCore": 82.72600001278005,
+          "pngSize": [
+            1206,
+            2622
+          ],
+          "pngBytes": 165210,
+          "pngSha256": "f80e07202ccdfbd28fc353dc58ff2cedb200260348a4d46004a8221a4d840f77"
+        }
+      ]
+    }
+  ]
+}

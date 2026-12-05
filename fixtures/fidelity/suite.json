@@ -1,0 +1,47 @@
+[
+  {
+    "id": "structure",
+    "cases": [
+      "solid-fill",
+      "nested-view",
+      "row-flex",
+      "column-flex",
+      "absolute-offset",
+      "uniform-border",
+      "rounded-border",
+      "overflow-hidden",
+      "opacity-group",
+      "transform-rotate"
+    ]
+  },
+  {
+    "id": "typography",
+    "cases": [
+      "font-weight",
+      "line-wrap",
+      "line-height",
+      "letter-spacing",
+      "center-alignment",
+      "right-alignment",
+      "nested-text",
+      "text-ellipsis",
+      "rtl-text",
+      "text-decoration"
+    ]
+  },
+  {
+    "id": "components",
+    "cases": [
+      "image-cover",
+      "image-contain",
+      "product-card",
+      "form-field",
+      "list-row",
+      "error-state",
+      "loading-state",
+      "segmented-control",
+      "complex-grid",
+      "native-switch"
+    ]
+  }
+]
