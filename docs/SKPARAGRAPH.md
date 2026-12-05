@@ -103,3 +103,18 @@ or platform-specific line-break strategies. Defaults are SkParagraph's ICU
 breaking and line metrics. Fallback only searches the registered families.
 Native emoji fallback, decoration stroke geometry, font slant synthesis,
 vertical alignment and text effects still require independent evidence.
+
+## Native controls
+
+The two public Expo captures use the same fixture, licensed fonts, React
+Native 0.79.6 with Fabric, and a 402 × 874 dp viewport at 3×. The iOS and
+Android line callbacks agree exactly on 9 of 10 specimen line arrays.
+The Hebrew specimen wraps into two lines on iOS and one on Android. Android's
+first reported baseline is 6.10 dp lower for the six 20 dp DejaVu specimens
+with ordinary line height. The observed offset is 0.19 dp in the nested
+attributed specimen with an explicit line height. These are native-to-native
+callback differences. They rule out a single unconditional baseline or
+wrapping policy for both targets, but do not isolate the cause of the offset.
+Compare app-content crops separately from system chrome.
+
+[Runbook and exact fixture inputs](../reference/typography/paragraph/README.md)
