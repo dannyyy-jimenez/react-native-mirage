@@ -58,7 +58,7 @@ def dump(path, content):
     path.write_text(json.dumps(content, indent=2, ensure_ascii=False) + "\n")
 
 
-def platform_report(captures, platform, output):
+def platform_report(captures, platform, output, scorer=None):
     sources = {"mirage": f"mirage-{platform}", platform: platform}
     target = output / platform
     target.mkdir(parents=True, exist_ok=True)
@@ -85,7 +85,7 @@ def platform_report(captures, platform, output):
         "schemaVersion": 1,
         "fixtures": [{"id": "same-font", "regions": regions(), "captures": measurements}],
     })
-    run(source_path, target, None)
+    run(source_path, target, scorer)
     dump(target / "text-callbacks.json", provenance)
 
 

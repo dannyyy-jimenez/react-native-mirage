@@ -9,6 +9,8 @@ on:
       - 'benchmarks/typography/**'
       - 'experiments/typography/**'
       - 'fixtures/typography/paragraph/**'
+      - 'artifacts/typography/paragraph-native/**'
+      - 'reference/typography/paragraph/**'
       - 'scripts/patches/fantom-skparagraph-build.patch'
   workflow_dispatch:
     inputs:
@@ -16,6 +18,25 @@ on:
         description: Reuse the verified SkParagraph Release artifact from this repository
         type: string
         default: ''
+      android_reference_run_id:
+        description: Optional completed Android paragraph reference run from this repository
+        type: string
+        default: ''
+      measure_lpips:
+        description: Compute CPU LPIPS for matched native captures
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      runtime_run_id:
+        type: string
+        default: ''
+      android_reference_run_id:
+        type: string
+        default: ''
+      measure_lpips:
+        type: boolean
+        default: false
 
 permissions:
   actions: read
@@ -39,6 +60,8 @@ jobs:
       MIRAGE_RN_ROOT: ${{ github.workspace }}/.build/react-native
       MIRAGE_FANTOM_RELEASE_DIR: ${{ github.workspace }}/.build/skparagraph-release
       SKPARAGRAPH_EVIDENCE: ${{ github.workspace }}/skparagraph-evidence
+      SKPARAGRAPH_LPIPS: ${{ inputs.measure_lpips && '1' || '0' }}
+      TORCH_HOME: ${{ runner.temp }}/skparagraph-torch
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -57,12 +80,31 @@ jobs:
           sudo apt-get install -y --no-install-recommends libicu70
           bash benchmarks/typography/stage-lato.sh "$RUNNER_TEMP/lato"
           bash reference/typography/paragraph/stage.sh "$RUNNER_TEMP/paragraph-app"
+      - name: Install and prefetch the pinned CPU LPIPS model
+        if: ${{ inputs.measure_lpips }}
+        run: |
+          python -m pip install -r benchmarks/fidelity/requirements-lpips.txt
+          PYTHONPATH=benchmarks/fidelity OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 \
+            python -c 'from compare import lpips_scorer; lpips_scorer()'
+          mkdir -p "$SKPARAGRAPH_EVIDENCE"
+          checkpoint="$TORCH_HOME/hub/checkpoints/alexnet-owt-7be5be79.pth"
+          weights=$(python -c 'from pathlib import Path; import lpips; print(Path(lpips.__file__).parent / "weights/v0.1/alex.pth")')
+          sha256sum "$checkpoint" "$weights" > "$SKPARAGRAPH_EVIDENCE/lpips-model-sha256.txt"
+          python -m pip freeze > "$SKPARAGRAPH_EVIDENCE/lpips-python-packages.txt"
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: fantom-runtime-Release
           path: ${{ env.MIRAGE_FANTOM_RELEASE_DIR }}
           github-token: ${{ inputs.runtime_run_id && github.token || '' }}
           run-id: ${{ inputs.runtime_run_id || github.run_id }}
+      - name: Download the optional Android paragraph reference
+        if: ${{ inputs.android_reference_run_id }}
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: mirage-android-native-captures
+          path: ${{ runner.temp }}/android-paragraph-reference
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.android_reference_run_id }}
       - name: Verify native archive and backend identities
         run: |
           source scripts/fantom.env
@@ -91,8 +133,16 @@ jobs:
           lscpu > "$SKPARAGRAPH_EVIDENCE/lscpu.txt"
       - name: Measure A, B and C on loopback only
         run: |
+          if [[ -f "$RUNNER_TEMP/android-paragraph-reference/android.png" ]]; then
+            reference_path="$RUNNER_TEMP/android-paragraph-reference"
+          else
+            reference_path=''
+          fi
           sudo env -i "PATH=$PATH" "HOME=$HOME" "MIRAGE_RN_ROOT=$MIRAGE_RN_ROOT" \
             "MIRAGE_FANTOM_RELEASE_DIR=$MIRAGE_FANTOM_RELEASE_DIR" \
+            "MIRAGE_PARAGRAPH_ANDROID_REFERENCE_ROOT=$reference_path" \
+            "SKPARAGRAPH_LPIPS=$SKPARAGRAPH_LPIPS" "TORCH_HOME=$TORCH_HOME" \
+            OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 \
             unshare --net bash -eu -c '
               ip link set lo up
               exec setpriv --reuid "$1" --regid "$2" --init-groups --no-new-privs \

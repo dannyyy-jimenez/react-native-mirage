@@ -13,7 +13,8 @@ import sys
 import numpy as np
 
 from report import platform_report
-from compare import load_pixels, ssim, visual_comparison
+from compare import load_pixels, lpips_scorer, ssim, visual_comparison
+from skparagraph_report import render_index
 
 MODES = {
     "a-default": {"MIRAGE_TEST_TEXT_POLICY": "0", "MIRAGE_TEST_SKPARAGRAPH": "0"},
@@ -24,7 +25,7 @@ PROFILES = {
     "ios": "profiles/iphone-16-pro.json", "android": "profiles/android-15-reference.json",
 }
 PARAGRAPH = Path("fixtures/typography/paragraph")
-PARAGRAPH_NATIVE = Path("artifacts/typography/paragraph")
+PARAGRAPH_NATIVE = Path(os.environ.get("MIRAGE_PARAGRAPH_REFERENCE_ROOT", "artifacts/typography/paragraph-native"))
 CANONICAL = Path("artifacts/canonical/b594dcee")
 FROZEN_M0 = Path("artifacts/iphone-16-pro.png")
 WORKLOADS = {
@@ -49,13 +50,19 @@ def messages(path, prefix):
     if path.is_file():
         for line in path.read_text().splitlines():
             if prefix in line:
-                yield json.JSONDecoder().raw_decode(line.partition(prefix)[2])[0]
+                try:
+                    value, _ = json.JSONDecoder().raw_decode(line.partition(prefix)[2].lstrip())
+                except json.JSONDecodeError:
+                    # Metro can repeat source in a stack trace or code frame.
+                    continue
+                if isinstance(value, dict):
+                    yield value
 
 
 def settings(mode, workload=None, fonts=None):
     env = {
         "MIRAGE_PREVIEW_ENCODING": "fast", "MIRAGE_RENDER_MODE": "device",
-        "MIRAGE_NATIVE_TIMING": "1", "MIRAGE_TEST_EXACT_FONT_WEIGHT": "0",
+        "MIRAGE_NATIVE_TIMING": "1", "MIRAGE_TEST_EXACT_FONT_WEIGHT": "0", "MIRAGE_TEST_SKPARAGRAPH_TRACE": "0",
         **MODES[mode],
     }
     if workload:
@@ -85,21 +92,27 @@ def command(argv, log, env, *, input=None, stdout=None):
     return result.returncode
 
 
-def capture(target, mode, case, fonts):
+def capture(target, mode, case, fonts, *, trace=False):
     target.mkdir(parents=True)
     log = target / "capture.log"
     responses = target / "session.jsonl"
+    environment = settings(mode, case, fonts)
+    if trace:
+        environment.update(MIRAGE_TEST_SKPARAGRAPH_TRACE="1", MIRAGE_NATIVE_TIMING="0")
     with responses.open("w") as out:
         status = command(["scripts/render.sh", "--session", str(target), WORKLOADS[case][0]],
-                         log, settings(mode, case, fonts),
+                         log, environment,
                          input='{"id":"first"}\n{"id":"repeat"}\n', stdout=out)
     fallback = list(messages(log, "MIRAGE_SKPARAGRAPH "))
     row = {"diagnostics": fallback}
     png, repeated = target / "first.png", target / "repeat.png"
     if status or not png.is_file() or not repeated.is_file():
         return {**row, "status": "failed", "exitCode": status}
-    ready, *captures = [json.loads(line) for line in responses.read_text().splitlines()]
-    if ready["type"] != "ready" or [r["type"] for r in captures] != ["rendered", "rendered"]:
+    try:
+        ready, *captures = [json.loads(line) for line in responses.read_text().splitlines() if line.strip()]
+    except ValueError as error:
+        return {**row, "status": "failed", "reason": f"Missing or invalid persistent response: {error}"}
+    if ready.get("type") != "ready" or [r.get("type") for r in captures] != ["rendered", "rendered"]:
         return {**row, "status": "failed", "reason": "Incomplete persistent protocol responses."}
     encoder = ready.get("pngEncoding", {})
     if encoder.get("level") != 1 or encoder.get("filter") != "none":
@@ -111,12 +124,17 @@ def capture(target, mode, case, fonts):
             "pixelSize": list(image.shape[1::-1]), "encoder": encoder}
 
 
-def image_metrics(reference, candidate):
+def image_metrics(reference, candidate, scorer=None):
     if reference.shape != candidate.shape:
         return {"status": "unmeasured", "reason": "Reference and render dimensions differ."}
     changed = np.any(reference != candidate, axis=2)
+    lpips = {"status": "unmeasured", "reason": "CPU LPIPS disabled for this comparison."}
+    if scorer and min(reference.shape[:2]) >= 32:
+        lpips = {"status": "measured", "value": scorer(reference, candidate)}
+    elif scorer:
+        lpips = {"status": "unmeasured", "reason": "LPIPS needs both dimensions at least 32 pixels."}
     return {"status": "measured", "ssim": ssim(reference, candidate),
-            "changedPixelFraction": float(changed.mean())}
+            "changedPixelFraction": float(changed.mean()), "lpips": lpips}
 
 
 def metrics_against(candidate, native, output, name):
@@ -133,7 +151,8 @@ def metrics_against(candidate, native, output, name):
 def events(path):
     grouped = {}
     for row in messages(path, "MIRAGE_PARAGRAPH "):
-        grouped.setdefault(row["id"], {})[row["kind"]] = row["value"]
+        if row.get("kind") in {"layout", "lines"} and isinstance(row.get("id"), str) and "value" in row:
+            grouped.setdefault(row["id"], {})[row["kind"]] = row["value"]
     return grouped
 
 
@@ -148,16 +167,62 @@ def geometry(record):
     }
 
 
-def paragraph_reference(output, platform, mode):
-    native = PARAGRAPH_NATIVE / f"{platform}.png"
-    overall = metrics_against(output / "first.png", native, output, "native")
+def stage_paragraph_reference(output, platform, font_manifest):
+    alternate = os.environ.get("MIRAGE_PARAGRAPH_ANDROID_REFERENCE_ROOT")
+    root = Path(alternate) if platform == "android" and alternate else PARAGRAPH_NATIVE
+    png, log = root / f"{platform}.png", root / f"{platform}.log"
+    if not png.is_file() or not log.is_file():
+        return {"status": "unmeasured", "reason": "Original native PNG or callback log unavailable."}
+    metadata_paths = [root / f"{platform}-provenance.json", root / f"{platform}-capture-metadata.json"]
+    metadata_path = next((path for path in metadata_paths if path.is_file()), None)
+    if metadata_path is None:
+        return {"status": "unmeasured", "reason": "Native capture provenance unavailable."}
+    metadata = json.loads(metadata_path.read_text())
+    fingerprint = digest(png)
+    capture_metadata = metadata.get("capture", metadata)
+    if capture_metadata.get("pngSha256") != fingerprint:
+        return {"status": "unmeasured", "reason": "Native PNG SHA-256 does not match its provenance."}
+    if capture_metadata.get("callbacksSha256", digest(log)) != digest(log):
+        return {"status": "unmeasured", "reason": "Native callback SHA-256 does not match its provenance."}
+    source_pins = metadata.get("sourceSha256", {})
+    sources = (PARAGRAPH / "index.js", PARAGRAPH / "cases.json", Path("reference/typography/paragraph/App.js"))
+    if any(source_pins[str(path)] != digest(path) for path in sources if str(path) in source_pins):
+        return {"status": "unmeasured", "reason": "Native capture used different fixture source bytes."}
+    profile = next(messages(log, "MIRAGE_PARAGRAPH_PROFILE "), {})
+    staged_fonts = json.loads(font_manifest.read_text())["fonts"]
+    captured_font_hashes = metadata.get("fontFilesSha256", {})
+    if captured_font_hashes and any(captured_font_hashes.get(item["path"]) != item["sha256"] for item in staged_fonts):
+        return {"status": "unmeasured", "reason": "Native and Linux font SHA-256 pins differ."}
+    if (profile.get("platform") != platform or profile.get("density") != 3 or profile.get("fontScale") != 1
+            or profile.get("fabric") is not True or set(profile.get("fonts", [])) != {item["family"] for item in staged_fonts}):
+        return {"status": "unmeasured", "reason": "Native platform, density, Fabric or font profile differs."}
+    if load_pixels(png).shape[:2] != (2622, 1206):
+        return {"status": "unmeasured", "reason": "Native framebuffer dimensions differ from 1206×2622."}
+    native_fonts = root / "font-manifest.json"
+    if native_fonts.is_file():
+        manifest = json.loads(native_fonts.read_text())
+        pins = lambda entries: {(entry["family"], entry["sha256"]) for entry in entries}
+        if pins(manifest["fonts"]) != pins(staged_fonts):
+            return {"status": "unmeasured", "reason": "Native and Linux font SHA-256 pins differ."}
+    target = output / "native"
+    shutil.copyfile(png, target / f"paragraph-{platform}.png")
+    shutil.copyfile(log, target / f"paragraph-{platform}.log")
+    shutil.copyfile(metadata_path, target / f"paragraph-{platform}-provenance.json")
+    return {"status": "captured", "pngSha256": fingerprint, "logSha256": digest(log), "profile": profile,
+            "fixtureSourceShaVerified": all(str(path) in source_pins for path in sources)}
+
+
+def paragraph_reference(output, platform, mode, native, scorer=None):
+    native_png = native / f"paragraph-{platform}.png"
+    overall = metrics_against(output / "first.png", native_png, output, "native")
+    overall["scope"] = "full-frame diagnostic, including system chrome"
     document = json.loads((PARAGRAPH / "cases.json").read_text())
     offset = document["regionDp"]
     metadata = events(output / "capture.log")
-    native_log = native.with_suffix(".log")
+    native_log = native_png.with_suffix(".log")
     expected = events(native_log)
     linux_pixels = load_pixels(output / "first.png")
-    native_pixels = load_pixels(native, normalize_srgb=True) if overall["status"] == "measured" else None
+    native_pixels = load_pixels(native_png, normalize_srgb=True) if overall["status"] == "measured" else None
     rows = []
     scripts = {"arabic-shaping", "hebrew", "mixed-french-arabic", "mixed-holdout"}
     for case in document["cases"]:
@@ -171,8 +236,12 @@ def paragraph_reference(output, platform, mode):
             comparison = {"status": "unsupported", "reason": "Fantom lacks general bidi and shaping for this case."}
         else:
             box = np.s_[y:y+height, x:x+width]
-            comparison = image_metrics(native_pixels[box], linux_pixels[box])
+            comparison = image_metrics(native_pixels[box], linux_pixels[box], scorer)
+            pair, heat, _ = visual_comparison(native_pixels[box], linux_pixels[box], output, f"{name}-native")
+            comparison.update({"sideBySide": pair, "heatmap": heat})
         rows.append({"case": name, "rectPx": [x, y, width, height], "comparison": comparison,
+                     "rendererCoverage": "unsupported" if mode != "c-skparagraph" and name in scripts
+                     else "experimental" if mode == "c-skparagraph" else "baseline",
                      "nativeGeometry": before, "mirageGeometry": after,
                      "lineBreaksEqual": None if before["lineBreaks"] is None or after["lineBreaks"] is None
                      else before["lineBreaks"] == after["lineBreaks"]})
@@ -204,7 +273,7 @@ def timings(out, fonts):
     status = command(["node", "benchmarks/run.mjs", str(config), str(result)], out / "timing.log", {})
     if result.is_file():
         raw = json.loads(result.read_text())
-        phases = ("session_host_to_png", "session_frame_round_trip", "sync_render_and_mount",
+        phases = ("session_host_to_png", "session_frame_round_trip", "sync_render_and_mount", "native_skparagraph_layout",
                   "native_cpu_rasterization", "native_png_encoding", "png_encode_and_write")
         rows = []
         for row in raw["results"]:
@@ -215,8 +284,18 @@ def timings(out, fonts):
             summary["encodedPngHashes"] = sorted({
                 sample["pngSha256"] for sample in row["samples"] if sample["pngSha256"] is not None
             })
+            for metric in ("tester_rss_kib", "metro_host_rss_kib"):
+                observations = [
+                    gauge["value"] for sample in row["samples"] for gauge in sample.get("gauges", [])
+                    if gauge["metric"] == metric and gauge["afterRequest"] > 0
+                ]
+                summary[metric] = {"count": len(observations), "max": max(observations, default=None)}
             rows.append(summary)
-        write(out / "timing-summary.json", {"hardware": raw["hardware"], "rows": rows})
+        write(out / "timing-summary.json", {
+            "hardware": raw["hardware"], "rows": rows,
+            "scope": "SkParagraph's line-layout span can overlap CPU paint for paint-side layout.",
+            "pureShapingLatency": {"status": "unmeasured", "reason": "The layout span includes shaping and line layout."},
+        })
     return status
 
 
@@ -225,21 +304,39 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("lato_manifest", type=Path)
     parser.add_argument("paragraph_manifest", type=Path)
+    parser.add_argument("--lpips", action="store_true")
     args = parser.parse_args()
+    scorer = lpips_scorer() if args.lpips else None
     output = args.output.resolve()
     fonts = {"custom-weights": args.lato_manifest.resolve(),
              "paragraph-ios": args.paragraph_manifest.resolve(),
              "paragraph-android": args.paragraph_manifest.resolve()}
     for name, manifest in set((name.split("-")[0], path) for name, path in fonts.items()):
         shutil.copyfile(manifest, output / f"{name}-font-manifest.json")
+    native = output / "native"
+    native.mkdir()
+    references = {
+        f"paragraph-{platform}": stage_paragraph_reference(output, platform, args.paragraph_manifest)
+        for platform in PROFILES
+    }
+    for name, path in {
+        "device": Path("artifacts/iphone-16-pro-native-ios27.png"), "milestone-zero-device": FROZEN_M0,
+        "same-font-ios": Path("artifacts/typography/ios.png"),
+        "same-font-android": Path("artifacts/typography/android.png"),
+        "custom-weights": Path("artifacts/typography/custom-weights/ios.png"),
+    }.items():
+        if path.is_file():
+            shutil.copyfile(path, native / f"{name}.png")
     summary = {
         "schemaVersion": 1, "modes": MODES, "encoding": "fast", "shapeTime": "unmeasured",
-        "shapingCache": "unmeasured", "canonicalMergerRuntime": "b594dcee7147fc1c8d4dd6c85f3877bcac2904ef",
+        "shapingCache": {"status": "unmeasured"}, "canonicalMergerRuntime": "b594dcee7147fc1c8d4dd6c85f3877bcac2904ef",
         "mirageRevision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "frozenMilestone0Revision": "b4e36efc19a6c5447d506617102dcbc78d112cb2",
         "frozenMilestone0DeviceSha256": digest(FROZEN_M0),
         "canonicalReportSha256": digest(CANONICAL / "report.html"),
         "canonicalFastSummarySha256": digest(CANONICAL / "fast-preview-summary.json"), "captures": {},
+        "paragraphReferences": references,
+        "lpips": {"enabled": args.lpips, "scope": "Frozen native regions, same-font comparisons, and measured paragraph crops."},
     }
     failed = False
     for mode in MODES:
@@ -259,11 +356,22 @@ def main():
         frozen = [sys.executable, "benchmarks/fidelity/integrated.py", str(directory / "frozen")]
         if mode == "a-default":
             frozen.append("--verify-encoding-only")
+        if args.lpips:
+            frozen.append("--lpips")
         captures["frozenExitCode"] = command(frozen, directory / "frozen.log", settings(mode))
         failed |= captures["frozenExitCode"] != 0
+        captures["frozenDiagnostics"] = {
+            str(log.relative_to(directory)): diagnostics
+            for log in sorted((directory / "frozen").glob("*/captures/*.log"))
+            if (diagnostics := list(messages(log, "MIRAGE_SKPARAGRAPH ")))
+        }
         if captures["device"]["status"] == "captured":
             device = directory / "device"
             captures["device"]["milestone0"] = metrics_against(device / "first.png", FROZEN_M0, device, "milestone-zero")
+        for name in ("device", "custom-weights", "same-font-ios", "same-font-android"):
+            if captures[name]["status"] == "captured":
+                case_dir = directory / name
+                captures[name]["native"] = metrics_against(case_dir / "first.png", native / f"{name}.png", case_dir, "native")
 
         same_font = directory / "same-font-inputs"
         same_font.mkdir()
@@ -276,14 +384,29 @@ def main():
             if captures[case]["status"] == "captured":
                 for part, suffix in (("first.png", "png"), ("capture.log", "log")):
                     shutil.copyfile(directory / case / part, same_font / f"mirage-{platform}.{suffix}")
-            platform_report(same_font, platform, directory / "same-font-native")
+            platform_report(same_font, platform, directory / "same-font-native", scorer)
             case = f"paragraph-{platform}"
             if captures[case]["status"] == "captured":
-                write(directory / case / "native-comparison.json", paragraph_reference(directory / case, platform, mode))
+                write(directory / case / "native-comparison.json",
+                      paragraph_reference(directory / case, platform, mode, native, scorer))
         write(output / "capture-summary.json", summary)
     summary["timingExitCode"] = timings(output, fonts)
     failed |= summary["timingExitCode"] != 0
+    probes = {}
+    for platform in PROFILES:
+        workload = f"paragraph-{platform}"
+        target = output / "trace-only" / workload
+        capture_result = capture(target, "c-skparagraph", workload, fonts, trace=True)
+        rows = list(messages(target / "capture.log", "MIRAGE_SKPARAGRAPH_TRACE "))
+        probes[platform] = {"status": "measured" if rows else "unmeasured", "capture": capture_result,
+                            "shapeCache": [row for row in rows if row.get("kind") == "shape-cache"],
+                            "glyphOriginExtents": [row for row in rows if row.get("kind") == "glyph-origin-extent"]}
+    summary["shapingCache"] = {"status": "measured" if any(row["shapeCache"] for row in probes.values()) else "unmeasured",
+                               "scope": "Trace-only thread deltas between painted paragraphs, excluded from latency.",
+                               "glyphAdvances": "Unmeasured. The visitor reports glyph origins and eagerly creates blobs.",
+                               "probes": probes}
     write(output / "capture-summary.json", summary)
+    render_index(output, summary)
     return int(failed)
 
 

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirage typography comparison</title>
+<style>
+:root{font:15px/1.5 system-ui,sans-serif;color:#162745;background:#f6f8fc}
+body{max-width:1450px;margin:auto;padding:28px}
+h1{margin:0 0 16px;font-size:30px} h2{font-size:17px;margin:0}
+header,article,.measure{background:white;border:1px solid #dce4ef;border-radius:10px;padding:16px}
+label{display:inline-flex;gap:8px;align-items:center;margin:0 18px 8px 0} select{font:inherit;color:inherit;padding:6px}
+#panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0}
+article img{max-width:100%;max-height:620px;border:1px solid #dce4ef;display:block;margin:8px auto;object-fit:contain}
+article p{margin:8px 0} a{color:#244b99} code{word-break:break-word}
+details{margin-top:8px} pre{white-space:pre-wrap;font-size:12px}
+table{border-collapse:collapse;width:100%} th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #e0e7f1} th{font-weight:600}
+@media(max-width:650px){body{padding:12px} #panels{grid-template-columns:repeat(2,minmax(0,1fr))} article{padding:9px}}
+</style>
+<header>
+<h1>Mirage typography comparison</h1>
+<label>Fixture <select id="fixture"></select></label>
+<label>Region <select id="region"></select></label>
+<label>View <select id="view"><option value="captures">Captures</option><option value="heatmaps">Difference heatmaps</option></select></label>
+<p>Open this report from the extracted evidence archive. <a href="capture-summary.json">Capture evidence</a> · <a href="timing-results.json">Raw timings</a></p>
+</header>
+<main id="panels" aria-live="polite"></main>
+<section class="measure" id="timing" hidden></section>
+<script type="application/json" id="evidence">/* EVIDENCE_DATA */</script>
+<script>
+const data=JSON.parse(document.getElementById("evidence").textContent);
+const fixture=document.getElementById("fixture"), region=document.getElementById("region"), view=document.getElementById("view");
+const panels=document.getElementById("panels"), timing=document.getElementById("timing");
+function node(tag,text){const el=document.createElement(tag);if(text!=null)el.textContent=text;return el;}
+function option(select,value,label){const el=node("option",label);el.value=value;select.append(el);}
+function fillRegions(){region.replaceChildren();option(region,"","Full frame");for(const name of data.scenes[fixture.value].cases)option(region,name,name);}
+function card(mode, entry){
+  const label=entry.label||data.labels[mode];
+  const result=node("article");result.append(node("h2",label));
+  const score=region.value?entry.caseMetrics?.[region.value]:entry.comparison;
+  const src=view.value==="heatmaps"&&mode!=="native"?score?.heatmap:entry.png;
+  if(src){
+    const link=node("a");link.href=src;link.target="_blank";link.rel="noopener";
+    const img=node("img");img.src=src;img.alt=label+" "+view.value;link.append(img);result.append(link);
+  }else result.append(node("p",score?.reason||entry.reason||(view.value==="heatmaps"?"Heatmap unmeasured":"Capture "+(entry.status||"unmeasured"))));
+  if(score?.ssim!=null)result.append(node("p","SSIM "+score.ssim.toFixed(4)+(score.changedPixelFraction!=null?" · "+(100*score.changedPixelFraction).toFixed(2)+"% changed pixels":"")));
+  if(score?.lpips?.status==="measured")result.append(node("p","LPIPS "+score.lpips.value.toFixed(4)));
+  if(src&&score?.status&&score.status!=="measured")result.append(node("p",score.status+(score.reason?": "+score.reason:"")));
+  if(score?.rendererCoverage)result.append(node("p","Renderer coverage: "+score.rendererCoverage));
+  if(score?.lineBreaksEqual!=null)result.append(node("p","Line breaks "+(score.lineBreaksEqual?"match":"differ")));
+  if(score?.nativeGeometry||score?.geometry||entry.diagnostics?.length){
+    const details=node("details");details.append(node("summary","Geometry and diagnostics"));
+    details.append(node("pre",JSON.stringify({native:score?.nativeGeometry,mirage:score?.mirageGeometry,comparison:score?.geometry,diagnostics:entry.diagnostics},null,2)));
+    result.append(details);
+  }
+  return result;
+}
+function redraw(){
+  const scene=data.scenes[fixture.value];panels.replaceChildren(card("native",scene.native));
+  for(const mode of ["a-default","b-policy","c-skparagraph"])panels.append(card(mode,scene.variants[mode]||{status:"unmeasured"}));
+  const rows=data.timing.filter(row=>row.workload===fixture.value);timing.replaceChildren();timing.hidden=!rows.length;
+  if(!rows.length)return;
+  timing.append(node("h2","Retained host-to-PNG"));
+  const table=node("table"), heading=node("tr");
+  for(const label of ["Renderer","Requests","p50 ms","p95 ms","p99 ms"])heading.append(node("th",label));
+  table.append(heading);
+  for(const row of rows){
+    const p=row.phasesMs?.session_host_to_png, tr=node("tr");
+    for(const value of [data.labels[row.mode],p?.count??0,p?.p50,p?.p95,p?.p99])
+      tr.append(node("td",typeof value==="number"&&value%1!==0?value.toFixed(2):value??"Unmeasured"));
+    table.append(tr);
+  }
+  timing.append(table);
+}
+for(const [value,scene] of Object.entries(data.scenes))option(fixture,value,scene.title);
+fixture.addEventListener("change",()=>{fillRegions();redraw();});
+region.addEventListener("change",redraw);view.addEventListener("change",redraw);
+fillRegions();redraw();
+</script>
+</html>

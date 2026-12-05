@@ -10,12 +10,26 @@ on:
       - 'artifacts/fidelity-android/**'
       - 'artifacts/fidelity-report.html'
   workflow_dispatch:
+    inputs:
+      skparagraph_runtime_run_id:
+        description: Optional verified SkParagraph Release runtime run for the A/B/C benchmark
+        type: string
+        default: ''
+      paragraph_native_android_run_id:
+        description: Optional matching native Android paragraph capture run
+        type: string
+        default: ''
+      skparagraph_lpips:
+        description: Compute CPU LPIPS for the A/B/C native comparisons
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   compare:
+    if: ${{ !inputs.skparagraph_runtime_run_id }}
     runs-on: ubuntu-22.04
     timeout-minutes: 20
     steps:
@@ -53,3 +67,14 @@ jobs:
           path: fidelity-metrics/
           if-no-files-found: warn
           retention-days: 14
+
+  skparagraph:
+    if: ${{ inputs.skparagraph_runtime_run_id }}
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/skparagraph.yml
+    with:
+      runtime_run_id: ${{ inputs.skparagraph_runtime_run_id }}
+      android_reference_run_id: ${{ inputs.paragraph_native_android_run_id }}
+      measure_lpips: ${{ inputs.skparagraph_lpips || false }}
