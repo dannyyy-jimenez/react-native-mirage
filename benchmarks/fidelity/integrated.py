@@ -80,7 +80,7 @@ def inherit_lpips(path, stored, platform):
     write_json(path, report)
 
 
-def make_html(output, paths):
+def make_html(output, paths, benchmark_directory=None):
     reports = {}
     for platform, path in paths.items():
         report = json.loads((path / "results.json").read_text())
@@ -89,6 +89,23 @@ def make_html(output, paths):
                 if key in row:
                     row[key + "Image"] = base64.b64encode((path / row[key]).read_bytes()).decode()
         reports[platform] = report
+    if benchmark_directory:
+        reports["provenance"] = json.loads((benchmark_directory / "canonical-environment.json").read_text())
+        reports["performance"] = []
+        for filename in ("benchmark-results", "persistent-device", "fast-preview", "persistent-lifecycle", "persistent-pool"):
+            data = json.loads((benchmark_directory / f"{filename}.json").read_text())
+            for row in data["results"]:
+                reports["performance"].append({
+                    "scenario": row["scenario"]["name"],
+                    "passed": row["passed"], "failed": row["failed"],
+                    "latency": row["phasesMs"].get("session_host_to_png") or row.get("wallMs"),
+                    "peakRssKiB": row.get("peakRssKiB"),
+                    "throughput": row.get("successfulInvocationsPerSecond"),
+                })
+        reports["milestoneZero"] = [
+            row for row in json.loads((benchmark_directory / "milestone-zero-comparison/results.json").read_text())["comparisons"]
+            if row["referenceSource"] == "fantom" and row["renderer"] == "mirage"
+        ]
     html = Path(__file__).with_name("integrated.html").read_text()
     payload = json.dumps(reports, separators=(",", ":")).replace("<", "\\u003c")
     (output / "report.html").write_text(html.replace("/* MIRAGE_REPORT_DATA */", payload, 1))
@@ -112,6 +129,7 @@ def verify_encoding_only(paths):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--benchmark-directory", type=Path)
     parser.add_argument("--lpips", action="store_true")
     parser.add_argument("--verify-encoding-only", action="store_true")
     args = parser.parse_args()
@@ -120,7 +138,7 @@ def main():
     scorer = lpips_scorer() if args.lpips else None
     runs = {platform: capture(output, platform, *source, scorer) for platform, source in SOURCES.items()}
     paths = {platform: report for platform, (_, report) in runs.items()}
-    make_html(output, paths)
+    make_html(output, paths, args.benchmark_directory)
     if args.verify_encoding_only:
         verify_encoding_only(paths)
     return int(any(status for status, _ in runs.values()))

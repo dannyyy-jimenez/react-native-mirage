@@ -38,6 +38,14 @@
 <div class="scroll">
   <table><caption id="coverage"></caption><thead><tr><th>Case</th><th>Cohort</th><th>Previous SSIM</th><th>Current SSIM</th><th>Change</th></tr></thead><tbody id="rows"></tbody></table>
 </div>
+<section id="benchmark" hidden>
+  <h2>Canonical benchmark</h2>
+  <p id="benchmark-revision"></p>
+  <div class="scroll"><table><caption>Linux performance</caption>
+  <thead><tr><th>Scenario</th><th>Passed / failed</th><th>p50 ms</th><th>p95 ms</th><th>p99 ms</th></tr></thead>
+  <tbody id="performance-rows"></tbody></table></div>
+  <details><summary>Runtime provenance and Milestone 0 comparisons</summary><pre id="benchmark-detail"></pre></details>
+</section>
 </main>
 <script type="application/json" id="report-data">/* MIRAGE_REPORT_DATA */</script>
 <script>
@@ -85,6 +93,19 @@
       }
     });
     selectCase();
+  }
+  if (report.provenance) {
+    byId('benchmark').hidden = false;
+    byId('benchmark-revision').textContent = 'Mirage commit ' + report.provenance.mirageCommit;
+    const format = value => Number.isFinite(value) ? value.toFixed(2) : 'Unmeasured';
+    for (const entry of report.performance) {
+      const tr = byId('performance-rows').insertRow();
+      for (const value of [entry.scenario, entry.passed + ' / ' + entry.failed,
+        ...['p50', 'p95', 'p99'].map(key => format(entry.latency?.[key]))]) tr.insertCell().textContent = value;
+    }
+    byId('benchmark-detail').textContent = JSON.stringify({
+      environment: report.provenance, milestoneZero: report.milestoneZero,
+    }, null, 2);
   }
   platform.onchange = selectPlatform;
   fixture.onchange = selectCase;
