@@ -1,13 +1,11 @@
 --- a/private/react-native-fantom/tester/src/render/TextLayout.cpp
 +++ b/private/react-native-fantom/tester/src/render/TextLayout.cpp
-@@ -6,6 +6,7 @@
-  */
- 
- #include "TextLayout.h"
+@@ -26,4 +26,5 @@
+ #include <mutex>
+ #include <span>
 +#include <cstdlib>
- 
- #include <hb-ot.h>
- #include <hb.h>
+ #include <stdexcept>
+ #include <string_view>
 @@ -190,8 +191,12 @@
    std::lock_guard lock(registry.mutex);
    const auto family =

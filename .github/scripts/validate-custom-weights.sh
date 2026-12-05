@@ -31,17 +31,25 @@ for style in Medium SemiBold; do
 done
 python benchmarks/typography/custom_weights.py "$out" --native artifacts/typography/custom-weights/ios.png
 unset MIRAGE_FONT_MANIFEST MIRAGE_FLUSH_NATIVE_EVENTS
-node - "$out/retained-config.json" <<'NODE'
+node - "$out/retained-config.json" "$fonts/manifest.json" "$fixture" <<'NODE'
 const fs = require('node:fs');
 const {scenarios} = JSON.parse(fs.readFileSync('benchmarks/persistent-device.json', 'utf8'));
 const base = scenarios.find(scenario => scenario.argv.includes('MIRAGE_PIXEL_DENSITY=3') &&
   scenario.argv.at(-1) === 'release');
 if (!base) throw new Error('Missing the frozen 3× Release benchmark configuration');
-const variants = ['legacy', 'candidate'].map((name, index) => ({
-  ...base,
-  name: base.name + ', ' + name,
-  argv: ['env', 'MIRAGE_TEST_LEGACY_FONT_WEIGHT=' + (1 - index), ...base.argv],
-}));
+const variants = [false, true].flatMap(custom =>
+  ['legacy', 'candidate'].map((name, index) => {
+    const argv = [...base.argv];
+    if (custom) {
+      argv[argv.indexOf('device')] = process.argv[4];
+      argv.unshift('env', 'MIRAGE_FONT_MANIFEST=' + process.argv[3]);
+    }
+    return {
+      ...base,
+      name: base.name + ', ' + (custom ? 'Lato fixture, ' : 'canonical device fixture, ') + name,
+      argv: ['env', 'MIRAGE_TEST_LEGACY_FONT_WEIGHT=' + (1 - index), ...argv],
+    };
+  }));
 fs.writeFileSync(process.argv[2], JSON.stringify({scenarios: variants}, null, 2) + '\n');
 NODE
 node benchmarks/run.mjs "$out/retained-config.json" "$out/retained.json"
