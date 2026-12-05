@@ -97,3 +97,14 @@ library versions differ from the pinned Fantom build.
 ```sh
 python3 benchmarks/typography/numerical_positions.py /path/to/app/fonts /tmp/position-results
 ```
+
+An [advance-only Skia prototype](../../../experiments/typography/skia-mono-advances-prototype.patch)
+applies cleanly to the pinned Skia checkout. It uses an extra
+`SkFont` copy only inside HarfBuzz width callbacks, preserving the
+original font for extents and drawing. It reads
+`MIRAGE_TEST_ANDROID_MONO_ADVANCE_SCALE` once per process, so it must
+only be set for Android workers at the actual device density. The patch
+has no entry in the standard build or runtime harness. It was reviewed
+against pinned headers and checked for forward/reverse patch
+application. Compiled runtime, fidelity, cache and latency remain
+unmeasured for this prototype.
