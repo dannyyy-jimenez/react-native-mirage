@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "classification": "C0 Linux geometry smoke",
+  "mainRevision": "2abfd47d107d6001f9b38b870d66719de60cab6b",
+  "priorSkParagraphTesterSha256": "78573a493950e608a92019571ffed19cc5d46113b97c77b94b70f90d67fec189",
+  "priorRuntimeArtifactId": 15949936499,
+  "mode": "SkParagraph C0, fast PNG, iOS profile, loopback only",
+  "fixtureSha256": "142a1ec4eb6292614c8ccd56b0233eeaf26ff305ef439af838b7f9e57921363e",
+  "profileSha256": "9efb29491c6501ce8f1d727a4396b6c59691add71cde1d787dc6d9824aacacca",
+  "nativeReference": "Unmeasured for the separate intrinsic-width fixture",
+  "firstSha256": "1d71b9aede8e5943d686815acddc11869661b94d0e13644fda660d982925d387",
+  "repeatSha256": "1d71b9aede8e5943d686815acddc11869661b94d0e13644fda660d982925d387",
+  "cases": {
+    "intrinsic": {
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 55,
+        "height": 23
+      },
+      "lineTexts": [
+        "office"
+      ],
+      "lineCount": 1
+    },
+    "soft-wrap": {
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 88,
+        "height": 69
+      },
+      "lineTexts": [
+        "office ",
+        "space ",
+        "reserved"
+      ],
+      "lineCount": 3
+    },
+    "hard-break": {
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 59,
+        "height": 46
+      },
+      "lineTexts": [
+        "office",
+        "space"
+      ],
+      "lineCount": 2
+    },
+    "mixed-breaks": {
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 88,
+        "height": 92
+      },
+      "lineTexts": [
+        "office",
+        "space ",
+        "reserved ",
+        "late"
+      ],
+      "lineCount": 4
+    },
+    "center-soft-wrap": {
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 104,
+        "height": 46
+      },
+      "lineTexts": [
+        "left center ",
+        "right"
+      ],
+      "lineCount": 2
+    },
+    "rtl-soft-wrap": {
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 79,
+        "height": 69
+      },
+      "lineTexts": [
+        "مرحبا من ",
+        "محطة ",
+        "الشمال"
+      ],
+      "lineCount": 3
+    },
+    "fractional-width": {
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 69,
+        "height": 69
+      },
+      "lineTexts": [
+        "chime ",
+        "station ",
+        "signal"
+      ],
+      "lineCount": 3
+    },
+    "truncated": {
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 62,
+        "height": 23
+      },
+      "lineTexts": [
+        "offi"
+      ],
+      "lineCount": 1
+    }
+  }
+}
