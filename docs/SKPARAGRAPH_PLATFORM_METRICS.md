@@ -47,3 +47,16 @@ approval. Compare each flag alone and both together against unmodified
 SkParagraph, as well as the integrated default and frozen suites.
 
 [Canonical controls](SKPARAGRAPH.md) · [Frozen same-font observations](../artifacts/typography/skparagraph-smoke/summary.json)
+
+## Hebrew width control
+
+The same RTL string in the 150 dp Hebrew specimen measures 151.1523 dp from
+the nominal DejaVu advances and 151.1615 dp in a separate local Pillow/RAQM
+shape. The two native iOS widths sum to 151.1523 dp. The full native Android
+line measures 145.6667 dp. Simulating nearest-pixel rounding per nominal
+advance at 3× still gives 150.6667 dp. Flooring does fit at 149.3333 dp,
+with a width difference from the Android reference. Nearest rounding alone
+does not explain this capture. Hinting, font selection, and native layout
+measurement still warrant a controlled comparison.
+
+[Font tables and raw width calculations](../experiments/typography/primary-font-table-evidence.json)
