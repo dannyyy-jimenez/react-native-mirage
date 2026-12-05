@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "device": {
+    "name": "iPhone 16 Pro Simulator",
+    "iOS": "27.0",
+    "iOSBuild": "24A434",
+    "xcode": "27.1 (27A9275)",
+    "orientation": "portrait",
+    "appearance": "light",
+    "width": 402,
+    "height": 874,
+    "pixelDensity": 3,
+    "fontScale": 1
+  },
+  "framework": {
+    "reactNativeJS": "0.88.0",
+    "reactNativeNative": "0.88.0",
+    "fabric": true,
+    "expo": "58.0.7",
+    "expoGo": "58.0.7",
+    "expoFont": "58.0.12",
+    "expoAsset": "58.0.21"
+  },
+  "font": {
+    "repository": "google/fonts",
+    "revision": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+    "subdirectory": "ofl/lato",
+    "license": "SIL Open Font License 1.1",
+    "licenseSha256": "74ba064d03f1f1c4a952da936c3eb71866c34404916734de3cae73b34357e59e"
+  },
+  "capture": {
+    "command": "xcrun simctl io <udid> screenshot ios.png",
+    "width": 1206,
+    "height": 2622,
+    "pngSha256": "a23105657e6f1775b8a4f46fddbfcac39d7d149a690e5ae828498a4e9bbe8e52",
+    "immediateCaptureBytesMatch": true
+  },
+  "inputsSha256": {
+    "App.js": "95b87a77b262a43ac123882960d3d7a5fc98a3aa903a161bd1ac3641bc5561e3",
+    "CustomWeights.js": "04cf2352f8fed7b1c7fdec8b5f62f626ea0d92986f399f76ac03bfc9341e743a",
+    "Lato-Bold.ttf": "8a0aace75d33794eece4b28187bfc1df0bbd2888b5d8a56e01788c8d65d16be1",
+    "Lato-Medium.ttf": "d3ac182a6833e005745dd75679fbad081c0b12535df4e93ad8ed57817a31a338",
+    "Lato-Regular.ttf": "d636e4683231f931eda222d588e944d082bfd3bdba02f928bee461c0f185b251",
+    "Lato-SemiBold.ttf": "71b8b7decbe75a881ed267be539d402bd1e9420b799658aada4e0d1bd5af803c"
+  }
+}

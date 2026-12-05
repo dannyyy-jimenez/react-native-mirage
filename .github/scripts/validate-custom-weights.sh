@@ -29,7 +29,7 @@ for style in Medium SemiBold; do
   MIRAGE_FONT_MANIFEST="$fonts/$style.json" \
     scripts/render.sh "$out/$style.png" "$fixture" > "$out/$style.log" 2>&1
 done
-python benchmarks/typography/custom_weights.py "$out"
+python benchmarks/typography/custom_weights.py "$out" --native artifacts/typography/custom-weights/ios.png
 unset MIRAGE_FONT_MANIFEST MIRAGE_FLUSH_NATIVE_EVENTS
 node - "$out/retained-config.json" <<'NODE'
 const fs = require('node:fs');
