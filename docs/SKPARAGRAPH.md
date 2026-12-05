@@ -155,3 +155,10 @@ pinned dependencies and do not isolate the cost of SkParagraph.
 The Release artifact ZIP is 11,025,470 bytes with SHA-256
 `6a37af5e23a1c254a5da8d8ee763576c2016719bbcae1b09aa29c5361654aecf`.
 [Fantom Release source build and checksums](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47557167574)
+
+The tester is 21,547,728 bytes, up 344,248 bytes (1.62%) from the integrated
+fast-PNG tester. The Hermes and JSI shared-library sizes are unchanged. The
+code adds a direct reference to `libicuuc.so.70`, which the existing Hermes
+runtime already requires. The resolved library set and required glibc,
+libstdc++, and C++ ABI symbol versions stayed the same.
+[Integrated Release comparison package](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47490738722)
