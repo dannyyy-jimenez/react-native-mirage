@@ -77,8 +77,12 @@ glyphs, attachments, editable text, and other differences explicitly.
 
 ## Explicit activation
 
-Build an isolated Linux checkout with
-`MIRAGE_NATIVE_TEXT_EXPERIMENT=skparagraph scripts/build-linux.sh --configuration Release`.
+Build an isolated Linux checkout using the same options as the comparison.
+
+```sh
+MIRAGE_NATIVE_TEXT_EXPERIMENT=skparagraph MIRAGE_NATIVE_PNG_EXPERIMENT=1 \
+  scripts/build-linux.sh --configuration Release
+```
 Use the built tester with `MIRAGE_TEST_SKPARAGRAPH=1` to select the paragraph
 backend. The ordinary renderer stays on the legacy path. A request using an
 unpatched tester fails before rendering. The same runtime may carry the
@@ -115,6 +119,26 @@ with ordinary line height. The observed offset is 0.19 dp in the nested
 attributed specimen with an explicit line height. These are native-to-native
 callback differences. They rule out a single unconditional baseline or
 wrapping policy for both targets, but do not isolate the cause of the offset.
-Compare app-content crops separately from system chrome.
+Compare app-content crops separately from system chrome. The two native
+references match each other on the React Native version. Mirage runs the
+unreleased Fabric source at its pinned commit, so native versus Mirage
+also includes a React Native revision difference.
+
+The stock Linux smoke check used the previously compiled integrated
+Release artifact. It matched 8 of 10 iOS and 7 of 10 Android line arrays,
+with repeat PNGs byte-identical on both profiles. Use the hosted
+same-artifact A/B/C run for the cumulative comparison.
 
 [Runbook and exact fixture inputs](../reference/typography/paragraph/README.md)
+
+## Hosted reproduction
+
+Dispatch `build-runtime.yml` with `configuration=Release`,
+`native_text_experiment=skparagraph` and `native_png_experiment=true`.
+Pass the completed source build run ID as `skparagraph_runtime_run_id` to
+`fidelity-metrics.yml`. Enable `skparagraph_lpips` to include pinned CPU
+LPIPS scores. The compare job checks the packaged runtime SHA-256 list,
+Fantom revision, build type and all five patch digests before running
+on loopback. The visual artifact includes `report.html` and its relative
+PNG assets. Unzip it before opening the report. A separate compact artifact
+carries the machine-readable scores and timing summaries.
