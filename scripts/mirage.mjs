@@ -22,9 +22,9 @@ const usage = `Usage:
   mirage.mjs install --version vX.Y.Z
   mirage.mjs install --archive PATH --checksum PATH
   mirage.mjs session --fixture device|DIRECTORY --output DIRECTORY [--encoding fast|baseline]
-    [--profile PATH.json] [--mode device|screen|component] [--size WIDTHxHEIGHT] [--density SCALE]
+    [--profile PRESET|PATH.json] [--mode device|screen|component] [--size WIDTHxHEIGHT] [--density SCALE]
   mirage.mjs render --fixture device|DIRECTORY --output PATH.png
-    [--profile PATH.json] [--mode device|screen|component] [--size WIDTHxHEIGHT]
+    [--profile PRESET|PATH.json] [--mode device|screen|component] [--size WIDTHxHEIGHT]
     [--density SCALE] [--layout PATH.json] [--diagnostics PATH.json]`;
 
 async function run(program, args, env, nativeLog) {
@@ -180,7 +180,7 @@ async function deviceEnvironment({fixture, profile, mode, size, density}) {
     MIRAGE_RN_ROOT: upstream,
     MIRAGE_RUNTIME_ROOT: runtime,
     MIRAGE_RENDER_MODE: mode,
-    MIRAGE_DEVICE_PROFILE: profile ? resolve(profile) : join(project, 'profiles/iphone-16-pro.json'),
+    MIRAGE_DEVICE_PROFILE: profile ?? join(project, 'profiles/iphone-16-pro.json'),
     MIRAGE_COMPONENT_SIZE: size ?? '',
     MIRAGE_WARM_RENDERS: '1',
   };

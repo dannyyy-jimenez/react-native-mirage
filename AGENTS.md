@@ -17,3 +17,27 @@ Read README, ROADMAP and docs before implementation. Coordinate independent work
 
 ## Quality gates
 Every optimization needs before/after measurements. Every fidelity claim needs actual native references. Keep failed fixtures in coverage denominators. Separate cold and warm timings. Do not introduce production CLI, MCP or PR integrations until the rendering POC is demonstrated.
+
+## Integrated baseline
+
+Branch from the current cumulative baseline. During review this is
+`integration/m1-preview` ([draft #12](https://github.com/dannyyy-jimenez/react-native-mirage/pull/12)).
+After it lands, branch from the latest `main`. When a change needs an unmerged
+PR, name that dependency and stack on its head or use the integration branch.
+Parallel experiments belong on disposable branches until their changes and
+evidence are ready for cumulative review. Keep one integration PR open for
+this batch.
+
+Every subsequent renderer PR compares against the frozen Milestone 0 baseline,
+the latest integrated benchmark, and the native reference for its target
+profile. Report isolated and cumulative results separately. Record the exact
+Mirage and Fantom revisions, runtime artifact identity, build type, flags,
+fixture and reference hashes, and environment. Leave missing comparisons
+unmeasured. Use a versioned artifact directory or CI run for each benchmark
+and preserve existing evidence.
+
+Keep validated speed, fidelity, geometry, wrapping, feature coverage and
+determinism. Surface regressions per fixture and obtain review for trade-offs.
+An encoder-only change must produce identical decoded pixels. Keep optional
+chrome in its own device mode and regressing typography policies opt-in.
+Never attach private fixture identifiers or results to public CI or PRs.

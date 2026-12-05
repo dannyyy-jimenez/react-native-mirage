@@ -23,3 +23,11 @@ After Milestone 0, start a minimal CLI around precompiled runtimes, external fix
 
 ## Review
 Each milestone requires reproducible artifacts and a draft PR with limitations, benchmark evidence and unresolved issues.
+
+## Cumulative review
+
+M0 is merged. The cumulative integration draft includes runtime, CLI, fidelity,
+fast encoding, optional chrome and guarded text work. Native raster controls
+are evidence for future changes. Further optimization PRs should use this
+baseline or explicitly stack on an unmerged dependency. After review and
+merge, the new main commit becomes the target. [PR disposition and benchmark policy](docs/INTEGRATION.md)
