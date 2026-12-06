@@ -1,0 +1,123 @@
+diff --git a/private/react-native-fantom/tester/src/render/ImageRenderer.cpp b/private/react-native-fantom/tester/src/render/ImageRenderer.cpp
+index 7a41f58..81ce00a 100644
+--- a/private/react-native-fantom/tester/src/render/ImageRenderer.cpp
++++ b/private/react-native-fantom/tester/src/render/ImageRenderer.cpp
+@@ -9,6 +9,8 @@
+ #include "../stubs/FantomTextInput.h"
+ #include "TextLayout.h"
+
++#include <cstdlib>
++#include <string_view>
+ #include <include/codec/SkCodec.h>
+ #include <include/core/SkCanvas.h>
+ #include <include/core/SkColorFilter.h>
+@@ -345,19 +347,10 @@ void paintView(
+           ? input->placeholderTextColor
+           : colorFromRGBA(128, 128, 128, 255);
+     }
+-    auto text = placeholder ? input->placeholder : input->text;
+-    if (!placeholder && input->secureTextEntry) {
+-      std::string masked;
+-      for (const unsigned char character : text) {
+-        if ((character & 0xc0) != 0x80) {
+-          masked += "•";
+-        }
+-      }
+-      text = masked;
+-    }
+     AttributedString string;
+     string.appendFragment(
+-        {.string = text, .textAttributes = attributes, .parentShadowView = {}});
++        {.string = input->previewText(), .textAttributes = attributes,
++         .parentShadowView = {}});
+     const auto frame = metrics.getContentFrame();
+     auto paragraph = input->paragraphAttributes;
+     if (!input->multiline) {
+@@ -368,11 +361,24 @@ void paintView(
+     canvas.save();
+     canvas.translate(frame.origin.x, frame.origin.y);
+     canvas.clipRect(SkRect::MakeWH(frame.size.width, frame.size.height));
+-    if (!input->multiline) {
+-      canvas.translate(
+-          0,
+-          std::max<Float>(
+-              0, (frame.size.height - layout.measurement.size.height) / 2));
++    auto alignment =
++        input->multiline ? TextAlignmentVertical::Top
++                         : TextAlignmentVertical::Center;
++    if (staticTextInputPreviewEnabled()) {
++      const auto* platform = std::getenv("MIRAGE_METRO_PLATFORM");
++      const auto requested =
++          paragraph.textAlignVertical.value_or(TextAlignmentVertical::Auto);
++      if (platform != nullptr && std::string_view(platform) == "android" &&
++          requested != TextAlignmentVertical::Auto) {
++        alignment = requested;
++      }
++    }
++    const auto remainingHeight =
++        std::max<Float>(0, frame.size.height - layout.measurement.size.height);
++    if (alignment == TextAlignmentVertical::Center) {
++      canvas.translate(0, remainingHeight / 2);
++    } else if (alignment == TextAlignmentVertical::Bottom) {
++      canvas.translate(0, remainingHeight);
+     }
+     paintText(&canvas, layout, frame.size.width);
+     canvas.restore();
+diff --git a/private/react-native-fantom/tester/src/stubs/FantomTextInput.h b/private/react-native-fantom/tester/src/stubs/FantomTextInput.h
+index dae7f2b..6f316fc 100644
+--- a/private/react-native-fantom/tester/src/stubs/FantomTextInput.h
++++ b/private/react-native-fantom/tester/src/stubs/FantomTextInput.h
+@@ -12,9 +12,19 @@
+ #include <react/renderer/core/ConcreteComponentDescriptor.h>
+ #include <react/renderer/core/propsConversions.h>
+ #include "../render/TextLayout.h"
++#include <cstdlib>
++#include <string_view>
+
+ namespace facebook::react {
+
++inline bool staticTextInputPreviewEnabled() {
++  static const bool enabled = [] {
++    const auto* value = std::getenv("MIRAGE_TEST_STATIC_TEXT_INPUT");
++    return value != nullptr && std::string_view(value) == "1";
++  }();
++  return enabled;
++}
++
+ class FantomTextInputProps : public BaseTextInputProps {
+  public:
+   FantomTextInputProps() = default;
+@@ -24,6 +34,22 @@ class FantomTextInputProps : public BaseTextInputProps {
+   {
+   }
+   bool secureTextEntry{};
++
++  std::string previewText() const {
++    if (text.empty()) {
++      return placeholder;
++    }
++    if (!secureTextEntry) {
++      return text;
++    }
++    std::string masked;
++    for (const unsigned char character : text) {
++      if ((character & 0xc0) != 0x80) {
++        masked += "•";
++      }
++    }
++    return masked;
++  }
+ };
+
+ // NOLINTNEXTLINE(facebook-hte-CArray, modernize-avoid-c-arrays)
+@@ -53,7 +79,9 @@ class FantomTextInputShadowNode : public ConcreteViewShadowNode<Name, FantomText
+     const auto &props = this->getConcreteProps();
+     AttributedString text;
+     text.appendFragment(
+-        {.string = props.text.empty() ? props.placeholder : props.text,
++        {.string = staticTextInputPreviewEnabled()
++                       ? props.previewText()
++                       : (props.text.empty() ? props.placeholder : props.text),
+          .textAttributes = props.getEffectiveTextAttributes(context.fontSizeMultiplier),
+          .parentShadowView = {}});
+     auto paragraph = props.paragraphAttributes;
