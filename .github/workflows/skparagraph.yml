@@ -30,6 +30,10 @@ on:
         description: Compare the registered typography research variants
         type: boolean
         default: false
+      production_matrix:
+        description: Include public production-oriented effects and integrated controls
+        type: boolean
+        default: false
   workflow_call:
     inputs:
       runtime_run_id:
@@ -43,6 +47,10 @@ on:
         default: false
       research_matrix:
         description: Compare the registered typography research variants
+        type: boolean
+        default: false
+      production_matrix:
+        description: Include public production-oriented effects and integrated controls
         type: boolean
         default: false
 
@@ -63,13 +71,14 @@ jobs:
     needs: release-build
     if: ${{ !cancelled() && (inputs.runtime_run_id || needs.release-build.result == 'success') }}
     runs-on: ubuntu-22.04
-    timeout-minutes: ${{ inputs.research_matrix && 90 || 40 }}
+    timeout-minutes: ${{ (inputs.research_matrix || inputs.production_matrix) && 90 || 40 }}
     env:
       MIRAGE_RN_ROOT: ${{ github.workspace }}/.build/react-native
       MIRAGE_FANTOM_RELEASE_DIR: ${{ github.workspace }}/.build/skparagraph-release
       SKPARAGRAPH_EVIDENCE: ${{ github.workspace }}/skparagraph-evidence
       SKPARAGRAPH_LPIPS: ${{ inputs.measure_lpips && '1' || '0' }}
       SKPARAGRAPH_RESEARCH: ${{ inputs.research_matrix && '1' || '0' }}
+      MIRAGE_PRODUCTION_RESEARCH: ${{ inputs.production_matrix && '1' || '0' }}
       TORCH_HOME: ${{ github.workspace }}/.build/skparagraph-torch
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -151,7 +160,7 @@ jobs:
           sudo env -i "PATH=$PATH" "HOME=$HOME" "MIRAGE_RN_ROOT=$MIRAGE_RN_ROOT" \
             "MIRAGE_FANTOM_RELEASE_DIR=$MIRAGE_FANTOM_RELEASE_DIR" \
             "MIRAGE_PARAGRAPH_ANDROID_REFERENCE_ROOT=$reference_path" \
-            "SKPARAGRAPH_LPIPS=$SKPARAGRAPH_LPIPS" "SKPARAGRAPH_RESEARCH=$SKPARAGRAPH_RESEARCH" "TORCH_HOME=$TORCH_HOME" \
+            "SKPARAGRAPH_LPIPS=$SKPARAGRAPH_LPIPS" "SKPARAGRAPH_RESEARCH=$SKPARAGRAPH_RESEARCH" "MIRAGE_PRODUCTION_RESEARCH=$MIRAGE_PRODUCTION_RESEARCH" "TORCH_HOME=$TORCH_HOME" \
             OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 \
             unshare --net bash -eu -c '
               ip link set lo up
@@ -175,6 +184,8 @@ jobs:
             ${{ env.SKPARAGRAPH_EVIDENCE }}/*.txt
             ${{ env.SKPARAGRAPH_EVIDENCE }}/SHA256SUMS
             ${{ env.SKPARAGRAPH_EVIDENCE }}/*-summary.json
+            ${{ env.SKPARAGRAPH_EVIDENCE }}/effects/effects.json
+            ${{ env.SKPARAGRAPH_EVIDENCE }}/effects/timings.json
             ${{ env.SKPARAGRAPH_EVIDENCE }}/*/paragraph-*/native-comparison.json
             ${{ env.SKPARAGRAPH_EVIDENCE }}/*/frozen/*/comparison/results.json
             ${{ env.SKPARAGRAPH_EVIDENCE }}/*/same-font-native/*/results.json

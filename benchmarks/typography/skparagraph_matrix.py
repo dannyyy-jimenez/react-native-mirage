@@ -51,7 +51,7 @@ RESEARCH_FLAG_DEFAULTS = {
 def comparison_class(mode):
     if mode in ("a-default", "c-skparagraph"):
         return "control"
-    if mode == "integrated":
+    if mode in ("integrated", "production"):
         return "acceptance-candidate"
     return "exploratory"
 
@@ -102,6 +102,8 @@ def settings(mode, workload=None, fonts=None):
     env = {
         "MIRAGE_PREVIEW_ENCODING": "fast", "MIRAGE_RENDER_MODE": "device",
         "MIRAGE_NATIVE_TIMING": "1", "MIRAGE_TEST_EXACT_FONT_WEIGHT": "0", "MIRAGE_TEST_SKPARAGRAPH_TRACE": "0",
+        "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": "0",
+        "MIRAGE_TEST_GROUP_ROUNDED_CLIP": "0",
         **RESEARCH_FLAG_DEFAULTS,
         **MODES[mode],
     }
@@ -458,11 +460,15 @@ def main():
     parser.add_argument("lato_manifest", type=Path)
     parser.add_argument("paragraph_manifest", type=Path)
     parser.add_argument("--lpips", action="store_true")
+    parser.add_argument("--production", action="store_true", help="Run the cumulative production candidate.")
     parser.add_argument("--research", action="store_true", help="Run the registered same-binary research modes.")
     args = parser.parse_args()
     if args.research:
         MODES.update({name: {**MODES["c-skparagraph"], **flags} for name, flags in RESEARCH_VARIANTS.items()})
         WORKLOADS["ios-width-control"] = ("fixtures/typography/ios-width", "ios")
+    if args.production:
+        MODES["integrated"] = {**MODES["c-skparagraph"], **RESEARCH_VARIANTS["integrated"]}
+        MODES["production"] = {**MODES["integrated"], "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": "1"}
     scorer = lpips_scorer() if args.lpips else None
     output = args.output.resolve()
     fonts = {"custom-weights": args.lato_manifest.resolve(),

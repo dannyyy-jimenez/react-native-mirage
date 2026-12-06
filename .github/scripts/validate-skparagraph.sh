@@ -18,4 +18,10 @@ if [[ ${SKPARAGRAPH_RESEARCH:-0} == 1 ]]; then
   done
   flags+=(--research)
 fi
+if [[ ${MIRAGE_PRODUCTION_RESEARCH:-0} == 1 ]]; then
+  effect_flags=()
+  if [[ ${SKPARAGRAPH_LPIPS:-0} == 1 ]]; then effect_flags+=(--lpips); fi
+  python3 benchmarks/fidelity/effects_matrix.py "$out/effects" --runtime "$MIRAGE_RUNTIME_ROOT" --timings "${effect_flags[@]}"
+  flags+=(--production)
+fi
 python3 benchmarks/typography/skparagraph_matrix.py "$out" "$lato/manifest.json" "$paragraph/manifest.json" "${flags[@]}"

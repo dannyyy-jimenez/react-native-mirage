@@ -27,6 +27,10 @@ on:
         description: Compare registered research modes on the supplied Release runtime
         type: boolean
         default: false
+      production_research:
+        description: Run the public production-oriented raster and cumulative controls
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -83,3 +87,4 @@ jobs:
       android_reference_run_id: ${{ inputs.paragraph_native_android_run_id }}
       measure_lpips: ${{ inputs.skparagraph_lpips || false }}
       research_matrix: ${{ inputs.typography_research || false }}
+      production_matrix: ${{ inputs.production_research || false }}
