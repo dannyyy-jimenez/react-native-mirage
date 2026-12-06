@@ -89,13 +89,18 @@ def render_suite(suite, output, scorer):
         source = fixture / name
         if source.is_file() and sha(source) != digest:
             raise ValueError(f"Changed fixture input {suite}/{name}")
+    native_079_path = frozen / "ios-rn079.png"
+    if sha(native_079_path) != recorded["sources"]["ios-rn079"]["sha256"]:
+        raise ValueError(f"Frozen RN 0.79 capture mismatch for {suite}")
     reference = load_pixels(native_path, normalize_srgb=True)
+    reference_079 = load_pixels(native_079_path, normalize_srgb=True)
     layout = json.loads((fixture / "cases.json").read_text())
     scale = layout["deviceScale"]
     background = [*bytes.fromhex(layout["background"][1:]), 255]
     target = output / suite
     target.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(native_path, target / "native.png")
+    shutil.copyfile(native_079_path, target / "native-rn079.png")
     variants, images = {}, {}
     for mode, flags in MODES.items():
         variants[mode] = {"flags": dict(zip(FLAGS, flags, strict=True))}
@@ -118,6 +123,7 @@ def render_suite(suite, output, scorer):
                                   repeatPixelsIdentical=np.array_equal(pixels, repeat))
             images[mode] = load_pixels(paths[0], normalize_srgb=True)
             variants[mode]["fullScreen"] = compare_swatch(reference, images[mode], background)
+            variants[mode]["native079FullScreen"] = compare_swatch(reference_079, images[mode], background)
             if scorer:
                 variants[mode]["fullScreen"]["lpips"] = scorer(reference, images[mode])
     rows = []
@@ -134,6 +140,7 @@ def render_suite(suite, output, scorer):
                 continue
             region = images[mode][crop]
             row.update(status="measured", **compare_swatch(reference[crop], region, background))
+            row["native079"] = compare_swatch(reference_079[crop], region, background)
             if scorer:
                 row["lpips"] = scorer(reference[crop], region)
             if "control" in images:
@@ -145,6 +152,7 @@ def render_suite(suite, output, scorer):
                     reference[crop], region, target, f"{name}-{mode}")
             rows.append(row)
     return {"source": provenance, "referenceSha256": sha(native_path),
+            "secondaryReference":{"reactNative":"0.79","sha256":sha(native_079_path),"lpips":"unmeasured"},
             "archivedControlPixelHash": recorded["sources"]["mirage-main"]["decodedPixelHash"],
             "variants": variants, "cases": rows, "expectedCaseCountPerMode": len(layout["cases"])}
 

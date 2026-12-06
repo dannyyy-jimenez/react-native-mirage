@@ -42,14 +42,15 @@
       "title": "Provider layout and asset resolution",
       "hypothesis": "A public SafeAreaProvider should preserve the upstream container and View props while the internal profile context remains layout-neutral.",
       "implementation": "Compare retained layout and exact-density asset selection in independent synthetic fixtures.",
-      "result": "The safe-area provider flex fix moved the sibling from x=25 to the expected x=120 dp. Numeric insets stayed correct, and both static PNG densities selected their expected Metro asset. Captures repeated byte-for-byte.",
+      "result": "The safe-area provider flex fix moved the sibling from x=25 to the expected x=120 dp. Numeric insets stayed correct, and both static PNG densities selected their expected Metro asset. Captures repeated byte-for-byte. The pinned SVG leaf returned a successful PNG with zero of 576 expected colored pixels, so its visual result remains unsupported.",
       "limitations": "The compatibility adapter covers static safe-area behavior. Gesture and animation execution require separate qualification.",
       "recommendation": "Integrate only the generic behavior validated by layout controls.",
       "evidence": [
         "docs/ECOSYSTEM_COMPATIBILITY.md",
         "artifacts/ecosystem-compatibility/results.json",
         "artifacts/ecosystem-compatibility/control-3x.png",
-        "artifacts/ecosystem-compatibility/candidate-3x.png"
+        "artifacts/ecosystem-compatibility/candidate-3x.png",
+        "artifacts/ecosystem-compatibility/svg-unsupported.png"
       ]
     },
     {
