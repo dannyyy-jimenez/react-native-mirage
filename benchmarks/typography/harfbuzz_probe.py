@@ -45,7 +45,7 @@ def load_shaper():
     return library
 
 
-def shape(library, font, units_per_em, size, content):
+def shape(library, font, units_per_em, size, content, *, include_advances=False):
     buffer = library.hb_buffer_create()
     try:
         utf8 = content.encode("utf-8")
@@ -55,12 +55,17 @@ def shape(library, font, units_per_em, size, content):
         length = c.c_uint()
         positions = library.hb_buffer_get_glyph_positions(buffer, c.byref(length))
         glyphs = library.hb_buffer_get_glyph_infos(buffer, c.byref(length))
-        return {
+        result = {
             "text": content,
             "glyphs": [glyphs[index].codepoint for index in range(length.value)],
             "clustersUtf8": [glyphs[index].cluster for index in range(length.value)],
             "advanceDp": sum(positions[index].x_advance for index in range(length.value)) * size / units_per_em,
         }
+        if include_advances:
+            result["glyphAdvancesDp"] = [
+                positions[index].x_advance * size / units_per_em for index in range(length.value)
+            ]
+        return result
     finally:
         library.hb_buffer_destroy(buffer)
 

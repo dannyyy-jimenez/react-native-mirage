@@ -52,3 +52,12 @@ Each milestone requires reproducible artifacts and a draft PR with limitations, 
 Use the latest `main` for new work. Explicitly stack on any required unmerged
 PR. Archive experimental and cumulative measurements separately.
 [Historical PR disposition](docs/INTEGRATION.md) · [Canonical M1 evidence](artifacts/canonical/fe0d91a/README.md)
+
+## Parallel typography checkpoint
+
+Run the roadmap implementation alongside native-source research, hybrid
+dispatch, numerical experiments and independent architecture exploration.
+Treat each as a hypothesis until frozen and reserved cases confirm it.
+Benchmark individual switches and their cumulative interaction against
+the same controls, then prepare one draft with the measured trade-offs.
+[Protocol and experiment registry](docs/TYPOGRAPHY_RESEARCH.md)

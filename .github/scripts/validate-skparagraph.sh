@@ -9,4 +9,13 @@ export MIRAGE_PREVIEW_ENCODING=fast MIRAGE_RENDER_MODE=device
 mkdir -p "$out"
 flags=()
 if [[ ${SKPARAGRAPH_LPIPS:-0} == 1 ]]; then flags+=(--lpips); fi
+if [[ ${SKPARAGRAPH_RESEARCH:-0} == 1 ]]; then
+  for feature in ANDROID_PADDING NO_FONT_LEADING IOS_WIDTH ROUTE; do
+    grep -aFq "MIRAGE_TEST_SKPARAGRAPH_$feature" "$MIRAGE_RUNTIME_ROOT/fantom_tester" || {
+      printf 'Research runtime does not contain %s\n' "$feature" >&2
+      exit 1
+    }
+  done
+  flags+=(--research)
+fi
 python3 benchmarks/typography/skparagraph_matrix.py "$out" "$lato/manifest.json" "$paragraph/manifest.json" "${flags[@]}"

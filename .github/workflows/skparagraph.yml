@@ -26,6 +26,10 @@ on:
         description: Compute CPU LPIPS for matched native captures
         type: boolean
         default: false
+      research_matrix:
+        description: Compare the registered typography research variants
+        type: boolean
+        default: false
   workflow_call:
     inputs:
       runtime_run_id:
@@ -35,6 +39,10 @@ on:
         type: string
         default: ''
       measure_lpips:
+        type: boolean
+        default: false
+      research_matrix:
+        description: Compare the registered typography research variants
         type: boolean
         default: false
 
@@ -55,12 +63,13 @@ jobs:
     needs: release-build
     if: ${{ !cancelled() && (inputs.runtime_run_id || needs.release-build.result == 'success') }}
     runs-on: ubuntu-22.04
-    timeout-minutes: 40
+    timeout-minutes: ${{ inputs.research_matrix && 90 || 40 }}
     env:
       MIRAGE_RN_ROOT: ${{ github.workspace }}/.build/react-native
       MIRAGE_FANTOM_RELEASE_DIR: ${{ github.workspace }}/.build/skparagraph-release
       SKPARAGRAPH_EVIDENCE: ${{ github.workspace }}/skparagraph-evidence
       SKPARAGRAPH_LPIPS: ${{ inputs.measure_lpips && '1' || '0' }}
+      SKPARAGRAPH_RESEARCH: ${{ inputs.research_matrix && '1' || '0' }}
       TORCH_HOME: ${{ github.workspace }}/.build/skparagraph-torch
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -141,7 +150,7 @@ jobs:
           sudo env -i "PATH=$PATH" "HOME=$HOME" "MIRAGE_RN_ROOT=$MIRAGE_RN_ROOT" \
             "MIRAGE_FANTOM_RELEASE_DIR=$MIRAGE_FANTOM_RELEASE_DIR" \
             "MIRAGE_PARAGRAPH_ANDROID_REFERENCE_ROOT=$reference_path" \
-            "SKPARAGRAPH_LPIPS=$SKPARAGRAPH_LPIPS" "TORCH_HOME=$TORCH_HOME" \
+            "SKPARAGRAPH_LPIPS=$SKPARAGRAPH_LPIPS" "SKPARAGRAPH_RESEARCH=$SKPARAGRAPH_RESEARCH" "TORCH_HOME=$TORCH_HOME" \
             OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 \
             unshare --net bash -eu -c '
               ip link set lo up

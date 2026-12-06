@@ -1,0 +1,1767 @@
+{
+  "classification": "Exploratory CPU glyph and layout diagnostic only",
+  "baseMirageRevision": "2abfd47d107d6001f9b38b870d66719de60cab6b",
+  "environment": {
+    "kernel": "6.18.64",
+    "machine": "x86_64",
+    "pillow": "13.0.0",
+    "fontTools": "4.61.1",
+    "numpy": "2.3.5",
+    "icu": "76.1",
+    "raqm": "0.11.0",
+    "freetype2": "2.14.3",
+    "harfbuzz": "14.5.0",
+    "fribidi": "1.0.16"
+  },
+  "fixtureSha256": {
+    "index.js": "d7b0d02430706058af2f8bc4dfefdee407780c5ee633badf53be2240c0eaa9f4",
+    "cases.json": "d771b9bebd1065b2821b564cf5e65bd0809c8a34a9cb9ec4e46f5bdc3724dfa8"
+  },
+  "platforms": {
+    "ios": {
+      "referencePngSha256": "453767f34c1b2a44d5b27f0e96bff37787b8c581ec393207ae26604d3f969b1b",
+      "referenceCallbacksSha256": "d4920cf7749d5f1e7935d20f2c27e1c68142eba34ea627e23a6355678610af4c",
+      "currentMirageCaptureSha256": "5a777d70815e72a39d0ab951b07d05ad2bf0a51cac51737022f7462a1f7c16a6",
+      "cases": [
+        {
+          "case": "latin-ligatures",
+          "status": "measured",
+          "font": "DejaVuSans.ttf",
+          "fontSha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+          "fontHhea": {
+            "unitsPerEm": 2048,
+            "ascent": 1901,
+            "descent": -483,
+            "lineGap": 0
+          },
+          "fontSizeDp": 20,
+          "writingDirection": "ltr",
+          "nativeLines": [
+            "office affine ",
+            "riffle"
+          ],
+          "nativeBaselinesDp": [
+            18.564453125,
+            41.845703125
+          ],
+          "nativeLineAdvancesDp": [
+            124.16015625,
+            45.419921875
+          ],
+          "raqmUnwrappedAdvanceDp": 169.59895833333334,
+          "raqmAdvancesOfNativeLineStringsDp": [
+            117.8125,
+            45.427083333333336
+          ],
+          "variants": {
+            "currentSkParagraphCrop": {
+              "ssim": 0.9772985126113496,
+              "pixelDifferenceFraction": 0.031746031746031744,
+              "decodedSha256": "ebcb0ca7d707ea713604456a3c7586f1fd21f4a0d0f0a88234981a630dc00ebf"
+            },
+            "raqm-freetype": {
+              "ssim": 0.9812074150497427,
+              "pixelDifferenceFraction": 0.027037037037037037,
+              "decodedSha256": "21fa3a39f17f3cd4e46e9c838fe2bc17d13e2255d3bea30f01d511824dac821d",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "office affine ",
+                "riffle"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.666666666666668,
+                42.333333333333336
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.10221354166666785,
+                0.4876302083333357
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-with-line-gap": {
+              "ssim": 0.984201062559501,
+              "pixelDifferenceFraction": 0.02597127739984883,
+              "decodedSha256": "1f9f5719d03dce8fa0dd655a0e258549eaeb9dc45472721ceb368103c52387ad",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "office affine ",
+                "riffle"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125,
+                41.845703125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0,
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-span": {
+              "ssim": 0.984201062559501,
+              "pixelDifferenceFraction": 0.02597127739984883,
+              "decodedSha256": "1f9f5719d03dce8fa0dd655a0e258549eaeb9dc45472721ceb368103c52387ad",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "office affine ",
+                "riffle"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125,
+                41.845703125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0,
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-lines-baselines-oracle": {
+              "ssim": 0.984201062559501,
+              "pixelDifferenceFraction": 0.02597127739984883,
+              "decodedSha256": "1f9f5719d03dce8fa0dd655a0e258549eaeb9dc45472721ceb368103c52387ad",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "office affine ",
+                "riffle"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125,
+                41.845703125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0,
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-full-position-oracle": {
+              "ssim": 0.984201062559501,
+              "pixelDifferenceFraction": 0.02597127739984883,
+              "decodedSha256": "1f9f5719d03dce8fa0dd655a0e258549eaeb9dc45472721ceb368103c52387ad",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "office affine ",
+                "riffle"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125,
+                41.845703125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0,
+                0.0
+              ],
+              "repeatDecodedExact": true
+            }
+          },
+          "cohort": "primary",
+          "rectPx": [
+            84,
+            375,
+            450,
+            294
+          ]
+        },
+        {
+          "case": "combining-marks",
+          "status": "measured",
+          "font": "DejaVuSans.ttf",
+          "fontSha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+          "fontHhea": {
+            "unitsPerEm": 2048,
+            "ascent": 1901,
+            "descent": -483,
+            "lineGap": 0
+          },
+          "fontSizeDp": 20,
+          "writingDirection": "ltr",
+          "nativeLines": [
+            "Å é cöte ñ"
+          ],
+          "nativeBaselinesDp": [
+            18.564453125
+          ],
+          "nativeLineAdvancesDp": [
+            101.11328125
+          ],
+          "raqmUnwrappedAdvanceDp": 101.125,
+          "raqmAdvancesOfNativeLineStringsDp": [
+            101.125
+          ],
+          "variants": {
+            "currentSkParagraphCrop": {
+              "ssim": 0.9881187946008443,
+              "pixelDifferenceFraction": 0.01780801209372638,
+              "decodedSha256": "74c692ee575b55378a151690a61390579f4c8c1e38525a2e60f297aeb3a8961b"
+            },
+            "raqm-freetype": {
+              "ssim": 0.9951625818392966,
+              "pixelDifferenceFraction": 0.013582766439909298,
+              "decodedSha256": "86d92ebb350ea15afbadcc7c1dc6ddd7a80a1aa154b7e430592341e895502407",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "Å é cöte ñ"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.666666666666668
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.10221354166666785
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-with-line-gap": {
+              "ssim": 0.9951625818392966,
+              "pixelDifferenceFraction": 0.013582766439909298,
+              "decodedSha256": "86d92ebb350ea15afbadcc7c1dc6ddd7a80a1aa154b7e430592341e895502407",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "Å é cöte ñ"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-span": {
+              "ssim": 0.9951625818392966,
+              "pixelDifferenceFraction": 0.013582766439909298,
+              "decodedSha256": "86d92ebb350ea15afbadcc7c1dc6ddd7a80a1aa154b7e430592341e895502407",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "Å é cöte ñ"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-lines-baselines-oracle": {
+              "ssim": 0.9951625818392966,
+              "pixelDifferenceFraction": 0.013582766439909298,
+              "decodedSha256": "86d92ebb350ea15afbadcc7c1dc6ddd7a80a1aa154b7e430592341e895502407",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "Å é cöte ñ"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-full-position-oracle": {
+              "ssim": 0.9951625818392966,
+              "pixelDifferenceFraction": 0.013582766439909298,
+              "decodedSha256": "86d92ebb350ea15afbadcc7c1dc6ddd7a80a1aa154b7e430592341e895502407",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "Å é cöte ñ"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0
+              ],
+              "repeatDecodedExact": true
+            }
+          },
+          "cohort": "primary",
+          "rectPx": [
+            672,
+            375,
+            450,
+            294
+          ]
+        },
+        {
+          "case": "arabic-shaping",
+          "status": "measured",
+          "font": "DejaVuSans.ttf",
+          "fontSha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+          "fontHhea": {
+            "unitsPerEm": 2048,
+            "ascent": 1901,
+            "descent": -483,
+            "lineGap": 0
+          },
+          "fontSizeDp": 20,
+          "writingDirection": "rtl",
+          "nativeLines": [
+            "مرحبا من محطة ",
+            "الشمال"
+          ],
+          "nativeBaselinesDp": [
+            18.564453125,
+            41.845703125
+          ],
+          "nativeLineAdvancesDp": [
+            142.001953125,
+            61.6796875
+          ],
+          "raqmUnwrappedAdvanceDp": 203.69791666666666,
+          "raqmAdvancesOfNativeLineStringsDp": [
+            135.65625,
+            61.682291666666664
+          ],
+          "variants": {
+            "currentSkParagraphCrop": {
+              "ssim": 0.9782019750161283,
+              "pixelDifferenceFraction": 0.02764172335600907,
+              "decodedSha256": "ae846a5d6c55a585426615583bf8e17e590932dce93ab16af56705408837d496"
+            },
+            "raqm-freetype": {
+              "ssim": 0.9851575462730973,
+              "pixelDifferenceFraction": 0.023121693121693123,
+              "decodedSha256": "670f4e4caef0ae00f9a4e3f9c3c5261abebb74943bdc028241e21f3fb7e08e88",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "مرحبا من محطة ",
+                "الشمال"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.666666666666668,
+                42.333333333333336
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.10221354166666785,
+                0.4876302083333357
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-with-line-gap": {
+              "ssim": 0.9898290705177671,
+              "pixelDifferenceFraction": 0.021171579743008314,
+              "decodedSha256": "166370cca59acade1e1c479d6294251cce3c78f01171747c893083d76e013002",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "مرحبا من محطة ",
+                "الشمال"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125,
+                41.845703125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0,
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-span": {
+              "ssim": 0.9898290705177671,
+              "pixelDifferenceFraction": 0.021171579743008314,
+              "decodedSha256": "166370cca59acade1e1c479d6294251cce3c78f01171747c893083d76e013002",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "مرحبا من محطة ",
+                "الشمال"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125,
+                41.845703125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0,
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-lines-baselines-oracle": {
+              "ssim": 0.9898290705177671,
+              "pixelDifferenceFraction": 0.021171579743008314,
+              "decodedSha256": "166370cca59acade1e1c479d6294251cce3c78f01171747c893083d76e013002",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "مرحبا من محطة ",
+                "الشمال"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125,
+                41.845703125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0,
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-full-position-oracle": {
+              "ssim": 0.9207194763875635,
+              "pixelDifferenceFraction": 0.060302343159486016,
+              "decodedSha256": "85d83d8d99c00e9fd8e6807e4f8af3c6219efd9b7336e9828e3cb05f6ddc2de2",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "مرحبا من محطة ",
+                "الشمال"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125,
+                41.845703125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0,
+                0.0
+              ],
+              "repeatDecodedExact": true
+            }
+          },
+          "cohort": "primary",
+          "rectPx": [
+            84,
+            801,
+            450,
+            294
+          ]
+        },
+        {
+          "case": "hebrew",
+          "status": "measured",
+          "font": "DejaVuSans.ttf",
+          "fontSha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+          "fontHhea": {
+            "unitsPerEm": 2048,
+            "ascent": 1901,
+            "descent": -483,
+            "lineGap": 0
+          },
+          "fontSizeDp": 20,
+          "writingDirection": "rtl",
+          "nativeLines": [
+            "שלום בתחנת ",
+            "צפון"
+          ],
+          "nativeBaselinesDp": [
+            18.564453125,
+            41.845703125
+          ],
+          "nativeLineAdvancesDp": [
+            115.8984375,
+            35.25390625
+          ],
+          "raqmUnwrappedAdvanceDp": 151.16145833333334,
+          "raqmAdvancesOfNativeLineStringsDp": [
+            109.55208333333333,
+            35.25
+          ],
+          "variants": {
+            "currentSkParagraphCrop": {
+              "ssim": 0.9825576514611484,
+              "pixelDifferenceFraction": 0.022456538170823884,
+              "decodedSha256": "0d64ce22c47393a4bb9364a064ea6999dc35d6586bd6c005b9fca844b30529ca"
+            },
+            "raqm-freetype": {
+              "ssim": 0.9932818797165553,
+              "pixelDifferenceFraction": 0.015759637188208615,
+              "decodedSha256": "ebe673e4e10fb9ce6ce93436be548475e531b3f45601c049ea8a17ff4fe0a495",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "שלום בתחנת ",
+                "צפון"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.666666666666668,
+                42.333333333333336
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.10221354166666785,
+                0.4876302083333357
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-with-line-gap": {
+              "ssim": 0.9956150310647048,
+              "pixelDifferenceFraction": 0.01492819349962207,
+              "decodedSha256": "e87d98b160f67ad7f12484b2e22d74666144563edbf13bb2f54162030b61a2f1",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "שלום בתחנת ",
+                "צפון"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125,
+                41.845703125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0,
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-span": {
+              "ssim": 0.9956150310647048,
+              "pixelDifferenceFraction": 0.01492819349962207,
+              "decodedSha256": "e87d98b160f67ad7f12484b2e22d74666144563edbf13bb2f54162030b61a2f1",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "שלום בתחנת ",
+                "צפון"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125,
+                41.845703125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0,
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-lines-baselines-oracle": {
+              "ssim": 0.9956150310647048,
+              "pixelDifferenceFraction": 0.01492819349962207,
+              "decodedSha256": "e87d98b160f67ad7f12484b2e22d74666144563edbf13bb2f54162030b61a2f1",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "שלום בתחנת ",
+                "צפון"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125,
+                41.845703125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0,
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-full-position-oracle": {
+              "ssim": 0.9325731778855586,
+              "pixelDifferenceFraction": 0.0490854119425548,
+              "decodedSha256": "fca61d69b102fa0f4aee2cb37125cad0b552bacce730e99698e004cfa4c90a16",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "שלום בתחנת ",
+                "צפון"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125,
+                41.845703125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0,
+                0.0
+              ],
+              "repeatDecodedExact": true
+            }
+          },
+          "cohort": "primary",
+          "rectPx": [
+            672,
+            801,
+            450,
+            294
+          ]
+        },
+        {
+          "case": "mixed-french-arabic",
+          "cohort": "primary",
+          "status": "unsupported",
+          "reason": "The independent path only measures a single style per paragraph."
+        },
+        {
+          "case": "japanese-wrap",
+          "status": "measured",
+          "font": "MPLUS1p-Regular.ttf",
+          "fontSha256": "2f294ad496432b1608f070d310e3aa2adcf1de4af429f4901df97ec4bd361ed1",
+          "fontHhea": {
+            "unitsPerEm": 1000,
+            "ascent": 1075,
+            "descent": -320,
+            "lineGap": 90
+          },
+          "fontSizeDp": 20,
+          "writingDirection": "ltr",
+          "nativeLines": [
+            "北口のホームか",
+            "ら電車に乗り、",
+            "次の駅へ。"
+          ],
+          "nativeBaselinesDp": [
+            21.5,
+            49.4,
+            77.3
+          ],
+          "nativeLineAdvancesDp": [
+            140,
+            140,
+            100
+          ],
+          "raqmUnwrappedAdvanceDp": 380.0,
+          "raqmAdvancesOfNativeLineStringsDp": [
+            140.0,
+            140.0,
+            100.0
+          ],
+          "variants": {
+            "currentSkParagraphCrop": {
+              "ssim": 0.8139751534522375,
+              "pixelDifferenceFraction": 0.14392290249433107,
+              "decodedSha256": "31f9b6cd448edf83e4410f594e21d870bb7bc749ad5feeae820811a03c074411"
+            },
+            "raqm-freetype": {
+              "ssim": 0.93250734493958,
+              "pixelDifferenceFraction": 0.08109599395313681,
+              "decodedSha256": "35455ade39c775d0cdf3724e13862b6661678d1fe7ea82f262b6751109c41cbd",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "北口のホームか",
+                "ら電車に乗り、",
+                "次の駅へ。"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                21.666666666666668,
+                50.0,
+                78.33333333333333
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.16666666666666785,
+                0.6000000000000014,
+                1.0333333333333314
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-with-line-gap": {
+              "ssim": 0.7972996487308472,
+              "pixelDifferenceFraction": 0.14930461073318216,
+              "decodedSha256": "1f78adbfbf417576c3b4ba603024e9909d89c636a111252aa669a1674af637b4",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "北口のホームか",
+                "ら電車に乗り、",
+                "次の駅へ。"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                22.400000000000002,
+                52.1,
+                81.80000000000001
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.9000000000000021,
+                2.700000000000003,
+                4.500000000000014
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-span": {
+              "ssim": 0.9577292425773164,
+              "pixelDifferenceFraction": 0.07041572184429327,
+              "decodedSha256": "fba6ec47a071b4105765e9d2385b1810dc2ef685bb3c388c9581086dbe7b21b9",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "北口のホームか",
+                "ら電車に乗り、",
+                "次の駅へ。"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                21.5,
+                49.4,
+                77.3
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-lines-baselines-oracle": {
+              "ssim": 0.9577292425773164,
+              "pixelDifferenceFraction": 0.07041572184429327,
+              "decodedSha256": "fba6ec47a071b4105765e9d2385b1810dc2ef685bb3c388c9581086dbe7b21b9",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "北口のホームか",
+                "ら電車に乗り、",
+                "次の駅へ。"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                21.5,
+                49.4,
+                77.3
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-full-position-oracle": {
+              "ssim": 0.9577292425773164,
+              "pixelDifferenceFraction": 0.07041572184429327,
+              "decodedSha256": "fba6ec47a071b4105765e9d2385b1810dc2ef685bb3c388c9581086dbe7b21b9",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "北口のホームか",
+                "ら電車に乗り、",
+                "次の駅へ。"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                21.5,
+                49.4,
+                77.3
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "repeatDecodedExact": true
+            }
+          },
+          "cohort": "primary",
+          "rectPx": [
+            672,
+            1227,
+            450,
+            294
+          ]
+        },
+        {
+          "case": "emoji-zwj",
+          "status": "measured",
+          "font": "NotoEmoji.ttf",
+          "fontSha256": "de6c18832938afc99caf132b39d6a30a19bac7f2e812e28db2535b4608d27551",
+          "fontHhea": {
+            "unitsPerEm": 2048,
+            "ascent": 1900,
+            "descent": -500,
+            "lineGap": 0
+          },
+          "fontSizeDp": 23,
+          "writingDirection": "ltr",
+          "nativeLines": [
+            "👩‍💻 👨‍👩‍👧‍👦"
+          ],
+          "nativeBaselinesDp": [
+            21.337890625
+          ],
+          "nativeLineAdvancesDp": [
+            87.59765625
+          ],
+          "raqmUnwrappedAdvanceDp": 87.59375,
+          "raqmAdvancesOfNativeLineStringsDp": [
+            87.59375
+          ],
+          "variants": {
+            "currentSkParagraphCrop": {
+              "ssim": 0.9675466075270193,
+              "pixelDifferenceFraction": 0.027913832199546487,
+              "decodedSha256": "32dcb78f4505f59b5767f75d093c55e0660dc11b6890d56923397a1f5322a609"
+            },
+            "raqm-freetype": {
+              "ssim": 0.9998483666168263,
+              "pixelDifferenceFraction": 0.01290249433106576,
+              "decodedSha256": "dfc6936c22963300422305c4e0c67389d71dfa8139cbaa8da9302ba98a684eb0",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "👩‍💻 👨‍👩‍👧‍👦"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                21.666666666666668
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.32877604166666785
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-with-line-gap": {
+              "ssim": 0.9851288836081874,
+              "pixelDifferenceFraction": 0.021919879062736205,
+              "decodedSha256": "462c821b5bc4d36aa6417ee89b0efb2f0db1e7a84ca877baadd2965d78034975",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "👩‍💻 👨‍👩‍👧‍👦"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                21.337890625
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-span": {
+              "ssim": 0.9851288836081874,
+              "pixelDifferenceFraction": 0.021919879062736205,
+              "decodedSha256": "462c821b5bc4d36aa6417ee89b0efb2f0db1e7a84ca877baadd2965d78034975",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "👩‍💻 👨‍👩‍👧‍👦"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                21.337890625
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-lines-baselines-oracle": {
+              "ssim": 0.9851288836081874,
+              "pixelDifferenceFraction": 0.021919879062736205,
+              "decodedSha256": "462c821b5bc4d36aa6417ee89b0efb2f0db1e7a84ca877baadd2965d78034975",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "👩‍💻 👨‍👩‍👧‍👦"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                21.337890625
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-full-position-oracle": {
+              "ssim": 0.9851288836081874,
+              "pixelDifferenceFraction": 0.021919879062736205,
+              "decodedSha256": "462c821b5bc4d36aa6417ee89b0efb2f0db1e7a84ca877baadd2965d78034975",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "👩‍💻 👨‍👩‍👧‍👦"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                21.337890625
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0
+              ],
+              "repeatDecodedExact": true
+            }
+          },
+          "cohort": "primary",
+          "rectPx": [
+            84,
+            1653,
+            450,
+            294
+          ]
+        },
+        {
+          "case": "nested-attributes",
+          "cohort": "primary",
+          "status": "unsupported",
+          "reason": "The independent path only measures a single style per paragraph."
+        },
+        {
+          "case": "plain-holdout",
+          "cohort": "holdout",
+          "status": "unsupported",
+          "reason": "The independent path only measures a single style per paragraph."
+        },
+        {
+          "case": "mixed-holdout",
+          "cohort": "holdout",
+          "status": "unsupported",
+          "reason": "The independent path only measures a single style per paragraph."
+        }
+      ]
+    },
+    "android": {
+      "referencePngSha256": "c0a633559906bee266c81756c8ffd36b4151ae7460e443c991b45ff9daa52636",
+      "referenceCallbacksSha256": "b8895cd3e03b42722da4a2f5d3182500a30107b9fed627850b36b11f4db1cc0b",
+      "currentMirageCaptureSha256": "5a777d70815e72a39d0ab951b07d05ad2bf0a51cac51737022f7462a1f7c16a6",
+      "cases": [
+        {
+          "case": "latin-ligatures",
+          "status": "measured",
+          "font": "DejaVuSans.ttf",
+          "fontSha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+          "fontHhea": {
+            "unitsPerEm": 2048,
+            "ascent": 1901,
+            "descent": -483,
+            "lineGap": 0
+          },
+          "fontSizeDp": 20,
+          "writingDirection": "ltr",
+          "nativeLines": [
+            "office affine ",
+            "riffle"
+          ],
+          "nativeBaselinesDp": [
+            24.66666603088379,
+            48.0
+          ],
+          "nativeLineAdvancesDp": [
+            123.66666412353516,
+            45.33333206176758
+          ],
+          "raqmUnwrappedAdvanceDp": 169.59895833333334,
+          "raqmAdvancesOfNativeLineStringsDp": [
+            117.8125,
+            45.427083333333336
+          ],
+          "variants": {
+            "currentSkParagraphCrop": {
+              "ssim": 0.8766390883227684,
+              "pixelDifferenceFraction": 0.08089191232048375,
+              "decodedSha256": "ebcb0ca7d707ea713604456a3c7586f1fd21f4a0d0f0a88234981a630dc00ebf"
+            },
+            "raqm-freetype": {
+              "ssim": 0.873285756116666,
+              "pixelDifferenceFraction": 0.08383975812547241,
+              "decodedSha256": "21fa3a39f17f3cd4e46e9c838fe2bc17d13e2255d3bea30f01d511824dac821d",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "office affine ",
+                "riffle"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.666666666666668,
+                42.333333333333336
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                -5.999999364217121,
+                -5.666666666666664
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-with-line-gap": {
+              "ssim": 0.8717800429129628,
+              "pixelDifferenceFraction": 0.08476946334089192,
+              "decodedSha256": "1f9f5719d03dce8fa0dd655a0e258549eaeb9dc45472721ceb368103c52387ad",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "office affine ",
+                "riffle"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125,
+                41.845703125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                -6.102212905883789,
+                -6.154296875
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-span": {
+              "ssim": 0.8717800429129628,
+              "pixelDifferenceFraction": 0.08476946334089192,
+              "decodedSha256": "1f9f5719d03dce8fa0dd655a0e258549eaeb9dc45472721ceb368103c52387ad",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "office affine ",
+                "riffle"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125,
+                41.845703125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                -6.102212905883789,
+                -6.154296875
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-lines-baselines-oracle": {
+              "ssim": 0.9752104807407509,
+              "pixelDifferenceFraction": 0.025956160241874526,
+              "decodedSha256": "73277bd0c231f494ab322b7c35c63c69b01dd58a2a4572d7b70afb4fc903bdf6",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "office affine ",
+                "riffle"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                24.66666603088379,
+                48.0
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0,
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-full-position-oracle": {
+              "ssim": 0.9752104807407509,
+              "pixelDifferenceFraction": 0.025956160241874526,
+              "decodedSha256": "73277bd0c231f494ab322b7c35c63c69b01dd58a2a4572d7b70afb4fc903bdf6",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "office affine ",
+                "riffle"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                24.66666603088379,
+                48.0
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0,
+                0.0
+              ],
+              "repeatDecodedExact": true
+            }
+          },
+          "cohort": "primary",
+          "rectPx": [
+            84,
+            375,
+            450,
+            294
+          ]
+        },
+        {
+          "case": "combining-marks",
+          "status": "measured",
+          "font": "DejaVuSans.ttf",
+          "fontSha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+          "fontHhea": {
+            "unitsPerEm": 2048,
+            "ascent": 1901,
+            "descent": -483,
+            "lineGap": 0
+          },
+          "fontSizeDp": 20,
+          "writingDirection": "ltr",
+          "nativeLines": [
+            "Å é cöte ñ"
+          ],
+          "nativeBaselinesDp": [
+            24.66666603088379
+          ],
+          "nativeLineAdvancesDp": [
+            101.33333587646484
+          ],
+          "raqmUnwrappedAdvanceDp": 101.125,
+          "raqmAdvancesOfNativeLineStringsDp": [
+            101.125
+          ],
+          "variants": {
+            "currentSkParagraphCrop": {
+              "ssim": 0.9279525662136734,
+              "pixelDifferenceFraction": 0.04842025699168556,
+              "decodedSha256": "74c692ee575b55378a151690a61390579f4c8c1e38525a2e60f297aeb3a8961b"
+            },
+            "raqm-freetype": {
+              "ssim": 0.9253686834771949,
+              "pixelDifferenceFraction": 0.05040816326530612,
+              "decodedSha256": "86d92ebb350ea15afbadcc7c1dc6ddd7a80a1aa154b7e430592341e895502407",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "Å é cöte ñ"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.666666666666668
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                -5.999999364217121
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-with-line-gap": {
+              "ssim": 0.9253686834771949,
+              "pixelDifferenceFraction": 0.05040816326530612,
+              "decodedSha256": "86d92ebb350ea15afbadcc7c1dc6ddd7a80a1aa154b7e430592341e895502407",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "Å é cöte ñ"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                -6.102212905883789
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-span": {
+              "ssim": 0.9253686834771949,
+              "pixelDifferenceFraction": 0.05040816326530612,
+              "decodedSha256": "86d92ebb350ea15afbadcc7c1dc6ddd7a80a1aa154b7e430592341e895502407",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "Å é cöte ñ"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                -6.102212905883789
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-lines-baselines-oracle": {
+              "ssim": 0.9942157927228836,
+              "pixelDifferenceFraction": 0.012826908541194256,
+              "decodedSha256": "13b824186999ff11107d0e5744f87602641538378bbfa9da61dce73244f5ac8e",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "Å é cöte ñ"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                24.66666603088379
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-full-position-oracle": {
+              "ssim": 0.9942157927228836,
+              "pixelDifferenceFraction": 0.012826908541194256,
+              "decodedSha256": "13b824186999ff11107d0e5744f87602641538378bbfa9da61dce73244f5ac8e",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "Å é cöte ñ"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                24.66666603088379
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0
+              ],
+              "repeatDecodedExact": true
+            }
+          },
+          "cohort": "primary",
+          "rectPx": [
+            672,
+            375,
+            450,
+            294
+          ]
+        },
+        {
+          "case": "arabic-shaping",
+          "status": "measured",
+          "font": "DejaVuSans.ttf",
+          "fontSha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+          "fontHhea": {
+            "unitsPerEm": 2048,
+            "ascent": 1901,
+            "descent": -483,
+            "lineGap": 0
+          },
+          "fontSizeDp": 20,
+          "writingDirection": "rtl",
+          "nativeLines": [
+            "مرحبا من محطة ",
+            "الشمال"
+          ],
+          "nativeBaselinesDp": [
+            24.66666603088379,
+            48.0
+          ],
+          "nativeLineAdvancesDp": [
+            141.6666717529297,
+            62
+          ],
+          "raqmUnwrappedAdvanceDp": 203.69791666666666,
+          "raqmAdvancesOfNativeLineStringsDp": [
+            135.65625,
+            61.682291666666664
+          ],
+          "variants": {
+            "currentSkParagraphCrop": {
+              "ssim": 0.8735949220195054,
+              "pixelDifferenceFraction": 0.09056689342403629,
+              "decodedSha256": "ae846a5d6c55a585426615583bf8e17e590932dce93ab16af56705408837d496"
+            },
+            "raqm-freetype": {
+              "ssim": 0.8715807218756604,
+              "pixelDifferenceFraction": 0.0918291761148904,
+              "decodedSha256": "670f4e4caef0ae00f9a4e3f9c3c5261abebb74943bdc028241e21f3fb7e08e88",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "مرحبا من محطة ",
+                "الشمال"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.666666666666668,
+                42.333333333333336
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                -5.999999364217121,
+                -5.666666666666664
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-with-line-gap": {
+              "ssim": 0.8708106050311042,
+              "pixelDifferenceFraction": 0.09236583522297807,
+              "decodedSha256": "166370cca59acade1e1c479d6294251cce3c78f01171747c893083d76e013002",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "مرحبا من محطة ",
+                "الشمال"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125,
+                41.845703125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                -6.102212905883789,
+                -6.154296875
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-span": {
+              "ssim": 0.8708106050311042,
+              "pixelDifferenceFraction": 0.09236583522297807,
+              "decodedSha256": "166370cca59acade1e1c479d6294251cce3c78f01171747c893083d76e013002",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "مرحبا من محطة ",
+                "الشمال"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                18.564453125,
+                41.845703125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                -6.102212905883789,
+                -6.154296875
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-lines-baselines-oracle": {
+              "ssim": 0.9842167116268796,
+              "pixelDifferenceFraction": 0.025351473922902493,
+              "decodedSha256": "0ba3cd3aa9836881d62cfcc119f9c2c2171d2c425da77b9a8259674d8ede778f",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "مرحبا من محطة ",
+                "الشمال"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                24.66666603088379,
+                48.0
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0,
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-full-position-oracle": {
+              "ssim": 0.9938117914167883,
+              "pixelDifferenceFraction": 0.02071806500377929,
+              "decodedSha256": "a258b706c2926d54af42033c3e6a3e4efdfafdf2322959153117a7a937bfa421",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "مرحبا من محطة ",
+                "الشمال"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                24.66666603088379,
+                48.0
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0,
+                0.0
+              ],
+              "repeatDecodedExact": true
+            }
+          },
+          "cohort": "primary",
+          "rectPx": [
+            84,
+            801,
+            450,
+            294
+          ]
+        },
+        {
+          "case": "hebrew",
+          "status": "measured",
+          "font": "DejaVuSans.ttf",
+          "fontSha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+          "fontHhea": {
+            "unitsPerEm": 2048,
+            "ascent": 1901,
+            "descent": -483,
+            "lineGap": 0
+          },
+          "fontSizeDp": 20,
+          "writingDirection": "rtl",
+          "nativeLines": [
+            "שלום בתחנת צפון"
+          ],
+          "nativeBaselinesDp": [
+            24.66666603088379
+          ],
+          "nativeLineAdvancesDp": [
+            145.6666717529297
+          ],
+          "raqmUnwrappedAdvanceDp": 151.16145833333334,
+          "raqmAdvancesOfNativeLineStringsDp": [
+            151.16145833333334
+          ],
+          "variants": {
+            "currentSkParagraphCrop": {
+              "ssim": 0.8816960067538981,
+              "pixelDifferenceFraction": 0.07294028722600152,
+              "decodedSha256": "0d64ce22c47393a4bb9364a064ea6999dc35d6586bd6c005b9fca844b30529ca"
+            },
+            "raqm-freetype": {
+              "ssim": 0.8805066186458389,
+              "pixelDifferenceFraction": 0.07334089191232049,
+              "decodedSha256": "ebe673e4e10fb9ce6ce93436be548475e531b3f45601c049ea8a17ff4fe0a495",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "שלום בתחנת ",
+                "צפון"
+              ],
+              "exactLineBreaks": false,
+              "baselinesDp": [
+                18.666666666666668,
+                42.333333333333336
+              ],
+              "baselineDeviationsDpWhenLinesMatch": null,
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-with-line-gap": {
+              "ssim": 0.8805066186458559,
+              "pixelDifferenceFraction": 0.07334089191232049,
+              "decodedSha256": "e87d98b160f67ad7f12484b2e22d74666144563edbf13bb2f54162030b61a2f1",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "שלום בתחנת ",
+                "צפון"
+              ],
+              "exactLineBreaks": false,
+              "baselinesDp": [
+                18.564453125,
+                41.845703125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": null,
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-span": {
+              "ssim": 0.8805066186458559,
+              "pixelDifferenceFraction": 0.07334089191232049,
+              "decodedSha256": "e87d98b160f67ad7f12484b2e22d74666144563edbf13bb2f54162030b61a2f1",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "שלום בתחנת ",
+                "צפון"
+              ],
+              "exactLineBreaks": false,
+              "baselinesDp": [
+                18.564453125,
+                41.845703125
+              ],
+              "baselineDeviationsDpWhenLinesMatch": null,
+              "repeatDecodedExact": true
+            },
+            "raqm-native-lines-baselines-oracle": {
+              "ssim": 0.935609087460402,
+              "pixelDifferenceFraction": 0.045608465608465605,
+              "decodedSha256": "78dad5ffa6a8e31091309d6c823e64f6edbca596c329ec1a8dce91f4472d8d81",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "שלום בתחנת צפון"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                24.66666603088379
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-full-position-oracle": {
+              "ssim": 0.9221770038119894,
+              "pixelDifferenceFraction": 0.05249433106575964,
+              "decodedSha256": "a43f2125388a7f71231045095e45e1c90ca6a1dcc20e35201aef57d188b9cd61",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "שלום בתחנת צפון"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                24.66666603088379
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0
+              ],
+              "repeatDecodedExact": true
+            }
+          },
+          "cohort": "primary",
+          "rectPx": [
+            672,
+            801,
+            450,
+            294
+          ]
+        },
+        {
+          "case": "mixed-french-arabic",
+          "cohort": "primary",
+          "status": "unsupported",
+          "reason": "The independent path only measures a single style per paragraph."
+        },
+        {
+          "case": "japanese-wrap",
+          "status": "measured",
+          "font": "MPLUS1p-Regular.ttf",
+          "fontSha256": "2f294ad496432b1608f070d310e3aa2adcf1de4af429f4901df97ec4bd361ed1",
+          "fontHhea": {
+            "unitsPerEm": 1000,
+            "ascent": 1075,
+            "descent": -320,
+            "lineGap": 90
+          },
+          "fontSizeDp": 20,
+          "writingDirection": "ltr",
+          "nativeLines": [
+            "北口のホームか",
+            "ら電車に乗り、",
+            "次の駅へ。"
+          ],
+          "nativeBaselinesDp": [
+            21.66666603088379,
+            49.33333396911621,
+            77.00000190734863
+          ],
+          "nativeLineAdvancesDp": [
+            140,
+            140,
+            100
+          ],
+          "raqmUnwrappedAdvanceDp": 380.0,
+          "raqmAdvancesOfNativeLineStringsDp": [
+            140.0,
+            140.0,
+            100.0
+          ],
+          "variants": {
+            "currentSkParagraphCrop": {
+              "ssim": 0.8161136680503581,
+              "pixelDifferenceFraction": 0.14407407407407408,
+              "decodedSha256": "31f9b6cd448edf83e4410f594e21d870bb7bc749ad5feeae820811a03c074411"
+            },
+            "raqm-freetype": {
+              "ssim": 0.8909421767844797,
+              "pixelDifferenceFraction": 0.10336356764928194,
+              "decodedSha256": "35455ade39c775d0cdf3724e13862b6661678d1fe7ea82f262b6751109c41cbd",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "北口のホームか",
+                "ら電車に乗り、",
+                "次の駅へ。"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                21.666666666666668,
+                50.0,
+                78.33333333333333
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                6.357828787884046e-07,
+                0.6666660308837891,
+                1.3333314259846958
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-with-line-gap": {
+              "ssim": 0.7983001985274853,
+              "pixelDifferenceFraction": 0.1510204081632653,
+              "decodedSha256": "1f78adbfbf417576c3b4ba603024e9909d89c636a111252aa669a1674af637b4",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "北口のホームか",
+                "ら電車に乗り、",
+                "次の駅へ。"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                22.400000000000002,
+                52.1,
+                81.80000000000001
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.7333339691162131,
+                2.7666660308837905,
+                4.799998092651379
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-span": {
+              "ssim": 0.9700073016501285,
+              "pixelDifferenceFraction": 0.06636432350718065,
+              "decodedSha256": "fba6ec47a071b4105765e9d2385b1810dc2ef685bb3c388c9581086dbe7b21b9",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "北口のホームか",
+                "ら電車に乗り、",
+                "次の駅へ。"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                21.5,
+                49.4,
+                77.3
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                -0.16666603088378906,
+                0.06666603088378764,
+                0.29999809265136435
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-lines-baselines-oracle": {
+              "ssim": 0.9985731200254383,
+              "pixelDifferenceFraction": 0.05148904006046863,
+              "decodedSha256": "b64a1c8ca77421927be7a6cd1fdd9d542a8ed374fd0c0d1d5fa6bb54489d89bc",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "北口のホームか",
+                "ら電車に乗り、",
+                "次の駅へ。"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                21.66666603088379,
+                49.33333396911621,
+                77.00000190734863
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-full-position-oracle": {
+              "ssim": 0.9985731200254383,
+              "pixelDifferenceFraction": 0.05148904006046863,
+              "decodedSha256": "b64a1c8ca77421927be7a6cd1fdd9d542a8ed374fd0c0d1d5fa6bb54489d89bc",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "北口のホームか",
+                "ら電車に乗り、",
+                "次の駅へ。"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                21.66666603088379,
+                49.33333396911621,
+                77.00000190734863
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "repeatDecodedExact": true
+            }
+          },
+          "cohort": "primary",
+          "rectPx": [
+            672,
+            1227,
+            450,
+            294
+          ]
+        },
+        {
+          "case": "emoji-zwj",
+          "status": "measured",
+          "font": "NotoEmoji.ttf",
+          "fontSha256": "de6c18832938afc99caf132b39d6a30a19bac7f2e812e28db2535b4608d27551",
+          "fontHhea": {
+            "unitsPerEm": 2048,
+            "ascent": 1900,
+            "descent": -500,
+            "lineGap": 0
+          },
+          "fontSizeDp": 23,
+          "writingDirection": "ltr",
+          "nativeLines": [
+            "👩‍💻 👨‍👩‍👧‍👦"
+          ],
+          "nativeBaselinesDp": [
+            21.33333396911621
+          ],
+          "nativeLineAdvancesDp": [
+            88
+          ],
+          "raqmUnwrappedAdvanceDp": 87.59375,
+          "raqmAdvancesOfNativeLineStringsDp": [
+            87.59375
+          ],
+          "variants": {
+            "currentSkParagraphCrop": {
+              "ssim": 0.9820517347588198,
+              "pixelDifferenceFraction": 0.023386243386243386,
+              "decodedSha256": "32dcb78f4505f59b5767f75d093c55e0660dc11b6890d56923397a1f5322a609"
+            },
+            "raqm-freetype": {
+              "ssim": 0.9793992102987905,
+              "pixelDifferenceFraction": 0.024142101284958428,
+              "decodedSha256": "dfc6936c22963300422305c4e0c67389d71dfa8139cbaa8da9302ba98a684eb0",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "👩‍💻 👨‍👩‍👧‍👦"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                21.666666666666668
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.3333326975504569
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-with-line-gap": {
+              "ssim": 0.9916173529218547,
+              "pixelDifferenceFraction": 0.018125472411186696,
+              "decodedSha256": "462c821b5bc4d36aa6417ee89b0efb2f0db1e7a84ca877baadd2965d78034975",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "👩‍💻 👨‍👩‍👧‍👦"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                21.337890625
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0045566558837890625
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-hhea-span": {
+              "ssim": 0.9916173529218547,
+              "pixelDifferenceFraction": 0.018125472411186696,
+              "decodedSha256": "462c821b5bc4d36aa6417ee89b0efb2f0db1e7a84ca877baadd2965d78034975",
+              "usesNativeCallbacks": false,
+              "lines": [
+                "👩‍💻 👨‍👩‍👧‍👦"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                21.337890625
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0045566558837890625
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-lines-baselines-oracle": {
+              "ssim": 0.9916173529218547,
+              "pixelDifferenceFraction": 0.018125472411186696,
+              "decodedSha256": "462c821b5bc4d36aa6417ee89b0efb2f0db1e7a84ca877baadd2965d78034975",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "👩‍💻 👨‍👩‍👧‍👦"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                21.33333396911621
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0
+              ],
+              "repeatDecodedExact": true
+            },
+            "raqm-native-full-position-oracle": {
+              "ssim": 0.9916173529218547,
+              "pixelDifferenceFraction": 0.018125472411186696,
+              "decodedSha256": "462c821b5bc4d36aa6417ee89b0efb2f0db1e7a84ca877baadd2965d78034975",
+              "usesNativeCallbacks": true,
+              "lines": [
+                "👩‍💻 👨‍👩‍👧‍👦"
+              ],
+              "exactLineBreaks": true,
+              "baselinesDp": [
+                21.33333396911621
+              ],
+              "baselineDeviationsDpWhenLinesMatch": [
+                0.0
+              ],
+              "repeatDecodedExact": true
+            }
+          },
+          "cohort": "primary",
+          "rectPx": [
+            84,
+            1653,
+            450,
+            294
+          ]
+        },
+        {
+          "case": "nested-attributes",
+          "cohort": "primary",
+          "status": "unsupported",
+          "reason": "The independent path only measures a single style per paragraph."
+        },
+        {
+          "case": "plain-holdout",
+          "cohort": "holdout",
+          "status": "unsupported",
+          "reason": "The independent path only measures a single style per paragraph."
+        },
+        {
+          "case": "mixed-holdout",
+          "cohort": "holdout",
+          "status": "unsupported",
+          "reason": "The independent path only measures a single style per paragraph."
+        }
+      ]
+    }
+  }
+}

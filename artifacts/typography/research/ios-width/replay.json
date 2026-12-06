@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "classification": "Counterfactual callback replay without a rebuilt candidate",
+  "scale": 3,
+  "sourceSha256": {
+    "nativeIos": "d4920cf7749d5f1e7935d20f2c27e1c68142eba34ea627e23a6355678610af4c",
+    "priorSkParagraph": "f97e7d4c81b7f2e95a74a8cd181524e9e1975ce0541a960b4640a62e4f6f821e",
+    "fixture": "d771b9bebd1065b2821b564cf5e65bd0809c8a34a9cb9ec4e46f5bdc3724dfa8"
+  },
+  "nativeReactNative": "0.79.6",
+  "controlArtifact": 15949279405,
+  "limitations": [
+    "Fixed-width Text nodes mask intrinsic width behavior in these captured specimens",
+    "Callback width approximates the internal longest-line width",
+    "The replay does not run Yoga or model changed wrapping, ink placement, or latency",
+    "The frozen release ceiling has no epsilon, while the current pinned helper does"
+  ],
+  "primaryHeightMeanAbsoluteErrorDp": {
+    "control": 1.5416641235351562,
+    "pinnedReplay": 1.4583325386047363,
+    "referenceReleaseReplay": 1.5416641235351562
+  },
+  "cases": [
+    {
+      "case": "latin-ligatures",
+      "cohort": "primary",
+      "visibleSoftWrap": true,
+      "nativeHeightDp": 46.66667175292969,
+      "observedControlHeightDp": 46,
+      "predictedHeightDp": 46.33333206176758,
+      "predictedReferenceReleaseHeightDp": 46.0,
+      "observedNativeAndControlWidthDp": [
+        150,
+        150
+      ],
+      "unclampedMeasuredWidthProxyDp": {
+        "controlLogicalCeiling": 118,
+        "proposedAutoPhysicalCeiling": 150,
+        "proposedLongestLinePhysicalCeiling": 118.0
+      }
+    },
+    {
+      "case": "combining-marks",
+      "cohort": "primary",
+      "visibleSoftWrap": false,
+      "nativeHeightDp": 23.333328247070312,
+      "observedControlHeightDp": 23,
+      "predictedHeightDp": 23.33333396911621,
+      "predictedReferenceReleaseHeightDp": 23.0,
+      "observedNativeAndControlWidthDp": [
+        150,
+        150
+      ],
+      "unclampedMeasuredWidthProxyDp": {
+        "controlLogicalCeiling": 102,
+        "proposedAutoPhysicalCeiling": 101.33333587646484,
+        "proposedLongestLinePhysicalCeiling": 101.33333587646484
+      }
+    },
+    {
+      "case": "arabic-shaping",
+      "cohort": "primary",
+      "visibleSoftWrap": true,
+      "nativeHeightDp": 46.666656494140625,
+      "observedControlHeightDp": 46,
+      "predictedHeightDp": 46.33333206176758,
+      "predictedReferenceReleaseHeightDp": 46.0,
+      "observedNativeAndControlWidthDp": [
+        150,
+        150
+      ],
+      "unclampedMeasuredWidthProxyDp": {
+        "controlLogicalCeiling": 136,
+        "proposedAutoPhysicalCeiling": 150,
+        "proposedLongestLinePhysicalCeiling": 135.6666717529297
+      }
+    },
+    {
+      "case": "hebrew",
+      "cohort": "primary",
+      "visibleSoftWrap": true,
+      "nativeHeightDp": 46.666656494140625,
+      "observedControlHeightDp": 46,
+      "predictedHeightDp": 46.33333206176758,
+      "predictedReferenceReleaseHeightDp": 46.0,
+      "observedNativeAndControlWidthDp": [
+        150,
+        150
+      ],
+      "unclampedMeasuredWidthProxyDp": {
+        "controlLogicalCeiling": 110,
+        "proposedAutoPhysicalCeiling": 150,
+        "proposedLongestLinePhysicalCeiling": 109.66666412353516
+      }
+    },
+    {
+      "case": "mixed-french-arabic",
+      "cohort": "primary",
+      "visibleSoftWrap": true,
+      "nativeHeightDp": 70,
+      "observedControlHeightDp": 69,
+      "predictedHeightDp": 69.33333587646484,
+      "predictedReferenceReleaseHeightDp": 69.0,
+      "observedNativeAndControlWidthDp": [
+        150,
+        150
+      ],
+      "unclampedMeasuredWidthProxyDp": {
+        "controlLogicalCeiling": 127,
+        "proposedAutoPhysicalCeiling": 150,
+        "proposedLongestLinePhysicalCeiling": 127.0
+      }
+    },
+    {
+      "case": "japanese-wrap",
+      "cohort": "primary",
+      "visibleSoftWrap": true,
+      "nativeHeightDp": 84,
+      "observedControlHeightDp": 90,
+      "predictedHeightDp": 90.33333587646484,
+      "predictedReferenceReleaseHeightDp": 90.0,
+      "observedNativeAndControlWidthDp": [
+        150,
+        150
+      ],
+      "unclampedMeasuredWidthProxyDp": {
+        "controlLogicalCeiling": 140,
+        "proposedAutoPhysicalCeiling": 150,
+        "proposedLongestLinePhysicalCeiling": 140.3333282470703
+      }
+    },
+    {
+      "case": "emoji-zwj",
+      "cohort": "primary",
+      "visibleSoftWrap": false,
+      "nativeHeightDp": 27,
+      "observedControlHeightDp": 27,
+      "predictedHeightDp": 27.33333396911621,
+      "predictedReferenceReleaseHeightDp": 27.0,
+      "observedNativeAndControlWidthDp": [
+        150,
+        150
+      ],
+      "unclampedMeasuredWidthProxyDp": {
+        "controlLogicalCeiling": 88,
+        "proposedAutoPhysicalCeiling": 87.66666412353516,
+        "proposedLongestLinePhysicalCeiling": 87.66666412353516
+      }
+    },
+    {
+      "case": "nested-attributes",
+      "cohort": "primary",
+      "visibleSoftWrap": true,
+      "nativeHeightDp": 58,
+      "observedControlHeightDp": 61,
+      "predictedHeightDp": 61.33333206176758,
+      "predictedReferenceReleaseHeightDp": 61.0,
+      "observedNativeAndControlWidthDp": [
+        150,
+        150
+      ],
+      "unclampedMeasuredWidthProxyDp": {
+        "controlLogicalCeiling": 125,
+        "proposedAutoPhysicalCeiling": 150,
+        "proposedLongestLinePhysicalCeiling": 124.66666412353516
+      }
+    },
+    {
+      "case": "plain-holdout",
+      "cohort": "holdout",
+      "visibleSoftWrap": true,
+      "nativeHeightDp": 39.66668701171875,
+      "observedControlHeightDp": 40,
+      "predictedHeightDp": 40.33333206176758,
+      "predictedReferenceReleaseHeightDp": 40.0,
+      "observedNativeAndControlWidthDp": [
+        150,
+        150
+      ],
+      "unclampedMeasuredWidthProxyDp": {
+        "controlLogicalCeiling": 135,
+        "proposedAutoPhysicalCeiling": 150,
+        "proposedLongestLinePhysicalCeiling": 134.3333282470703
+      }
+    },
+    {
+      "case": "mixed-holdout",
+      "cohort": "holdout",
+      "visibleSoftWrap": true,
+      "nativeHeightDp": 46.66668701171875,
+      "observedControlHeightDp": 46,
+      "predictedHeightDp": 46.33333206176758,
+      "predictedReferenceReleaseHeightDp": 46.0,
+      "observedNativeAndControlWidthDp": [
+        150,
+        150
+      ],
+      "unclampedMeasuredWidthProxyDp": {
+        "controlLogicalCeiling": 138,
+        "proposedAutoPhysicalCeiling": 150,
+        "proposedLongestLinePhysicalCeiling": 137.6666717529297
+      }
+    }
+  ]
+}

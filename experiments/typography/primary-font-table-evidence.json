@@ -1,0 +1,91 @@
+{
+  "fontReader": "fontTools.ttLib.TTFont",
+  "fonts": {
+    "DejaVuSans.ttf": {
+      "sha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+      "unitsPerEm": 2048,
+      "hhea": {
+        "ascent": 1901,
+        "descent": -483,
+        "lineGap": 0
+      },
+      "head": {
+        "yMin": -948,
+        "yMax": 2524
+      }
+    },
+    "MPLUS1p-Regular.ttf": {
+      "sha256": "2f294ad496432b1608f070d310e3aa2adcf1de4af429f4901df97ec4bd361ed1",
+      "unitsPerEm": 1000,
+      "hhea": {
+        "ascent": 1075,
+        "descent": -320,
+        "lineGap": 90
+      },
+      "head": {
+        "yMin": -343,
+        "yMax": 1075
+      }
+    },
+    "NotoEmoji.ttf": {
+      "sha256": "de6c18832938afc99caf132b39d6a30a19bac7f2e812e28db2535b4608d27551",
+      "unitsPerEm": 2048,
+      "hhea": {
+        "ascent": 1900,
+        "descent": -500,
+        "lineGap": 0
+      },
+      "head": {
+        "yMin": -415,
+        "yMax": 1815
+      }
+    }
+  },
+  "hebrewWrapControl": {
+    "font": "DejaVuSans.ttf",
+    "text": "שלום בתחנת צפון",
+    "fontSizeDp": 20,
+    "density": 3,
+    "availableWidthDp": 150,
+    "hmtxAdvancesFontUnits": [
+      1451,
+      1164,
+      558,
+      1359,
+      651,
+      1184,
+      1346,
+      1338,
+      820,
+      1346,
+      651,
+      1215,
+      1279,
+      558,
+      558
+    ],
+    "nominalUnroundedWidthDp": 151.15234375,
+    "syntheticNearestPixelPerAdvanceWidthDp": 150.66666666666666,
+    "syntheticFloorPixelPerAdvanceWidthDp": 149.33333333333334,
+    "localPillowRaqm": {
+      "pillowVersion": "13.0.0",
+      "raqmVersion": "0.11.0",
+      "measuredWidthDp": 151.16145833333334
+    },
+    "native": {
+      "ios": {
+        "file": "artifacts/typography/paragraph-native/ios.log",
+        "reportedLineWidthsDp": [
+          115.8984375,
+          35.25390625
+        ]
+      },
+      "android": {
+        "file": "artifacts/typography/paragraph-native/android.log",
+        "reportedLineWidthsDp": [
+          145.6666717529297
+        ]
+      }
+    }
+  }
+}

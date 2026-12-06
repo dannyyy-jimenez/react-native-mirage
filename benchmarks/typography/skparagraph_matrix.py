@@ -22,6 +22,44 @@ MODES = {
     "b-policy": {"MIRAGE_TEST_TEXT_POLICY": "1", "MIRAGE_TEST_SKPARAGRAPH": "0"},
     "c-skparagraph": {"MIRAGE_TEST_TEXT_POLICY": "0", "MIRAGE_TEST_SKPARAGRAPH": "1"},
 }
+RESEARCH_VARIANTS = {
+    "android-padding": {"MIRAGE_TEST_SKPARAGRAPH_ANDROID_PADDING": "1"},
+    "font-leading": {"MIRAGE_TEST_SKPARAGRAPH_NO_FONT_LEADING": "1"},
+    "ios-width": {"MIRAGE_TEST_SKPARAGRAPH_IOS_WIDTH": "1"},
+    "hybrid": {"MIRAGE_TEST_SKPARAGRAPH_ROUTE": "complex"},
+    "registered-font-route": {"MIRAGE_TEST_SKPARAGRAPH_ROUTE": "complex-or-explicit-font"},
+    "integrated": {
+        "MIRAGE_TEST_SKPARAGRAPH_ANDROID_PADDING": "1",
+        "MIRAGE_TEST_SKPARAGRAPH_NO_FONT_LEADING": "1",
+        "MIRAGE_TEST_SKPARAGRAPH_ROUTE": "complex-or-explicit-font",
+    },
+}
+RESEARCH_DIAGNOSTICS = {
+    "android-padding": {"android-first-last-font-padding"},
+    "font-leading": {"font-ascent-descent-height"},
+    "ios-width": {"ios-width-policy"},
+    "hybrid": {"legacy-simple-text"},
+    "registered-font-route": {"explicit-registered-font", "legacy-simple-text"},
+    "integrated": {"explicit-registered-font", "legacy-simple-text",
+                   "android-first-last-font-padding", "font-ascent-descent-height"},
+}
+RESEARCH_FLAG_DEFAULTS = {
+    name: "0" for flags in RESEARCH_VARIANTS.values() for name in flags
+}
+
+
+def comparison_class(mode):
+    if mode in ("a-default", "c-skparagraph"):
+        return "control"
+    if mode == "integrated":
+        return "acceptance-candidate"
+    return "exploratory"
+
+
+def uses_paragraph(mode):
+    return MODES[mode]["MIRAGE_TEST_SKPARAGRAPH"] == "1"
+
+
 PROFILES = {
     "ios": "profiles/iphone-16-pro.json", "android": "profiles/android-15-reference.json",
 }
@@ -64,6 +102,7 @@ def settings(mode, workload=None, fonts=None):
     env = {
         "MIRAGE_PREVIEW_ENCODING": "fast", "MIRAGE_RENDER_MODE": "device",
         "MIRAGE_NATIVE_TIMING": "1", "MIRAGE_TEST_EXACT_FONT_WEIGHT": "0", "MIRAGE_TEST_SKPARAGRAPH_TRACE": "0",
+        **RESEARCH_FLAG_DEFAULTS,
         **MODES[mode],
     }
     if workload:
@@ -285,11 +324,11 @@ def paragraph_reference(output, platform, mode, native, scorer=None):
             pair, heat, _ = visual_comparison(native_pixels[box], linux_pixels[box], output, f"{name}-native")
             comparison.update({"sideBySide": pair, "heatmap": heat})
             ink = ink_comparison(native_pixels[box], linux_pixels[box])
-        unsupported = mode != "c-skparagraph" and name in scripts
+        unsupported = not uses_paragraph(mode) and name in scripts
         rows.append({"case": name, "cohort": "holdout" if name.endswith("-holdout") else "primary",
                      "rectPx": [x, y, width, height], "comparison": comparison,
                      "rendererCoverage": "unsupported" if unsupported
-                     else "experimental" if mode == "c-skparagraph" else "baseline",
+                     else "experimental" if uses_paragraph(mode) else "baseline",
                      "coverageReason": "General shaping and bidi are unsupported in this mode." if unsupported else None,
                      "ink": ink,
                      "nativeGeometry": before, "mirageGeometry": after,
@@ -328,7 +367,7 @@ def custom_weight_reference(output, mode, native, scorer=None):
                 pair, heat, _ = visual_comparison(expected, crop, output, f"{case}-{tag}")
                 score.update({"sideBySide": pair, "heatmap": heat})
         rows.append({
-            "case": case, "cohort": "primary", "rendererCoverage": "experimental" if mode == "c-skparagraph" else "baseline",
+            "case": case, "cohort": "primary", "rendererCoverage": "experimental" if uses_paragraph(mode) else "baseline",
             "comparison": comparison, "nativeGeometry": family_geometry, "mirageGeometry": mirage_geometry,
             "exactFaceControl": {"comparison": direct, "nativeGeometry": direct_geometry,
                                  "nativeDirectVsFamily": controls,
@@ -358,6 +397,7 @@ def timings(out, fonts):
             options = [f"{key}={value}" for key, value in environment.items()]
             scenarios.append({
                 **base, "name": f"{workload} 3x {mode}", "workload": workload, "mode": mode,
+                "comparisonClass": comparison_class(mode),
                 "argv": ["env", "-u", "MIRAGE_PNG_LEVEL", "-u", "MIRAGE_PNG_FILTER", *options, *argv],
                 "controlledEnvironment": environment,
                 "buildConfiguration": "Same SkParagraph-capable Release artifact for all variants; paired fast previews.",
@@ -375,6 +415,7 @@ def timings(out, fonts):
             summary = {key: row[key] for key in ("attempted", "passed", "failed", "peakRssKiB")}
             summary["workload"] = row["scenario"]["workload"]
             summary["mode"] = row["scenario"]["mode"]
+            summary["comparisonClass"] = row["scenario"]["comparisonClass"]
             summary["phasesMs"] = {phase: row["phasesMs"].get(phase) for phase in phases}
             summary["encodedPngHashes"] = sorted({
                 sample["pngSha256"] for sample in row["samples"] if sample["pngSha256"] is not None
@@ -417,7 +458,11 @@ def main():
     parser.add_argument("lato_manifest", type=Path)
     parser.add_argument("paragraph_manifest", type=Path)
     parser.add_argument("--lpips", action="store_true")
+    parser.add_argument("--research", action="store_true", help="Run the registered same-binary research modes.")
     args = parser.parse_args()
+    if args.research:
+        MODES.update({name: {**MODES["c-skparagraph"], **flags} for name, flags in RESEARCH_VARIANTS.items()})
+        WORKLOADS["ios-width-control"] = ("fixtures/typography/ios-width", "ios")
     scorer = lpips_scorer() if args.lpips else None
     output = args.output.resolve()
     fonts = {"custom-weights": args.lato_manifest.resolve(),
@@ -443,7 +488,8 @@ def main():
     if lato_native_log.is_file():
         shutil.copyfile(lato_native_log, native / "custom-weights.log")
     summary = {
-        "schemaVersion": 1, "modes": MODES, "encoding": "fast", "shapeTime": "unmeasured",
+        "schemaVersion": 1, "modes": MODES,
+        "comparisonClasses": {mode: comparison_class(mode) for mode in MODES}, "encoding": "fast", "shapeTime": "unmeasured",
         "shapingCache": {"status": "unmeasured"}, "canonicalMergerRuntime": "b594dcee7147fc1c8d4dd6c85f3877bcac2904ef",
         "mirageRevision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "frozenMilestone0Revision": "b4e36efc19a6c5447d506617102dcbc78d112cb2",
@@ -455,11 +501,19 @@ def main():
     }
     failed = False
     for mode in MODES:
+        print(f"Capturing {mode} ({comparison_class(mode)})", flush=True)
         directory = output / mode
         directory.mkdir()
         captures = {}
         for workload in WORKLOADS:
+            if workload == "ios-width-control" and mode not in ("c-skparagraph", "ios-width"):
+                continue
             result = capture(directory / workload, mode, workload, fonts)
+            if workload == "ios-width-control":
+                callbacks = list(messages(directory / workload / "capture.log", "MIRAGE_IOS_WIDTH "))
+                result["callbacks"] = callbacks
+                result["nativeReference"] = {"status": "unmeasured", "reason": "No matched native width-control capture."}
+                failed |= not callbacks
             captures[workload] = result
             failed |= not result.get("encodedRepeatIdentical", False)
         summary["captures"][mode] = captures
@@ -467,7 +521,14 @@ def main():
             event.get("status") == "active" for row in captures.values() for event in row["diagnostics"]
         )
         captures["skparagraphActive"] = active
-        failed |= active != (mode == "c-skparagraph")
+        failed |= active != uses_paragraph(mode)
+        required = RESEARCH_DIAGNOSTICS.get(mode)
+        if required is not None:
+            observed = {event["reason"] for row in captures.values() if isinstance(row, dict)
+                        for event in row.get("diagnostics", [])}
+            missing = sorted(required - observed)
+            captures["missingResearchDiagnostics"] = missing
+            failed |= bool(missing)
         frozen = [sys.executable, "benchmarks/fidelity/integrated.py", str(directory / "frozen")]
         if mode == "a-default":
             frozen.append("--verify-encoding-only")

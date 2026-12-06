@@ -23,6 +23,10 @@ on:
         description: Compute CPU LPIPS for the A/B/C native comparisons
         type: boolean
         default: false
+      typography_research:
+        description: Compare registered research modes on the supplied Release runtime
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -78,3 +82,4 @@ jobs:
       runtime_run_id: ${{ inputs.skparagraph_runtime_run_id }}
       android_reference_run_id: ${{ inputs.paragraph_native_android_run_id }}
       measure_lpips: ${{ inputs.skparagraph_lpips || false }}
+      research_matrix: ${{ inputs.typography_research || false }}
