@@ -1,0 +1,5884 @@
+{
+  "schemaVersion": 1,
+  "mirageCommit": "b6aa1c334ee39da6776df0e54941d858a6ba24b9",
+  "runtime": {
+    "testerSha256": "fb36df8daa6e49f263a768d97f96952b81e10e0cb98c7bbe9d5eb634065f5b28",
+    "metadata": "react_native_revision=d1204acd5c8fce70bcb53c76dbf304a78fd22887\nconfiguration=Release\ncustom_font_weight_patch_sha256=419aa959e116f3c254db9cdfbbdd856a68bdeea02f9bc82d9796b88cbbc5258d\ntext_backend=skparagraph-capable\nskparagraph_build_patch_sha256=e44f6669dc412bf275083719de0a77ee89734a78a9bef98cdbcad6c62b09fd40\nnative_text_policy_patch_sha256=829634ccefd642360b7c64d380c1817da2bc9721213eb2aba8ae29b40a1b293d\nskparagraph_backend_patch_sha256=82997bbcb1779ea0f9c3bbf4e662d6f2042bda647e964bdf0addb8f22f0af64d\nproduction_effects_patch_sha256=d433b5c0b028d1dac97e4183ee929ccf8474b51921fb3069501fedb4a1d72516\nicu_package=libicu-dev 70.1-2ubuntu1.1\nskia_revision=3f8fc145ba678f3bd47af50f8fb51bcde474ef9c\nharfbuzz_revision=8d1b000a3edc90c12267b836b4ef3f81c0e53edc\nnative_png_patch_sha256=1e5ac7ad4c68bf0825fdb6695671767157798737dd0e71bb453082ff9fcea98d\nnative_runtime_requires=Ubuntu 22.04 glibc/libstdc++ and libicu70 or ABI-compatible equivalents\nLinux x86_64\nPRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy\n\nString dump of section '.comment':\n  [     0]  GCC: (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\n  [    2d]  Ubuntu clang version 14.0.0-1ubuntu1.1\n\n\tlinux-vdso.so.1 (0x00007ffee31dd000)\n\tlibatomic.so.1 => /lib/x86_64-linux-gnu/libatomic.so.1 (0x00007f8199761000)\n\tlibicuuc.so.70 => /lib/x86_64-linux-gnu/libicuuc.so.70 (0x00007f8198805000)\n\tlibhermesvm.so => /home/runner/work/_temp/fantom-runtime/libhermesvm.so (0x00007f8198200000)\n\tlibjsi.so => /home/runner/work/_temp/fantom-runtime/libjsi.so (0x00007f81996e2000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f8197e00000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f819871e000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f81996c0000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f8197a00000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f8199779000)\n\tlibicudata.so.70 => /lib/x86_64-linux-gnu/libicudata.so.70 (0x00007f8195c00000)\n\tlibicui18n.so.70 => /lib/x86_64-linux-gnu/libicui18n.so.70 (0x00007f8195800000)\n"
+  },
+  "lpips": "unmeasured",
+  "shadowElevation": {
+    "status": "unmeasured",
+    "reason": "No matched frozen native controls"
+  },
+  "suites": {
+    "raster": {
+      "source": {
+        "schemaVersion": 1,
+        "fixtureSha256": {
+          "Specimen.js": "38bba87cf185ac0262bbfc90eec6b124d2d11e736003e7d341f5c6bc5c21d435",
+          "cases.json": "1c87a3895fe58ca55b90feb8c4a2889294b44a206fc91021047937b24f80b6f3",
+          "asset.js": "501e24383b6f2ddd8f36136d84293cdca36fdf03949ed14619dd1e37ef8ed422",
+          "App.js": "bc17fa6868cfc4b6bd96dfe6787a600c2aa13c2e3c4bed857dbd3231a8c9ae21"
+        },
+        "device": {
+          "model": "iPhone 16 Pro Simulator",
+          "os": "iOS 27.0",
+          "osBuild": "24A434",
+          "xcode": "27.1 (27A9275)",
+          "orientation": "portrait",
+          "appearance": "light"
+        },
+        "captures": {
+          "ios-rn079": {
+            "expo": "53.0.27",
+            "expoGo": "2.33.17",
+            "reactNativePackage": "0.79.6",
+            "nativeProfile": {
+              "os": "27.0",
+              "reactNative": {
+                "major": 0,
+                "minor": 79,
+                "patch": 6
+              },
+              "screen": {
+                "fontScale": 1,
+                "width": 402,
+                "height": 874,
+                "scale": 3
+              },
+              "window": {
+                "fontScale": 1,
+                "width": 402,
+                "height": 874,
+                "scale": 3
+              },
+              "pixelDensity": 3,
+              "fabric": true
+            },
+            "pngSha256": "31e616f20350e7c8d4275dfd73747756e3529b42f7ca8d2e75144b6820490b36",
+            "capture": "xcrun simctl io screenshot",
+            "consecutiveCaptureHashesMatch": true
+          },
+          "ios-rn088": {
+            "expo": "58.0.7",
+            "expoGo": "58.0.7",
+            "reactNativePackage": "0.88.0",
+            "nativeProfile": {
+              "os": "27.0",
+              "reactNative": {
+                "major": 0,
+                "minor": 88,
+                "patch": 0
+              },
+              "screen": {
+                "fontScale": 1,
+                "width": 402,
+                "height": 874,
+                "scale": 3
+              },
+              "window": {
+                "fontScale": 1,
+                "width": 402,
+                "height": 874,
+                "scale": 3
+              },
+              "pixelDensity": 3,
+              "fabric": true
+            },
+            "pngSha256": "f6f9dfe5e75ded1082e4cb63d9d2f187a598bad04d8000fa30b6a15b3a793cfd",
+            "capture": "xcrun simctl io screenshot",
+            "consecutiveCaptureHashesMatch": true
+          },
+          "mirage-main": {
+            "os": "Debian 13 x86-64",
+            "node": "24.22.3",
+            "fantomBuildType": "Debug",
+            "fantomRevision": "d1204acd5c8fce70bcb53c76dbf304a78fd22887",
+            "fantomBinarySha256": "e648146cd17d8fff5216f41f84736e0aeee61cc50bcc3d609cd29423c8ae2457",
+            "deviceProfile": "profiles/iphone-16-pro.json",
+            "pngSha256": "b5095d481754cab7a2786ac0e69c170dc043411a39b4f815af3f197bba654142",
+            "independentRenderHashesMatch": true
+          }
+        }
+      },
+      "referenceSha256": "f6f9dfe5e75ded1082e4cb63d9d2f187a598bad04d8000fa30b6a15b3a793cfd",
+      "secondaryReference": {
+        "reactNative": "0.79",
+        "sha256": "31e616f20350e7c8d4275dfd73747756e3529b42f7ca8d2e75144b6820490b36",
+        "lpips": "unmeasured"
+      },
+      "archivedControlPixelHash": "8b80c78e4db1fd30ae5a6483965ea992e3406192dcf55fc03eecc65ad60ba3fe",
+      "variants": {
+        "control": {
+          "flags": {
+            "MIRAGE_TEST_GROUP_ROUNDED_CLIP": 0,
+            "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": 0
+          },
+          "status": "captured",
+          "pngSha256": "b5095d481754cab7a2786ac0e69c170dc043411a39b4f815af3f197bba654142",
+          "pixelHash": "8b80c78e4db1fd30ae5a6483965ea992e3406192dcf55fc03eecc65ad60ba3fe",
+          "repeatEncodesIdentical": true,
+          "repeatPixelsIdentical": true,
+          "fullScreen": {
+            "ssim": 0.9969894400836241,
+            "boundsA": [
+              0,
+              0,
+              1109,
+              1956
+            ],
+            "boundsB": [
+              132,
+              408,
+              1062,
+              1956
+            ],
+            "transitionAdjacent": {
+              "pixels": 49219,
+              "changedPixels": 10296,
+              "meanAbsoluteChannelError": 7.296247384140271
+            },
+            "flatNeighborhood": {
+              "pixels": 3112913,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.2927490263942487
+            }
+          },
+          "native079FullScreen": {
+            "ssim": 0.9968501867122784,
+            "boundsA": [
+              0,
+              0,
+              1109,
+              1956
+            ],
+            "boundsB": [
+              132,
+              408,
+              1062,
+              1956
+            ],
+            "transitionAdjacent": {
+              "pixels": 49169,
+              "changedPixels": 10255,
+              "meanAbsoluteChannelError": 7.719955663121072
+            },
+            "flatNeighborhood": {
+              "pixels": 3112963,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29274432429810443
+            }
+          }
+        },
+        "group-clip": {
+          "flags": {
+            "MIRAGE_TEST_GROUP_ROUNDED_CLIP": 1,
+            "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": 0
+          },
+          "status": "captured",
+          "pngSha256": "078d16e39683f0673b1b9a332cf6d9bf865091aba1563e101346732e763aef48",
+          "pixelHash": "b4cb00f9b37bf764998031beddf8c08f8f742e525c42fd8fcffb3f4a0eb11ad9",
+          "repeatEncodesIdentical": true,
+          "repeatPixelsIdentical": true,
+          "fullScreen": {
+            "ssim": 0.9970974583493522,
+            "boundsA": [
+              0,
+              0,
+              1109,
+              1956
+            ],
+            "boundsB": [
+              132,
+              408,
+              1062,
+              1956
+            ],
+            "transitionAdjacent": {
+              "pixels": 49219,
+              "changedPixels": 10294,
+              "meanAbsoluteChannelError": 7.225456632601231
+            },
+            "flatNeighborhood": {
+              "pixels": 3112913,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.2927490263942487
+            }
+          },
+          "native079FullScreen": {
+            "ssim": 0.9969582049780346,
+            "boundsA": [
+              0,
+              0,
+              1109,
+              1956
+            ],
+            "boundsB": [
+              132,
+              408,
+              1062,
+              1956
+            ],
+            "transitionAdjacent": {
+              "pixels": 49169,
+              "changedPixels": 10253,
+              "meanAbsoluteChannelError": 7.649092924403588
+            },
+            "flatNeighborhood": {
+              "pixels": 3112963,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29274432429810443
+            }
+          }
+        },
+        "image-coverage": {
+          "flags": {
+            "MIRAGE_TEST_GROUP_ROUNDED_CLIP": 0,
+            "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": 1
+          },
+          "status": "captured",
+          "pngSha256": "b5095d481754cab7a2786ac0e69c170dc043411a39b4f815af3f197bba654142",
+          "pixelHash": "8b80c78e4db1fd30ae5a6483965ea992e3406192dcf55fc03eecc65ad60ba3fe",
+          "repeatEncodesIdentical": true,
+          "repeatPixelsIdentical": true,
+          "fullScreen": {
+            "ssim": 0.9969894400836241,
+            "boundsA": [
+              0,
+              0,
+              1109,
+              1956
+            ],
+            "boundsB": [
+              132,
+              408,
+              1062,
+              1956
+            ],
+            "transitionAdjacent": {
+              "pixels": 49219,
+              "changedPixels": 10296,
+              "meanAbsoluteChannelError": 7.296247384140271
+            },
+            "flatNeighborhood": {
+              "pixels": 3112913,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.2927490263942487
+            }
+          },
+          "native079FullScreen": {
+            "ssim": 0.9968501867122784,
+            "boundsA": [
+              0,
+              0,
+              1109,
+              1956
+            ],
+            "boundsB": [
+              132,
+              408,
+              1062,
+              1956
+            ],
+            "transitionAdjacent": {
+              "pixels": 49169,
+              "changedPixels": 10255,
+              "meanAbsoluteChannelError": 7.719955663121072
+            },
+            "flatNeighborhood": {
+              "pixels": 3112963,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29274432429810443
+            }
+          }
+        },
+        "combined": {
+          "flags": {
+            "MIRAGE_TEST_GROUP_ROUNDED_CLIP": 1,
+            "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": 1
+          },
+          "status": "captured",
+          "pngSha256": "078d16e39683f0673b1b9a332cf6d9bf865091aba1563e101346732e763aef48",
+          "pixelHash": "b4cb00f9b37bf764998031beddf8c08f8f742e525c42fd8fcffb3f4a0eb11ad9",
+          "repeatEncodesIdentical": true,
+          "repeatPixelsIdentical": true,
+          "fullScreen": {
+            "ssim": 0.9970974583493522,
+            "boundsA": [
+              0,
+              0,
+              1109,
+              1956
+            ],
+            "boundsB": [
+              132,
+              408,
+              1062,
+              1956
+            ],
+            "transitionAdjacent": {
+              "pixels": 49219,
+              "changedPixels": 10294,
+              "meanAbsoluteChannelError": 7.225456632601231
+            },
+            "flatNeighborhood": {
+              "pixels": 3112913,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.2927490263942487
+            }
+          },
+          "native079FullScreen": {
+            "ssim": 0.9969582049780346,
+            "boundsA": [
+              0,
+              0,
+              1109,
+              1956
+            ],
+            "boundsB": [
+              132,
+              408,
+              1062,
+              1956
+            ],
+            "transitionAdjacent": {
+              "pixels": 49169,
+              "changedPixels": 10253,
+              "meanAbsoluteChannelError": 7.649092924403588
+            },
+            "flatNeighborhood": {
+              "pixels": 3112963,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29274432429810443
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "case": "solid",
+          "mode": "control",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 2204,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 138988,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 2204,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 138988,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "solid",
+          "mode": "group-clip",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 2204,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 138988,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 2204,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 138988,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "solid",
+          "mode": "image-coverage",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 2204,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 138988,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 2204,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 138988,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "solid",
+          "mode": "combined",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 2204,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 138988,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 2204,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 138988,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "fractional",
+          "mode": "control",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            49,
+            49,
+            384,
+            265
+          ],
+          "boundsB": [
+            49,
+            49,
+            384,
+            265
+          ],
+          "transitionAdjacent": {
+            "pixels": 2200,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 138992,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              49,
+              49,
+              384,
+              265
+            ],
+            "boundsB": [
+              49,
+              49,
+              384,
+              265
+            ],
+            "transitionAdjacent": {
+              "pixels": 2200,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 138992,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "fractional",
+          "mode": "group-clip",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            49,
+            49,
+            384,
+            265
+          ],
+          "boundsB": [
+            49,
+            49,
+            384,
+            265
+          ],
+          "transitionAdjacent": {
+            "pixels": 2200,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 138992,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              49,
+              49,
+              384,
+              265
+            ],
+            "boundsB": [
+              49,
+              49,
+              384,
+              265
+            ],
+            "transitionAdjacent": {
+              "pixels": 2200,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 138992,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "fractional",
+          "mode": "image-coverage",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            49,
+            49,
+            384,
+            265
+          ],
+          "boundsB": [
+            49,
+            49,
+            384,
+            265
+          ],
+          "transitionAdjacent": {
+            "pixels": 2200,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 138992,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              49,
+              49,
+              384,
+              265
+            ],
+            "boundsB": [
+              49,
+              49,
+              384,
+              265
+            ],
+            "transitionAdjacent": {
+              "pixels": 2200,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 138992,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "fractional",
+          "mode": "combined",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            49,
+            49,
+            384,
+            265
+          ],
+          "boundsB": [
+            49,
+            49,
+            384,
+            265
+          ],
+          "transitionAdjacent": {
+            "pixels": 2200,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 138992,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              49,
+              49,
+              384,
+              265
+            ],
+            "boundsB": [
+              49,
+              49,
+              384,
+              265
+            ],
+            "transitionAdjacent": {
+              "pixels": 2200,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 138992,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "solid-border",
+          "mode": "control",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 4168,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 137024,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 4168,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 137024,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "solid-border",
+          "mode": "group-clip",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 4168,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 137024,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 4168,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 137024,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "solid-border",
+          "mode": "image-coverage",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 4168,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 137024,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 4168,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 137024,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "solid-border",
+          "mode": "combined",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 4168,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 137024,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 4168,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 137024,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rounded-border",
+          "mode": "control",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9997545657699004,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 4406,
+            "changedPixels": 603,
+            "meanAbsoluteChannelError": 1.0410236041761234
+          },
+          "flatNeighborhood": {
+            "pixels": 136786,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9997545657699004,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 4406,
+              "changedPixels": 603,
+              "meanAbsoluteChannelError": 1.0410236041761234
+            },
+            "flatNeighborhood": {
+              "pixels": 136786,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rounded-border",
+          "mode": "group-clip",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9997545657699004,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 4406,
+            "changedPixels": 603,
+            "meanAbsoluteChannelError": 1.0410236041761234
+          },
+          "flatNeighborhood": {
+            "pixels": 136786,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9997545657699004,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 4406,
+              "changedPixels": 603,
+              "meanAbsoluteChannelError": 1.0410236041761234
+            },
+            "flatNeighborhood": {
+              "pixels": 136786,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rounded-border",
+          "mode": "image-coverage",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9997545657699004,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 4406,
+            "changedPixels": 603,
+            "meanAbsoluteChannelError": 1.0410236041761234
+          },
+          "flatNeighborhood": {
+            "pixels": 136786,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9997545657699004,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 4406,
+              "changedPixels": 603,
+              "meanAbsoluteChannelError": 1.0410236041761234
+            },
+            "flatNeighborhood": {
+              "pixels": 136786,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rounded-border",
+          "mode": "combined",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9997545657699004,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 4406,
+            "changedPixels": 603,
+            "meanAbsoluteChannelError": 1.0410236041761234
+          },
+          "flatNeighborhood": {
+            "pixels": 136786,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9997545657699004,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 4406,
+              "changedPixels": 603,
+              "meanAbsoluteChannelError": 1.0410236041761234
+            },
+            "flatNeighborhood": {
+              "pixels": 136786,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rounded-clip",
+          "mode": "control",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9973282675351998,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 2855,
+            "changedPixels": 525,
+            "meanAbsoluteChannelError": 2.503415061295972
+          },
+          "flatNeighborhood": {
+            "pixels": 138337,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9973282675351998,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 2855,
+              "changedPixels": 525,
+              "meanAbsoluteChannelError": 2.503415061295972
+            },
+            "flatNeighborhood": {
+              "pixels": 138337,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rounded-clip",
+          "mode": "group-clip",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9998096144191152,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 2855,
+            "changedPixels": 523,
+            "meanAbsoluteChannelError": 1.2830122591943958
+          },
+          "flatNeighborhood": {
+            "pixels": 138337,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9998096144191152,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 2855,
+              "changedPixels": 523,
+              "meanAbsoluteChannelError": 1.2830122591943958
+            },
+            "flatNeighborhood": {
+              "pixels": 138337,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 239,
+          "ssimDelta": 0.0024813468839154362
+        },
+        {
+          "case": "rounded-clip",
+          "mode": "image-coverage",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9973282675351998,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 2855,
+            "changedPixels": 525,
+            "meanAbsoluteChannelError": 2.503415061295972
+          },
+          "flatNeighborhood": {
+            "pixels": 138337,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9973282675351998,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 2855,
+              "changedPixels": 525,
+              "meanAbsoluteChannelError": 2.503415061295972
+            },
+            "flatNeighborhood": {
+              "pixels": 138337,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rounded-clip",
+          "mode": "combined",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9998096144191152,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 2855,
+            "changedPixels": 523,
+            "meanAbsoluteChannelError": 1.2830122591943958
+          },
+          "flatNeighborhood": {
+            "pixels": 138337,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9998096144191152,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 2855,
+              "changedPixels": 523,
+              "meanAbsoluteChannelError": 1.2830122591943958
+            },
+            "flatNeighborhood": {
+              "pixels": 138337,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 239,
+          "ssimDelta": 0.0024813468839154362
+        },
+        {
+          "case": "opacity-overlap",
+          "mode": "control",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            48,
+            48,
+            378,
+            258
+          ],
+          "boundsB": [
+            48,
+            48,
+            378,
+            258
+          ],
+          "transitionAdjacent": {
+            "pixels": 2653,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 138539,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              48,
+              48,
+              378,
+              258
+            ],
+            "boundsB": [
+              48,
+              48,
+              378,
+              258
+            ],
+            "transitionAdjacent": {
+              "pixels": 2653,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 138539,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "opacity-overlap",
+          "mode": "group-clip",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            48,
+            48,
+            378,
+            258
+          ],
+          "boundsB": [
+            48,
+            48,
+            378,
+            258
+          ],
+          "transitionAdjacent": {
+            "pixels": 2653,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 138539,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              48,
+              48,
+              378,
+              258
+            ],
+            "boundsB": [
+              48,
+              48,
+              378,
+              258
+            ],
+            "transitionAdjacent": {
+              "pixels": 2653,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 138539,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "opacity-overlap",
+          "mode": "image-coverage",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            48,
+            48,
+            378,
+            258
+          ],
+          "boundsB": [
+            48,
+            48,
+            378,
+            258
+          ],
+          "transitionAdjacent": {
+            "pixels": 2653,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 138539,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              48,
+              48,
+              378,
+              258
+            ],
+            "boundsB": [
+              48,
+              48,
+              378,
+              258
+            ],
+            "transitionAdjacent": {
+              "pixels": 2653,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 138539,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "opacity-overlap",
+          "mode": "combined",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            48,
+            48,
+            378,
+            258
+          ],
+          "boundsB": [
+            48,
+            48,
+            378,
+            258
+          ],
+          "transitionAdjacent": {
+            "pixels": 2653,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 138539,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              48,
+              48,
+              378,
+              258
+            ],
+            "boundsB": [
+              48,
+              48,
+              378,
+              258
+            ],
+            "transitionAdjacent": {
+              "pixels": 2653,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 138539,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rotate",
+          "mode": "control",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9997756925949317,
+          "boundsA": [
+            79,
+            54,
+            359,
+            255
+          ],
+          "boundsB": [
+            79,
+            54,
+            359,
+            255
+          ],
+          "transitionAdjacent": {
+            "pixels": 2502,
+            "changedPixels": 941,
+            "meanAbsoluteChannelError": 2.3519184652278176
+          },
+          "flatNeighborhood": {
+            "pixels": 138690,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9965768269451472,
+            "boundsA": [
+              80,
+              55,
+              358,
+              254
+            ],
+            "boundsB": [
+              79,
+              54,
+              359,
+              255
+            ],
+            "transitionAdjacent": {
+              "pixels": 2452,
+              "changedPixels": 900,
+              "meanAbsoluteChannelError": 10.747553017944535
+            },
+            "flatNeighborhood": {
+              "pixels": 138740,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rotate",
+          "mode": "group-clip",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9997756925949317,
+          "boundsA": [
+            79,
+            54,
+            359,
+            255
+          ],
+          "boundsB": [
+            79,
+            54,
+            359,
+            255
+          ],
+          "transitionAdjacent": {
+            "pixels": 2502,
+            "changedPixels": 941,
+            "meanAbsoluteChannelError": 2.3519184652278176
+          },
+          "flatNeighborhood": {
+            "pixels": 138690,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9965768269451472,
+            "boundsA": [
+              80,
+              55,
+              358,
+              254
+            ],
+            "boundsB": [
+              79,
+              54,
+              359,
+              255
+            ],
+            "transitionAdjacent": {
+              "pixels": 2452,
+              "changedPixels": 900,
+              "meanAbsoluteChannelError": 10.747553017944535
+            },
+            "flatNeighborhood": {
+              "pixels": 138740,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rotate",
+          "mode": "image-coverage",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9997756925949317,
+          "boundsA": [
+            79,
+            54,
+            359,
+            255
+          ],
+          "boundsB": [
+            79,
+            54,
+            359,
+            255
+          ],
+          "transitionAdjacent": {
+            "pixels": 2502,
+            "changedPixels": 941,
+            "meanAbsoluteChannelError": 2.3519184652278176
+          },
+          "flatNeighborhood": {
+            "pixels": 138690,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9965768269451472,
+            "boundsA": [
+              80,
+              55,
+              358,
+              254
+            ],
+            "boundsB": [
+              79,
+              54,
+              359,
+              255
+            ],
+            "transitionAdjacent": {
+              "pixels": 2452,
+              "changedPixels": 900,
+              "meanAbsoluteChannelError": 10.747553017944535
+            },
+            "flatNeighborhood": {
+              "pixels": 138740,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rotate",
+          "mode": "combined",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9997756925949317,
+          "boundsA": [
+            79,
+            54,
+            359,
+            255
+          ],
+          "boundsB": [
+            79,
+            54,
+            359,
+            255
+          ],
+          "transitionAdjacent": {
+            "pixels": 2502,
+            "changedPixels": 941,
+            "meanAbsoluteChannelError": 2.3519184652278176
+          },
+          "flatNeighborhood": {
+            "pixels": 138690,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9965768269451472,
+            "boundsA": [
+              80,
+              55,
+              358,
+              254
+            ],
+            "boundsB": [
+              79,
+              54,
+              359,
+              255
+            ],
+            "transitionAdjacent": {
+              "pixels": 2452,
+              "changedPixels": 900,
+              "meanAbsoluteChannelError": 10.747553017944535
+            },
+            "flatNeighborhood": {
+              "pixels": 138740,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "image-cover",
+          "mode": "control",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.999929556396852,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 24380,
+            "changedPixels": 5708,
+            "meanAbsoluteChannelError": 0.06941140278917145
+          },
+          "flatNeighborhood": {
+            "pixels": 116812,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.999929556396852,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 24380,
+              "changedPixels": 5708,
+              "meanAbsoluteChannelError": 0.06941140278917145
+            },
+            "flatNeighborhood": {
+              "pixels": 116812,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "image-cover",
+          "mode": "group-clip",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.999929556396852,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 24380,
+            "changedPixels": 5708,
+            "meanAbsoluteChannelError": 0.06941140278917145
+          },
+          "flatNeighborhood": {
+            "pixels": 116812,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.999929556396852,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 24380,
+              "changedPixels": 5708,
+              "meanAbsoluteChannelError": 0.06941140278917145
+            },
+            "flatNeighborhood": {
+              "pixels": 116812,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "image-cover",
+          "mode": "image-coverage",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.999929556396852,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 24380,
+            "changedPixels": 5708,
+            "meanAbsoluteChannelError": 0.06941140278917145
+          },
+          "flatNeighborhood": {
+            "pixels": 116812,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.999929556396852,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 24380,
+              "changedPixels": 5708,
+              "meanAbsoluteChannelError": 0.06941140278917145
+            },
+            "flatNeighborhood": {
+              "pixels": 116812,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "image-cover",
+          "mode": "combined",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.999929556396852,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 24380,
+            "changedPixels": 5708,
+            "meanAbsoluteChannelError": 0.06941140278917145
+          },
+          "flatNeighborhood": {
+            "pixels": 116812,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.999929556396852,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 24380,
+              "changedPixels": 5708,
+              "meanAbsoluteChannelError": 0.06941140278917145
+            },
+            "flatNeighborhood": {
+              "pixels": 116812,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        }
+      ],
+      "expectedCaseCountPerMode": 8
+    },
+    "raster-expanded": {
+      "source": {
+        "schemaVersion": 1,
+        "fixture": "fixtures/raster-expanded",
+        "fixtureSha256": {
+          "Specimen.js": "6d65c127f536feab2026dd45b5adaade6e931d1a11c59c498e13e8c5190be9e9",
+          "cases.json": "7e59270dcd5140789d23fdde7e638a5319bd8a7d30eb32c07db6e85379a1ed93",
+          "asset.js": "fffa70c7ff0e41bcf39adac1e1c0aaf44ef1b6bb3240d87ca02b6176fbe940ba",
+          "App.js": "bc17fa6868cfc4b6bd96dfe6787a600c2aa13c2e3c4bed857dbd3231a8c9ae21"
+        },
+        "device": {
+          "model": "iPhone 16 Pro Simulator",
+          "os": "iOS 27.0",
+          "osBuild": "24A434",
+          "xcode": "27.1 (27A9275)",
+          "orientation": "portrait",
+          "appearance": "light"
+        },
+        "captures": {
+          "ios-rn079": {
+            "expo": "53.0.27",
+            "expoGo": "2.33.17",
+            "reactNativePackage": "0.79.6",
+            "nativeProfile": {
+              "os": "27.0",
+              "reactNative": {
+                "major": 0,
+                "minor": 79,
+                "patch": 6
+              },
+              "screen": {
+                "fontScale": 1,
+                "width": 402,
+                "height": 874,
+                "scale": 3
+              },
+              "window": {
+                "fontScale": 1,
+                "width": 402,
+                "height": 874,
+                "scale": 3
+              },
+              "pixelDensity": 3,
+              "fabric": true
+            },
+            "pngSha256": "d4875a1d748fda96aeaa4e780cff4ccb71c9c0f28447cdb73b6ad9de6ec44eda",
+            "expoGoArchiveSha256": "33007252d1966e7bdb4841fd51da9485056cffef195f338d288d29dd748477e9",
+            "capture": "xcrun simctl io screenshot",
+            "consecutiveCaptureHashesMatch": true
+          },
+          "ios-rn088": {
+            "expo": "58.0.7",
+            "expoGo": "58.0.7",
+            "reactNativePackage": "0.88.0",
+            "nativeProfile": {
+              "os": "27.0",
+              "reactNative": {
+                "major": 0,
+                "minor": 88,
+                "patch": 0
+              },
+              "screen": {
+                "fontScale": 1,
+                "width": 402,
+                "height": 874,
+                "scale": 3
+              },
+              "window": {
+                "fontScale": 1,
+                "width": 402,
+                "height": 874,
+                "scale": 3
+              },
+              "pixelDensity": 3,
+              "fabric": true
+            },
+            "pngSha256": "d4875a1d748fda96aeaa4e780cff4ccb71c9c0f28447cdb73b6ad9de6ec44eda",
+            "expoGoArchiveSha256": "17ab20f856c72690a750e79826ab5c90550a1441b1d1d67db6cd252af979b903",
+            "capture": "xcrun simctl io screenshot",
+            "consecutiveCaptureHashesMatch": true
+          },
+          "mirage-main": {
+            "os": "Debian 13 x86-64",
+            "node": "24.22.3",
+            "fantomBuildType": "Debug",
+            "fantomRevision": "d1204acd5c8fce70bcb53c76dbf304a78fd22887",
+            "fantomBinarySha256": "e648146cd17d8fff5216f41f84736e0aeee61cc50bcc3d609cd29423c8ae2457",
+            "deviceProfile": "profiles/iphone-16-pro.json",
+            "pngSha256": "1baad66a94e851ced4a06b0647d2ffeed409019415ea10a6c8555f3bf8995199",
+            "independentRenderHashesMatch": true
+          }
+        },
+        "exactFantomNativeReference": {
+          "status": "unmeasured",
+          "upstreamPackageVersion": "1000.0.0",
+          "expoSdkCatalog": "https://api.expo.dev/v2/versions/latest",
+          "advertisedEntries": 52,
+          "matchingPackageVersions": 0
+        }
+      },
+      "referenceSha256": "d4875a1d748fda96aeaa4e780cff4ccb71c9c0f28447cdb73b6ad9de6ec44eda",
+      "secondaryReference": {
+        "reactNative": "0.79",
+        "sha256": "d4875a1d748fda96aeaa4e780cff4ccb71c9c0f28447cdb73b6ad9de6ec44eda",
+        "lpips": "unmeasured"
+      },
+      "archivedControlPixelHash": "75220a34038a4e57169579a648145dbf3aae1a9acbf479411b00afef1c1d60b7",
+      "variants": {
+        "control": {
+          "flags": {
+            "MIRAGE_TEST_GROUP_ROUNDED_CLIP": 0,
+            "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": 0
+          },
+          "status": "captured",
+          "pngSha256": "1baad66a94e851ced4a06b0647d2ffeed409019415ea10a6c8555f3bf8995199",
+          "pixelHash": "75220a34038a4e57169579a648145dbf3aae1a9acbf479411b00afef1c1d60b7",
+          "repeatEncodesIdentical": true,
+          "repeatPixelsIdentical": true,
+          "fullScreen": {
+            "ssim": 0.9968249583982092,
+            "boundsA": [
+              0,
+              0,
+              1134,
+              2109
+            ],
+            "boundsB": [
+              96,
+              348,
+              1134,
+              2109
+            ],
+            "transitionAdjacent": {
+              "pixels": 45024,
+              "changedPixels": 9821,
+              "meanAbsoluteChannelError": 8.741421242004265
+            },
+            "flatNeighborhood": {
+              "pixels": 3117108,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29235504512516086
+            }
+          },
+          "native079FullScreen": {
+            "ssim": 0.9968249583982092,
+            "boundsA": [
+              0,
+              0,
+              1134,
+              2109
+            ],
+            "boundsB": [
+              96,
+              348,
+              1134,
+              2109
+            ],
+            "transitionAdjacent": {
+              "pixels": 45024,
+              "changedPixels": 9821,
+              "meanAbsoluteChannelError": 8.741421242004265
+            },
+            "flatNeighborhood": {
+              "pixels": 3117108,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29235504512516086
+            }
+          }
+        },
+        "group-clip": {
+          "flags": {
+            "MIRAGE_TEST_GROUP_ROUNDED_CLIP": 1,
+            "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": 0
+          },
+          "status": "captured",
+          "pngSha256": "cdeed4540824a57f64283c8ffe34cf1e0892a1b4bd904be7a2b69bc8b04f741b",
+          "pixelHash": "d30e5fc522a5445b826c4a381ddf2f80ad996bb170c1f6c51bae7516ab7dae70",
+          "repeatEncodesIdentical": true,
+          "repeatPixelsIdentical": true,
+          "fullScreen": {
+            "ssim": 0.9969329766636754,
+            "boundsA": [
+              0,
+              0,
+              1134,
+              2109
+            ],
+            "boundsB": [
+              96,
+              348,
+              1134,
+              2109
+            ],
+            "transitionAdjacent": {
+              "pixels": 45024,
+              "changedPixels": 9819,
+              "meanAbsoluteChannelError": 8.66403473702914
+            },
+            "flatNeighborhood": {
+              "pixels": 3117108,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29235504512516086
+            }
+          },
+          "native079FullScreen": {
+            "ssim": 0.9969329766636754,
+            "boundsA": [
+              0,
+              0,
+              1134,
+              2109
+            ],
+            "boundsB": [
+              96,
+              348,
+              1134,
+              2109
+            ],
+            "transitionAdjacent": {
+              "pixels": 45024,
+              "changedPixels": 9819,
+              "meanAbsoluteChannelError": 8.66403473702914
+            },
+            "flatNeighborhood": {
+              "pixels": 3117108,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29235504512516086
+            }
+          }
+        },
+        "image-coverage": {
+          "flags": {
+            "MIRAGE_TEST_GROUP_ROUNDED_CLIP": 0,
+            "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": 1
+          },
+          "status": "captured",
+          "pngSha256": "a97e7fe0790a134968249d50381188e37c72792d3bbad7d3eccd9b9319611a84",
+          "pixelHash": "d075e9054c18532f898dba36de40472a42073f1dabf4f899a410909642786efb",
+          "repeatEncodesIdentical": true,
+          "repeatPixelsIdentical": true,
+          "fullScreen": {
+            "ssim": 0.9969399333614951,
+            "boundsA": [
+              0,
+              0,
+              1134,
+              2109
+            ],
+            "boundsB": [
+              96,
+              348,
+              1134,
+              2109
+            ],
+            "transitionAdjacent": {
+              "pixels": 44582,
+              "changedPixels": 9366,
+              "meanAbsoluteChannelError": 8.448505002018752
+            },
+            "flatNeighborhood": {
+              "pixels": 3117550,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29231359561193887
+            }
+          },
+          "native079FullScreen": {
+            "ssim": 0.9969399333614951,
+            "boundsA": [
+              0,
+              0,
+              1134,
+              2109
+            ],
+            "boundsB": [
+              96,
+              348,
+              1134,
+              2109
+            ],
+            "transitionAdjacent": {
+              "pixels": 44582,
+              "changedPixels": 9366,
+              "meanAbsoluteChannelError": 8.448505002018752
+            },
+            "flatNeighborhood": {
+              "pixels": 3117550,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29231359561193887
+            }
+          }
+        },
+        "combined": {
+          "flags": {
+            "MIRAGE_TEST_GROUP_ROUNDED_CLIP": 1,
+            "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": 1
+          },
+          "status": "captured",
+          "pngSha256": "0ad09b0e8a91968aecd8b60e1fe480c38f76e4df7bb79613ccbeadaf16c15ed2",
+          "pixelHash": "bd710086a1c4b6ec7f2419349b1589f43b111c8ddeeb454650da8f70cc3ad716",
+          "repeatEncodesIdentical": true,
+          "repeatPixelsIdentical": true,
+          "fullScreen": {
+            "ssim": 0.9970479516269334,
+            "boundsA": [
+              0,
+              0,
+              1134,
+              2109
+            ],
+            "boundsB": [
+              96,
+              348,
+              1134,
+              2109
+            ],
+            "transitionAdjacent": {
+              "pixels": 44582,
+              "changedPixels": 9364,
+              "meanAbsoluteChannelError": 8.370351262841506
+            },
+            "flatNeighborhood": {
+              "pixels": 3117550,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29231359561193887
+            }
+          },
+          "native079FullScreen": {
+            "ssim": 0.9970479516269334,
+            "boundsA": [
+              0,
+              0,
+              1134,
+              2109
+            ],
+            "boundsB": [
+              96,
+              348,
+              1134,
+              2109
+            ],
+            "transitionAdjacent": {
+              "pixels": 44582,
+              "changedPixels": 9364,
+              "meanAbsoluteChannelError": 8.370351262841506
+            },
+            "flatNeighborhood": {
+              "pixels": 3117550,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29231359561193887
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "case": "solid",
+          "mode": "control",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 1844,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 116740,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 1844,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 116740,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "solid",
+          "mode": "group-clip",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 1844,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 116740,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 1844,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 116740,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "solid",
+          "mode": "image-coverage",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 1844,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 116740,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 1844,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 116740,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "solid",
+          "mode": "combined",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 1844,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 116740,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 1844,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 116740,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "straight-border",
+          "mode": "control",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 3496,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 115088,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 3496,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 115088,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "straight-border",
+          "mode": "group-clip",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 3496,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 115088,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 3496,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 115088,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "straight-border",
+          "mode": "image-coverage",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 3496,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 115088,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 3496,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 115088,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "straight-border",
+          "mode": "combined",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 1.0,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 3496,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "flatNeighborhood": {
+            "pixels": 115088,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 1.0,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 3496,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            },
+            "flatNeighborhood": {
+              "pixels": 115088,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rounded-fill",
+          "mode": "control",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9997121667165996,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 2069,
+            "changedPixels": 527,
+            "meanAbsoluteChannelError": 2.3164572257129046
+          },
+          "flatNeighborhood": {
+            "pixels": 116515,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9997121667165996,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 2069,
+              "changedPixels": 527,
+              "meanAbsoluteChannelError": 2.3164572257129046
+            },
+            "flatNeighborhood": {
+              "pixels": 116515,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rounded-fill",
+          "mode": "group-clip",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9997121667165996,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 2069,
+            "changedPixels": 527,
+            "meanAbsoluteChannelError": 2.3164572257129046
+          },
+          "flatNeighborhood": {
+            "pixels": 116515,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9997121667165996,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 2069,
+              "changedPixels": 527,
+              "meanAbsoluteChannelError": 2.3164572257129046
+            },
+            "flatNeighborhood": {
+              "pixels": 116515,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rounded-fill",
+          "mode": "image-coverage",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9997121667165996,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 2069,
+            "changedPixels": 527,
+            "meanAbsoluteChannelError": 2.3164572257129046
+          },
+          "flatNeighborhood": {
+            "pixels": 116515,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9997121667165996,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 2069,
+              "changedPixels": 527,
+              "meanAbsoluteChannelError": 2.3164572257129046
+            },
+            "flatNeighborhood": {
+              "pixels": 116515,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rounded-fill",
+          "mode": "combined",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9997121667165996,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 2069,
+            "changedPixels": 527,
+            "meanAbsoluteChannelError": 2.3164572257129046
+          },
+          "flatNeighborhood": {
+            "pixels": 116515,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9997121667165996,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 2069,
+              "changedPixels": 527,
+              "meanAbsoluteChannelError": 2.3164572257129046
+            },
+            "flatNeighborhood": {
+              "pixels": 116515,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "round-border-thin",
+          "mode": "control",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9998474416058885,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 3964,
+            "changedPixels": 952,
+            "meanAbsoluteChannelError": 1.0812941473259334
+          },
+          "flatNeighborhood": {
+            "pixels": 114620,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9998474416058885,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 3964,
+              "changedPixels": 952,
+              "meanAbsoluteChannelError": 1.0812941473259334
+            },
+            "flatNeighborhood": {
+              "pixels": 114620,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "round-border-thin",
+          "mode": "group-clip",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9998474416058885,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 3964,
+            "changedPixels": 952,
+            "meanAbsoluteChannelError": 1.0812941473259334
+          },
+          "flatNeighborhood": {
+            "pixels": 114620,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9998474416058885,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 3964,
+              "changedPixels": 952,
+              "meanAbsoluteChannelError": 1.0812941473259334
+            },
+            "flatNeighborhood": {
+              "pixels": 114620,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "round-border-thin",
+          "mode": "image-coverage",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9998474416058885,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 3964,
+            "changedPixels": 952,
+            "meanAbsoluteChannelError": 1.0812941473259334
+          },
+          "flatNeighborhood": {
+            "pixels": 114620,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9998474416058885,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 3964,
+              "changedPixels": 952,
+              "meanAbsoluteChannelError": 1.0812941473259334
+            },
+            "flatNeighborhood": {
+              "pixels": 114620,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "round-border-thin",
+          "mode": "combined",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9998474416058885,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 3964,
+            "changedPixels": 952,
+            "meanAbsoluteChannelError": 1.0812941473259334
+          },
+          "flatNeighborhood": {
+            "pixels": 114620,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9998474416058885,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 3964,
+              "changedPixels": 952,
+              "meanAbsoluteChannelError": 1.0812941473259334
+            },
+            "flatNeighborhood": {
+              "pixels": 114620,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "round-border-thick",
+          "mode": "control",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9995853778023137,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 3638,
+            "changedPixels": 829,
+            "meanAbsoluteChannelError": 1.6715915338097855
+          },
+          "flatNeighborhood": {
+            "pixels": 114946,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9995853778023137,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 3638,
+              "changedPixels": 829,
+              "meanAbsoluteChannelError": 1.6715915338097855
+            },
+            "flatNeighborhood": {
+              "pixels": 114946,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "round-border-thick",
+          "mode": "group-clip",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9995853778023137,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 3638,
+            "changedPixels": 829,
+            "meanAbsoluteChannelError": 1.6715915338097855
+          },
+          "flatNeighborhood": {
+            "pixels": 114946,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9995853778023137,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 3638,
+              "changedPixels": 829,
+              "meanAbsoluteChannelError": 1.6715915338097855
+            },
+            "flatNeighborhood": {
+              "pixels": 114946,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "round-border-thick",
+          "mode": "image-coverage",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9995853778023137,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 3638,
+            "changedPixels": 829,
+            "meanAbsoluteChannelError": 1.6715915338097855
+          },
+          "flatNeighborhood": {
+            "pixels": 114946,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9995853778023137,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 3638,
+              "changedPixels": 829,
+              "meanAbsoluteChannelError": 1.6715915338097855
+            },
+            "flatNeighborhood": {
+              "pixels": 114946,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "round-border-thick",
+          "mode": "combined",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9995853778023137,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 3638,
+            "changedPixels": 829,
+            "meanAbsoluteChannelError": 1.6715915338097855
+          },
+          "flatNeighborhood": {
+            "pixels": 114946,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9995853778023137,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 3638,
+              "changedPixels": 829,
+              "meanAbsoluteChannelError": 1.6715915338097855
+            },
+            "flatNeighborhood": {
+              "pixels": 114946,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "asymmetric-border",
+          "mode": "control",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9997230325471265,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 3746,
+            "changedPixels": 633,
+            "meanAbsoluteChannelError": 1.198077949813134
+          },
+          "flatNeighborhood": {
+            "pixels": 114838,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9997230325471265,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 3746,
+              "changedPixels": 633,
+              "meanAbsoluteChannelError": 1.198077949813134
+            },
+            "flatNeighborhood": {
+              "pixels": 114838,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "asymmetric-border",
+          "mode": "group-clip",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9997230325471265,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 3746,
+            "changedPixels": 633,
+            "meanAbsoluteChannelError": 1.198077949813134
+          },
+          "flatNeighborhood": {
+            "pixels": 114838,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9997230325471265,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 3746,
+              "changedPixels": 633,
+              "meanAbsoluteChannelError": 1.198077949813134
+            },
+            "flatNeighborhood": {
+              "pixels": 114838,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "asymmetric-border",
+          "mode": "image-coverage",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9997230325471265,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 3746,
+            "changedPixels": 633,
+            "meanAbsoluteChannelError": 1.198077949813134
+          },
+          "flatNeighborhood": {
+            "pixels": 114838,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9997230325471265,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 3746,
+              "changedPixels": 633,
+              "meanAbsoluteChannelError": 1.198077949813134
+            },
+            "flatNeighborhood": {
+              "pixels": 114838,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "asymmetric-border",
+          "mode": "combined",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9997230325471265,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 3746,
+            "changedPixels": 633,
+            "meanAbsoluteChannelError": 1.198077949813134
+          },
+          "flatNeighborhood": {
+            "pixels": 114838,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9997230325471265,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 3746,
+              "changedPixels": 633,
+              "meanAbsoluteChannelError": 1.198077949813134
+            },
+            "flatNeighborhood": {
+              "pixels": 114838,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rounded-clip-transparent",
+          "mode": "control",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9999158847087094,
+          "boundsA": [
+            114,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            114,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 1692,
+            "changedPixels": 262,
+            "meanAbsoluteChannelError": 0.7538416075650118
+          },
+          "flatNeighborhood": {
+            "pixels": 116892,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9999158847087094,
+            "boundsA": [
+              114,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              114,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 1692,
+              "changedPixels": 262,
+              "meanAbsoluteChannelError": 0.7538416075650118
+            },
+            "flatNeighborhood": {
+              "pixels": 116892,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rounded-clip-transparent",
+          "mode": "group-clip",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9999158847087094,
+          "boundsA": [
+            114,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            114,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 1692,
+            "changedPixels": 262,
+            "meanAbsoluteChannelError": 0.7538416075650118
+          },
+          "flatNeighborhood": {
+            "pixels": 116892,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9999158847087094,
+            "boundsA": [
+              114,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              114,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 1692,
+              "changedPixels": 262,
+              "meanAbsoluteChannelError": 0.7538416075650118
+            },
+            "flatNeighborhood": {
+              "pixels": 116892,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rounded-clip-transparent",
+          "mode": "image-coverage",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9999158847087094,
+          "boundsA": [
+            114,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            114,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 1692,
+            "changedPixels": 262,
+            "meanAbsoluteChannelError": 0.7538416075650118
+          },
+          "flatNeighborhood": {
+            "pixels": 116892,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9999158847087094,
+            "boundsA": [
+              114,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              114,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 1692,
+              "changedPixels": 262,
+              "meanAbsoluteChannelError": 0.7538416075650118
+            },
+            "flatNeighborhood": {
+              "pixels": 116892,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rounded-clip-transparent",
+          "mode": "combined",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9999158847087094,
+          "boundsA": [
+            114,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            114,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 1692,
+            "changedPixels": 262,
+            "meanAbsoluteChannelError": 0.7538416075650118
+          },
+          "flatNeighborhood": {
+            "pixels": 116892,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9999158847087094,
+            "boundsA": [
+              114,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              114,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 1692,
+              "changedPixels": 262,
+              "meanAbsoluteChannelError": 0.7538416075650118
+            },
+            "flatNeighborhood": {
+              "pixels": 116892,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rounded-clip-background",
+          "mode": "control",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9968115856702703,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 2459,
+            "changedPixels": 525,
+            "meanAbsoluteChannelError": 2.906567710451403
+          },
+          "flatNeighborhood": {
+            "pixels": 116125,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9968115856702703,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 2459,
+              "changedPixels": 525,
+              "meanAbsoluteChannelError": 2.906567710451403
+            },
+            "flatNeighborhood": {
+              "pixels": 116125,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rounded-clip-background",
+          "mode": "group-clip",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9997735959755608,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 2459,
+            "changedPixels": 523,
+            "meanAbsoluteChannelError": 1.4896299308662058
+          },
+          "flatNeighborhood": {
+            "pixels": 116125,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9997735959755608,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 2459,
+              "changedPixels": 523,
+              "meanAbsoluteChannelError": 1.4896299308662058
+            },
+            "flatNeighborhood": {
+              "pixels": 116125,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 239,
+          "ssimDelta": 0.00296201030529053
+        },
+        {
+          "case": "rounded-clip-background",
+          "mode": "image-coverage",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9968115856702703,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 2459,
+            "changedPixels": 525,
+            "meanAbsoluteChannelError": 2.906567710451403
+          },
+          "flatNeighborhood": {
+            "pixels": 116125,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9968115856702703,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 2459,
+              "changedPixels": 525,
+              "meanAbsoluteChannelError": 2.906567710451403
+            },
+            "flatNeighborhood": {
+              "pixels": 116125,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rounded-clip-background",
+          "mode": "combined",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9997735959755608,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 2459,
+            "changedPixels": 523,
+            "meanAbsoluteChannelError": 1.4896299308662058
+          },
+          "flatNeighborhood": {
+            "pixels": 116125,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9997735959755608,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 2459,
+              "changedPixels": 523,
+              "meanAbsoluteChannelError": 1.4896299308662058
+            },
+            "flatNeighborhood": {
+              "pixels": 116125,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 239,
+          "ssimDelta": 0.00296201030529053,
+          "sideBySide": "rounded-clip-background-combined-side-by-side.png",
+          "heatmap": "rounded-clip-background-combined-heatmap.png"
+        },
+        {
+          "case": "rounded-overflow-visible",
+          "mode": "control",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9998579491743221,
+          "boundsA": [
+            48,
+            33,
+            342,
+            276
+          ],
+          "boundsB": [
+            48,
+            33,
+            342,
+            276
+          ],
+          "transitionAdjacent": {
+            "pixels": 2645,
+            "changedPixels": 263,
+            "meanAbsoluteChannelError": 0.9026465028355387
+          },
+          "flatNeighborhood": {
+            "pixels": 115939,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9998579491743221,
+            "boundsA": [
+              48,
+              33,
+              342,
+              276
+            ],
+            "boundsB": [
+              48,
+              33,
+              342,
+              276
+            ],
+            "transitionAdjacent": {
+              "pixels": 2645,
+              "changedPixels": 263,
+              "meanAbsoluteChannelError": 0.9026465028355387
+            },
+            "flatNeighborhood": {
+              "pixels": 115939,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rounded-overflow-visible",
+          "mode": "group-clip",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9998579491743221,
+          "boundsA": [
+            48,
+            33,
+            342,
+            276
+          ],
+          "boundsB": [
+            48,
+            33,
+            342,
+            276
+          ],
+          "transitionAdjacent": {
+            "pixels": 2645,
+            "changedPixels": 263,
+            "meanAbsoluteChannelError": 0.9026465028355387
+          },
+          "flatNeighborhood": {
+            "pixels": 115939,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9998579491743221,
+            "boundsA": [
+              48,
+              33,
+              342,
+              276
+            ],
+            "boundsB": [
+              48,
+              33,
+              342,
+              276
+            ],
+            "transitionAdjacent": {
+              "pixels": 2645,
+              "changedPixels": 263,
+              "meanAbsoluteChannelError": 0.9026465028355387
+            },
+            "flatNeighborhood": {
+              "pixels": 115939,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rounded-overflow-visible",
+          "mode": "image-coverage",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9998579491743221,
+          "boundsA": [
+            48,
+            33,
+            342,
+            276
+          ],
+          "boundsB": [
+            48,
+            33,
+            342,
+            276
+          ],
+          "transitionAdjacent": {
+            "pixels": 2645,
+            "changedPixels": 263,
+            "meanAbsoluteChannelError": 0.9026465028355387
+          },
+          "flatNeighborhood": {
+            "pixels": 115939,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9998579491743221,
+            "boundsA": [
+              48,
+              33,
+              342,
+              276
+            ],
+            "boundsB": [
+              48,
+              33,
+              342,
+              276
+            ],
+            "transitionAdjacent": {
+              "pixels": 2645,
+              "changedPixels": 263,
+              "meanAbsoluteChannelError": 0.9026465028355387
+            },
+            "flatNeighborhood": {
+              "pixels": 115939,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "rounded-overflow-visible",
+          "mode": "combined",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9998579491743221,
+          "boundsA": [
+            48,
+            33,
+            342,
+            276
+          ],
+          "boundsB": [
+            48,
+            33,
+            342,
+            276
+          ],
+          "transitionAdjacent": {
+            "pixels": 2645,
+            "changedPixels": 263,
+            "meanAbsoluteChannelError": 0.9026465028355387
+          },
+          "flatNeighborhood": {
+            "pixels": 115939,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9998579491743221,
+            "boundsA": [
+              48,
+              33,
+              342,
+              276
+            ],
+            "boundsB": [
+              48,
+              33,
+              342,
+              276
+            ],
+            "transitionAdjacent": {
+              "pixels": 2645,
+              "changedPixels": 263,
+              "meanAbsoluteChannelError": 0.9026465028355387
+            },
+            "flatNeighborhood": {
+              "pixels": 115939,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "cover-magnified",
+          "mode": "control",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9999993376216221,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 4556,
+            "changedPixels": 457,
+            "meanAbsoluteChannelError": 0.025076821773485514
+          },
+          "flatNeighborhood": {
+            "pixels": 114028,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9999993376216221,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 4556,
+              "changedPixels": 457,
+              "meanAbsoluteChannelError": 0.025076821773485514
+            },
+            "flatNeighborhood": {
+              "pixels": 114028,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "cover-magnified",
+          "mode": "group-clip",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9999993376216221,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 4556,
+            "changedPixels": 457,
+            "meanAbsoluteChannelError": 0.025076821773485514
+          },
+          "flatNeighborhood": {
+            "pixels": 114028,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9999993376216221,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 4556,
+              "changedPixels": 457,
+              "meanAbsoluteChannelError": 0.025076821773485514
+            },
+            "flatNeighborhood": {
+              "pixels": 114028,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "cover-magnified",
+          "mode": "image-coverage",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9999993376216221,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 4556,
+            "changedPixels": 457,
+            "meanAbsoluteChannelError": 0.025076821773485514
+          },
+          "flatNeighborhood": {
+            "pixels": 114028,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9999993376216221,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 4556,
+              "changedPixels": 457,
+              "meanAbsoluteChannelError": 0.025076821773485514
+            },
+            "flatNeighborhood": {
+              "pixels": 114028,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "cover-magnified",
+          "mode": "combined",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9999993376216221,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 4556,
+            "changedPixels": 457,
+            "meanAbsoluteChannelError": 0.025076821773485514
+          },
+          "flatNeighborhood": {
+            "pixels": 114028,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9999993376216221,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 4556,
+              "changedPixels": 457,
+              "meanAbsoluteChannelError": 0.025076821773485514
+            },
+            "flatNeighborhood": {
+              "pixels": 114028,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "contain-magnified",
+          "mode": "control",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9972903242395297,
+          "boundsA": [
+            130,
+            48,
+            229,
+            246
+          ],
+          "boundsB": [
+            130,
+            48,
+            230,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 3284,
+            "changedPixels": 928,
+            "meanAbsoluteChannelError": 4.44595006090134
+          },
+          "flatNeighborhood": {
+            "pixels": 115300,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9972903242395297,
+            "boundsA": [
+              130,
+              48,
+              229,
+              246
+            ],
+            "boundsB": [
+              130,
+              48,
+              230,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 3284,
+              "changedPixels": 928,
+              "meanAbsoluteChannelError": 4.44595006090134
+            },
+            "flatNeighborhood": {
+              "pixels": 115300,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "contain-magnified",
+          "mode": "group-clip",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9972903242395297,
+          "boundsA": [
+            130,
+            48,
+            229,
+            246
+          ],
+          "boundsB": [
+            130,
+            48,
+            230,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 3284,
+            "changedPixels": 928,
+            "meanAbsoluteChannelError": 4.44595006090134
+          },
+          "flatNeighborhood": {
+            "pixels": 115300,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9972903242395297,
+            "boundsA": [
+              130,
+              48,
+              229,
+              246
+            ],
+            "boundsB": [
+              130,
+              48,
+              230,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 3284,
+              "changedPixels": 928,
+              "meanAbsoluteChannelError": 4.44595006090134
+            },
+            "flatNeighborhood": {
+              "pixels": 115300,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "contain-magnified",
+          "mode": "image-coverage",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9999992251080173,
+          "boundsA": [
+            130,
+            48,
+            229,
+            246
+          ],
+          "boundsB": [
+            130,
+            48,
+            229,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 2898,
+            "changedPixels": 535,
+            "meanAbsoluteChannelError": 0.05460662525879917
+          },
+          "flatNeighborhood": {
+            "pixels": 115686,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9999992251080173,
+            "boundsA": [
+              130,
+              48,
+              229,
+              246
+            ],
+            "boundsB": [
+              130,
+              48,
+              229,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 2898,
+              "changedPixels": 535,
+              "meanAbsoluteChannelError": 0.05460662525879917
+            },
+            "flatNeighborhood": {
+              "pixels": 115686,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 396,
+          "ssimDelta": 0.0027089008684876292
+        },
+        {
+          "case": "contain-magnified",
+          "mode": "combined",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9999992251080173,
+          "boundsA": [
+            130,
+            48,
+            229,
+            246
+          ],
+          "boundsB": [
+            130,
+            48,
+            229,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 2898,
+            "changedPixels": 535,
+            "meanAbsoluteChannelError": 0.05460662525879917
+          },
+          "flatNeighborhood": {
+            "pixels": 115686,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9999992251080173,
+            "boundsA": [
+              130,
+              48,
+              229,
+              246
+            ],
+            "boundsB": [
+              130,
+              48,
+              229,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 2898,
+              "changedPixels": 535,
+              "meanAbsoluteChannelError": 0.05460662525879917
+            },
+            "flatNeighborhood": {
+              "pixels": 115686,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 396,
+          "ssimDelta": 0.0027089008684876292,
+          "sideBySide": "contain-magnified-combined-side-by-side.png",
+          "heatmap": "contain-magnified-combined-heatmap.png"
+        },
+        {
+          "case": "stretch-magnified",
+          "mode": "control",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9999970720755942,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 5580,
+            "changedPixels": 1061,
+            "meanAbsoluteChannelError": 0.05918458781362007
+          },
+          "flatNeighborhood": {
+            "pixels": 113004,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9999970720755942,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 5580,
+              "changedPixels": 1061,
+              "meanAbsoluteChannelError": 0.05918458781362007
+            },
+            "flatNeighborhood": {
+              "pixels": 113004,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "stretch-magnified",
+          "mode": "group-clip",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9999970720755942,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 5580,
+            "changedPixels": 1061,
+            "meanAbsoluteChannelError": 0.05918458781362007
+          },
+          "flatNeighborhood": {
+            "pixels": 113004,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9999970720755942,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 5580,
+              "changedPixels": 1061,
+              "meanAbsoluteChannelError": 0.05918458781362007
+            },
+            "flatNeighborhood": {
+              "pixels": 113004,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "stretch-magnified",
+          "mode": "image-coverage",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9999970720755942,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 5580,
+            "changedPixels": 1061,
+            "meanAbsoluteChannelError": 0.05918458781362007
+          },
+          "flatNeighborhood": {
+            "pixels": 113004,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9999970720755942,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 5580,
+              "changedPixels": 1061,
+              "meanAbsoluteChannelError": 0.05918458781362007
+            },
+            "flatNeighborhood": {
+              "pixels": 113004,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "stretch-magnified",
+          "mode": "combined",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9999970720755942,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 5580,
+            "changedPixels": 1061,
+            "meanAbsoluteChannelError": 0.05918458781362007
+          },
+          "flatNeighborhood": {
+            "pixels": 113004,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9999970720755942,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 5580,
+              "changedPixels": 1061,
+              "meanAbsoluteChannelError": 0.05918458781362007
+            },
+            "flatNeighborhood": {
+              "pixels": 113004,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "cover-minified",
+          "mode": "control",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9999117781987891,
+          "boundsA": [
+            108,
+            69,
+            153,
+            105
+          ],
+          "boundsB": [
+            108,
+            69,
+            153,
+            105
+          ],
+          "transitionAdjacent": {
+            "pixels": 650,
+            "changedPixels": 200,
+            "meanAbsoluteChannelError": 1.5746153846153845
+          },
+          "flatNeighborhood": {
+            "pixels": 117934,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9999117781987891,
+            "boundsA": [
+              108,
+              69,
+              153,
+              105
+            ],
+            "boundsB": [
+              108,
+              69,
+              153,
+              105
+            ],
+            "transitionAdjacent": {
+              "pixels": 650,
+              "changedPixels": 200,
+              "meanAbsoluteChannelError": 1.5746153846153845
+            },
+            "flatNeighborhood": {
+              "pixels": 117934,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "cover-minified",
+          "mode": "group-clip",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9999117781987891,
+          "boundsA": [
+            108,
+            69,
+            153,
+            105
+          ],
+          "boundsB": [
+            108,
+            69,
+            153,
+            105
+          ],
+          "transitionAdjacent": {
+            "pixels": 650,
+            "changedPixels": 200,
+            "meanAbsoluteChannelError": 1.5746153846153845
+          },
+          "flatNeighborhood": {
+            "pixels": 117934,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9999117781987891,
+            "boundsA": [
+              108,
+              69,
+              153,
+              105
+            ],
+            "boundsB": [
+              108,
+              69,
+              153,
+              105
+            ],
+            "transitionAdjacent": {
+              "pixels": 650,
+              "changedPixels": 200,
+              "meanAbsoluteChannelError": 1.5746153846153845
+            },
+            "flatNeighborhood": {
+              "pixels": 117934,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "cover-minified",
+          "mode": "image-coverage",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9999117781987891,
+          "boundsA": [
+            108,
+            69,
+            153,
+            105
+          ],
+          "boundsB": [
+            108,
+            69,
+            153,
+            105
+          ],
+          "transitionAdjacent": {
+            "pixels": 650,
+            "changedPixels": 200,
+            "meanAbsoluteChannelError": 1.5746153846153845
+          },
+          "flatNeighborhood": {
+            "pixels": 117934,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9999117781987891,
+            "boundsA": [
+              108,
+              69,
+              153,
+              105
+            ],
+            "boundsB": [
+              108,
+              69,
+              153,
+              105
+            ],
+            "transitionAdjacent": {
+              "pixels": 650,
+              "changedPixels": 200,
+              "meanAbsoluteChannelError": 1.5746153846153845
+            },
+            "flatNeighborhood": {
+              "pixels": 117934,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "cover-minified",
+          "mode": "combined",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9999117781987891,
+          "boundsA": [
+            108,
+            69,
+            153,
+            105
+          ],
+          "boundsB": [
+            108,
+            69,
+            153,
+            105
+          ],
+          "transitionAdjacent": {
+            "pixels": 650,
+            "changedPixels": 200,
+            "meanAbsoluteChannelError": 1.5746153846153845
+          },
+          "flatNeighborhood": {
+            "pixels": 117934,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9999117781987891,
+            "boundsA": [
+              108,
+              69,
+              153,
+              105
+            ],
+            "boundsB": [
+              108,
+              69,
+              153,
+              105
+            ],
+            "transitionAdjacent": {
+              "pixels": 650,
+              "changedPixels": 200,
+              "meanAbsoluteChannelError": 1.5746153846153845
+            },
+            "flatNeighborhood": {
+              "pixels": 117934,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "contain-minified",
+          "mode": "control",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9992675611484045,
+          "boundsA": [
+            121,
+            69,
+            139,
+            105
+          ],
+          "boundsB": [
+            121,
+            69,
+            140,
+            105
+          ],
+          "transitionAdjacent": {
+            "pixels": 614,
+            "changedPixels": 320,
+            "meanAbsoluteChannelError": 8.20684039087948
+          },
+          "flatNeighborhood": {
+            "pixels": 117970,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9992675611484045,
+            "boundsA": [
+              121,
+              69,
+              139,
+              105
+            ],
+            "boundsB": [
+              121,
+              69,
+              140,
+              105
+            ],
+            "transitionAdjacent": {
+              "pixels": 614,
+              "changedPixels": 320,
+              "meanAbsoluteChannelError": 8.20684039087948
+            },
+            "flatNeighborhood": {
+              "pixels": 117970,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "contain-minified",
+          "mode": "group-clip",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9992675611484045,
+          "boundsA": [
+            121,
+            69,
+            139,
+            105
+          ],
+          "boundsB": [
+            121,
+            69,
+            140,
+            105
+          ],
+          "transitionAdjacent": {
+            "pixels": 614,
+            "changedPixels": 320,
+            "meanAbsoluteChannelError": 8.20684039087948
+          },
+          "flatNeighborhood": {
+            "pixels": 117970,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9992675611484045,
+            "boundsA": [
+              121,
+              69,
+              139,
+              105
+            ],
+            "boundsB": [
+              121,
+              69,
+              140,
+              105
+            ],
+            "transitionAdjacent": {
+              "pixels": 614,
+              "changedPixels": 320,
+              "meanAbsoluteChannelError": 8.20684039087948
+            },
+            "flatNeighborhood": {
+              "pixels": 117970,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "contain-minified",
+          "mode": "image-coverage",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9997114328586081,
+          "boundsA": [
+            121,
+            69,
+            139,
+            105
+          ],
+          "boundsB": [
+            121,
+            69,
+            139,
+            105
+          ],
+          "transitionAdjacent": {
+            "pixels": 558,
+            "changedPixels": 258,
+            "meanAbsoluteChannelError": 4.585573476702509
+          },
+          "flatNeighborhood": {
+            "pixels": 118026,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9997114328586081,
+            "boundsA": [
+              121,
+              69,
+              139,
+              105
+            ],
+            "boundsB": [
+              121,
+              69,
+              139,
+              105
+            ],
+            "transitionAdjacent": {
+              "pixels": 558,
+              "changedPixels": 258,
+              "meanAbsoluteChannelError": 4.585573476702509
+            },
+            "flatNeighborhood": {
+              "pixels": 118026,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 72,
+          "ssimDelta": 0.0004438717102035472
+        },
+        {
+          "case": "contain-minified",
+          "mode": "combined",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9997114328586081,
+          "boundsA": [
+            121,
+            69,
+            139,
+            105
+          ],
+          "boundsB": [
+            121,
+            69,
+            139,
+            105
+          ],
+          "transitionAdjacent": {
+            "pixels": 558,
+            "changedPixels": 258,
+            "meanAbsoluteChannelError": 4.585573476702509
+          },
+          "flatNeighborhood": {
+            "pixels": 118026,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9997114328586081,
+            "boundsA": [
+              121,
+              69,
+              139,
+              105
+            ],
+            "boundsB": [
+              121,
+              69,
+              139,
+              105
+            ],
+            "transitionAdjacent": {
+              "pixels": 558,
+              "changedPixels": 258,
+              "meanAbsoluteChannelError": 4.585573476702509
+            },
+            "flatNeighborhood": {
+              "pixels": 118026,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 72,
+          "ssimDelta": 0.0004438717102035472
+        },
+        {
+          "case": "stretch-minified",
+          "mode": "control",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9997360726852025,
+          "boundsA": [
+            108,
+            69,
+            153,
+            105
+          ],
+          "boundsB": [
+            108,
+            69,
+            153,
+            105
+          ],
+          "transitionAdjacent": {
+            "pixels": 936,
+            "changedPixels": 345,
+            "meanAbsoluteChannelError": 2.3552350427350426
+          },
+          "flatNeighborhood": {
+            "pixels": 117648,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9997360726852025,
+            "boundsA": [
+              108,
+              69,
+              153,
+              105
+            ],
+            "boundsB": [
+              108,
+              69,
+              153,
+              105
+            ],
+            "transitionAdjacent": {
+              "pixels": 936,
+              "changedPixels": 345,
+              "meanAbsoluteChannelError": 2.3552350427350426
+            },
+            "flatNeighborhood": {
+              "pixels": 117648,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "stretch-minified",
+          "mode": "group-clip",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9997360726852025,
+          "boundsA": [
+            108,
+            69,
+            153,
+            105
+          ],
+          "boundsB": [
+            108,
+            69,
+            153,
+            105
+          ],
+          "transitionAdjacent": {
+            "pixels": 936,
+            "changedPixels": 345,
+            "meanAbsoluteChannelError": 2.3552350427350426
+          },
+          "flatNeighborhood": {
+            "pixels": 117648,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9997360726852025,
+            "boundsA": [
+              108,
+              69,
+              153,
+              105
+            ],
+            "boundsB": [
+              108,
+              69,
+              153,
+              105
+            ],
+            "transitionAdjacent": {
+              "pixels": 936,
+              "changedPixels": 345,
+              "meanAbsoluteChannelError": 2.3552350427350426
+            },
+            "flatNeighborhood": {
+              "pixels": 117648,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "stretch-minified",
+          "mode": "image-coverage",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9997360726852025,
+          "boundsA": [
+            108,
+            69,
+            153,
+            105
+          ],
+          "boundsB": [
+            108,
+            69,
+            153,
+            105
+          ],
+          "transitionAdjacent": {
+            "pixels": 936,
+            "changedPixels": 345,
+            "meanAbsoluteChannelError": 2.3552350427350426
+          },
+          "flatNeighborhood": {
+            "pixels": 117648,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9997360726852025,
+            "boundsA": [
+              108,
+              69,
+              153,
+              105
+            ],
+            "boundsB": [
+              108,
+              69,
+              153,
+              105
+            ],
+            "transitionAdjacent": {
+              "pixels": 936,
+              "changedPixels": 345,
+              "meanAbsoluteChannelError": 2.3552350427350426
+            },
+            "flatNeighborhood": {
+              "pixels": 117648,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        },
+        {
+          "case": "stretch-minified",
+          "mode": "combined",
+          "holdout": true,
+          "status": "measured",
+          "ssim": 0.9997360726852025,
+          "boundsA": [
+            108,
+            69,
+            153,
+            105
+          ],
+          "boundsB": [
+            108,
+            69,
+            153,
+            105
+          ],
+          "transitionAdjacent": {
+            "pixels": 936,
+            "changedPixels": 345,
+            "meanAbsoluteChannelError": 2.3552350427350426
+          },
+          "flatNeighborhood": {
+            "pixels": 117648,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9997360726852025,
+            "boundsA": [
+              108,
+              69,
+              153,
+              105
+            ],
+            "boundsB": [
+              108,
+              69,
+              153,
+              105
+            ],
+            "transitionAdjacent": {
+              "pixels": 936,
+              "changedPixels": 345,
+              "meanAbsoluteChannelError": 2.3552350427350426
+            },
+            "flatNeighborhood": {
+              "pixels": 117648,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "changedVsControl": 0,
+          "ssimDelta": 0.0
+        }
+      ],
+      "expectedCaseCountPerMode": 15
+    }
+  },
+  "captureBuildRun": "47602029779",
+  "captureBuildMirageCommit": "e72ff5636f7ef3f69f3a767277e1747864d09b6e",
+  "execution": {
+    "network": "loopback-only user network namespace",
+    "cpuAffinity": "0–3",
+    "scope": "Public raster sheets only; local LPIPS and timing intentionally unmeasured",
+    "controlTypographyFlags": "all disabled",
+    "encoding": "fast PNG"
+  }
+}

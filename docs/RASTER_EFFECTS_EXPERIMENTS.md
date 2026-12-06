@@ -52,5 +52,21 @@ each tested with and without a parent overflow clip. That reference would
 allow evaluating actual Skia mask or image filters without treating nominal blur
 radius or alpha as native-equivalent.
 
-Compiled candidate fidelity and performance will be reported from the paired
-Release experiment.
+## Paired Release results
+
+The same verified Release tester rendered both public sheets at 3× with
+all typography experiments disabled. Each mode ran twice independently.
+The four affected swatches improved against native RN 0.88.0.
+
+| Swatch | Control SSIM | Combined SSIM | Pixels changed from control |
+| --- | ---: | ---: | ---: |
+| Rounded clip | 0.997328 | 0.999810 | 239 |
+| Opaque rounded clip | 0.996812 | 0.999774 | 239 |
+| Magnified contain | 0.997290 | 0.999999 | 396 |
+| Minified contain | 0.999268 | 0.999711 | 72 |
+
+The 19 other frozen swatches matched the control's decoded pixels. Each
+isolated mode affected only its intended swatches and agreed with the
+combined mode inside those regions. All eight suite-and-mode pairs
+produced byte-identical PNGs on repeat. Local latency and LPIPS were
+unmeasured. [Raw result rows and selected comparisons](../artifacts/effects/paired-release)
