@@ -179,3 +179,29 @@ test('named device preset paints Android gesture chrome at native density', asyn
     'assert image.getpixel((603, 1200)) == (255, 255, 255)',
   ].join('\n'), output]);
 });
+
+test('app safe-area provider retains flex geometry and Metro selects the matching local asset', async context => {
+  const directory = await mkdtemp(join(tmpdir(), 'mirage-ecosystem-'));
+  context.after(() => rm(directory, {recursive: true, force: true}));
+  for (const [density, assetColor] of [[1, [249, 153, 60, 255]], [3, [32, 188, 184, 255]]]) {
+    const png = join(directory, `ecosystem-${density}.png`);
+    await run(join(project, 'scripts', 'render.sh'), [png, 'fixtures/ecosystem'], {
+      cwd: project,
+      env: {...process.env, MIRAGE_DEVICE_PROFILE: portraitProfile, MIRAGE_RENDER_MODE: 'component',
+        MIRAGE_PIXEL_DENSITY: String(density), MIRAGE_COMPONENT_SIZE: '160x110', MIRAGE_WARM_RENDERS: '1'},
+    });
+    const {stdout} = await run(process.env.MIRAGE_PYTHON || 'python3',
+      ['-c', decode, png], {encoding: 'buffer', maxBuffer: 16 * 1024 * 1024});
+    const width = stdout.readUInt32BE(0);
+    assert.deepEqual([width, stdout.readUInt32BE(4)], [160 * density, 110 * density]);
+    const pixel = (x, y) => {
+      const offset = 8 + (y * width + x) * density * 4;
+      return [...stdout.subarray(offset, offset + 4)];
+    };
+    assert.deepEqual(pixel(119, 5), [245, 241, 233, 255], 'provider flex box reaches the sibling');
+    assert.deepEqual(pixel(120, 5), [36, 77, 203, 255], 'sibling begins at the expected Yoga position');
+    assert.deepEqual(pixel(5, 11), [198, 48, 68, 255], 'top tile honors inset plus numeric padding');
+    assert.deepEqual(pixel(5, 31), [28, 129, 92, 255], 'bottom tile honors the same container');
+    assert.deepEqual(pixel(8, 62), assetColor, 'Metro chooses the local PNG for this density');
+  }
+});

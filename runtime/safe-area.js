@@ -1,5 +1,6 @@
 const React = require('react');
-const {View} = require('react-native');
+const {Dimensions, View} = require('react-native');
+const fill = {flex: 1};
 
 const SafeAreaInsetsContext = React.createContext(null);
 const SafeAreaFrameContext = React.createContext(null);
@@ -19,14 +20,28 @@ function useSafeAreaFrame() {
   return useValue(SafeAreaFrameContext);
 }
 
-function SafeAreaProvider({initialMetrics, children, style}) {
+function ProfileSafeAreaProvider({initialMetrics, children}) {
+  return React.createElement(
+    SafeAreaFrameContext.Provider, {value: initialMetrics.frame},
+    React.createElement(SafeAreaInsetsContext.Provider, {value: initialMetrics.insets}, children),
+  );
+}
+
+function SafeAreaProvider({
+  initialMetrics, initialSafeAreaInsets, children, style, onInsetsChange: _onInsetsChange, ...viewProps
+}) {
   const parentInsets = React.useContext(SafeAreaInsetsContext);
   const parentFrame = React.useContext(SafeAreaFrameContext);
-  return React.createElement(
-    SafeAreaFrameContext.Provider, {value: initialMetrics?.frame ?? parentFrame},
-    React.createElement(SafeAreaInsetsContext.Provider, {value: initialMetrics?.insets ?? parentInsets},
-      style == null ? children : React.createElement(View, {style}, children)),
-  );
+  const [metrics] = React.useState(() => {
+    const {width, height} = Dimensions.get('window');
+    return {
+      insets: initialMetrics?.insets ?? initialSafeAreaInsets ?? parentInsets,
+      frame: initialMetrics?.frame ?? parentFrame ?? {x: 0, y: 0, width, height},
+    };
+  });
+  return React.createElement(View, {...viewProps, style: [fill, style]},
+    metrics.insets == null ? null :
+      React.createElement(ProfileSafeAreaProvider, {initialMetrics: metrics}, children));
 }
 
 function SafeAreaView({edges: active = edges, mode = 'padding', style, ...props}) {
@@ -51,6 +66,6 @@ Object.defineProperty(exports, 'initialWindowMetrics', {
   get: () => globalThis.__MIRAGE_INITIAL_WINDOW_METRICS__ ?? null,
 });
 Object.assign(exports, {
-  SafeAreaInsetsContext, SafeAreaFrameContext, SafeAreaProvider, SafeAreaView,
+  SafeAreaInsetsContext, SafeAreaFrameContext, ProfileSafeAreaProvider, SafeAreaProvider, SafeAreaView,
   SafeAreaConsumer: SafeAreaInsetsContext.Consumer, useSafeAreaInsets, useSafeAreaFrame,
 });

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "baselineMirageRevision": "d15e32c7dad9ca550672e42c359e6188b53e9151",
+  "fantomRevision": "d1204acd5c8fce70bcb53c76dbf304a78fd22887",
+  "runtimeTesterSha256": "f0db90e16b2e034bad570abab3326d968e7d71ea44aabc61829a7b9bf7c89e14",
+  "buildConfiguration": "Release",
+  "flags": {
+    "MIRAGE_RENDER_MODE": "component",
+    "MIRAGE_COMPONENT_SIZE": "160x110",
+    "MIRAGE_PREVIEW_ENCODING": "fast",
+    "MIRAGE_TEST_SKPARAGRAPH": "0"
+  },
+  "safeAreaContextPackageReviewed": "react-native-safe-area-context@5.4.0",
+  "safeAreaContextPackageSha256": "5e27cc101db7d631b87a8f1d19f8c91f490079d4d1fc2d4c671e56d13ebedfc9",
+  "nativeVisualFidelity": "unmeasured",
+  "retainedPerformance": "unmeasured",
+  "captures": [
+    {
+      "file": "control-3x.png",
+      "density": 3,
+      "pixelSize": [
+        480,
+        330
+      ],
+      "sha256": "67cf76982f079400373dd549fd8135f8c4c0600ac50c824e32e839059d4c4bb0",
+      "decodedRgbaSha256": "44e682a76c5280720a928150db8026ce7286c54e5ee36fe02db9c23300957b92",
+      "repeatedPngBytesEqual": true,
+      "siblingStartDp": 25,
+      "assetTopLeftRgba": [
+        32,
+        188,
+        184,
+        255
+      ]
+    },
+    {
+      "file": "candidate-1x.png",
+      "density": 1,
+      "pixelSize": [
+        160,
+        110
+      ],
+      "sha256": "4d1b0b68093c3985e05a9a9e2d9e40af8b392e6ebc7bcafbdbddebb7426ccf29",
+      "decodedRgbaSha256": "c4dc52f0bbee9bebe8bd6893f9d2fca6a2f1eb9895f9ce3bc408535b7d0f0ccf",
+      "repeatedPngBytesEqual": true,
+      "siblingStartDp": 120,
+      "assetTopLeftRgba": [
+        249,
+        153,
+        60,
+        255
+      ]
+    },
+    {
+      "file": "candidate-3x.png",
+      "density": 3,
+      "pixelSize": [
+        480,
+        330
+      ],
+      "sha256": "11d38236b9420c16269df0d1216c4288d88295842b7098a2274b3266eed5dcae",
+      "decodedRgbaSha256": "e410e3ba7071d6c4c1f5a5a9b68ec75b280cc87592a9d6750f2d7719ddb5f745",
+      "repeatedPngBytesEqual": true,
+      "siblingStartDp": 120,
+      "assetTopLeftRgba": [
+        32,
+        188,
+        184,
+        255
+      ]
+    }
+  ]
+}

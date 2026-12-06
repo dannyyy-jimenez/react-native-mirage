@@ -12,6 +12,7 @@ These entries describe the upstream implementation at the pinned revision. Mirag
 | Images | Local PNG files, PNG data URIs and Metro-registered local PNG assets. Supply an appropriate local fixture for network assets. Other formats, including remote SVG, are unsupported. |
 | View transforms | Affine transforms are supported. Perspective and singular transforms have limited coverage. |
 | Native visual effects | Elevation, platform shadows, native chrome and arbitrary native view managers are unsupported. |
+| Safe-area context | Profile metrics, inset/frame hooks, a flexing app provider, and numeric physical-edge padding or margins. Dynamic platform inset events and native logical-edge or percentage parity remain unverified. |
 | Native modules | The upstream OSS providers and explicitly documented fixture adapters define the boundary. An adapter that renders a placeholder must be identified as an approximation. |
 | Scheduling and determinism | The sample captures synchronous mounted work after `runTask`. Pending asynchronous work, real-time animation and external data require fixture-controlled inputs and scheduling. |
 
