@@ -101,6 +101,10 @@ jobs:
       - name: Prepare pinned runtime dependencies and public fixture fonts
         run: |
           bash scripts/build-linux.sh --deps-only
+          if [[ "$MIRAGE_PRODUCTION_RESEARCH" == 1 ]]; then
+            # Raster repeats launch fresh processes through the upstream REPL.
+            git -C "$MIRAGE_RN_ROOT" apply "$GITHUB_WORKSPACE/runtime/fantom-runtime-path.patch"
+          fi
           python -m pip install -r benchmarks/fidelity/requirements.txt
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libicu70
