@@ -12,7 +12,7 @@ def build(manifest, output):
     data = json.loads(manifest.read_text())
     if data.get("visibility") not in {"public", "private"}:
         raise ValueError("Manifest must declare public or private visibility")
-    output.mkdir(parents=True, exist_ok=False)
+    output.mkdir(mode=0o700 if data["visibility"] == "private" else 0o755, parents=True, exist_ok=False)
     for index, case in enumerate(data["cases"]):
         for position, variant in enumerate(case["variants"]):
             for field in ("png", "heatmap", "layout", "raw"):
@@ -28,7 +28,7 @@ def build(manifest, output):
     payload = json.dumps(data, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c")
     template = Path(__file__).with_name("report.html").read_text()
     (output / "report.html").write_text(template.replace("/* MANIFEST */", payload, 1))
-    (output / "results.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    (output / "results.json").write_text(json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":

@@ -20,3 +20,14 @@ microbenchmarks separate. Use the comparable 3× retained fixture for the
 Keep all production material, identifiers and run data in private local
 storage. Only independently authored synthetic cases may enter public
 CI. Never upload private app material to an external reference service.
+
+## Offline evidence
+
+Run `python3 benchmarks/production/report.py manifest.json output-dir`
+and open the generated `report.html`. The manifest declares `visibility`
+as `public` or `private`, a `title`, a `provenance` string, and `cases`.
+Each case has a `label` and an ordered list of `variants`. Each variant
+has a `label` and `status`, with optional `metrics`, `reason`, and
+relative `png`, `heatmap`, `layout`, and `raw` files. Use explicit
+entries for failed renders and unmeasured native references. Keep private
+manifests and complete report directories outside public worktrees.
