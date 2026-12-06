@@ -1,0 +1,1076 @@
+{
+  "benchmarkRevision": "b6aa1c334ee39da6776df0e54941d858a6ba24b9",
+  "controlArchive": {
+    "revision": "d15e32c7dad9ca550672e42c359e6188b53e9151",
+    "comparison": "Main captures from an independent run. Timing is not pooled across runners."
+  },
+  "hardware": {
+    "architecture": "x64",
+    "kernel": "6.8.0-1073-azure",
+    "cpuModels": [
+      "AMD EPYC 7763 64-Core Processor"
+    ],
+    "logicalCpus": 4,
+    "availableParallelism": 4,
+    "totalMemoryBytes": 16765374464,
+    "cpuAffinity": "0-3"
+  },
+  "frozen": {
+    "ios": {
+      "latest-main": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9426905582473378,
+        "meanLpips": 0.06905063431434057
+      },
+      "a-default": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9426905582473378,
+        "meanLpips": 0.0690506320722677
+      },
+      "b-policy": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9374866348533574,
+        "meanLpips": 0.07730639456874794
+      },
+      "c-skparagraph": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9315581099431501,
+        "meanLpips": 0.08125829351720987
+      },
+      "integrated": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9426905582473378,
+        "meanLpips": 0.0690506320722677
+      },
+      "production": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9426905582473378,
+        "meanLpips": 0.0690506320722677
+      }
+    },
+    "android": {
+      "latest-main": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9169422172091998,
+        "meanLpips": 0.1319638174717073
+      },
+      "a-default": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9169422172091998,
+        "meanLpips": 0.13196381774765473
+      },
+      "b-policy": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9088377912114503,
+        "meanLpips": 0.19180304888221952
+      },
+      "c-skparagraph": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.912065132508631,
+        "meanLpips": 0.15087076041985442
+      },
+      "integrated": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9169422172091998,
+        "meanLpips": 0.13196381774765473
+      },
+      "production": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9169422172091998,
+        "meanLpips": 0.13196381774765473
+      }
+    }
+  },
+  "paragraph": {
+    "ios": {
+      "latest-main": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.8545018987602195,
+        "meanLpips": 0.20504868999123574,
+        "exactLines": 8,
+        "holdouts": {
+          "plain-holdout": 0.8833266027377672,
+          "mixed-holdout": 0.8762025000974994
+        }
+      },
+      "a-default": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.8545018987602195,
+        "meanLpips": 0.20504869259893893,
+        "exactLines": 8,
+        "holdouts": {
+          "plain-holdout": 0.8833266027377672,
+          "mixed-holdout": 0.8762025000974994
+        }
+      },
+      "b-policy": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.9039620017402639,
+        "meanLpips": 0.14162134709767998,
+        "exactLines": 8,
+        "holdouts": {
+          "plain-holdout": 0.9212825068337199,
+          "mixed-holdout": 0.9237746753224664
+        }
+      },
+      "c-skparagraph": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.9608236511561117,
+        "meanLpips": 0.029647945938631893,
+        "exactLines": 10,
+        "holdouts": {
+          "plain-holdout": 0.9860210050216331,
+          "mixed-holdout": 0.9805374010995246
+        }
+      },
+      "integrated": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.9720205696434148,
+        "meanLpips": 0.017176502151414752,
+        "exactLines": 10,
+        "holdouts": {
+          "plain-holdout": 0.9860210050216331,
+          "mixed-holdout": 0.9805374010995246
+        }
+      },
+      "production": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.9720205696434148,
+        "meanLpips": 0.017176502151414752,
+        "exactLines": 10,
+        "holdouts": {
+          "plain-holdout": 0.9860210050216331,
+          "mixed-holdout": 0.9805374010995246
+        }
+      }
+    },
+    "android": {
+      "latest-main": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.8493514558639984,
+        "meanLpips": 0.2418423153460026,
+        "exactLines": 7,
+        "holdouts": {
+          "plain-holdout": 0.8783154837854016,
+          "mixed-holdout": 0.8673533868427614
+        }
+      },
+      "a-default": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.8493514558639984,
+        "meanLpips": 0.24184232130646705,
+        "exactLines": 7,
+        "holdouts": {
+          "plain-holdout": 0.8783154837854016,
+          "mixed-holdout": 0.8673533868427614
+        }
+      },
+      "b-policy": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.8998343237707982,
+        "meanLpips": 0.16271532736718655,
+        "exactLines": 7,
+        "holdouts": {
+          "plain-holdout": 0.9073773013291598,
+          "mixed-holdout": 0.9132942321718722
+        }
+      },
+      "c-skparagraph": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.8816805647883045,
+        "meanLpips": 0.18273688321933151,
+        "exactLines": 9,
+        "holdouts": {
+          "plain-holdout": 0.8780419554336888,
+          "mixed-holdout": 0.862689105308674
+        }
+      },
+      "integrated": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.9426278954239259,
+        "meanLpips": 0.051017892267555,
+        "exactLines": 9,
+        "holdouts": {
+          "plain-holdout": 0.9660186304002494,
+          "mixed-holdout": 0.9427107105107048
+        }
+      },
+      "production": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.9426278954239259,
+        "meanLpips": 0.051017892267555,
+        "exactLines": 9,
+        "holdouts": {
+          "plain-holdout": 0.9660186304002494,
+          "mixed-holdout": 0.9427107105107048
+        }
+      }
+    }
+  },
+  "repeatGroups": 30,
+  "timing": [
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 330668,
+        "p95": 387752,
+        "p99": 387752
+      },
+      "workload": "device",
+      "mode": "a-default",
+      "comparisonClass": "control",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 36.03211799999917,
+          "p95": 41.58625299999949,
+          "p99": 43.28462500000023
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 31.291940000000977,
+          "p95": 36.49425799999972,
+          "p99": 41.44684899999993
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 3.380474000237882,
+          "p95": 4.666867000050843,
+          "p99": 4.778866999782622
+        },
+        "native_skparagraph_layout": null,
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 5.21204,
+          "p95": 5.45168,
+          "p99": 5.61989
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 16.935,
+          "p95": 17.5017,
+          "p99": 21.1436
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 17.20837500039488,
+          "p95": 17.72009800001979,
+          "p99": 21.41269699949771
+        },
+        "session_host_startup": {
+          "count": 3,
+          "p50": 6876.254669999999,
+          "p95": 6973.37316,
+          "p99": 6973.37316
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 132.24649200000022,
+          "p95": 135.14930600000025,
+          "p99": 135.14930600000025
+        },
+        "session_retained_batch": {
+          "count": 3,
+          "p50": 1281.2553710000002,
+          "p95": 1293.1290799999997,
+          "p99": 1293.1290799999997
+        }
+      },
+      "retainedRequestsPerSecond": 27.28779725290138,
+      "encodedPngHashes": [
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89900,
+            "lastKiB": 128796,
+            "firstToLastDeltaKiB": 38896,
+            "maxKiB": 129148
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89860,
+            "lastKiB": 129184,
+            "firstToLastDeltaKiB": 39324,
+            "maxKiB": 129184
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89912,
+            "lastKiB": 129320,
+            "firstToLastDeltaKiB": 39408,
+            "maxKiB": 129320
+          }
+        ],
+        "maxKiB": 129320,
+        "largestFirstToLastDeltaKiB": 39408
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 293848,
+            "lastKiB": 285772,
+            "firstToLastDeltaKiB": -8076,
+            "maxKiB": 293848
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 322912,
+            "lastKiB": 322920,
+            "firstToLastDeltaKiB": 8,
+            "maxKiB": 322920
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 331116,
+            "lastKiB": 323056,
+            "firstToLastDeltaKiB": -8060,
+            "maxKiB": 331116
+          }
+        ],
+        "maxKiB": 331116,
+        "largestFirstToLastDeltaKiB": 8
+      }
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 371088,
+        "p95": 388548,
+        "p99": 388548
+      },
+      "workload": "device",
+      "mode": "b-policy",
+      "comparisonClass": "exploratory",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 35.75666899999942,
+          "p95": 42.177122000000054,
+          "p99": 42.693145999999615
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 31.1420990000006,
+          "p95": 38.10710900000049,
+          "p99": 41.15791799999988
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 3.3739020004868507,
+          "p95": 4.732269999571145,
+          "p99": 4.774798999540508
+        },
+        "native_skparagraph_layout": null,
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 5.23739,
+          "p95": 5.52344,
+          "p99": 5.9848
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 16.8941,
+          "p95": 17.3402,
+          "p99": 18.1707
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 17.17477099969983,
+          "p95": 17.64492900017649,
+          "p99": 18.444702999666333
+        },
+        "session_host_startup": {
+          "count": 3,
+          "p50": 6889.804351000001,
+          "p95": 6933.319030000001,
+          "p99": 6933.319030000001
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 130.90347399999973,
+          "p95": 131.94410100000005,
+          "p99": 131.94410100000005
+        },
+        "session_retained_batch": {
+          "count": 3,
+          "p50": 1274.2281570000005,
+          "p95": 1278.1078690000004,
+          "p99": 1278.1078690000004
+        }
+      },
+      "retainedRequestsPerSecond": 27.485104410363586,
+      "encodedPngHashes": [
+        "59fad27dbdccf83c1c3a6ed10ba047feb935b850fd9dc01b09796e08c20c2927"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89708,
+            "lastKiB": 128692,
+            "firstToLastDeltaKiB": 38984,
+            "maxKiB": 128692
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89708,
+            "lastKiB": 129000,
+            "firstToLastDeltaKiB": 39292,
+            "maxKiB": 129000
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89792,
+            "lastKiB": 129268,
+            "firstToLastDeltaKiB": 39476,
+            "maxKiB": 129268
+          }
+        ],
+        "maxKiB": 129268,
+        "largestFirstToLastDeltaKiB": 39476
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 305176,
+            "lastKiB": 297108,
+            "firstToLastDeltaKiB": -8068,
+            "maxKiB": 305176
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 323848,
+            "lastKiB": 323856,
+            "firstToLastDeltaKiB": 8,
+            "maxKiB": 323856
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 371264,
+            "lastKiB": 363444,
+            "firstToLastDeltaKiB": -7820,
+            "maxKiB": 371264
+          }
+        ],
+        "maxKiB": 371264,
+        "largestFirstToLastDeltaKiB": 8
+      }
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 381812,
+        "p95": 385204,
+        "p99": 385204
+      },
+      "workload": "device",
+      "mode": "c-skparagraph",
+      "comparisonClass": "control",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 36.0097939999996,
+          "p95": 42.10897600000044,
+          "p99": 43.47145199999977
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 31.2015820000006,
+          "p95": 38.08373800000027,
+          "p99": 40.960621000000174
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 3.439274000003934,
+          "p95": 4.750624000094831,
+          "p99": 4.858264000155032
+        },
+        "native_skparagraph_layout": {
+          "count": 105,
+          "p50": 0.08612,
+          "p95": 0.118062,
+          "p99": 0.13046600000000003
+        },
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 5.21792,
+          "p95": 5.41841,
+          "p99": 5.73533
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 16.8918,
+          "p95": 17.2657,
+          "p99": 18.3806
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 17.17895800061524,
+          "p95": 17.510988999158144,
+          "p99": 18.60441100038588
+        },
+        "session_host_startup": {
+          "count": 3,
+          "p50": 6873.257974,
+          "p95": 6892.153308,
+          "p99": 6892.153308
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 133.87984700000015,
+          "p95": 135.2342860000008,
+          "p99": 135.2342860000008
+        },
+        "session_retained_batch": {
+          "count": 3,
+          "p50": 1282.0650730000007,
+          "p95": 1306.3591170000009,
+          "p99": 1306.3591170000009
+        }
+      },
+      "retainedRequestsPerSecond": 27.22765542522994,
+      "encodedPngHashes": [
+        "abd8e3b3049b0326a5e37446838feb845d78f45ceb53ac17842483eeba3d063e"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 92592,
+            "lastKiB": 131840,
+            "firstToLastDeltaKiB": 39248,
+            "maxKiB": 131840
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 92428,
+            "lastKiB": 131820,
+            "firstToLastDeltaKiB": 39392,
+            "maxKiB": 131820
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 92560,
+            "lastKiB": 131892,
+            "firstToLastDeltaKiB": 39332,
+            "maxKiB": 131892
+          }
+        ],
+        "maxKiB": 131892,
+        "largestFirstToLastDeltaKiB": 39392
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 385320,
+            "lastKiB": 336960,
+            "firstToLastDeltaKiB": -48360,
+            "maxKiB": 385320
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 341464,
+            "lastKiB": 333372,
+            "firstToLastDeltaKiB": -8092,
+            "maxKiB": 341464
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 364340,
+            "lastKiB": 356268,
+            "firstToLastDeltaKiB": -8072,
+            "maxKiB": 364340
+          }
+        ],
+        "maxKiB": 385320,
+        "largestFirstToLastDeltaKiB": -8072
+      }
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 325812,
+        "p95": 372852,
+        "p99": 372852
+      },
+      "workload": "device",
+      "mode": "integrated",
+      "comparisonClass": "acceptance-candidate",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 35.90420599999925,
+          "p95": 41.550091000000066,
+          "p99": 43.67138299999988
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 31.163188999999875,
+          "p95": 36.75280000000021,
+          "p99": 38.69789299999957
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 3.3784199999645352,
+          "p95": 4.688938999548554,
+          "p99": 4.74577399995178
+        },
+        "native_skparagraph_layout": null,
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 5.21487,
+          "p95": 5.43652,
+          "p99": 5.75111
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 16.9301,
+          "p95": 17.5231,
+          "p99": 18.0363
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 17.203354000113904,
+          "p95": 17.76285899989307,
+          "p99": 18.276597999967635
+        },
+        "session_host_startup": {
+          "count": 3,
+          "p50": 6963.983086,
+          "p95": 7034.381289,
+          "p99": 7034.381289
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 131.0706879999998,
+          "p95": 131.91036299999996,
+          "p99": 131.91036299999996
+        },
+        "session_retained_batch": {
+          "count": 3,
+          "p50": 1279.3413530000007,
+          "p95": 1282.4031120000009,
+          "p99": 1282.4031120000009
+        }
+      },
+      "retainedRequestsPerSecond": 27.46382907713238,
+      "encodedPngHashes": [
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89604,
+            "lastKiB": 128828,
+            "firstToLastDeltaKiB": 39224,
+            "maxKiB": 128828
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89900,
+            "lastKiB": 129352,
+            "firstToLastDeltaKiB": 39452,
+            "maxKiB": 129352
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89876,
+            "lastKiB": 129092,
+            "firstToLastDeltaKiB": 39216,
+            "maxKiB": 129092
+          }
+        ],
+        "maxKiB": 129352,
+        "largestFirstToLastDeltaKiB": 39452
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 372900,
+            "lastKiB": 365044,
+            "firstToLastDeltaKiB": -7856,
+            "maxKiB": 372900
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 326180,
+            "lastKiB": 318120,
+            "firstToLastDeltaKiB": -8060,
+            "maxKiB": 326180
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 287672,
+            "lastKiB": 279600,
+            "firstToLastDeltaKiB": -8072,
+            "maxKiB": 287672
+          }
+        ],
+        "maxKiB": 372900,
+        "largestFirstToLastDeltaKiB": -7856
+      }
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 370512,
+        "p95": 389032,
+        "p99": 389032
+      },
+      "workload": "device",
+      "mode": "production",
+      "comparisonClass": "acceptance-candidate",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 35.58480799999961,
+          "p95": 41.72031000000061,
+          "p99": 42.217602000000625
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 31.04774399999951,
+          "p95": 37.03430499999922,
+          "p99": 38.96426100000008
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 3.3594749998301268,
+          "p95": 4.620460999198258,
+          "p99": 4.761614000424743
+        },
+        "native_skparagraph_layout": null,
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 5.22035,
+          "p95": 5.44507,
+          "p99": 6.0235
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 17.0458,
+          "p95": 17.4257,
+          "p99": 18.2806
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 17.32708500046283,
+          "p95": 17.697357000783086,
+          "p99": 18.499955999664962
+        },
+        "session_host_startup": {
+          "count": 3,
+          "p50": 6852.005739,
+          "p95": 6891.923287,
+          "p99": 6891.923287
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 131.38195499999983,
+          "p95": 133.17631700000038,
+          "p99": 133.17631700000038
+        },
+        "session_retained_batch": {
+          "count": 3,
+          "p50": 1268.5974369999994,
+          "p95": 1281.6096160000006,
+          "p99": 1281.6096160000006
+        }
+      },
+      "retainedRequestsPerSecond": 27.622676921854687,
+      "encodedPngHashes": [
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89836,
+            "lastKiB": 129264,
+            "firstToLastDeltaKiB": 39428,
+            "maxKiB": 129264
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89740,
+            "lastKiB": 129036,
+            "firstToLastDeltaKiB": 39296,
+            "maxKiB": 129036
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89908,
+            "lastKiB": 128884,
+            "firstToLastDeltaKiB": 38976,
+            "maxKiB": 128884
+          }
+        ],
+        "maxKiB": 129264,
+        "largestFirstToLastDeltaKiB": 39428
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 370832,
+            "lastKiB": 362872,
+            "firstToLastDeltaKiB": -7960,
+            "maxKiB": 370832
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 284328,
+            "lastKiB": 284328,
+            "firstToLastDeltaKiB": 0,
+            "maxKiB": 284328
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 324248,
+            "lastKiB": 324260,
+            "firstToLastDeltaKiB": 12,
+            "maxKiB": 324260
+          }
+        ],
+        "maxKiB": 370832,
+        "largestFirstToLastDeltaKiB": 12
+      }
+    }
+  ],
+  "modes": {
+    "a-default": {
+      "MIRAGE_TEST_TEXT_POLICY": "0",
+      "MIRAGE_TEST_SKPARAGRAPH": "0"
+    },
+    "b-policy": {
+      "MIRAGE_TEST_TEXT_POLICY": "1",
+      "MIRAGE_TEST_SKPARAGRAPH": "0"
+    },
+    "c-skparagraph": {
+      "MIRAGE_TEST_TEXT_POLICY": "0",
+      "MIRAGE_TEST_SKPARAGRAPH": "1"
+    },
+    "integrated": {
+      "MIRAGE_TEST_TEXT_POLICY": "0",
+      "MIRAGE_TEST_SKPARAGRAPH": "1",
+      "MIRAGE_TEST_SKPARAGRAPH_ANDROID_PADDING": "1",
+      "MIRAGE_TEST_SKPARAGRAPH_NO_FONT_LEADING": "1",
+      "MIRAGE_TEST_SKPARAGRAPH_ROUTE": "complex-or-explicit-font"
+    },
+    "production": {
+      "MIRAGE_TEST_TEXT_POLICY": "0",
+      "MIRAGE_TEST_SKPARAGRAPH": "1",
+      "MIRAGE_TEST_SKPARAGRAPH_ANDROID_PADDING": "1",
+      "MIRAGE_TEST_SKPARAGRAPH_NO_FONT_LEADING": "1",
+      "MIRAGE_TEST_SKPARAGRAPH_ROUTE": "complex-or-explicit-font",
+      "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": "1"
+    }
+  },
+  "runtimeArtifactId": 15968432353,
+  "status": "First hosted typography and timing run completed. Raster capture failed before rendering because the upstream checkout lacked the external tester REPL patch. Repair and full rerun tracked separately.",
+  "runId": 47603871394,
+  "repairRunId": 47606240839
+}
