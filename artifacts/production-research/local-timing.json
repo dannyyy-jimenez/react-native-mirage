@@ -1,0 +1,151 @@
+{
+  "scope": "Same-binary standalone local 3\u00d7 retained public repeat. Each mode has three fresh sessions, one warmup and 35 measured requests per session. Startup is process-cold with existing disk caches.",
+  "runtimeArtifactId": 15968432353,
+  "testerSha256": "fb36df8daa6e49f263a768d97f96952b81e10e0cb98c7bbe9d5eb634065f5b28",
+  "hardware": {
+    "architecture": "x64",
+    "kernel": "6.18.64",
+    "cpuModels": [
+      "AMD EPYC 9V74 80-Core Processor"
+    ],
+    "logicalCpus": 5,
+    "availableParallelism": 4,
+    "totalMemoryBytes": 18882637824,
+    "cpuAffinity": "0-4"
+  },
+  "rawSha256": "836f35ce493bbc54e11145e978a67b6ef2cb6df24d8e33a224c00cca29274f88",
+  "rows": [
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 445940,
+        "p95": 446136,
+        "p99": 446136
+      },
+      "mode": "control",
+      "retainedRequestsPerSecond": 29.283696053979863,
+      "phasesMs": {
+        "session_host_startup": {
+          "count": 3,
+          "p50": 5274.669065,
+          "p95": 11199.261254,
+          "p99": 11199.261254
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 151.0401810000003,
+          "p95": 156.5743339999999,
+          "p99": 156.5743339999999
+        },
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 30.002560999999332,
+          "p95": 62.61447099999987,
+          "p99": 66.49268499999926
+        },
+        "session_retained_batch": {
+          "count": 3,
+          "p50": 1099.7875090000007,
+          "p95": 1389.2872960000004,
+          "p99": 1389.2872960000004
+        }
+      },
+      "encodedPngHashes": [
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46",
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46",
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46"
+      ]
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 399464,
+        "p95": 441520,
+        "p99": 441520
+      },
+      "mode": "qualified",
+      "retainedRequestsPerSecond": 31.36958217298171,
+      "phasesMs": {
+        "session_host_startup": {
+          "count": 3,
+          "p50": 4680.818823,
+          "p95": 4735.517282000001,
+          "p99": 4735.517282000001
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 107.40212299999985,
+          "p95": 121.47075700000005,
+          "p99": 121.47075700000005
+        },
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 29.443253000000368,
+          "p95": 48.35091300000022,
+          "p99": 58.57694300000003
+        },
+        "session_retained_batch": {
+          "count": 3,
+          "p50": 1099.3788829999994,
+          "p95": 1206.7605759999997,
+          "p99": 1206.7605759999997
+        }
+      },
+      "encodedPngHashes": [
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46",
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46",
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46"
+      ]
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 423412,
+        "p95": 427548,
+        "p99": 427548
+      },
+      "mode": "candidate",
+      "retainedRequestsPerSecond": 29.236118715267033,
+      "phasesMs": {
+        "session_host_startup": {
+          "count": 3,
+          "p50": 4563.248682,
+          "p95": 4681.753317,
+          "p99": 4681.753317
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 148.38137900000038,
+          "p95": 162.65047099999992,
+          "p99": 162.65047099999992
+        },
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 29.394514000000527,
+          "p95": 61.526762999999846,
+          "p99": 63.159262000000126
+        },
+        "session_retained_batch": {
+          "count": 3,
+          "p50": 1208.0299690000002,
+          "p95": 1213.7165480000003,
+          "p99": 1213.7165480000003
+        }
+      },
+      "encodedPngHashes": [
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46",
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46",
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46"
+      ]
+    }
+  ]
+}
