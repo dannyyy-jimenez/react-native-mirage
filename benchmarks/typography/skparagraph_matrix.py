@@ -411,7 +411,8 @@ def timings(out, fonts):
     if result.is_file():
         raw = json.loads(result.read_text())
         phases = ("session_host_to_png", "session_frame_round_trip", "sync_render_and_mount", "native_skparagraph_layout",
-                  "native_cpu_rasterization", "native_png_encoding", "png_encode_and_write")
+                  "native_cpu_rasterization", "native_png_encoding", "png_encode_and_write",
+                  "session_host_startup", "session_first_host_to_png", "session_retained_batch")
         rows = []
         for row in raw["results"]:
             summary = {key: row[key] for key in ("attempted", "passed", "failed", "peakRssKiB")}
@@ -419,6 +420,10 @@ def timings(out, fonts):
             summary["mode"] = row["scenario"]["mode"]
             summary["comparisonClass"] = row["scenario"]["comparisonClass"]
             summary["phasesMs"] = {phase: row["phasesMs"].get(phase) for phase in phases}
+            warm = [phase["durationMs"] for sample in row["samples"] if sample["status"] == "passed"
+                    for phase in sample["phases"] if phase["phase"] == "session_retained_batch"]
+            measured = (summary["phasesMs"].get("session_host_to_png") or {}).get("count", 0)
+            summary["retainedRequestsPerSecond"] = measured * 1000 / sum(warm) if sum(warm) > 0 else None
             summary["encodedPngHashes"] = sorted({
                 sample["pngSha256"] for sample in row["samples"] if sample["pngSha256"] is not None
             })

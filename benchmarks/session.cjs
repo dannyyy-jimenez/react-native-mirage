@@ -48,7 +48,9 @@ async function measure(output, fixture, requests, configuration) {
     record('session_host_startup', performance.now() - started);
     for (const [key, phase] of Object.entries(startupPhases)) record(phase, ready.phases[key]);
 
+    let batchStart;
     for (let index = 0; index <= requests; index++) {
+      if (index === 1) batchStart = performance.now();
       const id = String(index);
       const start = performance.now();
       const response = await worker.send({id});
@@ -70,6 +72,7 @@ async function measure(output, fixture, requests, configuration) {
         await recordRss('metro_host_rss_kib', ready.hostPid, index);
       }
     }
+    record('session_retained_batch', performance.now() - batchStart);
     await fs.copyFile(path.join(directory, requests + '.png'), output);
     abort = false;
   } finally {
