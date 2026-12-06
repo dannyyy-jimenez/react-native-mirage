@@ -5,11 +5,14 @@
       "title": "Production component and screen compatibility",
       "hypothesis": "Unchanged application code can render through reusable adapters with deterministic providers.",
       "implementation": "Run an isolated private suite against the default and qualified paragraph paths.",
-      "result": "The private report records output, failure reasons, and module limitations per case.",
+      "result": "The private report records actual output and limitations per case. An independent public capability probe rendered a deterministic frame and reported Intl.NumberFormat unavailable in the tested Fantom host.",
       "limitations": "Private source, screenshots, names, and measurements stay outside the public bundle. Native fidelity requires matching local captures.",
       "recommendation": "Prioritize reproducible blockers and preserve genuine failed cases.",
       "evidence": [
-        "docs/PRODUCTION_BENCHMARK_PROTOCOL.md"
+        "docs/PRODUCTION_BENCHMARK_PROTOCOL.md",
+        "docs/INTL_NUMBER_FORMAT_CAPABILITY.md",
+        "artifacts/production-intl/baseline.json",
+        "artifacts/production-intl/baseline-3x.png"
       ]
     },
     {
