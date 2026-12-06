@@ -61,3 +61,12 @@ Treat each as a hypothesis until frozen and reserved cases confirm it.
 Benchmark individual switches and their cumulative interaction against
 the same controls, then prepare one draft with the measured trade-offs.
 [Protocol and experiment registry](docs/TYPOGRAPHY_RESEARCH.md)
+
+## Production fidelity and compatibility
+
+Measure unchanged private production components and screens alongside the
+frozen public control. Prioritize render success, native dependencies, and
+effects and typography common in those workflows. Preserve complex-script
+regressions as tracked limitations. Review isolated experiments and their
+interactions before recommending defaults.
+[Production fidelity protocol](docs/PRODUCTION_BENCHMARK_PROTOCOL.md)
