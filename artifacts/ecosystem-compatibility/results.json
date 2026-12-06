@@ -69,5 +69,51 @@
         255
       ]
     }
-  ]
+  ],
+  "svg": {
+    "package": "react-native-svg@15.11.2",
+    "packageSha256": "710102bf24130023335220598db8a415a23628eb84143bb92eddb2596531f4c1",
+    "png": "svg-unsupported.png",
+    "captures": [
+      {
+        "profile": "iphone-16-pro",
+        "pngSha256": "8f148907a8eb87d2eb58cca1575116e160220fa620c6f61c8c74d7109511ddc2",
+        "decodedRgbaSha256": "adea5e0a9361c2700525b2452f81230a0f5c1fb310669e1a5b1d779143b9e297",
+        "pngSize": [
+          24,
+          24
+        ],
+        "expectedRedPixels": 576,
+        "actualRedPixels": 0,
+        "actualWhitePixels": 576,
+        "repeatedPngBytesEqual": true,
+        "requestTypes": [
+          "ready",
+          "rendered",
+          "rendered"
+        ],
+        "status": "unsupported"
+      },
+      {
+        "profile": "android-15-reference",
+        "pngSha256": "8f148907a8eb87d2eb58cca1575116e160220fa620c6f61c8c74d7109511ddc2",
+        "decodedRgbaSha256": "adea5e0a9361c2700525b2452f81230a0f5c1fb310669e1a5b1d779143b9e297",
+        "pngSize": [
+          24,
+          24
+        ],
+        "expectedRedPixels": 576,
+        "actualRedPixels": 0,
+        "actualWhitePixels": 576,
+        "repeatedPngBytesEqual": true,
+        "requestTypes": [
+          "ready",
+          "rendered",
+          "rendered"
+        ],
+        "status": "unsupported"
+      }
+    ],
+    "diagnostic": "Expected known red square is absent despite successful render protocol."
+  }
 }

@@ -38,3 +38,31 @@ and the same runtime. The regression test also checks actual PNG color
 samples at both densities.
 
 [Probe images and provenance](../artifacts/ecosystem-compatibility)
+
+## SVG Fabric components
+
+A separate 24 dp synthetic SVG probe uses the exact Fabric leaf modules
+from `react-native-svg@15.11.2`. It asks these modules to paint a red
+square over white. The iOS and Android profiles returned the same PNG
+with all 576 pixels white. The render protocol reported success and
+offered no SVG coverage diagnostic. Inspection of the pinned Fabric
+registry shows an unimplemented-view fallback for missing descriptors,
+which can leave no visible content in Release. A PNG success should
+therefore be paired with a known expected paint check for this family.
+
+A direct host view lookup probe separately reported a missing
+`RNSVGPath` view config and a render-request error despite a zero host
+exit code. The raw package probe defines the coverage classification:
+SVG vector painting remains unsupported.
+
+Stage the exact pinned public dependency before entering loopback-only
+capture isolation.
+
+```sh
+bash fixtures/ecosystem-svg-probe/stage.sh /tmp/mirage-svg-fixture
+printf '%s\n' '{"id":"first"}' | env MIRAGE_RENDER_MODE=component \
+  MIRAGE_COMPONENT_SIZE=24x24 MIRAGE_PIXEL_DENSITY=1 MIRAGE_PREVIEW_ENCODING=fast \
+  scripts/render.sh --session /tmp/mirage-svg-output /tmp/mirage-svg-fixture
+```
+
+[Negative PNG evidence](../artifacts/ecosystem-compatibility/svg-unsupported.png) · [Fabric fallback source](https://github.com/react/react-native/blob/d1204acd5c8fce70bcb53c76dbf304a78fd22887/packages/react-native/ReactCommon/react/renderer/componentregistry/ComponentDescriptorRegistry.cpp)
