@@ -67,3 +67,40 @@ contained-image coverage opt-in while wider regressions and Android
 effects remain under evaluation. Obtain matching private native
 captures within an approved private environment before quantifying
 production visual fidelity.
+
+## Canonical hosted run
+
+GitHub Actions run 47606240839 measured Mirage `2170c40` with the
+checksummed Linux Release tester above. It completed 2,940 retained
+requests across the public matrix and raster arms with zero failed
+sessions. All 30 matrix capture pairs and all eight raster capture
+pairs reproduced their encoded PNGs. The 19 untargeted raster
+holdouts matched decoded pixels.
+
+| Retained 3× device, 105 requests per arm | p50 | p95 | p99 |
+| --- | ---: | ---: | ---: |
+| Same-run default | 28.90 ms | 39.92 ms | 42.98 ms |
+| Qualified paragraph routing | 24.62 ms | 30.87 ms | 36.23 ms |
+| Combined experimental candidate | 25.15 ms | 31.44 ms | 36.09 ms |
+
+The first hosted run reported 35.58 ms for the candidate and 36.03 ms
+for its default on different hardware. The local run above measured
+29.39 ms. The 35 ms median target passed on two measured hosts and
+missed on the first hosted run. These results are separate runs.
+
+Frozen content SSIM remained 0.9427 on iOS and 0.9169 on Android, with
+27/30 measured and three explicit unsupported cases per platform.
+Mean content LPIPS remained 0.0691 and 0.1320, respectively. The
+registered-font paragraph configuration scored 0.9720 iOS and 0.9426
+Android on the separate multilingual crops. It matched 10/10 and 9/10
+line breaks, respectively. Maximum measured baseline deviation was
+0.84 dp iOS and 2.76 dp Android. The image coverage flag preserved
+these measurements. The broad fidelity targets remain unmet.
+
+The first hosted run's standalone raster setup stopped before drawing
+because the checked-out REPL lacked the external tester path patch.
+CI now applies that existing patch for independently launched render
+repeats. No runtime rebuild or benchmark threshold change was needed.
+[First run measurements](../artifacts/production-research/hosted-checkpoint.json)
+[Canonical metrics](../artifacts/production-research/canonical-summary.json)
+[Canonical interactive archive](https://github.com/dannyyy-jimenez/react-native-mirage/actions/runs/47606240839/artifacts/15969908280)
