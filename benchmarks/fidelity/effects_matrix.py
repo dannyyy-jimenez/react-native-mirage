@@ -31,6 +31,43 @@ def variant_env(flags):
                 MIRAGE_PIXEL_DENSITY="3", MIRAGE_PREVIEW_ENCODING="fast")
 
 
+def frozen_hypotheses(reference_path, control_path, fixture_path):
+    sources = {"native": reference_path, "control": control_path}
+    frames = {mode: load_pixels(path, normalize_srgb=True) for mode, path in sources.items()}
+    fixture = json.loads(fixture_path.read_text())
+    density = fixture["deviceScale"]
+    crops = {case["id"]: np.s_[y:y+h, x:x+w]
+             for case in fixture["cases"]
+             for x, y, w, h in [[round(value * density) for value in case["rectDp"]]]}
+    # These geometry labels come from the frozen raster-expanded fixture.
+    # Its rounded clipping child begins 16 + 22 dp from the swatch's left.
+    left = (16 + 22) * density
+    clip = {}
+    for mode, pixels in frames.items():
+        transparent = pixels[crops["rounded-clip-transparent"]][:, left:]
+        opaque = pixels[crops["rounded-clip-background"]][:, left:]
+        delta = np.max(np.abs(transparent.astype(np.int16) - opaque), axis=2)
+        clip[mode] = {"changedPixelCount": int(np.count_nonzero(delta)),
+                      "maxChannelDifference": int(delta.max())}
+    region = crops["contain-magnified"]
+    native, control = frames["native"][region], frames["control"][region]
+    delta = np.max(np.abs(native.astype(np.int16) - control), axis=2)
+    pixels_above_five = np.count_nonzero(delta > 5, axis=0)
+    columns = np.flatnonzero(pixels_above_five)
+    return {
+        "scope": "Frozen public raster-expanded source observations",
+        "inputHashes": {mode: sha(path) for mode, path in sources.items()},
+        "fixtureSha256": sha(fixture_path),
+        "groupedClip": {"childSideComparisonStartPx": left,
+                        "transparentVsOpaqueBySource": clip},
+        "containMagnified": {"thresholdExclusiveChannelValues": 5,
+                             "columnsPx": [int(column) for column in columns],
+                             "pixelsPerColumn": [int(pixels_above_five[column]) for column in columns],
+                             "maxChannelDifference": int(delta.max())},
+        "shadowElevation": {"status": "unmeasured", "reason": "No matched frozen reference"},
+    }
+
+
 def check_runtime(runtime):
     tester = runtime / "fantom_tester"
     binary = tester.read_bytes()
@@ -130,12 +167,21 @@ def benchmark(output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--runtime", type=Path, required=True)
+    parser.add_argument("--runtime", type=Path)
+    parser.add_argument("--frozen-only", action="store_true")
     parser.add_argument("--lpips", action="store_true")
     parser.add_argument("--timings", action="store_true")
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
+    frozen = ROOT / "artifacts/native-raster-expanded"
+    fixture = ROOT / "fixtures/raster-expanded/cases.json"
+    if args.frozen_only:
+        controls = frozen_hypotheses(frozen / "ios-rn088.png", frozen / "mirage-main.png", fixture)
+        (output / "frozen-controls.json").write_text(json.dumps(controls, indent=2) + "\n")
+        return 0
+    if args.runtime is None:
+        parser.error("--runtime is required for the paired comparison")
     runtime = args.runtime.resolve()
     os.environ.update(MIRAGE_RUNTIME_ROOT=str(runtime), MIRAGE_FANTOM_RELEASE_DIR=str(runtime))
     evidence = {"schemaVersion": 1, "mirageCommit": subprocess.check_output(

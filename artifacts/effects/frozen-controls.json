@@ -1,0 +1,37 @@
+{
+  "scope": "Frozen public raster-expanded source observations",
+  "inputHashes": {
+    "native": "d4875a1d748fda96aeaa4e780cff4ccb71c9c0f28447cdb73b6ad9de6ec44eda",
+    "control": "1baad66a94e851ced4a06b0647d2ffeed409019415ea10a6c8555f3bf8995199"
+  },
+  "fixtureSha256": "7e59270dcd5140789d23fdde7e638a5319bd8a7d30eb32c07db6e85379a1ed93",
+  "groupedClip": {
+    "childSideComparisonStartPx": 114,
+    "transparentVsOpaqueBySource": {
+      "native": {
+        "changedPixelCount": 0,
+        "maxChannelDifference": 0
+      },
+      "control": {
+        "changedPixelCount": 239,
+        "maxChannelDifference": 54
+      }
+    }
+  },
+  "containMagnified": {
+    "thresholdExclusiveChannelValues": 5,
+    "columnsPx": [
+      130,
+      229
+    ],
+    "pixelsPerColumn": [
+      198,
+      198
+    ],
+    "maxChannelDifference": 102
+  },
+  "shadowElevation": {
+    "status": "unmeasured",
+    "reason": "No matched frozen reference"
+  }
+}
