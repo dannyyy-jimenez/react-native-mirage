@@ -1,0 +1,518 @@
+{
+  "classification": "Exploratory public CPU renderer measurement",
+  "baseMirageRevision": "d15e32c7dad9ca550672e42c359e6188b53e9151",
+  "startedAt": "2026-12-06T03:12:12.948Z",
+  "hardware": {
+    "architecture": "x64",
+    "kernel": "6.18.64",
+    "cpuModels": [
+      "AMD EPYC 9V74 80-Core Processor"
+    ],
+    "logicalCpus": 5,
+    "availableParallelism": 4,
+    "totalMemoryBytes": 18882637824,
+    "cpuAffinity": "0-4"
+  },
+  "nodeVersion": "v24.22.3",
+  "supervisorCompiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "configuration": "Release retained 3\u00d7, one warmup/35 samples per fresh session, fast PNG level 1/no filter",
+  "filesystem": {
+    "nativeJob": "overlay",
+    "requestedOutput": "tmpfs",
+    "nativeJobDevice": 27,
+    "requestedOutputDevice": 26
+  },
+  "rawJsonSha256": "cf6bb3e5db03919be514a203894fb4a6117752699a370ae422c788836b946be7",
+  "inputSha256": {
+    "runtime/session.cjs": "214b8aac96f5d87b905455584fab718782073e4092be4ca4d2fa6778bb96ba70",
+    "runtime/session-png.cjs": "7d113eab0d8b933090710149c48763922d95afefb0dce1e0c38de655565c70ba",
+    "fixtures/device.js": "98a79e72cf0fcdcddfd878cc4987de2c32c3e61476ee94290ff3c4e3a6f61217",
+    "fixtures/capture.js": "99424ef2fb1dc02f5000dd1d7a27a250106a42eb88ac4afef2225dfba435e851",
+    "profiles/iphone-16-pro.json": "9efb29491c6501ce8f1d727a4396b6c59691add71cde1d787dc6d9824aacacca"
+  },
+  "modes": {
+    "buffer": {
+      "sessionsAttempted": 3,
+      "sessionsPassed": 3,
+      "warmRequestsWithHostToPngSamples": 105,
+      "finalPngSha256": [
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46",
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46",
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46"
+      ],
+      "phaseMs": {
+        "session_host_startup": {
+          "count": 3,
+          "p50": 4837.707238999999,
+          "p95": 11649.635330000001,
+          "p99": 11649.635330000001
+        },
+        "metro_server_startup": {
+          "count": 3,
+          "p50": 2189.56387,
+          "p95": 2913.883829,
+          "p99": 2913.883829
+        },
+        "metro_warmup_bundle": {
+          "count": 3,
+          "p50": 564.0241999999998,
+          "p95": 7233.495475,
+          "p99": 7233.495475
+        },
+        "runtime_initialization": {
+          "count": 3,
+          "p50": 105.40949600000022,
+          "p95": 144.802318,
+          "p99": 144.802318
+        },
+        "metro_fixture_bundle": {
+          "count": 3,
+          "p50": 1248.2708579999999,
+          "p95": 1309.8646759999997,
+          "p99": 1309.8646759999997
+        },
+        "session_fixture_load": {
+          "count": 3,
+          "p50": 94.55379300000004,
+          "p95": 104.38815699999941,
+          "p99": 104.38815699999941
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 146.88463199999933,
+          "p95": 155.80176699999902,
+          "p99": 155.80176699999902
+        },
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 29.968581999999515,
+          "p95": 55.97180599999956,
+          "p99": 63.3139629999996
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 28.49449999999979,
+          "p95": 54.06651099999999,
+          "p99": 61.73750199999995
+        },
+        "session_host_render": {
+          "count": 105,
+          "p50": 29.53541899999982,
+          "p95": 55.38353999999981,
+          "p99": 62.68433600000026
+        },
+        "native_bitmap_allocate_clear": {
+          "count": 105,
+          "p50": 0.96458,
+          "p95": 27.7416,
+          "p99": 30.0792
+        },
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 4.62239,
+          "p95": 5.04377,
+          "p99": 8.72509
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 15.7416,
+          "p95": 17.3959,
+          "p99": 23.7327
+        },
+        "native_compressed_stream_materialization": {
+          "count": 105,
+          "p50": 0.013239,
+          "p95": 0.055021,
+          "p99": 0.357586
+        },
+        "native_compressed_vector_copy": {
+          "count": 105,
+          "p50": 0.003105,
+          "p95": 0.011387,
+          "p99": 0.038206
+        },
+        "native_png_file_io": {
+          "count": 105,
+          "p50": 0.184442,
+          "p95": 0.501869,
+          "p99": 2.21535
+        },
+        "surface_prepare": {
+          "count": 105,
+          "p50": 0.06061999872326851,
+          "p95": 0.09232600033283234,
+          "p99": 0.105444997549057
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 2.599736001342535,
+          "p95": 3.64597599953413,
+          "p99": 4.666517999023199
+        },
+        "rasterization": {
+          "count": 105,
+          "p50": 7.749416001141071,
+          "p95": 33.034362997859716,
+          "p99": 36.536387998610735
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 16.020165998488665,
+          "p95": 17.77641300112009,
+          "p99": 24.064497999846935
+        },
+        "surface_teardown": {
+          "count": 105,
+          "p50": 0.5816259980201721,
+          "p95": 1.1585449986159801,
+          "p99": 1.711488999426365
+        },
+        "host_png_read_io": {
+          "count": 105,
+          "p50": 0.2990300000001298,
+          "p95": 0.6035130000000208,
+          "p99": 1.5215890000008585
+        },
+        "host_png_publish_io": {
+          "count": 105,
+          "p50": 0.2485659999983909,
+          "p95": 0.6822339999998803,
+          "p99": 0.9886449999994511
+        }
+      },
+      "peakTotalRssKiBBySession": [
+        434504,
+        422080,
+        405932
+      ],
+      "peakHostRssKiBBySession": [
+        431548,
+        422348,
+        406292
+      ],
+      "sequentialRequestsPerSecondExcludingStartupAndHarnessWork": 29.96993291312726
+    },
+    "link": {
+      "sessionsAttempted": 3,
+      "sessionsPassed": 3,
+      "warmRequestsWithHostToPngSamples": 105,
+      "finalPngSha256": [
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46",
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46",
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46"
+      ],
+      "phaseMs": {
+        "session_host_startup": {
+          "count": 3,
+          "p50": 5606.409293000001,
+          "p95": 5918.520402,
+          "p99": 5918.520402
+        },
+        "metro_server_startup": {
+          "count": 3,
+          "p50": 2449.591657,
+          "p95": 2626.835645,
+          "p99": 2626.835645
+        },
+        "metro_warmup_bundle": {
+          "count": 3,
+          "p50": 734.486962,
+          "p95": 963.5565799999999,
+          "p99": 963.5565799999999
+        },
+        "runtime_initialization": {
+          "count": 3,
+          "p50": 107.67111399999976,
+          "p95": 113.79519500000015,
+          "p99": 113.79519500000015
+        },
+        "metro_fixture_bundle": {
+          "count": 3,
+          "p50": 1501.0551069999997,
+          "p95": 1698.7235610000002,
+          "p99": 1698.7235610000002
+        },
+        "session_fixture_load": {
+          "count": 3,
+          "p50": 123.33610099999987,
+          "p95": 244.90779999999995,
+          "p99": 244.90779999999995
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 130.6448049999999,
+          "p95": 158.16009500000018,
+          "p99": 158.16009500000018
+        },
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 29.627110000000357,
+          "p95": 58.536247,
+          "p99": 63.7284380000001
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 28.15483099999983,
+          "p95": 57.128544999999576,
+          "p99": 62.338025999999445
+        },
+        "session_host_render": {
+          "count": 105,
+          "p50": 29.207632999999987,
+          "p95": 58.081897999999455,
+          "p99": 63.33397200000036
+        },
+        "native_bitmap_allocate_clear": {
+          "count": 105,
+          "p50": 0.93099,
+          "p95": 29.6617,
+          "p99": 31.3929
+        },
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 4.64412,
+          "p95": 5.58798,
+          "p99": 6.45582
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 15.7794,
+          "p95": 19.0183,
+          "p99": 21.0017
+        },
+        "native_compressed_stream_materialization": {
+          "count": 105,
+          "p50": 0.011718,
+          "p95": 0.049322,
+          "p99": 0.358758
+        },
+        "native_compressed_vector_copy": {
+          "count": 105,
+          "p50": 0.003335,
+          "p95": 0.010075,
+          "p99": 0.016775
+        },
+        "native_png_file_io": {
+          "count": 105,
+          "p50": 0.1501,
+          "p95": 0.556899,
+          "p99": 0.695334
+        },
+        "surface_prepare": {
+          "count": 105,
+          "p50": 0.055942997336387634,
+          "p95": 0.10099799931049347,
+          "p99": 0.13413700088858604
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 2.549632001668215,
+          "p95": 3.835122998803854,
+          "p99": 4.139541998505592
+        },
+        "rasterization": {
+          "count": 105,
+          "p50": 7.653473999351263,
+          "p95": 35.92119799926877,
+          "p99": 38.08195899799466
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 15.989340998232365,
+          "p95": 19.691887002438307,
+          "p99": 21.397656999528408
+        },
+        "surface_teardown": {
+          "count": 105,
+          "p50": 0.5567190013825893,
+          "p95": 1.2096300013363361,
+          "p99": 1.8060279972851276
+        },
+        "host_png_read_io": {
+          "count": 105,
+          "p50": 0.26976699999977427,
+          "p95": 0.5213379999995595,
+          "p99": 4.005283999999847
+        },
+        "host_png_publish_io": {
+          "count": 105,
+          "p50": 0.43448999999964144,
+          "p95": 0.873305000000073,
+          "p99": 3.9385659999998097
+        }
+      },
+      "peakTotalRssKiBBySession": [
+        400868,
+        401340,
+        417012
+      ],
+      "peakHostRssKiBBySession": [
+        401400,
+        401860,
+        411736
+      ],
+      "sequentialRequestsPerSecondExcludingStartupAndHarnessWork": 29.38423749458125
+    },
+    "direct": {
+      "sessionsAttempted": 3,
+      "sessionsPassed": 3,
+      "warmRequestsWithHostToPngSamples": 105,
+      "finalPngSha256": [
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46",
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46",
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46"
+      ],
+      "phaseMs": {
+        "session_host_startup": {
+          "count": 3,
+          "p50": 4799.620841,
+          "p95": 5140.941929,
+          "p99": 5140.941929
+        },
+        "metro_server_startup": {
+          "count": 3,
+          "p50": 2352.2640389999997,
+          "p95": 2529.0379839999996,
+          "p99": 2529.0379839999996
+        },
+        "metro_warmup_bundle": {
+          "count": 3,
+          "p50": 492.0099989999999,
+          "p95": 644.865448,
+          "p99": 644.865448
+        },
+        "runtime_initialization": {
+          "count": 3,
+          "p50": 99.72398599999997,
+          "p95": 105.49723500000027,
+          "p99": 105.49723500000027
+        },
+        "metro_fixture_bundle": {
+          "count": 3,
+          "p50": 1207.4392939999998,
+          "p95": 1246.9117340000003,
+          "p99": 1246.9117340000003
+        },
+        "session_fixture_load": {
+          "count": 3,
+          "p50": 104.59684900000047,
+          "p95": 133.76648999999998,
+          "p99": 133.76648999999998
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 132.94819899999948,
+          "p95": 187.18052200000056,
+          "p99": 187.18052200000056
+        },
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 30.080267999999705,
+          "p95": 57.73064500000055,
+          "p99": 67.10380999999961
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 29.054767999999967,
+          "p95": 56.52038399999947,
+          "p99": 65.69182200000068
+        },
+        "session_host_render": {
+          "count": 105,
+          "p50": 29.63261599999987,
+          "p95": 57.25617599999987,
+          "p99": 66.65376799999922
+        },
+        "native_bitmap_allocate_clear": {
+          "count": 105,
+          "p50": 1.02999,
+          "p95": 26.2082,
+          "p99": 32.8534
+        },
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 4.67752,
+          "p95": 5.31262,
+          "p99": 5.86294
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 16.023,
+          "p95": 17.7995,
+          "p99": 20.0873
+        },
+        "native_compressed_stream_materialization": {
+          "count": 105,
+          "p50": 0.012058,
+          "p95": 0.106647,
+          "p99": 0.416413
+        },
+        "native_compressed_vector_copy": {
+          "count": 105,
+          "p50": 0.003445,
+          "p95": 0.010445,
+          "p99": 0.174758
+        },
+        "native_png_file_io": {
+          "count": 105,
+          "p50": 0.123612,
+          "p95": 0.502776,
+          "p99": 0.558261
+        },
+        "surface_prepare": {
+          "count": 105,
+          "p50": 0.05658300220966339,
+          "p95": 0.10864999890327454,
+          "p99": 0.17230400070548058
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 2.5912050008773804,
+          "p95": 3.1012349985539913,
+          "p99": 3.6632109992206097
+        },
+        "rasterization": {
+          "count": 105,
+          "p50": 7.82065200060606,
+          "p95": 32.90998400002718,
+          "p99": 39.502847999334335
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 16.408562999218702,
+          "p95": 18.057366002351046,
+          "p99": 20.953529000282288
+        },
+        "surface_teardown": {
+          "count": 105,
+          "p50": 0.5590929985046387,
+          "p95": 1.5635810010135174,
+          "p99": 1.7719090022146702
+        },
+        "host_png_read_io": {
+          "count": 105,
+          "p50": 0.3189590000001772,
+          "p95": 0.47572000000036496,
+          "p99": 0.6639070000001084
+        },
+        "host_png_publish_io": {
+          "count": 105,
+          "p50": 0.047739999999976135,
+          "p95": 0.08084899999994377,
+          "p99": 0.2037899999995716
+        }
+      },
+      "peakTotalRssKiBBySession": [
+        410728,
+        404320,
+        435188
+      ],
+      "peakHostRssKiBBySession": [
+        410612,
+        404352,
+        435400
+      ],
+      "sequentialRequestsPerSecondExcludingStartupAndHarnessWork": 29.56074768629755
+    }
+  }
+}
