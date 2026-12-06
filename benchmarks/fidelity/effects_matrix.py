@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 
@@ -94,6 +95,7 @@ def render_suite(suite, output, scorer):
     background = [*bytes.fromhex(layout["background"][1:]), 255]
     target = output / suite
     target.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(native_path, target / "native.png")
     variants, images = {}, {}
     for mode, flags in MODES.items():
         variants[mode] = {"flags": dict(zip(FLAGS, flags, strict=True))}
