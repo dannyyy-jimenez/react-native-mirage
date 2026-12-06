@@ -1,0 +1,1677 @@
+{
+  "schemaVersion": 1,
+  "baselineRevision": "d15e32c7dad9ca550672e42c359e6188b53e9151",
+  "releaseArtifact": 15957329031,
+  "testerSha256": "f0db90e16b2e034bad570abab3326d968e7d71ea44aabc61829a7b9bf7c89e14",
+  "nativeFidelity": "unmeasured",
+  "latency": "unmeasured",
+  "fontFilesSha256": {
+    "Inter-OFL.txt": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+    "Roboto-OFL.txt": "061402327a96aadb0bfb694a960ed289ecd38d383e396243831ab81feb109c41",
+    "inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+    "manifest.json": "54eda16d364d7334de1fa59acd92b02bc34e3adab8e72999e7e0b09a8b1c36f0",
+    "roboto.ttf": "d7598e12c5dbef095ff8272cfc55da0250bd07fbdecbac8a530b9b277872a134"
+  },
+  "fixtureSha256": "449171a34eab198ee2656090f064bf74d010c38157cc4ab7a822ab67ed3db821",
+  "profileSha256": {
+    "iphone-16-pro": "9efb29491c6501ce8f1d727a4396b6c59691add71cde1d787dc6d9824aacacca",
+    "android-15-reference": "965294c53970a96a25c347b750f34f91e55e19bf52bdadc72de0b2f65dc1f3e9"
+  },
+  "configuration": {
+    "stock": {
+      "MIRAGE_TEST_SKPARAGRAPH": "0"
+    },
+    "selective": {
+      "MIRAGE_TEST_SKPARAGRAPH": "1",
+      "MIRAGE_TEST_SKPARAGRAPH_ROUTE": "complex-or-explicit-font",
+      "MIRAGE_TEST_SKPARAGRAPH_ANDROID_PADDING": "1",
+      "MIRAGE_TEST_SKPARAGRAPH_NO_FONT_LEADING": "1"
+    }
+  },
+  "platforms": {
+    "ios": {
+      "status": "measured-linux-only",
+      "stock": {
+        "pngSha256": "04436dec3cf985dfd37aa964ac2572bf558e0912fd69cea6d633f300861ad52a",
+        "decodedRgbSha256": "279912eacaba0a20e6a1c6a34adf668c7e9f3fc9b4057b5f8eb04d158a3e0b9f",
+        "repeatIdentical": true,
+        "encoder": {
+          "requested": "fast",
+          "selected": "fast",
+          "controlsAvailable": true,
+          "level": 1,
+          "filter": "none"
+        },
+        "callbacks": {
+          "system-wrap": {
+            "lines": [
+              {
+                "text": "Profile ",
+                "x": 0,
+                "y": 0,
+                "width": 69.02099609375,
+                "height": 22,
+                "descender": 3.110107421875,
+                "capHeight": 12.390625,
+                "ascender": 18.889892578125,
+                "xHeight": 9.296875
+              },
+              {
+                "text": "details and ",
+                "x": 0,
+                "y": 22,
+                "width": 112.64990234375,
+                "height": 22,
+                "descender": 3.110107421875,
+                "capHeight": 12.390625,
+                "ascender": 18.889892578125,
+                "xHeight": 9.296875
+              },
+              {
+                "text": "delivery",
+                "x": 0,
+                "y": 44,
+                "width": 77.4296875,
+                "height": 22,
+                "descender": 3.110107421875,
+                "capHeight": 12.390625,
+                "ascender": 18.889892578125,
+                "xHeight": 9.296875
+              }
+            ],
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 66
+            }
+          },
+          "inter-wrap": {
+            "lines": [
+              {
+                "text": "Profile details ",
+                "x": 0,
+                "y": 0,
+                "width": 114.0859375,
+                "height": 22,
+                "descender": 2.765625,
+                "capHeight": 12.3681640625,
+                "ascender": 19.234375,
+                "xHeight": 9.2802734375
+              },
+              {
+                "text": "and delivery",
+                "x": 0,
+                "y": 22,
+                "width": 98.75439453125,
+                "height": 22,
+                "descender": 2.765625,
+                "capHeight": 12.3681640625,
+                "ascender": 19.234375,
+                "xHeight": 9.2802734375
+              }
+            ],
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 44
+            }
+          },
+          "roboto-wrap": {
+            "lines": [
+              {
+                "text": "Profile details ",
+                "x": 0,
+                "y": 0,
+                "width": 108.2587890625,
+                "height": 22,
+                "descender": 3.1142578125,
+                "capHeight": 12.0859375,
+                "ascender": 18.8857421875,
+                "xHeight": 8.9814453125
+              },
+              {
+                "text": "and delivery",
+                "x": 0,
+                "y": 22,
+                "width": 90.3623046875,
+                "height": 22,
+                "descender": 3.1142578125,
+                "capHeight": 12.0859375,
+                "ascender": 18.8857421875,
+                "xHeight": 8.9814453125
+              }
+            ],
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 44
+            }
+          },
+          "system-placeholder": {
+            "layout": {
+              "x": 0,
+              "y": 83.66666412353516,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "system-entered": {
+            "layout": {
+              "x": 0,
+              "y": 132.6666717529297,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "inter-placeholder": {
+            "layout": {
+              "x": 0,
+              "y": 61.66666793823242,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "inter-entered": {
+            "layout": {
+              "x": 0,
+              "y": 110.66666412353516,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "roboto-placeholder": {
+            "layout": {
+              "x": 0,
+              "y": 61.66666793823242,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "roboto-entered": {
+            "layout": {
+              "x": 0,
+              "y": 110.66666412353516,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "align-top": {
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 95
+            }
+          },
+          "align-center": {
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 95
+            }
+          },
+          "align-bottom": {
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 95
+            }
+          },
+          "masked-0": {
+            "layout": {
+              "x": 0,
+              "y": 0,
+              "width": 53,
+              "height": 42
+            }
+          },
+          "masked-1": {
+            "layout": {
+              "x": 0,
+              "y": 48,
+              "width": 160,
+              "height": 42
+            }
+          },
+          "masked-2": {
+            "layout": {
+              "x": 0,
+              "y": 96,
+              "width": 99,
+              "height": 42
+            }
+          }
+        },
+        "diagnostics": []
+      },
+      "selective": {
+        "pngSha256": "d12b1286404474341db9cbe772d76ceeb23591a6fc7faa742dc8c204aff5d51e",
+        "decodedRgbSha256": "4fa45813fee70340245c1e4235b76de7b17c625b2c23278297b9cc02948c06c8",
+        "repeatIdentical": true,
+        "encoder": {
+          "requested": "fast",
+          "selected": "fast",
+          "controlsAvailable": true,
+          "level": 1,
+          "filter": "none"
+        },
+        "callbacks": {
+          "system-wrap": {
+            "lines": [
+              {
+                "text": "Profile ",
+                "x": 0,
+                "y": 0,
+                "width": 69.02099609375,
+                "height": 22,
+                "descender": 3.110107421875,
+                "capHeight": 12.390625,
+                "ascender": 18.889892578125,
+                "xHeight": 9.296875
+              },
+              {
+                "text": "details and ",
+                "x": 0,
+                "y": 22,
+                "width": 112.64990234375,
+                "height": 22,
+                "descender": 3.110107421875,
+                "capHeight": 12.390625,
+                "ascender": 18.889892578125,
+                "xHeight": 9.296875
+              },
+              {
+                "text": "delivery",
+                "x": 0,
+                "y": 44,
+                "width": 77.4296875,
+                "height": 22,
+                "descender": 3.110107421875,
+                "capHeight": 12.390625,
+                "ascender": 18.889892578125,
+                "xHeight": 9.296875
+              }
+            ],
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 66
+            }
+          },
+          "inter-wrap": {
+            "lines": [
+              {
+                "text": "Profile details ",
+                "x": 0,
+                "y": 0,
+                "width": 109.11000061035156,
+                "height": 22,
+                "descender": 4.81591796875,
+                "capHeight": 12.3681640625,
+                "ascender": 17.18408203125,
+                "xHeight": 9.2802734375
+              },
+              {
+                "text": "and delivery",
+                "x": 0,
+                "y": 22,
+                "width": 98.69000244140625,
+                "height": 22,
+                "descender": 4.81591796875,
+                "capHeight": 12.3681640625,
+                "ascender": 17.18408203125,
+                "xHeight": 9.2802734375
+              }
+            ],
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 44
+            }
+          },
+          "roboto-wrap": {
+            "lines": [
+              {
+                "text": "Profile details ",
+                "x": 0,
+                "y": 0,
+                "width": 103.25,
+                "height": 22,
+                "descender": 5.189453125,
+                "capHeight": 12.0859375,
+                "ascender": 16.810546875,
+                "xHeight": 8.9814453125
+              },
+              {
+                "text": "and delivery",
+                "x": 0,
+                "y": 22,
+                "width": 90.4000015258789,
+                "height": 22,
+                "descender": 5.189453125,
+                "capHeight": 12.0859375,
+                "ascender": 16.810546875,
+                "xHeight": 8.9814453125
+              }
+            ],
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 44
+            }
+          },
+          "system-placeholder": {
+            "layout": {
+              "x": 0,
+              "y": 83.66666412353516,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "system-entered": {
+            "layout": {
+              "x": 0,
+              "y": 132.6666717529297,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "inter-placeholder": {
+            "layout": {
+              "x": 0,
+              "y": 61.66666793823242,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "inter-entered": {
+            "layout": {
+              "x": 0,
+              "y": 110.66666412353516,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "roboto-placeholder": {
+            "layout": {
+              "x": 0,
+              "y": 61.66666793823242,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "roboto-entered": {
+            "layout": {
+              "x": 0,
+              "y": 110.66666412353516,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "align-top": {
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 95
+            }
+          },
+          "align-center": {
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 95
+            }
+          },
+          "align-bottom": {
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 95
+            }
+          },
+          "masked-0": {
+            "layout": {
+              "x": 0,
+              "y": 0,
+              "width": 53,
+              "height": 42
+            }
+          },
+          "masked-1": {
+            "layout": {
+              "x": 0,
+              "y": 48,
+              "width": 160,
+              "height": 42
+            }
+          },
+          "masked-2": {
+            "layout": {
+              "x": 0,
+              "y": 96,
+              "width": 99,
+              "height": 42
+            }
+          }
+        },
+        "diagnostics": [
+          {
+            "status": "route",
+            "reason": "legacy-simple-text"
+          },
+          {
+            "status": "route",
+            "reason": "explicit-registered-font"
+          },
+          {
+            "status": "active",
+            "reason": "skparagraph"
+          },
+          {
+            "status": "fallback",
+            "reason": "text-input"
+          }
+        ]
+      },
+      "cases": {
+        "system": {
+          "stock": [
+            {
+              "text": "Profile ",
+              "x": 0,
+              "y": 0,
+              "width": 69.02099609375,
+              "height": 22,
+              "descender": 3.110107421875,
+              "capHeight": 12.390625,
+              "ascender": 18.889892578125,
+              "xHeight": 9.296875
+            },
+            {
+              "text": "details and ",
+              "x": 0,
+              "y": 22,
+              "width": 112.64990234375,
+              "height": 22,
+              "descender": 3.110107421875,
+              "capHeight": 12.390625,
+              "ascender": 18.889892578125,
+              "xHeight": 9.296875
+            },
+            {
+              "text": "delivery",
+              "x": 0,
+              "y": 44,
+              "width": 77.4296875,
+              "height": 22,
+              "descender": 3.110107421875,
+              "capHeight": 12.390625,
+              "ascender": 18.889892578125,
+              "xHeight": 9.296875
+            }
+          ],
+          "selective": [
+            {
+              "text": "Profile ",
+              "x": 0,
+              "y": 0,
+              "width": 69.02099609375,
+              "height": 22,
+              "descender": 3.110107421875,
+              "capHeight": 12.390625,
+              "ascender": 18.889892578125,
+              "xHeight": 9.296875
+            },
+            {
+              "text": "details and ",
+              "x": 0,
+              "y": 22,
+              "width": 112.64990234375,
+              "height": 22,
+              "descender": 3.110107421875,
+              "capHeight": 12.390625,
+              "ascender": 18.889892578125,
+              "xHeight": 9.296875
+            },
+            {
+              "text": "delivery",
+              "x": 0,
+              "y": 44,
+              "width": 77.4296875,
+              "height": 22,
+              "descender": 3.110107421875,
+              "capHeight": 12.390625,
+              "ascender": 18.889892578125,
+              "xHeight": 9.296875
+            }
+          ]
+        },
+        "system-placeholder": {
+          "identical": true,
+          "stockInkBoundsPx": [
+            32,
+            52,
+            287,
+            85
+          ],
+          "selectiveInkBoundsPx": [
+            32,
+            52,
+            287,
+            85
+          ]
+        },
+        "system-entered": {
+          "identical": true,
+          "stockInkBoundsPx": [
+            32,
+            52,
+            166,
+            85
+          ],
+          "selectiveInkBoundsPx": [
+            32,
+            52,
+            166,
+            85
+          ]
+        },
+        "inter": {
+          "stock": [
+            {
+              "text": "Profile details ",
+              "x": 0,
+              "y": 0,
+              "width": 114.0859375,
+              "height": 22,
+              "descender": 2.765625,
+              "capHeight": 12.3681640625,
+              "ascender": 19.234375,
+              "xHeight": 9.2802734375
+            },
+            {
+              "text": "and delivery",
+              "x": 0,
+              "y": 22,
+              "width": 98.75439453125,
+              "height": 22,
+              "descender": 2.765625,
+              "capHeight": 12.3681640625,
+              "ascender": 19.234375,
+              "xHeight": 9.2802734375
+            }
+          ],
+          "selective": [
+            {
+              "text": "Profile details ",
+              "x": 0,
+              "y": 0,
+              "width": 109.11000061035156,
+              "height": 22,
+              "descender": 4.81591796875,
+              "capHeight": 12.3681640625,
+              "ascender": 17.18408203125,
+              "xHeight": 9.2802734375
+            },
+            {
+              "text": "and delivery",
+              "x": 0,
+              "y": 22,
+              "width": 98.69000244140625,
+              "height": 22,
+              "descender": 4.81591796875,
+              "capHeight": 12.3681640625,
+              "ascender": 17.18408203125,
+              "xHeight": 9.2802734375
+            }
+          ]
+        },
+        "inter-placeholder": {
+          "identical": true,
+          "stockInkBoundsPx": [
+            31,
+            54,
+            266,
+            86
+          ],
+          "selectiveInkBoundsPx": [
+            31,
+            54,
+            266,
+            86
+          ]
+        },
+        "inter-entered": {
+          "identical": true,
+          "stockInkBoundsPx": [
+            31,
+            54,
+            317,
+            86
+          ],
+          "selectiveInkBoundsPx": [
+            31,
+            54,
+            317,
+            86
+          ]
+        },
+        "roboto": {
+          "stock": [
+            {
+              "text": "Profile details ",
+              "x": 0,
+              "y": 0,
+              "width": 108.2587890625,
+              "height": 22,
+              "descender": 3.1142578125,
+              "capHeight": 12.0859375,
+              "ascender": 18.8857421875,
+              "xHeight": 8.9814453125
+            },
+            {
+              "text": "and delivery",
+              "x": 0,
+              "y": 22,
+              "width": 90.3623046875,
+              "height": 22,
+              "descender": 3.1142578125,
+              "capHeight": 12.0859375,
+              "ascender": 18.8857421875,
+              "xHeight": 8.9814453125
+            }
+          ],
+          "selective": [
+            {
+              "text": "Profile details ",
+              "x": 0,
+              "y": 0,
+              "width": 103.25,
+              "height": 22,
+              "descender": 5.189453125,
+              "capHeight": 12.0859375,
+              "ascender": 16.810546875,
+              "xHeight": 8.9814453125
+            },
+            {
+              "text": "and delivery",
+              "x": 0,
+              "y": 22,
+              "width": 90.4000015258789,
+              "height": 22,
+              "descender": 5.189453125,
+              "capHeight": 12.0859375,
+              "ascender": 16.810546875,
+              "xHeight": 8.9814453125
+            }
+          ]
+        },
+        "roboto-placeholder": {
+          "identical": true,
+          "stockInkBoundsPx": [
+            31,
+            53,
+            253,
+            85
+          ],
+          "selectiveInkBoundsPx": [
+            31,
+            53,
+            253,
+            85
+          ]
+        },
+        "roboto-entered": {
+          "identical": true,
+          "stockInkBoundsPx": [
+            31,
+            52,
+            305,
+            85
+          ],
+          "selectiveInkBoundsPx": [
+            31,
+            52,
+            305,
+            85
+          ]
+        },
+        "align-top": {
+          "stock": [
+            30,
+            20,
+            250,
+            106
+          ],
+          "selective": [
+            30,
+            20,
+            250,
+            106
+          ]
+        },
+        "align-center": {
+          "stock": [
+            30,
+            20,
+            250,
+            106
+          ],
+          "selective": [
+            30,
+            20,
+            250,
+            106
+          ]
+        },
+        "align-bottom": {
+          "stock": [
+            30,
+            20,
+            250,
+            106
+          ],
+          "selective": [
+            30,
+            20,
+            250,
+            106
+          ]
+        },
+        "masked": {
+          "stock": [
+            {
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 53,
+                "height": 42
+              },
+              "visibleBulletGroups": 3
+            },
+            {
+              "layout": {
+                "x": 0,
+                "y": 48,
+                "width": 160,
+                "height": 42
+              },
+              "visibleBulletGroups": 8
+            },
+            {
+              "layout": {
+                "x": 0,
+                "y": 96,
+                "width": 99,
+                "height": 42
+              },
+              "visibleBulletGroups": 8
+            }
+          ],
+          "selective": [
+            {
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 53,
+                "height": 42
+              },
+              "visibleBulletGroups": 3
+            },
+            {
+              "layout": {
+                "x": 0,
+                "y": 48,
+                "width": 160,
+                "height": 42
+              },
+              "visibleBulletGroups": 8
+            },
+            {
+              "layout": {
+                "x": 0,
+                "y": 96,
+                "width": 99,
+                "height": 42
+              },
+              "visibleBulletGroups": 8
+            }
+          ]
+        }
+      }
+    },
+    "android": {
+      "status": "measured-linux-only",
+      "stock": {
+        "pngSha256": "04436dec3cf985dfd37aa964ac2572bf558e0912fd69cea6d633f300861ad52a",
+        "decodedRgbSha256": "279912eacaba0a20e6a1c6a34adf668c7e9f3fc9b4057b5f8eb04d158a3e0b9f",
+        "repeatIdentical": true,
+        "encoder": {
+          "requested": "fast",
+          "selected": "fast",
+          "controlsAvailable": true,
+          "level": 1,
+          "filter": "none"
+        },
+        "callbacks": {
+          "system-wrap": {
+            "lines": [
+              {
+                "text": "Profile ",
+                "x": 0,
+                "y": 0,
+                "width": 69.02099609375,
+                "height": 22,
+                "descender": 3.110107421875,
+                "capHeight": 12.390625,
+                "ascender": 18.889892578125,
+                "xHeight": 9.296875
+              },
+              {
+                "text": "details and ",
+                "x": 0,
+                "y": 22,
+                "width": 112.64990234375,
+                "height": 22,
+                "descender": 3.110107421875,
+                "capHeight": 12.390625,
+                "ascender": 18.889892578125,
+                "xHeight": 9.296875
+              },
+              {
+                "text": "delivery",
+                "x": 0,
+                "y": 44,
+                "width": 77.4296875,
+                "height": 22,
+                "descender": 3.110107421875,
+                "capHeight": 12.390625,
+                "ascender": 18.889892578125,
+                "xHeight": 9.296875
+              }
+            ],
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 66
+            }
+          },
+          "inter-wrap": {
+            "lines": [
+              {
+                "text": "Profile details ",
+                "x": 0,
+                "y": 0,
+                "width": 114.0859375,
+                "height": 22,
+                "descender": 2.765625,
+                "capHeight": 12.3681640625,
+                "ascender": 19.234375,
+                "xHeight": 9.2802734375
+              },
+              {
+                "text": "and delivery",
+                "x": 0,
+                "y": 22,
+                "width": 98.75439453125,
+                "height": 22,
+                "descender": 2.765625,
+                "capHeight": 12.3681640625,
+                "ascender": 19.234375,
+                "xHeight": 9.2802734375
+              }
+            ],
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 44
+            }
+          },
+          "roboto-wrap": {
+            "lines": [
+              {
+                "text": "Profile details ",
+                "x": 0,
+                "y": 0,
+                "width": 108.2587890625,
+                "height": 22,
+                "descender": 3.1142578125,
+                "capHeight": 12.0859375,
+                "ascender": 18.8857421875,
+                "xHeight": 8.9814453125
+              },
+              {
+                "text": "and delivery",
+                "x": 0,
+                "y": 22,
+                "width": 90.3623046875,
+                "height": 22,
+                "descender": 3.1142578125,
+                "capHeight": 12.0859375,
+                "ascender": 18.8857421875,
+                "xHeight": 8.9814453125
+              }
+            ],
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 44
+            }
+          },
+          "system-placeholder": {
+            "layout": {
+              "x": 0,
+              "y": 83.66666412353516,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "system-entered": {
+            "layout": {
+              "x": 0,
+              "y": 132.6666717529297,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "inter-placeholder": {
+            "layout": {
+              "x": 0,
+              "y": 61.66666793823242,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "inter-entered": {
+            "layout": {
+              "x": 0,
+              "y": 110.66666412353516,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "roboto-placeholder": {
+            "layout": {
+              "x": 0,
+              "y": 61.66666793823242,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "roboto-entered": {
+            "layout": {
+              "x": 0,
+              "y": 110.66666412353516,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "align-top": {
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 95
+            }
+          },
+          "align-center": {
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 95
+            }
+          },
+          "align-bottom": {
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 95
+            }
+          },
+          "masked-0": {
+            "layout": {
+              "x": 0,
+              "y": 0,
+              "width": 53,
+              "height": 42
+            }
+          },
+          "masked-1": {
+            "layout": {
+              "x": 0,
+              "y": 48,
+              "width": 160,
+              "height": 42
+            }
+          },
+          "masked-2": {
+            "layout": {
+              "x": 0,
+              "y": 96,
+              "width": 99,
+              "height": 42
+            }
+          }
+        },
+        "diagnostics": []
+      },
+      "selective": {
+        "pngSha256": "d12b1286404474341db9cbe772d76ceeb23591a6fc7faa742dc8c204aff5d51e",
+        "decodedRgbSha256": "4fa45813fee70340245c1e4235b76de7b17c625b2c23278297b9cc02948c06c8",
+        "repeatIdentical": true,
+        "encoder": {
+          "requested": "fast",
+          "selected": "fast",
+          "controlsAvailable": true,
+          "level": 1,
+          "filter": "none"
+        },
+        "callbacks": {
+          "system-wrap": {
+            "lines": [
+              {
+                "text": "Profile ",
+                "x": 0,
+                "y": 0,
+                "width": 69.02099609375,
+                "height": 22,
+                "descender": 3.110107421875,
+                "capHeight": 12.390625,
+                "ascender": 18.889892578125,
+                "xHeight": 9.296875
+              },
+              {
+                "text": "details and ",
+                "x": 0,
+                "y": 22,
+                "width": 112.64990234375,
+                "height": 22,
+                "descender": 3.110107421875,
+                "capHeight": 12.390625,
+                "ascender": 18.889892578125,
+                "xHeight": 9.296875
+              },
+              {
+                "text": "delivery",
+                "x": 0,
+                "y": 44,
+                "width": 77.4296875,
+                "height": 22,
+                "descender": 3.110107421875,
+                "capHeight": 12.390625,
+                "ascender": 18.889892578125,
+                "xHeight": 9.296875
+              }
+            ],
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 66
+            }
+          },
+          "inter-wrap": {
+            "lines": [
+              {
+                "text": "Profile details ",
+                "x": 0,
+                "y": 0,
+                "width": 109.11000061035156,
+                "height": 22,
+                "descender": 4.81591796875,
+                "capHeight": 12.3681640625,
+                "ascender": 17.18408203125,
+                "xHeight": 9.2802734375
+              },
+              {
+                "text": "and delivery",
+                "x": 0,
+                "y": 22,
+                "width": 98.69000244140625,
+                "height": 22,
+                "descender": 4.81591796875,
+                "capHeight": 12.3681640625,
+                "ascender": 17.18408203125,
+                "xHeight": 9.2802734375
+              }
+            ],
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 44
+            }
+          },
+          "roboto-wrap": {
+            "lines": [
+              {
+                "text": "Profile details ",
+                "x": 0,
+                "y": 0,
+                "width": 103.25,
+                "height": 22,
+                "descender": 5.189453125,
+                "capHeight": 12.0859375,
+                "ascender": 16.810546875,
+                "xHeight": 8.9814453125
+              },
+              {
+                "text": "and delivery",
+                "x": 0,
+                "y": 22,
+                "width": 90.4000015258789,
+                "height": 22,
+                "descender": 5.189453125,
+                "capHeight": 12.0859375,
+                "ascender": 16.810546875,
+                "xHeight": 8.9814453125
+              }
+            ],
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 44
+            }
+          },
+          "system-placeholder": {
+            "layout": {
+              "x": 0,
+              "y": 83.66666412353516,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "system-entered": {
+            "layout": {
+              "x": 0,
+              "y": 132.6666717529297,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "inter-placeholder": {
+            "layout": {
+              "x": 0,
+              "y": 61.66666793823242,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "inter-entered": {
+            "layout": {
+              "x": 0,
+              "y": 110.66666412353516,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "roboto-placeholder": {
+            "layout": {
+              "x": 0,
+              "y": 61.66666793823242,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "roboto-entered": {
+            "layout": {
+              "x": 0,
+              "y": 110.66666412353516,
+              "width": 116,
+              "height": 43
+            }
+          },
+          "align-top": {
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 95
+            }
+          },
+          "align-center": {
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 95
+            }
+          },
+          "align-bottom": {
+            "layout": {
+              "x": 0,
+              "y": 12.666666984558105,
+              "width": 116,
+              "height": 95
+            }
+          },
+          "masked-0": {
+            "layout": {
+              "x": 0,
+              "y": 0,
+              "width": 53,
+              "height": 42
+            }
+          },
+          "masked-1": {
+            "layout": {
+              "x": 0,
+              "y": 48,
+              "width": 160,
+              "height": 42
+            }
+          },
+          "masked-2": {
+            "layout": {
+              "x": 0,
+              "y": 96,
+              "width": 99,
+              "height": 42
+            }
+          }
+        },
+        "diagnostics": [
+          {
+            "status": "route",
+            "reason": "legacy-simple-text"
+          },
+          {
+            "status": "route",
+            "reason": "explicit-registered-font"
+          },
+          {
+            "status": "active",
+            "reason": "skparagraph"
+          },
+          {
+            "status": "fallback",
+            "reason": "text-input"
+          }
+        ]
+      },
+      "cases": {
+        "system": {
+          "stock": [
+            {
+              "text": "Profile ",
+              "x": 0,
+              "y": 0,
+              "width": 69.02099609375,
+              "height": 22,
+              "descender": 3.110107421875,
+              "capHeight": 12.390625,
+              "ascender": 18.889892578125,
+              "xHeight": 9.296875
+            },
+            {
+              "text": "details and ",
+              "x": 0,
+              "y": 22,
+              "width": 112.64990234375,
+              "height": 22,
+              "descender": 3.110107421875,
+              "capHeight": 12.390625,
+              "ascender": 18.889892578125,
+              "xHeight": 9.296875
+            },
+            {
+              "text": "delivery",
+              "x": 0,
+              "y": 44,
+              "width": 77.4296875,
+              "height": 22,
+              "descender": 3.110107421875,
+              "capHeight": 12.390625,
+              "ascender": 18.889892578125,
+              "xHeight": 9.296875
+            }
+          ],
+          "selective": [
+            {
+              "text": "Profile ",
+              "x": 0,
+              "y": 0,
+              "width": 69.02099609375,
+              "height": 22,
+              "descender": 3.110107421875,
+              "capHeight": 12.390625,
+              "ascender": 18.889892578125,
+              "xHeight": 9.296875
+            },
+            {
+              "text": "details and ",
+              "x": 0,
+              "y": 22,
+              "width": 112.64990234375,
+              "height": 22,
+              "descender": 3.110107421875,
+              "capHeight": 12.390625,
+              "ascender": 18.889892578125,
+              "xHeight": 9.296875
+            },
+            {
+              "text": "delivery",
+              "x": 0,
+              "y": 44,
+              "width": 77.4296875,
+              "height": 22,
+              "descender": 3.110107421875,
+              "capHeight": 12.390625,
+              "ascender": 18.889892578125,
+              "xHeight": 9.296875
+            }
+          ]
+        },
+        "system-placeholder": {
+          "identical": true,
+          "stockInkBoundsPx": [
+            32,
+            52,
+            287,
+            85
+          ],
+          "selectiveInkBoundsPx": [
+            32,
+            52,
+            287,
+            85
+          ]
+        },
+        "system-entered": {
+          "identical": true,
+          "stockInkBoundsPx": [
+            32,
+            52,
+            166,
+            85
+          ],
+          "selectiveInkBoundsPx": [
+            32,
+            52,
+            166,
+            85
+          ]
+        },
+        "inter": {
+          "stock": [
+            {
+              "text": "Profile details ",
+              "x": 0,
+              "y": 0,
+              "width": 114.0859375,
+              "height": 22,
+              "descender": 2.765625,
+              "capHeight": 12.3681640625,
+              "ascender": 19.234375,
+              "xHeight": 9.2802734375
+            },
+            {
+              "text": "and delivery",
+              "x": 0,
+              "y": 22,
+              "width": 98.75439453125,
+              "height": 22,
+              "descender": 2.765625,
+              "capHeight": 12.3681640625,
+              "ascender": 19.234375,
+              "xHeight": 9.2802734375
+            }
+          ],
+          "selective": [
+            {
+              "text": "Profile details ",
+              "x": 0,
+              "y": 0,
+              "width": 109.11000061035156,
+              "height": 22,
+              "descender": 4.81591796875,
+              "capHeight": 12.3681640625,
+              "ascender": 17.18408203125,
+              "xHeight": 9.2802734375
+            },
+            {
+              "text": "and delivery",
+              "x": 0,
+              "y": 22,
+              "width": 98.69000244140625,
+              "height": 22,
+              "descender": 4.81591796875,
+              "capHeight": 12.3681640625,
+              "ascender": 17.18408203125,
+              "xHeight": 9.2802734375
+            }
+          ]
+        },
+        "inter-placeholder": {
+          "identical": true,
+          "stockInkBoundsPx": [
+            31,
+            54,
+            266,
+            86
+          ],
+          "selectiveInkBoundsPx": [
+            31,
+            54,
+            266,
+            86
+          ]
+        },
+        "inter-entered": {
+          "identical": true,
+          "stockInkBoundsPx": [
+            31,
+            54,
+            317,
+            86
+          ],
+          "selectiveInkBoundsPx": [
+            31,
+            54,
+            317,
+            86
+          ]
+        },
+        "roboto": {
+          "stock": [
+            {
+              "text": "Profile details ",
+              "x": 0,
+              "y": 0,
+              "width": 108.2587890625,
+              "height": 22,
+              "descender": 3.1142578125,
+              "capHeight": 12.0859375,
+              "ascender": 18.8857421875,
+              "xHeight": 8.9814453125
+            },
+            {
+              "text": "and delivery",
+              "x": 0,
+              "y": 22,
+              "width": 90.3623046875,
+              "height": 22,
+              "descender": 3.1142578125,
+              "capHeight": 12.0859375,
+              "ascender": 18.8857421875,
+              "xHeight": 8.9814453125
+            }
+          ],
+          "selective": [
+            {
+              "text": "Profile details ",
+              "x": 0,
+              "y": 0,
+              "width": 103.25,
+              "height": 22,
+              "descender": 5.189453125,
+              "capHeight": 12.0859375,
+              "ascender": 16.810546875,
+              "xHeight": 8.9814453125
+            },
+            {
+              "text": "and delivery",
+              "x": 0,
+              "y": 22,
+              "width": 90.4000015258789,
+              "height": 22,
+              "descender": 5.189453125,
+              "capHeight": 12.0859375,
+              "ascender": 16.810546875,
+              "xHeight": 8.9814453125
+            }
+          ]
+        },
+        "roboto-placeholder": {
+          "identical": true,
+          "stockInkBoundsPx": [
+            31,
+            53,
+            253,
+            85
+          ],
+          "selectiveInkBoundsPx": [
+            31,
+            53,
+            253,
+            85
+          ]
+        },
+        "roboto-entered": {
+          "identical": true,
+          "stockInkBoundsPx": [
+            31,
+            52,
+            305,
+            85
+          ],
+          "selectiveInkBoundsPx": [
+            31,
+            52,
+            305,
+            85
+          ]
+        },
+        "align-top": {
+          "stock": [
+            30,
+            20,
+            250,
+            106
+          ],
+          "selective": [
+            30,
+            20,
+            250,
+            106
+          ]
+        },
+        "align-center": {
+          "stock": [
+            30,
+            20,
+            250,
+            106
+          ],
+          "selective": [
+            30,
+            20,
+            250,
+            106
+          ]
+        },
+        "align-bottom": {
+          "stock": [
+            30,
+            20,
+            250,
+            106
+          ],
+          "selective": [
+            30,
+            20,
+            250,
+            106
+          ]
+        },
+        "masked": {
+          "stock": [
+            {
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 53,
+                "height": 42
+              },
+              "visibleBulletGroups": 3
+            },
+            {
+              "layout": {
+                "x": 0,
+                "y": 48,
+                "width": 160,
+                "height": 42
+              },
+              "visibleBulletGroups": 8
+            },
+            {
+              "layout": {
+                "x": 0,
+                "y": 96,
+                "width": 99,
+                "height": 42
+              },
+              "visibleBulletGroups": 8
+            }
+          ],
+          "selective": [
+            {
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 53,
+                "height": 42
+              },
+              "visibleBulletGroups": 3
+            },
+            {
+              "layout": {
+                "x": 0,
+                "y": 48,
+                "width": 160,
+                "height": 42
+              },
+              "visibleBulletGroups": 8
+            },
+            {
+              "layout": {
+                "x": 0,
+                "y": 96,
+                "width": 99,
+                "height": 42
+              },
+              "visibleBulletGroups": 8
+            }
+          ]
+        }
+      }
+    }
+  }
+}
