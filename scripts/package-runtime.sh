@@ -31,6 +31,9 @@ install -m 644 "$script_dir/../THIRD_PARTY_NOTICES" "$output/licenses/Mirage-THI
       "skparagraph_backend:$script_dir/../experiments/typography/skparagraph-backend.patch"; do
       printf '%s_patch_sha256=%s\n' "${entry%%:*}" "$(sha256sum "${entry#*:}" | cut -d' ' -f1)"
     done
+    effects_patch="$script_dir/../experiments/effects/raster-policy.patch"
+    git -C "$upstream" apply --reverse --check "$effects_patch"
+    printf 'production_effects_patch_sha256=%s\n' "$(sha256sum "$effects_patch" | cut -d' ' -f1)"
     dpkg-query --show --showformat='icu_package=${Package} ${Version}\n' libicu-dev
     printf 'skia_revision=3f8fc145ba678f3bd47af50f8fb51bcde474ef9c\n'
     printf 'harfbuzz_revision=8d1b000a3edc90c12267b836b4ef3f81c0e53edc\n'

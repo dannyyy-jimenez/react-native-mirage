@@ -100,7 +100,7 @@ jobs:
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ${{ runner.temp }}/fantom-runtime
-          key: runtime-ubuntu22.04-x64-clang14.0.0-1ubuntu1.1-gcc11-${{ matrix.configuration }}-png${{ env.MIRAGE_NATIVE_PNG_EXPERIMENT }}-text-${{ env.MIRAGE_NATIVE_TEXT_EXPERIMENT }}-${{ env.MIRAGE_NATIVE_TEXT_EXPERIMENT == 'skparagraph' && hashFiles('experiments/typography/platform-text-policy.patch', 'experiments/typography/skparagraph-backend.patch') || 'stock' }}-${{ hashFiles('.github/workflows/build-runtime.yml', 'scripts/fantom.env', 'scripts/build-linux.sh', 'scripts/package-runtime.sh', 'scripts/patches/*.patch', 'THIRD_PARTY_NOTICES') }}
+          key: runtime-ubuntu22.04-x64-clang14.0.0-1ubuntu1.1-gcc11-${{ matrix.configuration }}-png${{ env.MIRAGE_NATIVE_PNG_EXPERIMENT }}-text-${{ env.MIRAGE_NATIVE_TEXT_EXPERIMENT }}-${{ env.MIRAGE_NATIVE_TEXT_EXPERIMENT == 'skparagraph' && hashFiles('experiments/typography/platform-text-policy.patch', 'experiments/typography/skparagraph-backend.patch', 'experiments/effects/raster-policy.patch') || 'stock' }}-${{ hashFiles('.github/workflows/build-runtime.yml', 'scripts/fantom.env', 'scripts/build-linux.sh', 'scripts/package-runtime.sh', 'scripts/patches/*.patch', 'THIRD_PARTY_NOTICES') }}
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         if: steps.runtime-cache.outputs.cache-hit != 'true'
         with:

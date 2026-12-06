@@ -133,6 +133,7 @@ jobs:
           check_patch native_text_policy_patch_sha256 experiments/typography/platform-text-policy.patch
           check_patch skparagraph_build_patch_sha256 scripts/patches/fantom-skparagraph-build.patch
           check_patch skparagraph_backend_patch_sha256 experiments/typography/skparagraph-backend.patch
+          check_patch production_effects_patch_sha256 experiments/effects/raster-policy.patch
           chmod +x "$tester/fantom_tester"
           mkdir -p "$SKPARAGRAPH_EVIDENCE"
           cp "$metadata" "$tester/SHA256SUMS" "$SKPARAGRAPH_EVIDENCE/"

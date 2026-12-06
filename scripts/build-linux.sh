@@ -74,7 +74,8 @@ case "$text_experiment" in
     if ! git apply --reverse --check --quiet "$backend_patch"; then
       apply_fantom_patch "$text_patches/platform-text-policy.patch"
       apply_fantom_patch "$backend_patch"
-    fi ;;
+    fi
+    apply_fantom_patch "$script_dir/../experiments/effects/raster-policy.patch" ;;
   *) echo 'Expected off, platform, baseline, or skparagraph for MIRAGE_NATIVE_TEXT_EXPERIMENT.' >&2
      exit 2 ;;
 esac
