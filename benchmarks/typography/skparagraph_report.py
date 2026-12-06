@@ -8,7 +8,7 @@ from pathlib import Path
 from statistics import mean
 
 
-LABELS = {"a-default": "A · Default Fantom", "b-policy": "B · Platform policy",
+LABELS = {"latest-main": "Integrated main · native inputs unchanged", "a-default": "A · Default Fantom", "b-policy": "B · Platform policy",
           "c-skparagraph": "C0 · SkParagraph", "android-padding": "Android font padding",
           "font-leading": "Registered-font leading", "ios-width": "iOS measurement width",
           "hybrid": "Script-selective dispatch", "registered-font-route": "Script and registered-font dispatch",

@@ -34,6 +34,10 @@ on:
         description: Include public production-oriented effects and integrated controls
         type: boolean
         default: false
+      production_control_run_id:
+        description: Completed integrated-main public comparison run
+        type: string
+        default: ''
   workflow_call:
     inputs:
       runtime_run_id:
@@ -53,6 +57,10 @@ on:
         description: Include public production-oriented effects and integrated controls
         type: boolean
         default: false
+      production_control_run_id:
+        description: Completed integrated-main public comparison run
+        type: string
+        default: ''
 
 permissions:
   actions: read
@@ -167,6 +175,19 @@ jobs:
               exec setpriv --reuid "$1" --regid "$2" --init-groups --no-new-privs \
                 bash .github/scripts/validate-skparagraph.sh "$3" "$4" "$5"
             ' bash "$(id -u)" "$(id -g)" "$SKPARAGRAPH_EVIDENCE" "$RUNNER_TEMP/lato" "$RUNNER_TEMP/paragraph-app/fonts"
+      - name: Load exact integrated-main public controls
+        if: ${{ inputs.production_matrix && inputs.production_control_run_id }}
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: skparagraph-comparison
+          path: ${{ runner.temp }}/mirage-main-control
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.production_control_run_id }}
+      - name: Attach integrated-main captures to the production report
+        if: ${{ inputs.production_matrix && inputs.production_control_run_id }}
+        run: |
+          python benchmarks/production/attach_main.py "$SKPARAGRAPH_EVIDENCE" \
+            "$RUNNER_TEMP/mirage-main-control" d15e32c7dad9ca550672e42c359e6188b53e9151
       - name: Upload measurements and render evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

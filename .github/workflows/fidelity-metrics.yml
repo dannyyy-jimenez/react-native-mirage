@@ -31,6 +31,10 @@ on:
         description: Run the public production-oriented raster and cumulative controls
         type: boolean
         default: false
+      production_control_run_id:
+        description: Completed integrated-main public comparison run
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -88,3 +92,4 @@ jobs:
       measure_lpips: ${{ inputs.skparagraph_lpips || false }}
       research_matrix: ${{ inputs.typography_research || false }}
       production_matrix: ${{ inputs.production_research || false }}
+      production_control_run_id: ${{ inputs.production_control_run_id }}
