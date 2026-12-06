@@ -51,7 +51,7 @@ RESEARCH_FLAG_DEFAULTS = {
 def comparison_class(mode):
     if mode in ("a-default", "c-skparagraph"):
         return "control"
-    if mode == "integrated":
+    if mode in ("integrated", "production"):
         return "acceptance-candidate"
     return "exploratory"
 
@@ -102,6 +102,8 @@ def settings(mode, workload=None, fonts=None):
     env = {
         "MIRAGE_PREVIEW_ENCODING": "fast", "MIRAGE_RENDER_MODE": "device",
         "MIRAGE_NATIVE_TIMING": "1", "MIRAGE_TEST_EXACT_FONT_WEIGHT": "0", "MIRAGE_TEST_SKPARAGRAPH_TRACE": "0",
+        "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": "0",
+        "MIRAGE_TEST_GROUP_ROUNDED_CLIP": "0",
         **RESEARCH_FLAG_DEFAULTS,
         **MODES[mode],
     }
@@ -409,7 +411,8 @@ def timings(out, fonts):
     if result.is_file():
         raw = json.loads(result.read_text())
         phases = ("session_host_to_png", "session_frame_round_trip", "sync_render_and_mount", "native_skparagraph_layout",
-                  "native_cpu_rasterization", "native_png_encoding", "png_encode_and_write")
+                  "native_cpu_rasterization", "native_png_encoding", "png_encode_and_write",
+                  "session_host_startup", "session_first_host_to_png", "session_retained_batch")
         rows = []
         for row in raw["results"]:
             summary = {key: row[key] for key in ("attempted", "passed", "failed", "peakRssKiB")}
@@ -417,6 +420,10 @@ def timings(out, fonts):
             summary["mode"] = row["scenario"]["mode"]
             summary["comparisonClass"] = row["scenario"]["comparisonClass"]
             summary["phasesMs"] = {phase: row["phasesMs"].get(phase) for phase in phases}
+            warm = [phase["durationMs"] for sample in row["samples"] if sample["status"] == "passed"
+                    for phase in sample["phases"] if phase["phase"] == "session_retained_batch"]
+            measured = (summary["phasesMs"].get("session_host_to_png") or {}).get("count", 0)
+            summary["retainedRequestsPerSecond"] = measured * 1000 / sum(warm) if sum(warm) > 0 else None
             summary["encodedPngHashes"] = sorted({
                 sample["pngSha256"] for sample in row["samples"] if sample["pngSha256"] is not None
             })
@@ -458,11 +465,15 @@ def main():
     parser.add_argument("lato_manifest", type=Path)
     parser.add_argument("paragraph_manifest", type=Path)
     parser.add_argument("--lpips", action="store_true")
+    parser.add_argument("--production", action="store_true", help="Run the cumulative production candidate.")
     parser.add_argument("--research", action="store_true", help="Run the registered same-binary research modes.")
     args = parser.parse_args()
     if args.research:
         MODES.update({name: {**MODES["c-skparagraph"], **flags} for name, flags in RESEARCH_VARIANTS.items()})
         WORKLOADS["ios-width-control"] = ("fixtures/typography/ios-width", "ios")
+    if args.production:
+        MODES["integrated"] = {**MODES["c-skparagraph"], **RESEARCH_VARIANTS["integrated"]}
+        MODES["production"] = {**MODES["integrated"], "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": "1"}
     scorer = lpips_scorer() if args.lpips else None
     output = args.output.resolve()
     fonts = {"custom-weights": args.lato_manifest.resolve(),

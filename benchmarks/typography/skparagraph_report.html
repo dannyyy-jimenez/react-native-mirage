@@ -53,6 +53,7 @@ function card(mode, entry){
     const img=node("img");img.src=src;img.alt=label+" "+view.value;link.append(img);result.append(link);
   }else result.append(node("p",score?.reason||entry.reason||(view.value==="heatmaps"?"Heatmap unmeasured":"Capture "+(entry.status||"unmeasured"))));
   if(score?.ssim!=null)result.append(node("p","SSIM "+score.ssim.toFixed(4)+(score.changedPixelFraction!=null?" · "+(100*score.changedPixelFraction).toFixed(2)+"% changed pixels":"")));
+  if(typeof score?.lpips==="number")result.append(node("p","LPIPS "+score.lpips.toFixed(4)));
   if(score?.lpips?.status==="measured")result.append(node("p","LPIPS "+score.lpips.value.toFixed(4)));
   if(src&&score?.status&&score.status!=="measured")result.append(node("p",score.status+(score.reason?": "+score.reason:"")));
   if(score?.rendererCoverage)result.append(node("p","Renderer coverage: "+score.rendererCoverage+(score.coverageReason?". "+score.coverageReason:"")));
@@ -80,7 +81,7 @@ function card(mode, entry){
 }
 function redraw(){
   const scene=data.scenes[fixture.value];panels.replaceChildren(card("native",scene.native));
-  for(const mode of data.modes)panels.append(card(mode,scene.variants[mode]||{status:"unmeasured"}));
+  for(const mode of scene.modes??data.modes)panels.append(card(mode,scene.variants[mode]||{status:"unmeasured"}));
   const rows=data.timing.filter(row=>row.workload===fixture.value);timing.replaceChildren();timing.hidden=!rows.length;
   if(!rows.length)return;
   timing.append(node("h2","Retained host-to-PNG"));

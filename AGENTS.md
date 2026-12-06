@@ -54,3 +54,12 @@ failed experiments and different-hardware timings clearly labeled. Review
 interactions between candidates and rerun the complete suite on the
 cumulative branch before recommending a default change.
 [Typography research protocol](docs/TYPOGRAPHY_RESEARCH.md)
+
+Apply parallel research as the standing practice for major milestones.
+Use five independent lanes where the environment supports them, with a
+primary roadmap lane and four exploratory lanes. Disclose any concurrency
+limit. Pin one control before experimentation, give each lane its own
+worktree, and preserve runnable experiments and unsuccessful results.
+Keep private production evidence separate from public regression fixtures
+and compare complementary changes again in one cumulative draft.
+[Production fidelity protocol](docs/PRODUCTION_BENCHMARK_PROTOCOL.md)

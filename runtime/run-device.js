@@ -2,7 +2,7 @@ const React = require('react');
 const RN = require('react-native');
 const Fantom = require('@react-native/fantom');
 const {DeviceChrome, registerClockFont} = require('./mirage-device-chrome');
-const {SafeAreaProvider} = require('./mirage-safe-area');
+const {ProfileSafeAreaProvider} = require('./mirage-safe-area');
 
 const zeroInsets = {top: 0, right: 0, bottom: 0, left: 0};
 
@@ -62,7 +62,7 @@ exports.createCapture = function createCapture({profile, mode, viewport}, getFix
       Fantom.runTask(() => root.render(
         React.createElement(RN.View, {style: {flex: 1, direction: 'ltr'}},
           React.createElement(RN.View, {style: [windowStyle, {direction: profile.layoutDirection}]},
-            React.createElement(SafeAreaProvider, {initialMetrics: {insets, frame: modeFrame}},
+            React.createElement(ProfileSafeAreaProvider, {initialMetrics: {insets, frame: modeFrame}},
               React.createElement(Fixture, {deviceProfile: profile, renderMode: mode}))),
           mode === 'device' && profile.systemChrome.rendering === 'modeled'
             ? React.createElement(DeviceChrome, {profile}) : null)));

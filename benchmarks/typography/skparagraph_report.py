@@ -8,11 +8,13 @@ from pathlib import Path
 from statistics import mean
 
 
-LABELS = {"a-default": "A · Default Fantom", "b-policy": "B · Platform policy",
+LABELS = {"latest-main": "Integrated main · native inputs unchanged", "a-default": "A · Default Fantom", "b-policy": "B · Platform policy",
           "c-skparagraph": "C0 · SkParagraph", "android-padding": "Android font padding",
           "font-leading": "Registered-font leading", "ios-width": "iOS measurement width",
           "hybrid": "Script-selective dispatch", "registered-font-route": "Script and registered-font dispatch",
-          "integrated": "Registered-font route and metric policies", "native": "Native reference"}
+          "integrated": "Registered-font route and metric policies", "production": "Production candidate", "native": "Native reference",
+          "raster-control": "Stock raster", "group-clip": "Grouped rounded clipping",
+          "image-coverage": "Image edge coverage", "combined": "Both raster policies"}
 
 
 def load(path):
@@ -130,11 +132,28 @@ def render_index(output, summary):
                     "png": path(relative / "captures" / capture["png"]) if capture.get("png") else None,
                     "caseMetrics": metrics,
                 }
+    effects = load(output / "effects/effects.json")
+    for name, suite in effects.get("suites", {}).items():
+        relative = Path("effects") / name
+        variants = {}
+        for mode, variant in suite["variants"].items():
+            key = "raster-control" if mode == "control" else mode
+            metrics = {row["case"]: score(relative, row) for row in suite["cases"] if row["mode"] == mode}
+            variants[key] = {"status": variant["status"], "png": path(relative / f"{mode}.png"),
+                             "comparison": variant.get("fullScreen", {}), "caseMetrics": metrics}
+        scenes[f"effects-{name}"] = {
+            "title": f"Native raster · {name}", "native": {"png": path(relative / "native.png"), "status": "captured"},
+            "variants": variants, "modes": list(variants),
+            "cases": list(dict.fromkeys(row["case"] for row in suite["cases"])),
+        }
+
     registry = []
     if "integrated" in summary["captures"]:
         root = Path.cwd().resolve()
         folder = output / "research-evidence"
-        for experiment in load(Path(__file__).with_name("research_registry.json")).get("experiments", []):
+        registry_path = (root / "benchmarks/production/registry.json" if "production" in summary["captures"]
+                         else Path(__file__).with_name("research_registry.json"))
+        for experiment in load(registry_path).get("experiments", []):
             files = []
             for relative in experiment.get("evidence", []):
                 source = (root / relative).resolve()

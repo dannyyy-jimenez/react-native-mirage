@@ -1,0 +1,135 @@
+diff --git a/private/react-native-fantom/tester/src/render/ImageRenderer.cpp b/private/react-native-fantom/tester/src/render/ImageRenderer.cpp
+index 0f8aca0..f0b2660 100644
+--- a/private/react-native-fantom/tester/src/render/ImageRenderer.cpp
++++ b/private/react-native-fantom/tester/src/render/ImageRenderer.cpp
+@@ -28,11 +28,18 @@
+ #include <algorithm>
+ #include <array>
+ #include <cmath>
++#include <cstdlib>
++#include <string_view>
+ #include <stdexcept>
+
+ namespace facebook::react {
+ namespace {
+
++bool enabledRasterExperiment(const char* name) {
++  const auto* value = std::getenv(name);
++  return value != nullptr && std::string_view(value) == "1";
++}
++
+ SkPaint color(SharedColor value) {
+   SkPaint paint;
+   paint.setAntiAlias(true);
+@@ -191,6 +198,41 @@ void paintBorders(SkCanvas& canvas, Size size, const BorderMetrics& border) {
+       border.borderColors.left);
+   canvas.restore();
+ }
++bool paintContainedImageAtPixelCenters(
++    SkCanvas& canvas,
++    const sk_sp<SkImage>& image,
++    const SkRect& destination,
++    const SkSamplingOptions& sampling,
++    SkPaint paint) {
++  const auto transform = canvas.getTotalMatrix();
++  SkMatrix deviceToLocal;
++  if (!transform.isScaleTranslate() || transform.getScaleX() <= 0 ||
++      transform.getScaleY() <= 0 || !transform.invert(&deviceToLocal)) {
++    return false;
++  }
++
++  const auto device = transform.mapRect(destination);
++  const auto edge = [](SkScalar value) { return std::ceil(value - 0.5f); };
++  const auto covered = SkRect::MakeLTRB(
++      edge(device.left()), edge(device.top()),
++      edge(device.right()), edge(device.bottom()));
++  if (covered.isEmpty()) {
++    return true;
++  }
++
++  SkMatrix imageToLocal;
++  imageToLocal.setRectToRect(
++      SkRect::MakeWH(image->width(), image->height()),
++      destination, SkMatrix::kFill_ScaleToFit);
++  paint.setShader(image->makeShader(
++      SkTileMode::kClamp, SkTileMode::kClamp, sampling, imageToLocal));
++  paint.setAntiAlias(false);
++  // Keep sampling at the original fractional destination coordinates. Only
++  // coverage changes: include left/top center ties and exclude right/bottom.
++  canvas.drawRect(deviceToLocal.mapRect(covered), paint);
++  return true;
++}
++
+ void paintImage(
+     SkCanvas& canvas,
+     const StubView& view,
+@@ -256,7 +298,13 @@ void paintImage(
+         static_cast<SkScalar>((size.height - height * sy) / 2),
+         static_cast<SkScalar>(width * sx),
+         static_cast<SkScalar>(height * sy));
+-    canvas.drawImageRect(image, destination, sampling, &paint);
++    static const bool pixelCoverage =
++        enabledRasterExperiment("MIRAGE_TEST_IMAGE_PIXEL_COVERAGE");
++    if (!pixelCoverage || props.resizeMode != ImageResizeMode::Contain ||
++        !paintContainedImageAtPixelCenters(
++            canvas, image, destination, sampling, paint)) {
++      canvas.drawImageRect(image, destination, sampling, &paint);
++    }
+   }
+   canvas.restore();
+ }
+@@ -272,6 +320,7 @@ void paintView(
+   const auto* props = dynamic_cast<const ViewProps*>(view.props.get());
+   canvas.save();
+   canvas.translate(metrics.frame.origin.x, metrics.frame.origin.y);
++  bool groupRoundedClip = false;
+   if (props) {
+     const auto& matrix = props->resolveTransform(metrics).matrix;
+     const auto determinant = static_cast<long double>(matrix[0]) * matrix[5] -
+@@ -303,14 +352,28 @@ void paintView(
+           nullptr, static_cast<U8CPU>(std::round(255 * props->opacity)));
+     }
+     const auto border = props->resolveBorderMetrics(metrics);
+-    if (props->backgroundColor) {
+-      canvas.drawRRect(
+-          roundedRect(metrics.frame.size, border.borderRadii),
+-          color(props->backgroundColor));
+-    }
+-    if (props->getClipsContentToBounds()) {
+-      canvas.clipRRect(
+-          roundedRect(metrics.frame.size, border.borderRadii), true);
++    const auto clip = roundedRect(metrics.frame.size, border.borderRadii);
++    static const bool groupClip =
++        enabledRasterExperiment("MIRAGE_TEST_GROUP_ROUNDED_CLIP");
++    const auto& widths = border.borderWidths;
++    groupRoundedClip = groupClip && props->getClipsContentToBounds() &&
++        props->backgroundColor && alphaFromColor(props->backgroundColor) == 255 &&
++        !view.children.empty() && !clip.isRect() && !clip.isEmpty() &&
++        widths.left == 0 && widths.right == 0 &&
++        widths.top == 0 && widths.bottom == 0;
++    if (groupRoundedClip) {
++      // Blend the opaque background and descendants together, then apply the
++      // anti-aliased corner mask to the group.
++      canvas.clipRRect(clip, true);
++      canvas.saveLayer(clip.rect(), nullptr);
++      canvas.drawRect(clip.rect(), color(props->backgroundColor));
++    } else {
++      if (props->backgroundColor) {
++        canvas.drawRRect(clip, color(props->backgroundColor));
++      }
++      if (props->getClipsContentToBounds()) {
++        canvas.clipRRect(clip, true);
++      }
+     }
+   }
+
+@@ -396,6 +459,9 @@ void paintView(
+   }
+   canvas.restore();
+
++  if (groupRoundedClip) {
++    canvas.restore();
++  }
+   if (props) {
+     paintBorders(
+         canvas, metrics.frame.size, props->resolveBorderMetrics(metrics));

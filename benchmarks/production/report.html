@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mirage production fidelity</title>
+<style>
+body{font:16px system-ui;color:#17253b;background:#f3f6fa;margin:24px}
+header,article{background:white;border:1px solid #d8e1ec;padding:16px;border-radius:8px}
+h1,h2{margin:0 0 12px}
+label{display:inline-block;margin:0 12px 0 0}
+select{font:inherit;max-width:100%}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin-top:12px}
+img{display:block;max-width:100%;max-height:700px;object-fit:contain}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<header>
+<h1 id="title"></h1>
+<p id="provenance"></p>
+<label>Case <select id="case"></select></label>
+<label>View <select id="view"><option value="png">Capture</option><option value="heatmap">Native difference</option></select></label>
+<a href="results.json">Recorded results</a>
+</header>
+<main id="panels"></main>
+<script type="application/json" id="manifest">/* MANIFEST */</script>
+<script>
+const data=JSON.parse(document.getElementById("manifest").textContent);
+const pick=document.getElementById("case"), view=document.getElementById("view"), panels=document.getElementById("panels");
+const node=(tag,text)=>{const element=document.createElement(tag);if(text!=null)element.textContent=text;return element;};
+document.getElementById("title").textContent=data.title;
+document.getElementById("provenance").textContent=data.provenance;
+for(const [index,test] of data.cases.entries()){
+  const option=node("option",test.label);option.value=index;pick.append(option);
+}
+function redraw(){
+  panels.replaceChildren();
+  for(const variant of data.cases[Number(pick.value)]?.variants??[]){
+    const card=node("article");card.append(node("h2",variant.label),node("p",variant.status));
+    const src=variant[view.value];
+    if(src){
+      const link=node("a"), img=node("img");link.href=src;img.src=src;img.alt=variant.label;link.append(img);card.append(link);
+    }else card.append(node("p",variant.reason??"Evidence unavailable for this view."));
+    if(variant.metrics){
+      const details=node("details");details.append(node("summary","Measurements"),node("pre",JSON.stringify(variant.metrics,null,2)));card.append(details);
+    }
+    for(const key of ["layout","raw"]){
+      if(variant[key]){const link=node("a",key==="raw"?"Raw results":"Layout");link.href=variant[key];card.append(link,node("br"));}
+    }
+    panels.append(card);
+  }
+}
+pick.addEventListener("change",redraw);view.addEventListener("change",redraw);redraw();
+</script>
+</html>

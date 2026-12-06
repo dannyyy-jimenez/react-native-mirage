@@ -1,0 +1,42 @@
+react_native_revision=d1204acd5c8fce70bcb53c76dbf304a78fd22887
+configuration=Release
+custom_font_weight_patch_sha256=419aa959e116f3c254db9cdfbbdd856a68bdeea02f9bc82d9796b88cbbc5258d
+text_backend=skparagraph-capable
+skparagraph_build_patch_sha256=e44f6669dc412bf275083719de0a77ee89734a78a9bef98cdbcad6c62b09fd40
+native_text_policy_patch_sha256=829634ccefd642360b7c64d380c1817da2bc9721213eb2aba8ae29b40a1b293d
+skparagraph_backend_patch_sha256=82997bbcb1779ea0f9c3bbf4e662d6f2042bda647e964bdf0addb8f22f0af64d
+icu_package=libicu-dev 70.1-2ubuntu1.1
+skia_revision=3f8fc145ba678f3bd47af50f8fb51bcde474ef9c
+harfbuzz_revision=8d1b000a3edc90c12267b836b4ef3f81c0e53edc
+native_png_patch_sha256=1e5ac7ad4c68bf0825fdb6695671767157798737dd0e71bb453082ff9fcea98d
+native_runtime_requires=Ubuntu 22.04 glibc/libstdc++ and libicu70 or ABI-compatible equivalents
+Linux x86_64
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+
+String dump of section '.comment':
+  [     0]  GCC: (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  [    2d]  Ubuntu clang version 14.0.0-1ubuntu1.1
+
+	linux-vdso.so.1 (0x00007ffd1ad57000)
+	libatomic.so.1 => /lib/x86_64-linux-gnu/libatomic.so.1 (0x00007f08d95ac000)
+	libicuuc.so.70 => /lib/x86_64-linux-gnu/libicuuc.so.70 (0x00007f08d8605000)
+	libhermesvm.so => /home/runner/work/_temp/fantom-runtime/libhermesvm.so (0x00007f08d8000000)
+	libjsi.so => /home/runner/work/_temp/fantom-runtime/libjsi.so (0x00007f08d952d000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f08d7c00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f08d851e000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f08d950b000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f08d7800000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f08d95c4000)
+	libicudata.so.70 => /lib/x86_64-linux-gnu/libicudata.so.70 (0x00007f08d5a00000)
+	libicui18n.so.70 => /lib/x86_64-linux-gnu/libicui18n.so.70 (0x00007f08d5600000)

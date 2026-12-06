@@ -1,0 +1,3708 @@
+{
+  "benchmarkRevision": "2170c40eecca7896a5f9978d1336a11e0c0e43db",
+  "controlArchive": {
+    "revision": "d15e32c7dad9ca550672e42c359e6188b53e9151",
+    "comparison": "Main captures from an independent run. Timing is not pooled across runners."
+  },
+  "hardware": {
+    "architecture": "x64",
+    "kernel": "6.8.0-1073-azure",
+    "cpuModels": [
+      "AMD EPYC 9V45 96-Core Processor"
+    ],
+    "logicalCpus": 4,
+    "availableParallelism": 4,
+    "totalMemoryBytes": 16765378560,
+    "cpuAffinity": "0-3"
+  },
+  "frozen": {
+    "ios": {
+      "latest-main": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9426905582473378,
+        "meanLpips": 0.06905063431434057
+      },
+      "a-default": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9426905582473378,
+        "meanLpips": 0.06905063293460342
+      },
+      "b-policy": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9374866348533574,
+        "meanLpips": 0.07730639515513624
+      },
+      "c-skparagraph": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9315581099431501,
+        "meanLpips": 0.08125829593174988
+      },
+      "integrated": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9426905582473378,
+        "meanLpips": 0.06905063293460342
+      },
+      "production": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9426905582473378,
+        "meanLpips": 0.06905063293460342
+      }
+    },
+    "android": {
+      "latest-main": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9169422172091998,
+        "meanLpips": 0.1319638174717073
+      },
+      "a-default": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9169422172091998,
+        "meanLpips": 0.131963814712233
+      },
+      "b-policy": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9088377912114503,
+        "meanLpips": 0.19180304681261381
+      },
+      "c-skparagraph": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.912065132508631,
+        "meanLpips": 0.1508707660767767
+      },
+      "integrated": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9169422172091998,
+        "meanLpips": 0.131963814712233
+      },
+      "production": {
+        "statusCounts": {
+          "measured": 27,
+          "unsupported": 3
+        },
+        "meanSsim": 0.9169422172091998,
+        "meanLpips": 0.131963814712233
+      }
+    }
+  },
+  "paragraph": {
+    "ios": {
+      "latest-main": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.8545018987602195,
+        "meanLpips": 0.20504868999123574,
+        "exactLines": 8,
+        "holdouts": {
+          "plain-holdout": 0.8833266027377672,
+          "mixed-holdout": 0.8762025000974994
+        }
+      },
+      "a-default": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.8545018987602195,
+        "meanLpips": 0.2050486896187067,
+        "exactLines": 8,
+        "holdouts": {
+          "plain-holdout": 0.8833266027377672,
+          "mixed-holdout": 0.8762025000974994
+        }
+      },
+      "b-policy": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.9039620017402639,
+        "meanLpips": 0.14162134416401387,
+        "exactLines": 8,
+        "holdouts": {
+          "plain-holdout": 0.9212825068337199,
+          "mixed-holdout": 0.9237746753224664
+        }
+      },
+      "c-skparagraph": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.9608236511561117,
+        "meanLpips": 0.02964794859290123,
+        "exactLines": 10,
+        "holdouts": {
+          "plain-holdout": 0.9860210050216331,
+          "mixed-holdout": 0.9805374010995246
+        }
+      },
+      "integrated": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.9720205696434148,
+        "meanLpips": 0.01717650443315506,
+        "exactLines": 10,
+        "holdouts": {
+          "plain-holdout": 0.9860210050216331,
+          "mixed-holdout": 0.9805374010995246
+        }
+      },
+      "production": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.9720205696434148,
+        "meanLpips": 0.01717650443315506,
+        "exactLines": 10,
+        "holdouts": {
+          "plain-holdout": 0.9860210050216331,
+          "mixed-holdout": 0.9805374010995246
+        }
+      }
+    },
+    "android": {
+      "latest-main": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.8493514558639984,
+        "meanLpips": 0.2418423153460026,
+        "exactLines": 7,
+        "holdouts": {
+          "plain-holdout": 0.8783154837854016,
+          "mixed-holdout": 0.8673533868427614
+        }
+      },
+      "a-default": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.8493514558639984,
+        "meanLpips": 0.24184231087565422,
+        "exactLines": 7,
+        "holdouts": {
+          "plain-holdout": 0.8783154837854016,
+          "mixed-holdout": 0.8673533868427614
+        }
+      },
+      "b-policy": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.8998343237707982,
+        "meanLpips": 0.1627153237350285,
+        "exactLines": 7,
+        "holdouts": {
+          "plain-holdout": 0.9073773013291598,
+          "mixed-holdout": 0.9132942321718722
+        }
+      },
+      "c-skparagraph": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.8816805647883045,
+        "meanLpips": 0.18273688834160567,
+        "exactLines": 9,
+        "holdouts": {
+          "plain-holdout": 0.8780419554336888,
+          "mixed-holdout": 0.862689105308674
+        }
+      },
+      "integrated": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.9426278954239259,
+        "meanLpips": 0.05101789850741625,
+        "exactLines": 9,
+        "holdouts": {
+          "plain-holdout": 0.9660186304002494,
+          "mixed-holdout": 0.9427107105107048
+        }
+      },
+      "production": {
+        "statusCounts": {
+          "measured": 10
+        },
+        "meanSsim": 0.9426278954239259,
+        "meanLpips": 0.05101789850741625,
+        "exactLines": 9,
+        "holdouts": {
+          "plain-holdout": 0.9660186304002494,
+          "mixed-holdout": 0.9427107105107048
+        }
+      }
+    }
+  },
+  "timing": [
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 356680,
+        "p95": 391392,
+        "p99": 391392
+      },
+      "workload": "device",
+      "mode": "a-default",
+      "comparisonClass": "control",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 28.89807799999926,
+          "p95": 39.917428999999174,
+          "p99": 42.97825599999942
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 24.99925600000006,
+          "p95": 35.02583699999923,
+          "p99": 39.586537999999564
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 2.83660600008443,
+          "p95": 5.233257999643683,
+          "p99": 7.590730000287294
+        },
+        "native_skparagraph_layout": null,
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 2.97168,
+          "p95": 4.94041,
+          "p99": 5.90594
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 13.1329,
+          "p95": 19.0773,
+          "p99": 21.0853
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 13.521290000062436,
+          "p95": 19.467137000057846,
+          "p99": 21.26843999978155
+        },
+        "session_host_startup": {
+          "count": 3,
+          "p50": 5972.743853,
+          "p95": 6096.6713740000005,
+          "p99": 6096.6713740000005
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 106.56785500000024,
+          "p95": 140.4115040000006,
+          "p99": 140.4115040000006
+        },
+        "session_retained_batch": {
+          "count": 3,
+          "p50": 1044.6424770000003,
+          "p95": 1052.3261430000002,
+          "p99": 1052.3261430000002
+        }
+      },
+      "retainedRequestsPerSecond": 33.549752894742895,
+      "encodedPngHashes": [
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89772,
+            "lastKiB": 128740,
+            "firstToLastDeltaKiB": 38968,
+            "maxKiB": 128740
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89888,
+            "lastKiB": 117284,
+            "firstToLastDeltaKiB": 27396,
+            "maxKiB": 129136
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89796,
+            "lastKiB": 117204,
+            "firstToLastDeltaKiB": 27408,
+            "maxKiB": 129044
+          }
+        ],
+        "maxKiB": 129136,
+        "largestFirstToLastDeltaKiB": 38968
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 323624,
+            "lastKiB": 315560,
+            "firstToLastDeltaKiB": -8064,
+            "maxKiB": 323624
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 326664,
+            "lastKiB": 326676,
+            "firstToLastDeltaKiB": 12,
+            "maxKiB": 326676
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 310728,
+            "lastKiB": 302656,
+            "firstToLastDeltaKiB": -8072,
+            "maxKiB": 310728
+          }
+        ],
+        "maxKiB": 326676,
+        "largestFirstToLastDeltaKiB": 12
+      }
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 373656,
+        "p95": 390288,
+        "p99": 390288
+      },
+      "workload": "device",
+      "mode": "b-policy",
+      "comparisonClass": "exploratory",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 24.892220000000634,
+          "p95": 30.15535,
+          "p99": 37.14577100000042
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 22.24428100000023,
+          "p95": 26.45651699999962,
+          "p99": 27.84957099999974
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 2.599045000039041,
+          "p95": 3.903872000053525,
+          "p99": 5.557608000002801
+        },
+        "native_skparagraph_layout": null,
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 2.50188,
+          "p95": 3.77113,
+          "p99": 4.88587
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 11.5606,
+          "p95": 14.3895,
+          "p99": 16.7134
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 11.758746000006795,
+          "p95": 14.618311000056565,
+          "p99": 16.92094699991867
+        },
+        "session_host_startup": {
+          "count": 3,
+          "p50": 4887.305189000001,
+          "p95": 5150.776330000001,
+          "p99": 5150.776330000001
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 90.98139900000024,
+          "p95": 94.12636600000042,
+          "p99": 94.12636600000042
+        },
+        "session_retained_batch": {
+          "count": 3,
+          "p50": 892.5582100000001,
+          "p95": 937.499245,
+          "p99": 937.499245
+        }
+      },
+      "retainedRequestsPerSecond": 39.034228385488795,
+      "encodedPngHashes": [
+        "59fad27dbdccf83c1c3a6ed10ba047feb935b850fd9dc01b09796e08c20c2927"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89772,
+            "lastKiB": 117124,
+            "firstToLastDeltaKiB": 27352,
+            "maxKiB": 128732
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89924,
+            "lastKiB": 129308,
+            "firstToLastDeltaKiB": 39384,
+            "maxKiB": 129308
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89872,
+            "lastKiB": 117124,
+            "firstToLastDeltaKiB": 27252,
+            "maxKiB": 129236
+          }
+        ],
+        "maxKiB": 129308,
+        "largestFirstToLastDeltaKiB": 39384
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 374032,
+            "lastKiB": 366196,
+            "firstToLastDeltaKiB": -7836,
+            "maxKiB": 374032
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 342352,
+            "lastKiB": 334772,
+            "firstToLastDeltaKiB": -7580,
+            "maxKiB": 342352
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 325488,
+            "lastKiB": 325496,
+            "firstToLastDeltaKiB": 8,
+            "maxKiB": 325496
+          }
+        ],
+        "maxKiB": 374032,
+        "largestFirstToLastDeltaKiB": 8
+      }
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 323584,
+        "p95": 392708,
+        "p99": 392708
+      },
+      "workload": "device",
+      "mode": "c-skparagraph",
+      "comparisonClass": "control",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 25.457367999999406,
+          "p95": 33.650102000000516,
+          "p99": 40.07308700000067
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 22.88059599999997,
+          "p95": 29.090103000000454,
+          "p99": 32.3691630000003
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 2.6541399997659028,
+          "p95": 4.940280000213534,
+          "p99": 5.956676000263542
+        },
+        "native_skparagraph_layout": {
+          "count": 105,
+          "p50": 0.096345,
+          "p95": 0.224786,
+          "p99": 0.26951600000000003
+        },
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 2.5489,
+          "p95": 3.71021,
+          "p99": 4.59677
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 11.9062,
+          "p95": 15.1607,
+          "p99": 17.5117
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 12.154538000002503,
+          "p95": 15.397047000005841,
+          "p99": 17.728577999863774
+        },
+        "session_host_startup": {
+          "count": 3,
+          "p50": 5197.286035,
+          "p95": 5957.694361,
+          "p99": 5957.694361
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 89.79656500000056,
+          "p95": 100.57719800000086,
+          "p99": 100.57719800000086
+        },
+        "session_retained_batch": {
+          "count": 3,
+          "p50": 921.47577,
+          "p95": 977.5230190000002,
+          "p99": 977.5230190000002
+        }
+      },
+      "retainedRequestsPerSecond": 38.10047320047476,
+      "encodedPngHashes": [
+        "abd8e3b3049b0326a5e37446838feb845d78f45ceb53ac17842483eeba3d063e"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 92624,
+            "lastKiB": 119992,
+            "firstToLastDeltaKiB": 27368,
+            "maxKiB": 119992
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 92724,
+            "lastKiB": 132068,
+            "firstToLastDeltaKiB": 39344,
+            "maxKiB": 132068
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 92592,
+            "lastKiB": 131928,
+            "firstToLastDeltaKiB": 39336,
+            "maxKiB": 131928
+          }
+        ],
+        "maxKiB": 132068,
+        "largestFirstToLastDeltaKiB": 39344
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 296412,
+            "lastKiB": 288336,
+            "firstToLastDeltaKiB": -8076,
+            "maxKiB": 296412
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 314344,
+            "lastKiB": 306272,
+            "firstToLastDeltaKiB": -8072,
+            "maxKiB": 314344
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 328104,
+            "lastKiB": 328116,
+            "firstToLastDeltaKiB": 12,
+            "maxKiB": 328116
+          }
+        ],
+        "maxKiB": 328116,
+        "largestFirstToLastDeltaKiB": 12
+      }
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 388476,
+        "p95": 390168,
+        "p99": 390168
+      },
+      "workload": "device",
+      "mode": "integrated",
+      "comparisonClass": "acceptance-candidate",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 24.61743800000022,
+          "p95": 30.871554999999717,
+          "p99": 36.225947999999335
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 21.63216100000045,
+          "p95": 27.88390999999956,
+          "p99": 32.71077999999943
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 2.2376129999756813,
+          "p95": 4.301352999638766,
+          "p99": 4.96778400009498
+        },
+        "native_skparagraph_layout": null,
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 2.49943,
+          "p95": 3.58974,
+          "p99": 4.5146
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 11.601,
+          "p95": 15.4137,
+          "p99": 17.7407
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 11.807821999769658,
+          "p95": 15.710816000122577,
+          "p99": 17.96614699997008
+        },
+        "session_host_startup": {
+          "count": 3,
+          "p50": 5098.5874730000005,
+          "p95": 5175.540847,
+          "p99": 5175.540847
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 87.3230279999998,
+          "p95": 99.05024999999932,
+          "p99": 99.05024999999932
+        },
+        "session_retained_batch": {
+          "count": 3,
+          "p50": 882.7798339999999,
+          "p95": 926.7920640000002,
+          "p99": 926.7920640000002
+        }
+      },
+      "retainedRequestsPerSecond": 39.658991084920935,
+      "encodedPngHashes": [
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89856,
+            "lastKiB": 128772,
+            "firstToLastDeltaKiB": 38916,
+            "maxKiB": 128772
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89748,
+            "lastKiB": 128720,
+            "firstToLastDeltaKiB": 38972,
+            "maxKiB": 128720
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89884,
+            "lastKiB": 117168,
+            "firstToLastDeltaKiB": 27284,
+            "maxKiB": 128864
+          }
+        ],
+        "maxKiB": 128864,
+        "largestFirstToLastDeltaKiB": 38972
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 366084,
+            "lastKiB": 358028,
+            "firstToLastDeltaKiB": -8056,
+            "maxKiB": 366084
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 317568,
+            "lastKiB": 317568,
+            "firstToLastDeltaKiB": 0,
+            "maxKiB": 317568
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 323724,
+            "lastKiB": 323736,
+            "firstToLastDeltaKiB": 12,
+            "maxKiB": 323736
+          }
+        ],
+        "maxKiB": 366084,
+        "largestFirstToLastDeltaKiB": 12
+      }
+    },
+    {
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 360708,
+        "p95": 362008,
+        "p99": 362008
+      },
+      "workload": "device",
+      "mode": "production",
+      "comparisonClass": "acceptance-candidate",
+      "phasesMs": {
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 25.152852999999595,
+          "p95": 31.440206999999646,
+          "p99": 36.08671499999946
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 21.563594999999623,
+          "p95": 25.978070000000116,
+          "p99": 28.18562800000018
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 2.351344000082463,
+          "p95": 3.58386699995026,
+          "p99": 4.410528999753296
+        },
+        "native_skparagraph_layout": null,
+        "native_cpu_rasterization": {
+          "count": 105,
+          "p50": 2.45484,
+          "p95": 3.56318,
+          "p99": 3.89543
+        },
+        "native_png_encoding": {
+          "count": 105,
+          "p50": 11.4828,
+          "p95": 13.6854,
+          "p99": 15.6078
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 11.703147000167519,
+          "p95": 13.872816000133753,
+          "p99": 15.830095999874175
+        },
+        "session_host_startup": {
+          "count": 3,
+          "p50": 5301.817403,
+          "p95": 5348.486709,
+          "p99": 5348.486709
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 81.50921699999981,
+          "p95": 85.48203000000012,
+          "p99": 85.48203000000012
+        },
+        "session_retained_batch": {
+          "count": 3,
+          "p50": 915.8156309999995,
+          "p95": 920.0084540000007,
+          "p99": 920.0084540000007
+        }
+      },
+      "retainedRequestsPerSecond": 39.058214392641986,
+      "encodedPngHashes": [
+        "aec83ff5195596410d2a9472c93c6b8123aa134e080d2e5a9a844a5249e71c46"
+      ],
+      "tester_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89964,
+            "lastKiB": 117356,
+            "firstToLastDeltaKiB": 27392,
+            "maxKiB": 128856
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89884,
+            "lastKiB": 129244,
+            "firstToLastDeltaKiB": 39360,
+            "maxKiB": 129244
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 89872,
+            "lastKiB": 129152,
+            "firstToLastDeltaKiB": 39280,
+            "maxKiB": 129152
+          }
+        ],
+        "maxKiB": 129244,
+        "largestFirstToLastDeltaKiB": 39360
+      },
+      "metro_host_rss_kib": {
+        "perProcess": [
+          {
+            "invocation": 0,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 360936,
+            "lastKiB": 352880,
+            "firstToLastDeltaKiB": -8056,
+            "maxKiB": 360936
+          },
+          {
+            "invocation": 1,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 340276,
+            "lastKiB": 274832,
+            "firstToLastDeltaKiB": -65444,
+            "maxKiB": 340276
+          },
+          {
+            "invocation": 2,
+            "count": 5,
+            "status": "measured",
+            "firstAfterRequest": 0,
+            "lastAfterRequest": 35,
+            "firstKiB": 296068,
+            "lastKiB": 296080,
+            "firstToLastDeltaKiB": 12,
+            "maxKiB": 296080
+          }
+        ],
+        "maxKiB": 360936,
+        "largestFirstToLastDeltaKiB": 12
+      }
+    }
+  ],
+  "effects": {
+    "raster": {
+      "nativeReferenceSha256": "f6f9dfe5e75ded1082e4cb63d9d2f187a598bad04d8000fa30b6a15b3a793cfd",
+      "secondaryReference": {
+        "reactNative": "0.79",
+        "sha256": "31e616f20350e7c8d4275dfd73747756e3529b42f7ca8d2e75144b6820490b36",
+        "lpips": "unmeasured"
+      },
+      "variants": {
+        "control": {
+          "flags": {
+            "MIRAGE_TEST_GROUP_ROUNDED_CLIP": 0,
+            "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": 0
+          },
+          "status": "captured",
+          "pngSha256": "b5095d481754cab7a2786ac0e69c170dc043411a39b4f815af3f197bba654142",
+          "pixelHash": "8b80c78e4db1fd30ae5a6483965ea992e3406192dcf55fc03eecc65ad60ba3fe",
+          "repeatEncodesIdentical": true,
+          "repeatPixelsIdentical": true,
+          "fullScreen": {
+            "ssim": 0.9969894400836241,
+            "boundsA": [
+              0,
+              0,
+              1109,
+              1956
+            ],
+            "boundsB": [
+              132,
+              408,
+              1062,
+              1956
+            ],
+            "transitionAdjacent": {
+              "pixels": 49219,
+              "changedPixels": 10296,
+              "meanAbsoluteChannelError": 7.296247384140271
+            },
+            "flatNeighborhood": {
+              "pixels": 3112913,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.2927490263942487
+            },
+            "lpips": 0.01636471040546894
+          },
+          "native079FullScreen": {
+            "ssim": 0.9968501867122784,
+            "boundsA": [
+              0,
+              0,
+              1109,
+              1956
+            ],
+            "boundsB": [
+              132,
+              408,
+              1062,
+              1956
+            ],
+            "transitionAdjacent": {
+              "pixels": 49169,
+              "changedPixels": 10255,
+              "meanAbsoluteChannelError": 7.719955663121072
+            },
+            "flatNeighborhood": {
+              "pixels": 3112963,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29274432429810443
+            }
+          }
+        },
+        "group-clip": {
+          "flags": {
+            "MIRAGE_TEST_GROUP_ROUNDED_CLIP": 1,
+            "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": 0
+          },
+          "status": "captured",
+          "pngSha256": "078d16e39683f0673b1b9a332cf6d9bf865091aba1563e101346732e763aef48",
+          "pixelHash": "b4cb00f9b37bf764998031beddf8c08f8f742e525c42fd8fcffb3f4a0eb11ad9",
+          "repeatEncodesIdentical": true,
+          "repeatPixelsIdentical": true,
+          "fullScreen": {
+            "ssim": 0.9970974583493525,
+            "boundsA": [
+              0,
+              0,
+              1109,
+              1956
+            ],
+            "boundsB": [
+              132,
+              408,
+              1062,
+              1956
+            ],
+            "transitionAdjacent": {
+              "pixels": 49219,
+              "changedPixels": 10294,
+              "meanAbsoluteChannelError": 7.225456632601231
+            },
+            "flatNeighborhood": {
+              "pixels": 3112913,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.2927490263942487
+            },
+            "lpips": 0.01629295013844967
+          },
+          "native079FullScreen": {
+            "ssim": 0.9969582049780343,
+            "boundsA": [
+              0,
+              0,
+              1109,
+              1956
+            ],
+            "boundsB": [
+              132,
+              408,
+              1062,
+              1956
+            ],
+            "transitionAdjacent": {
+              "pixels": 49169,
+              "changedPixels": 10253,
+              "meanAbsoluteChannelError": 7.649092924403588
+            },
+            "flatNeighborhood": {
+              "pixels": 3112963,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29274432429810443
+            }
+          }
+        },
+        "image-coverage": {
+          "flags": {
+            "MIRAGE_TEST_GROUP_ROUNDED_CLIP": 0,
+            "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": 1
+          },
+          "status": "captured",
+          "pngSha256": "b5095d481754cab7a2786ac0e69c170dc043411a39b4f815af3f197bba654142",
+          "pixelHash": "8b80c78e4db1fd30ae5a6483965ea992e3406192dcf55fc03eecc65ad60ba3fe",
+          "repeatEncodesIdentical": true,
+          "repeatPixelsIdentical": true,
+          "fullScreen": {
+            "ssim": 0.9969894400836241,
+            "boundsA": [
+              0,
+              0,
+              1109,
+              1956
+            ],
+            "boundsB": [
+              132,
+              408,
+              1062,
+              1956
+            ],
+            "transitionAdjacent": {
+              "pixels": 49219,
+              "changedPixels": 10296,
+              "meanAbsoluteChannelError": 7.296247384140271
+            },
+            "flatNeighborhood": {
+              "pixels": 3112913,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.2927490263942487
+            },
+            "lpips": 0.01636471040546894
+          },
+          "native079FullScreen": {
+            "ssim": 0.9968501867122784,
+            "boundsA": [
+              0,
+              0,
+              1109,
+              1956
+            ],
+            "boundsB": [
+              132,
+              408,
+              1062,
+              1956
+            ],
+            "transitionAdjacent": {
+              "pixels": 49169,
+              "changedPixels": 10255,
+              "meanAbsoluteChannelError": 7.719955663121072
+            },
+            "flatNeighborhood": {
+              "pixels": 3112963,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29274432429810443
+            }
+          }
+        },
+        "combined": {
+          "flags": {
+            "MIRAGE_TEST_GROUP_ROUNDED_CLIP": 1,
+            "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": 1
+          },
+          "status": "captured",
+          "pngSha256": "078d16e39683f0673b1b9a332cf6d9bf865091aba1563e101346732e763aef48",
+          "pixelHash": "b4cb00f9b37bf764998031beddf8c08f8f742e525c42fd8fcffb3f4a0eb11ad9",
+          "repeatEncodesIdentical": true,
+          "repeatPixelsIdentical": true,
+          "fullScreen": {
+            "ssim": 0.9970974583493525,
+            "boundsA": [
+              0,
+              0,
+              1109,
+              1956
+            ],
+            "boundsB": [
+              132,
+              408,
+              1062,
+              1956
+            ],
+            "transitionAdjacent": {
+              "pixels": 49219,
+              "changedPixels": 10294,
+              "meanAbsoluteChannelError": 7.225456632601231
+            },
+            "flatNeighborhood": {
+              "pixels": 3112913,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.2927490263942487
+            },
+            "lpips": 0.01629295013844967
+          },
+          "native079FullScreen": {
+            "ssim": 0.9969582049780343,
+            "boundsA": [
+              0,
+              0,
+              1109,
+              1956
+            ],
+            "boundsB": [
+              132,
+              408,
+              1062,
+              1956
+            ],
+            "transitionAdjacent": {
+              "pixels": 49169,
+              "changedPixels": 10253,
+              "meanAbsoluteChannelError": 7.649092924403588
+            },
+            "flatNeighborhood": {
+              "pixels": 3112963,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29274432429810443
+            }
+          }
+        }
+      },
+      "combinedHoldoutsExact": 7,
+      "changedCases": [
+        {
+          "case": "rounded-clip",
+          "mode": "control",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9973282675351997,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 2855,
+            "changedPixels": 525,
+            "meanAbsoluteChannelError": 2.503415061295972
+          },
+          "flatNeighborhood": {
+            "pixels": 138337,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9973282675351997,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 2855,
+              "changedPixels": 525,
+              "meanAbsoluteChannelError": 2.503415061295972
+            },
+            "flatNeighborhood": {
+              "pixels": 138337,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "lpips": 0.00206124410033226,
+          "changedVsControl": 0,
+          "ssimDelta": 0.0,
+          "sideBySide": "rounded-clip-control-side-by-side.png",
+          "heatmap": "rounded-clip-control-heatmap.png"
+        },
+        {
+          "case": "rounded-clip",
+          "mode": "combined",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9998096144191153,
+          "boundsA": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "boundsB": [
+            48,
+            48,
+            384,
+            264
+          ],
+          "transitionAdjacent": {
+            "pixels": 2855,
+            "changedPixels": 523,
+            "meanAbsoluteChannelError": 1.2830122591943958
+          },
+          "flatNeighborhood": {
+            "pixels": 138337,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9998096144191153,
+            "boundsA": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "boundsB": [
+              48,
+              48,
+              384,
+              264
+            ],
+            "transitionAdjacent": {
+              "pixels": 2855,
+              "changedPixels": 523,
+              "meanAbsoluteChannelError": 1.2830122591943958
+            },
+            "flatNeighborhood": {
+              "pixels": 138337,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "lpips": 0.0004510760772973299,
+          "changedVsControl": 239,
+          "ssimDelta": 0.0024813468839156583,
+          "sideBySide": "rounded-clip-combined-side-by-side.png",
+          "heatmap": "rounded-clip-combined-heatmap.png"
+        }
+      ]
+    },
+    "raster-expanded": {
+      "nativeReferenceSha256": "d4875a1d748fda96aeaa4e780cff4ccb71c9c0f28447cdb73b6ad9de6ec44eda",
+      "secondaryReference": {
+        "reactNative": "0.79",
+        "sha256": "d4875a1d748fda96aeaa4e780cff4ccb71c9c0f28447cdb73b6ad9de6ec44eda",
+        "lpips": "unmeasured"
+      },
+      "variants": {
+        "control": {
+          "flags": {
+            "MIRAGE_TEST_GROUP_ROUNDED_CLIP": 0,
+            "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": 0
+          },
+          "status": "captured",
+          "pngSha256": "1baad66a94e851ced4a06b0647d2ffeed409019415ea10a6c8555f3bf8995199",
+          "pixelHash": "75220a34038a4e57169579a648145dbf3aae1a9acbf479411b00afef1c1d60b7",
+          "repeatEncodesIdentical": true,
+          "repeatPixelsIdentical": true,
+          "fullScreen": {
+            "ssim": 0.9968249583982092,
+            "boundsA": [
+              0,
+              0,
+              1134,
+              2109
+            ],
+            "boundsB": [
+              96,
+              348,
+              1134,
+              2109
+            ],
+            "transitionAdjacent": {
+              "pixels": 45024,
+              "changedPixels": 9821,
+              "meanAbsoluteChannelError": 8.741421242004265
+            },
+            "flatNeighborhood": {
+              "pixels": 3117108,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29235504512516086
+            },
+            "lpips": 0.016839077696204185
+          },
+          "native079FullScreen": {
+            "ssim": 0.9968249583982092,
+            "boundsA": [
+              0,
+              0,
+              1134,
+              2109
+            ],
+            "boundsB": [
+              96,
+              348,
+              1134,
+              2109
+            ],
+            "transitionAdjacent": {
+              "pixels": 45024,
+              "changedPixels": 9821,
+              "meanAbsoluteChannelError": 8.741421242004265
+            },
+            "flatNeighborhood": {
+              "pixels": 3117108,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29235504512516086
+            }
+          }
+        },
+        "group-clip": {
+          "flags": {
+            "MIRAGE_TEST_GROUP_ROUNDED_CLIP": 1,
+            "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": 0
+          },
+          "status": "captured",
+          "pngSha256": "cdeed4540824a57f64283c8ffe34cf1e0892a1b4bd904be7a2b69bc8b04f741b",
+          "pixelHash": "d30e5fc522a5445b826c4a381ddf2f80ad996bb170c1f6c51bae7516ab7dae70",
+          "repeatEncodesIdentical": true,
+          "repeatPixelsIdentical": true,
+          "fullScreen": {
+            "ssim": 0.9969329766636758,
+            "boundsA": [
+              0,
+              0,
+              1134,
+              2109
+            ],
+            "boundsB": [
+              96,
+              348,
+              1134,
+              2109
+            ],
+            "transitionAdjacent": {
+              "pixels": 45024,
+              "changedPixels": 9819,
+              "meanAbsoluteChannelError": 8.66403473702914
+            },
+            "flatNeighborhood": {
+              "pixels": 3117108,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29235504512516086
+            },
+            "lpips": 0.01676204241812229
+          },
+          "native079FullScreen": {
+            "ssim": 0.9969329766636758,
+            "boundsA": [
+              0,
+              0,
+              1134,
+              2109
+            ],
+            "boundsB": [
+              96,
+              348,
+              1134,
+              2109
+            ],
+            "transitionAdjacent": {
+              "pixels": 45024,
+              "changedPixels": 9819,
+              "meanAbsoluteChannelError": 8.66403473702914
+            },
+            "flatNeighborhood": {
+              "pixels": 3117108,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29235504512516086
+            }
+          }
+        },
+        "image-coverage": {
+          "flags": {
+            "MIRAGE_TEST_GROUP_ROUNDED_CLIP": 0,
+            "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": 1
+          },
+          "status": "captured",
+          "pngSha256": "a97e7fe0790a134968249d50381188e37c72792d3bbad7d3eccd9b9319611a84",
+          "pixelHash": "d075e9054c18532f898dba36de40472a42073f1dabf4f899a410909642786efb",
+          "repeatEncodesIdentical": true,
+          "repeatPixelsIdentical": true,
+          "fullScreen": {
+            "ssim": 0.9969399333614952,
+            "boundsA": [
+              0,
+              0,
+              1134,
+              2109
+            ],
+            "boundsB": [
+              96,
+              348,
+              1134,
+              2109
+            ],
+            "transitionAdjacent": {
+              "pixels": 44582,
+              "changedPixels": 9366,
+              "meanAbsoluteChannelError": 8.448505002018752
+            },
+            "flatNeighborhood": {
+              "pixels": 3117550,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29231359561193887
+            },
+            "lpips": 0.016395684331655502
+          },
+          "native079FullScreen": {
+            "ssim": 0.9969399333614952,
+            "boundsA": [
+              0,
+              0,
+              1134,
+              2109
+            ],
+            "boundsB": [
+              96,
+              348,
+              1134,
+              2109
+            ],
+            "transitionAdjacent": {
+              "pixels": 44582,
+              "changedPixels": 9366,
+              "meanAbsoluteChannelError": 8.448505002018752
+            },
+            "flatNeighborhood": {
+              "pixels": 3117550,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29231359561193887
+            }
+          }
+        },
+        "combined": {
+          "flags": {
+            "MIRAGE_TEST_GROUP_ROUNDED_CLIP": 1,
+            "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": 1
+          },
+          "status": "captured",
+          "pngSha256": "0ad09b0e8a91968aecd8b60e1fe480c38f76e4df7bb79613ccbeadaf16c15ed2",
+          "pixelHash": "bd710086a1c4b6ec7f2419349b1589f43b111c8ddeeb454650da8f70cc3ad716",
+          "repeatEncodesIdentical": true,
+          "repeatPixelsIdentical": true,
+          "fullScreen": {
+            "ssim": 0.9970479516269334,
+            "boundsA": [
+              0,
+              0,
+              1134,
+              2109
+            ],
+            "boundsB": [
+              96,
+              348,
+              1134,
+              2109
+            ],
+            "transitionAdjacent": {
+              "pixels": 44582,
+              "changedPixels": 9364,
+              "meanAbsoluteChannelError": 8.370351262841506
+            },
+            "flatNeighborhood": {
+              "pixels": 3117550,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29231359561193887
+            },
+            "lpips": 0.016318650916218758
+          },
+          "native079FullScreen": {
+            "ssim": 0.9970479516269334,
+            "boundsA": [
+              0,
+              0,
+              1134,
+              2109
+            ],
+            "boundsB": [
+              96,
+              348,
+              1134,
+              2109
+            ],
+            "transitionAdjacent": {
+              "pixels": 44582,
+              "changedPixels": 9364,
+              "meanAbsoluteChannelError": 8.370351262841506
+            },
+            "flatNeighborhood": {
+              "pixels": 3117550,
+              "changedPixels": 4973,
+              "meanAbsoluteChannelError": 0.29231359561193887
+            }
+          }
+        }
+      },
+      "combinedHoldoutsExact": 12,
+      "changedCases": [
+        {
+          "case": "rounded-clip-background",
+          "mode": "control",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9968115856702704,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 2459,
+            "changedPixels": 525,
+            "meanAbsoluteChannelError": 2.906567710451403
+          },
+          "flatNeighborhood": {
+            "pixels": 116125,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9968115856702704,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 2459,
+              "changedPixels": 525,
+              "meanAbsoluteChannelError": 2.906567710451403
+            },
+            "flatNeighborhood": {
+              "pixels": 116125,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "lpips": 0.00277408747933805,
+          "changedVsControl": 0,
+          "ssimDelta": 0.0,
+          "sideBySide": "rounded-clip-background-control-side-by-side.png",
+          "heatmap": "rounded-clip-background-control-heatmap.png"
+        },
+        {
+          "case": "rounded-clip-background",
+          "mode": "combined",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9997735959755608,
+          "boundsA": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "boundsB": [
+            48,
+            48,
+            312,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 2459,
+            "changedPixels": 523,
+            "meanAbsoluteChannelError": 1.4896299308662058
+          },
+          "flatNeighborhood": {
+            "pixels": 116125,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9997735959755608,
+            "boundsA": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "boundsB": [
+              48,
+              48,
+              312,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 2459,
+              "changedPixels": 523,
+              "meanAbsoluteChannelError": 1.4896299308662058
+            },
+            "flatNeighborhood": {
+              "pixels": 116125,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "lpips": 0.0005138496635481715,
+          "changedVsControl": 239,
+          "ssimDelta": 0.002962010305290419,
+          "sideBySide": "rounded-clip-background-combined-side-by-side.png",
+          "heatmap": "rounded-clip-background-combined-heatmap.png"
+        },
+        {
+          "case": "contain-magnified",
+          "mode": "control",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9972903242395296,
+          "boundsA": [
+            130,
+            48,
+            229,
+            246
+          ],
+          "boundsB": [
+            130,
+            48,
+            230,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 3284,
+            "changedPixels": 928,
+            "meanAbsoluteChannelError": 4.44595006090134
+          },
+          "flatNeighborhood": {
+            "pixels": 115300,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9972903242395296,
+            "boundsA": [
+              130,
+              48,
+              229,
+              246
+            ],
+            "boundsB": [
+              130,
+              48,
+              230,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 3284,
+              "changedPixels": 928,
+              "meanAbsoluteChannelError": 4.44595006090134
+            },
+            "flatNeighborhood": {
+              "pixels": 115300,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "lpips": 0.010535364970564842,
+          "changedVsControl": 0,
+          "ssimDelta": 0.0,
+          "sideBySide": "contain-magnified-control-side-by-side.png",
+          "heatmap": "contain-magnified-control-heatmap.png"
+        },
+        {
+          "case": "contain-magnified",
+          "mode": "combined",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9999992251080173,
+          "boundsA": [
+            130,
+            48,
+            229,
+            246
+          ],
+          "boundsB": [
+            130,
+            48,
+            229,
+            246
+          ],
+          "transitionAdjacent": {
+            "pixels": 2898,
+            "changedPixels": 535,
+            "meanAbsoluteChannelError": 0.05460662525879917
+          },
+          "flatNeighborhood": {
+            "pixels": 115686,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9999992251080173,
+            "boundsA": [
+              130,
+              48,
+              229,
+              246
+            ],
+            "boundsB": [
+              130,
+              48,
+              229,
+              246
+            ],
+            "transitionAdjacent": {
+              "pixels": 2898,
+              "changedPixels": 535,
+              "meanAbsoluteChannelError": 0.05460662525879917
+            },
+            "flatNeighborhood": {
+              "pixels": 115686,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "lpips": 1.1344899348841864e-06,
+          "changedVsControl": 396,
+          "ssimDelta": 0.0027089008684877403,
+          "sideBySide": "contain-magnified-combined-side-by-side.png",
+          "heatmap": "contain-magnified-combined-heatmap.png"
+        },
+        {
+          "case": "contain-minified",
+          "mode": "control",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.9992675611484045,
+          "boundsA": [
+            121,
+            69,
+            139,
+            105
+          ],
+          "boundsB": [
+            121,
+            69,
+            140,
+            105
+          ],
+          "transitionAdjacent": {
+            "pixels": 614,
+            "changedPixels": 320,
+            "meanAbsoluteChannelError": 8.20684039087948
+          },
+          "flatNeighborhood": {
+            "pixels": 117970,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.9992675611484045,
+            "boundsA": [
+              121,
+              69,
+              139,
+              105
+            ],
+            "boundsB": [
+              121,
+              69,
+              140,
+              105
+            ],
+            "transitionAdjacent": {
+              "pixels": 614,
+              "changedPixels": 320,
+              "meanAbsoluteChannelError": 8.20684039087948
+            },
+            "flatNeighborhood": {
+              "pixels": 117970,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "lpips": 0.0021876536775380373,
+          "changedVsControl": 0,
+          "ssimDelta": 0.0,
+          "sideBySide": "contain-minified-control-side-by-side.png",
+          "heatmap": "contain-minified-control-heatmap.png"
+        },
+        {
+          "case": "contain-minified",
+          "mode": "combined",
+          "holdout": false,
+          "status": "measured",
+          "ssim": 0.999711432858608,
+          "boundsA": [
+            121,
+            69,
+            139,
+            105
+          ],
+          "boundsB": [
+            121,
+            69,
+            139,
+            105
+          ],
+          "transitionAdjacent": {
+            "pixels": 558,
+            "changedPixels": 258,
+            "meanAbsoluteChannelError": 4.585573476702509
+          },
+          "flatNeighborhood": {
+            "pixels": 118026,
+            "changedPixels": 0,
+            "meanAbsoluteChannelError": 0.0
+          },
+          "native079": {
+            "ssim": 0.999711432858608,
+            "boundsA": [
+              121,
+              69,
+              139,
+              105
+            ],
+            "boundsB": [
+              121,
+              69,
+              139,
+              105
+            ],
+            "transitionAdjacent": {
+              "pixels": 558,
+              "changedPixels": 258,
+              "meanAbsoluteChannelError": 4.585573476702509
+            },
+            "flatNeighborhood": {
+              "pixels": 118026,
+              "changedPixels": 0,
+              "meanAbsoluteChannelError": 0.0
+            }
+          },
+          "lpips": 0.0009647681727074087,
+          "changedVsControl": 72,
+          "ssimDelta": 0.0004438717102034362,
+          "sideBySide": "contain-minified-combined-side-by-side.png",
+          "heatmap": "contain-minified-combined-heatmap.png"
+        }
+      ]
+    }
+  },
+  "effectsTiming": [
+    {
+      "scenario": {
+        "name": "device, 3x fast Release, control",
+        "argv": [
+          "env",
+          "MIRAGE_TEST_GROUP_ROUNDED_CLIP=0",
+          "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE=0",
+          "env",
+          "-u",
+          "MIRAGE_DEVICE_PROFILE",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_SESSION_PHASES=1",
+          "MIRAGE_PIXEL_DENSITY=3",
+          "node",
+          "benchmarks/session.cjs",
+          "{output}",
+          "device",
+          "35",
+          "release"
+        ],
+        "samples": 3,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          1206,
+          2622
+        ],
+        "cacheState": "warm",
+        "cacheDetails": "Three new sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+        "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+        "requiredPhases": [
+          "session_host_startup",
+          "session_first_host_to_png",
+          "session_host_to_png",
+          "runtime_initialization",
+          "surface_prepare",
+          "sync_render_and_mount",
+          "rasterization",
+          "png_encode_and_write",
+          "surface_teardown"
+        ]
+      },
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 3,
+          "p50": 109.75421300000016,
+          "p95": 134.56585600000017,
+          "p99": 134.56585600000017
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 105,
+          "p50": 5.241294000064954,
+          "p95": 10.681989000178874,
+          "p99": 13.391559999901801
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "session_host_startup": {
+          "count": 3,
+          "p50": 6604.261181,
+          "p95": 6775.404163,
+          "p99": 6775.404163
+        },
+        "metro_server_startup": {
+          "count": 3,
+          "p50": 3909.147149,
+          "p95": 3987.121657,
+          "p99": 3987.121657
+        },
+        "metro_warmup_bundle": {
+          "count": 3,
+          "p50": 533.2953309999994,
+          "p95": 558.2984230000002,
+          "p99": 558.2984230000002
+        },
+        "metro_fixture_bundle": {
+          "count": 3,
+          "p50": 1434.2032019999997,
+          "p95": 1523.7212929999996,
+          "p99": 1523.7212929999996
+        },
+        "session_fixture_load": {
+          "count": 3,
+          "p50": 59.02993500000048,
+          "p95": 59.11613599999964,
+          "p99": 59.11613599999964
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 104.97879399999965,
+          "p95": 110.60410599999977,
+          "p99": 110.60410599999977
+        },
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 28.78733800000009,
+          "p95": 40.94622299999992,
+          "p99": 48.31326199999967
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 25.306934999999612,
+          "p95": 35.704781999999796,
+          "p99": 38.98164199999974
+        },
+        "session_host_render": {
+          "count": 105,
+          "p50": 27.426034000000072,
+          "p95": 38.60682600000018,
+          "p99": 45.61319999999978
+        },
+        "surface_prepare": {
+          "count": 105,
+          "p50": 0.07366099976934493,
+          "p95": 0.16793400002643466,
+          "p99": 0.5016980001237243
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 3.047662999946624,
+          "p95": 6.544505999889225,
+          "p99": 7.57704499992542
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 13.525008999975398,
+          "p95": 18.096672999905422,
+          "p99": 21.322561000008136
+        },
+        "surface_teardown": {
+          "count": 105,
+          "p50": 0.6373739999253303,
+          "p95": 2.0893159999977797,
+          "p99": 2.676032999996096
+        },
+        "session_retained_batch": {
+          "count": 3,
+          "p50": 1032.3813099999998,
+          "p95": 1116.8914020000002,
+          "p99": 1116.8914020000002
+        }
+      },
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 345072,
+        "p95": 382008,
+        "p99": 382008
+      }
+    },
+    {
+      "scenario": {
+        "name": "device, 3x fast Release, group-clip",
+        "argv": [
+          "env",
+          "MIRAGE_TEST_GROUP_ROUNDED_CLIP=1",
+          "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE=0",
+          "env",
+          "-u",
+          "MIRAGE_DEVICE_PROFILE",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_SESSION_PHASES=1",
+          "MIRAGE_PIXEL_DENSITY=3",
+          "node",
+          "benchmarks/session.cjs",
+          "{output}",
+          "device",
+          "35",
+          "release"
+        ],
+        "samples": 3,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          1206,
+          2622
+        ],
+        "cacheState": "warm",
+        "cacheDetails": "Three new sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+        "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+        "requiredPhases": [
+          "session_host_startup",
+          "session_first_host_to_png",
+          "session_host_to_png",
+          "runtime_initialization",
+          "surface_prepare",
+          "sync_render_and_mount",
+          "rasterization",
+          "png_encode_and_write",
+          "surface_teardown"
+        ]
+      },
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 3,
+          "p50": 96.63277300000027,
+          "p95": 99.50207199999977,
+          "p99": 99.50207199999977
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 105,
+          "p50": 5.078365999972448,
+          "p95": 8.565187999978662,
+          "p99": 9.49680499988608
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "session_host_startup": {
+          "count": 3,
+          "p50": 5539.013605,
+          "p95": 6459.709894,
+          "p99": 6459.709894
+        },
+        "metro_server_startup": {
+          "count": 3,
+          "p50": 3070.4937959999997,
+          "p95": 4015.452516,
+          "p99": 4015.452516
+        },
+        "metro_warmup_bundle": {
+          "count": 3,
+          "p50": 496.54553799999985,
+          "p95": 511.5367130000004,
+          "p99": 511.5367130000004
+        },
+        "metro_fixture_bundle": {
+          "count": 3,
+          "p50": 1298.1753369999997,
+          "p95": 1396.2093440000003,
+          "p99": 1396.2093440000003
+        },
+        "session_fixture_load": {
+          "count": 3,
+          "p50": 52.03963399999975,
+          "p95": 53.31651499999953,
+          "p99": 53.31651499999953
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 88.65341100000023,
+          "p95": 89.1108919999997,
+          "p99": 89.1108919999997
+        },
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 24.96675099999993,
+          "p95": 34.17816599999969,
+          "p99": 36.838256
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 22.527843999999277,
+          "p95": 27.66299600000002,
+          "p99": 30.006437999999434
+        },
+        "session_host_render": {
+          "count": 105,
+          "p50": 24.406944000000294,
+          "p95": 32.772649999999885,
+          "p99": 33.79340299999967
+        },
+        "surface_prepare": {
+          "count": 105,
+          "p50": 0.07022599992342293,
+          "p95": 0.1309080000501126,
+          "p99": 0.14300600020214915
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 2.7070720000192523,
+          "p95": 4.767376000061631,
+          "p99": 6.664963999995962
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 11.942713000113145,
+          "p95": 14.776347000151873,
+          "p99": 15.43442100007087
+        },
+        "surface_teardown": {
+          "count": 105,
+          "p50": 0.5664160000160336,
+          "p95": 1.6353419998195022,
+          "p99": 2.6373270000331104
+        },
+        "session_retained_batch": {
+          "count": 3,
+          "p50": 902.8859620000003,
+          "p95": 973.9532079999999,
+          "p99": 973.9532079999999
+        }
+      },
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 367612,
+        "p95": 368424,
+        "p99": 368424
+      }
+    },
+    {
+      "scenario": {
+        "name": "device, 3x fast Release, image-coverage",
+        "argv": [
+          "env",
+          "MIRAGE_TEST_GROUP_ROUNDED_CLIP=0",
+          "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE=1",
+          "env",
+          "-u",
+          "MIRAGE_DEVICE_PROFILE",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_SESSION_PHASES=1",
+          "MIRAGE_PIXEL_DENSITY=3",
+          "node",
+          "benchmarks/session.cjs",
+          "{output}",
+          "device",
+          "35",
+          "release"
+        ],
+        "samples": 3,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          1206,
+          2622
+        ],
+        "cacheState": "warm",
+        "cacheDetails": "Three new sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+        "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+        "requiredPhases": [
+          "session_host_startup",
+          "session_first_host_to_png",
+          "session_host_to_png",
+          "runtime_initialization",
+          "surface_prepare",
+          "sync_render_and_mount",
+          "rasterization",
+          "png_encode_and_write",
+          "surface_teardown"
+        ]
+      },
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 3,
+          "p50": 85.20538000000033,
+          "p95": 93.14400000000023,
+          "p99": 93.14400000000023
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 105,
+          "p50": 4.770011000102386,
+          "p95": 8.823707999894395,
+          "p99": 9.56272599985823
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "session_host_startup": {
+          "count": 3,
+          "p50": 6399.020671,
+          "p95": 6491.433646,
+          "p99": 6491.433646
+        },
+        "metro_server_startup": {
+          "count": 3,
+          "p50": 3708.027658,
+          "p95": 4013.3371989999996,
+          "p99": 4013.3371989999996
+        },
+        "metro_warmup_bundle": {
+          "count": 3,
+          "p50": 517.3145810000005,
+          "p95": 544.0456770000001,
+          "p99": 544.0456770000001
+        },
+        "metro_fixture_bundle": {
+          "count": 3,
+          "p50": 1479.701185,
+          "p95": 1557.7371049999992,
+          "p99": 1557.7371049999992
+        },
+        "session_fixture_load": {
+          "count": 3,
+          "p50": 64.1371509999999,
+          "p95": 84.17457099999956,
+          "p99": 84.17457099999956
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 95.46909400000004,
+          "p95": 97.21626500000002,
+          "p99": 97.21626500000002
+        },
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 26.757007000000158,
+          "p95": 32.29930500000046,
+          "p99": 34.563396999999895
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 23.739564999999857,
+          "p95": 28.40376600000036,
+          "p99": 29.362114999999903
+        },
+        "session_host_render": {
+          "count": 105,
+          "p50": 26.064190000000053,
+          "p95": 30.958357999999862,
+          "p99": 33.309502000000066
+        },
+        "surface_prepare": {
+          "count": 105,
+          "p50": 0.07824800000526011,
+          "p95": 0.25000800006091595,
+          "p99": 0.6574840000830591
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 2.74460900016129,
+          "p95": 5.044556000037119,
+          "p99": 5.7167710000649095
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 12.36082600010559,
+          "p95": 15.850350000197068,
+          "p99": 16.75653999997303
+        },
+        "surface_teardown": {
+          "count": 105,
+          "p50": 0.5614790001418442,
+          "p95": 1.7442459999583662,
+          "p99": 3.49574499996379
+        },
+        "session_retained_batch": {
+          "count": 3,
+          "p50": 944.3808979999994,
+          "p95": 947.4164109999992,
+          "p99": 947.4164109999992
+        }
+      },
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 349152,
+        "p95": 366800,
+        "p99": 366800
+      }
+    },
+    {
+      "scenario": {
+        "name": "device, 3x fast Release, combined",
+        "argv": [
+          "env",
+          "MIRAGE_TEST_GROUP_ROUNDED_CLIP=1",
+          "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE=1",
+          "env",
+          "-u",
+          "MIRAGE_DEVICE_PROFILE",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_SESSION_PHASES=1",
+          "MIRAGE_PIXEL_DENSITY=3",
+          "node",
+          "benchmarks/session.cjs",
+          "{output}",
+          "device",
+          "35",
+          "release"
+        ],
+        "samples": 3,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          1206,
+          2622
+        ],
+        "cacheState": "warm",
+        "cacheDetails": "Three new sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+        "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+        "requiredPhases": [
+          "session_host_startup",
+          "session_first_host_to_png",
+          "session_host_to_png",
+          "runtime_initialization",
+          "surface_prepare",
+          "sync_render_and_mount",
+          "rasterization",
+          "png_encode_and_write",
+          "surface_teardown"
+        ]
+      },
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 3,
+          "p50": 87.78567900000053,
+          "p95": 95.40424400000029,
+          "p99": 95.40424400000029
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 105,
+          "p50": 5.1720479999203235,
+          "p95": 8.733092000009492,
+          "p99": 10.10381200001575
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "session_host_startup": {
+          "count": 3,
+          "p50": 6561.160818,
+          "p95": 6796.108829,
+          "p99": 6796.108829
+        },
+        "metro_server_startup": {
+          "count": 3,
+          "p50": 3917.004488,
+          "p95": 4018.350067,
+          "p99": 4018.350067
+        },
+        "metro_warmup_bundle": {
+          "count": 3,
+          "p50": 503.3889330000002,
+          "p95": 542.8221469999999,
+          "p99": 542.8221469999999
+        },
+        "metro_fixture_bundle": {
+          "count": 3,
+          "p50": 1485.1043099999997,
+          "p95": 1666.1570260000008,
+          "p99": 1666.1570260000008
+        },
+        "session_fixture_load": {
+          "count": 3,
+          "p50": 61.89587299999948,
+          "p95": 70.35614200000055,
+          "p99": 70.35614200000055
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 104.68114800000058,
+          "p95": 106.41846400000031,
+          "p99": 106.41846400000031
+        },
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 26.983820000000378,
+          "p95": 33.18647499999952,
+          "p99": 37.768019999999524
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 24.647978999999395,
+          "p95": 31.269586999999774,
+          "p99": 33.08170700000028
+        },
+        "session_host_render": {
+          "count": 105,
+          "p50": 26.48430399999961,
+          "p95": 32.397501999999804,
+          "p99": 34.81764099999964
+        },
+        "surface_prepare": {
+          "count": 105,
+          "p50": 0.0735710000153631,
+          "p95": 0.1380889997817576,
+          "p99": 0.2938240000512451
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 2.805190999992192,
+          "p95": 4.743769999826327,
+          "p99": 5.475176999811083
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 13.337641000049189,
+          "p95": 16.959174999967217,
+          "p99": 19.19903100002557
+        },
+        "surface_teardown": {
+          "count": 105,
+          "p50": 0.5982649999205023,
+          "p95": 1.4555900001432747,
+          "p99": 2.488831999944523
+        },
+        "session_retained_batch": {
+          "count": 3,
+          "p50": 971.6274149999999,
+          "p95": 990.358526,
+          "p99": 990.358526
+        }
+      },
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 340900,
+        "p95": 370688,
+        "p99": 370688
+      }
+    },
+    {
+      "scenario": {
+        "name": "fixtures/raster-expanded, 3x fast Release, control",
+        "argv": [
+          "env",
+          "MIRAGE_TEST_GROUP_ROUNDED_CLIP=0",
+          "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE=0",
+          "env",
+          "-u",
+          "MIRAGE_DEVICE_PROFILE",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_SESSION_PHASES=1",
+          "MIRAGE_PIXEL_DENSITY=3",
+          "node",
+          "benchmarks/session.cjs",
+          "{output}",
+          "fixtures/raster-expanded",
+          "35",
+          "release"
+        ],
+        "samples": 3,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          1206,
+          2622
+        ],
+        "cacheState": "warm",
+        "cacheDetails": "Three new sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+        "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+        "requiredPhases": [
+          "session_host_startup",
+          "session_first_host_to_png",
+          "session_host_to_png",
+          "runtime_initialization",
+          "surface_prepare",
+          "sync_render_and_mount",
+          "rasterization",
+          "png_encode_and_write",
+          "surface_teardown"
+        ]
+      },
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 3,
+          "p50": 98.14272299999993,
+          "p95": 99.2979279999995,
+          "p99": 99.2979279999995
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 105,
+          "p50": 7.4826100000645965,
+          "p95": 11.03977800020948,
+          "p99": 11.558521999977529
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "session_host_startup": {
+          "count": 3,
+          "p50": 5679.392425,
+          "p95": 6040.4623599999995,
+          "p99": 6040.4623599999995
+        },
+        "metro_server_startup": {
+          "count": 3,
+          "p50": 3221.042963,
+          "p95": 3631.611574,
+          "p99": 3631.611574
+        },
+        "metro_warmup_bundle": {
+          "count": 3,
+          "p50": 520.919801,
+          "p95": 527.2100669999995,
+          "p99": 527.2100669999995
+        },
+        "metro_fixture_bundle": {
+          "count": 3,
+          "p50": 1245.2613730000003,
+          "p95": 1335.7502530000002,
+          "p99": 1335.7502530000002
+        },
+        "session_fixture_load": {
+          "count": 3,
+          "p50": 56.09133699999984,
+          "p95": 63.88025199999993,
+          "p99": 63.88025199999993
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 90.79675700000007,
+          "p95": 98.69459800000004,
+          "p99": 98.69459800000004
+        },
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 29.396464999999807,
+          "p95": 40.68323700000019,
+          "p99": 45.526019000000815
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 26.86908500000027,
+          "p95": 34.17169399999966,
+          "p99": 37.53866300000027
+        },
+        "session_host_render": {
+          "count": 105,
+          "p50": 28.834727000000385,
+          "p95": 37.39039899999989,
+          "p99": 44.55974799999967
+        },
+        "surface_prepare": {
+          "count": 105,
+          "p50": 0.07655500015243888,
+          "p95": 0.1877739999908954,
+          "p99": 0.23170000012032688
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 3.9982130001299083,
+          "p95": 7.6242050000000745,
+          "p99": 10.455223999917507
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 12.435166000155732,
+          "p95": 15.111662999959663,
+          "p99": 17.125015999889
+        },
+        "surface_teardown": {
+          "count": 105,
+          "p50": 0.6566129999700934,
+          "p95": 1.8804929999168962,
+          "p99": 2.3100519999861717
+        },
+        "session_retained_batch": {
+          "count": 3,
+          "p50": 1112.5335100000002,
+          "p95": 1114.0794219999998,
+          "p99": 1114.0794219999998
+        }
+      },
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 340704,
+        "p95": 368996,
+        "p99": 368996
+      }
+    },
+    {
+      "scenario": {
+        "name": "fixtures/raster-expanded, 3x fast Release, group-clip",
+        "argv": [
+          "env",
+          "MIRAGE_TEST_GROUP_ROUNDED_CLIP=1",
+          "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE=0",
+          "env",
+          "-u",
+          "MIRAGE_DEVICE_PROFILE",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_SESSION_PHASES=1",
+          "MIRAGE_PIXEL_DENSITY=3",
+          "node",
+          "benchmarks/session.cjs",
+          "{output}",
+          "fixtures/raster-expanded",
+          "35",
+          "release"
+        ],
+        "samples": 3,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          1206,
+          2622
+        ],
+        "cacheState": "warm",
+        "cacheDetails": "Three new sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+        "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+        "requiredPhases": [
+          "session_host_startup",
+          "session_first_host_to_png",
+          "session_host_to_png",
+          "runtime_initialization",
+          "surface_prepare",
+          "sync_render_and_mount",
+          "rasterization",
+          "png_encode_and_write",
+          "surface_teardown"
+        ]
+      },
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 3,
+          "p50": 88.71495500000037,
+          "p95": 89.15788299999986,
+          "p99": 89.15788299999986
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 105,
+          "p50": 7.647480000043288,
+          "p95": 12.200518999947235,
+          "p99": 12.623367999913171
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "session_host_startup": {
+          "count": 3,
+          "p50": 5889.258873000001,
+          "p95": 6343.297099,
+          "p99": 6343.297099
+        },
+        "metro_server_startup": {
+          "count": 3,
+          "p50": 3403.8075400000002,
+          "p95": 3870.551426,
+          "p99": 3870.551426
+        },
+        "metro_warmup_bundle": {
+          "count": 3,
+          "p50": 499.8713160000002,
+          "p95": 650.9688590000005,
+          "p99": 650.9688590000005
+        },
+        "metro_fixture_bundle": {
+          "count": 3,
+          "p50": 1350.3349850000004,
+          "p95": 1364.1720479999994,
+          "p99": 1364.1720479999994
+        },
+        "session_fixture_load": {
+          "count": 3,
+          "p50": 54.47621600000002,
+          "p95": 66.92225800000051,
+          "p99": 66.92225800000051
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 96.53632500000003,
+          "p95": 106.43363700000009,
+          "p99": 106.43363700000009
+        },
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 29.028481000000284,
+          "p95": 36.819367999999486,
+          "p99": 43.23773799999981
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 26.189329000000726,
+          "p95": 32.76673200000005,
+          "p99": 34.62134700000024
+        },
+        "session_host_render": {
+          "count": 105,
+          "p50": 28.365240000000085,
+          "p95": 35.39158099999986,
+          "p99": 42.64071399999921
+        },
+        "surface_prepare": {
+          "count": 105,
+          "p50": 0.07340099988505244,
+          "p95": 0.1966079999692738,
+          "p99": 0.33070000004954636
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 3.822698000119999,
+          "p95": 6.670844000065699,
+          "p99": 7.690233000088483
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 11.698451000032946,
+          "p95": 15.042334000114352,
+          "p99": 18.787355000153184
+        },
+        "surface_teardown": {
+          "count": 105,
+          "p50": 0.5834120002109557,
+          "p95": 1.7491839998401701,
+          "p99": 2.3889309999067336
+        },
+        "session_retained_batch": {
+          "count": 3,
+          "p50": 1050.9250860000002,
+          "p95": 1067.3617640000002,
+          "p99": 1067.3617640000002
+        }
+      },
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 372988,
+        "p95": 380488,
+        "p99": 380488
+      }
+    },
+    {
+      "scenario": {
+        "name": "fixtures/raster-expanded, 3x fast Release, image-coverage",
+        "argv": [
+          "env",
+          "MIRAGE_TEST_GROUP_ROUNDED_CLIP=0",
+          "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE=1",
+          "env",
+          "-u",
+          "MIRAGE_DEVICE_PROFILE",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_SESSION_PHASES=1",
+          "MIRAGE_PIXEL_DENSITY=3",
+          "node",
+          "benchmarks/session.cjs",
+          "{output}",
+          "fixtures/raster-expanded",
+          "35",
+          "release"
+        ],
+        "samples": 3,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          1206,
+          2622
+        ],
+        "cacheState": "warm",
+        "cacheDetails": "Three new sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+        "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+        "requiredPhases": [
+          "session_host_startup",
+          "session_first_host_to_png",
+          "session_host_to_png",
+          "runtime_initialization",
+          "surface_prepare",
+          "sync_render_and_mount",
+          "rasterization",
+          "png_encode_and_write",
+          "surface_teardown"
+        ]
+      },
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 3,
+          "p50": 90.46545800000058,
+          "p95": 125.79107300000032,
+          "p99": 125.79107300000032
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 105,
+          "p50": 7.155727999983355,
+          "p95": 11.354726999998093,
+          "p99": 11.478032000130042
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "session_host_startup": {
+          "count": 3,
+          "p50": 5609.008056,
+          "p95": 5989.418269,
+          "p99": 5989.418269
+        },
+        "metro_server_startup": {
+          "count": 3,
+          "p50": 3195.37121,
+          "p95": 3529.4850930000002,
+          "p99": 3529.4850930000002
+        },
+        "metro_warmup_bundle": {
+          "count": 3,
+          "p50": 466.70436100000006,
+          "p95": 488.65778899999987,
+          "p99": 488.65778899999987
+        },
+        "metro_fixture_bundle": {
+          "count": 3,
+          "p50": 1363.812207,
+          "p95": 1413.0553590000004,
+          "p99": 1413.0553590000004
+        },
+        "session_fixture_load": {
+          "count": 3,
+          "p50": 60.22098499999993,
+          "p95": 66.33303999999953,
+          "p99": 66.33303999999953
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 99.28551299999981,
+          "p95": 101.55087100000037,
+          "p99": 101.55087100000037
+        },
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 29.28400099999999,
+          "p95": 38.12699200000043,
+          "p99": 39.799010000000635
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 26.204902000000402,
+          "p95": 31.71980799999983,
+          "p99": 35.31243600000016
+        },
+        "session_host_render": {
+          "count": 105,
+          "p50": 28.712384000000384,
+          "p95": 36.43276100000003,
+          "p99": 38.70734799999991
+        },
+        "surface_prepare": {
+          "count": 105,
+          "p50": 0.07781799999065697,
+          "p95": 0.15836900006979704,
+          "p99": 0.3866149999666959
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 3.6074729999527335,
+          "p95": 6.664797000121325,
+          "p99": 7.503733999794349
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 11.893839000025764,
+          "p95": 16.081683000084013,
+          "p99": 18.92321899998933
+        },
+        "surface_teardown": {
+          "count": 105,
+          "p50": 0.6012890001293272,
+          "p95": 1.6476600000169128,
+          "p99": 2.0754879999440163
+        },
+        "session_retained_batch": {
+          "count": 3,
+          "p50": 1043.4284320000006,
+          "p95": 1089.0956910000004,
+          "p99": 1089.0956910000004
+        }
+      },
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 373912,
+        "p95": 374512,
+        "p99": 374512
+      }
+    },
+    {
+      "scenario": {
+        "name": "fixtures/raster-expanded, 3x fast Release, combined",
+        "argv": [
+          "env",
+          "MIRAGE_TEST_GROUP_ROUNDED_CLIP=1",
+          "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE=1",
+          "env",
+          "-u",
+          "MIRAGE_DEVICE_PROFILE",
+          "MIRAGE_RENDER_MODE=device",
+          "MIRAGE_SESSION_PHASES=1",
+          "MIRAGE_PIXEL_DENSITY=3",
+          "node",
+          "benchmarks/session.cjs",
+          "{output}",
+          "fixtures/raster-expanded",
+          "35",
+          "release"
+        ],
+        "samples": 3,
+        "concurrency": 1,
+        "timeoutMs": 240000,
+        "expectedOutput": "png",
+        "expectedPngSize": [
+          1206,
+          2622
+        ],
+        "cacheState": "warm",
+        "cacheDetails": "Three new sessions. Each reuses its initial bundle, Metro server and Hermes runtime for one untimed warmup and 35 measured host render requests. Disk caches persist across sessions.",
+        "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+        "requiredPhases": [
+          "session_host_startup",
+          "session_first_host_to_png",
+          "session_host_to_png",
+          "runtime_initialization",
+          "surface_prepare",
+          "sync_render_and_mount",
+          "rasterization",
+          "png_encode_and_write",
+          "surface_teardown"
+        ]
+      },
+      "attempted": 3,
+      "passed": 3,
+      "failed": 0,
+      "phasesMs": {
+        "metro_cold_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "metro_incremental_bundling": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "runtime_initialization": {
+          "count": 3,
+          "p50": 87.01885400000083,
+          "p95": 105.46164000000044,
+          "p99": 105.46164000000044
+        },
+        "react_reconciliation": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "fabric_commit": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "yoga_layout": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "mounting_transaction": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "rasterization": {
+          "count": 105,
+          "p50": 7.930018000071868,
+          "p95": 12.1546110000927,
+          "p99": 12.720290999859571
+        },
+        "png_encoding": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "warm_end_to_end": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "session_host_startup": {
+          "count": 3,
+          "p50": 6131.435392,
+          "p95": 6210.07128,
+          "p99": 6210.07128
+        },
+        "metro_server_startup": {
+          "count": 3,
+          "p50": 3699.178877,
+          "p95": 3744.273795,
+          "p99": 3744.273795
+        },
+        "metro_warmup_bundle": {
+          "count": 3,
+          "p50": 475.43277799999987,
+          "p95": 494.1945719999999,
+          "p99": 494.1945719999999
+        },
+        "metro_fixture_bundle": {
+          "count": 3,
+          "p50": 1251.1831340000008,
+          "p95": 1442.671362,
+          "p99": 1442.671362
+        },
+        "session_fixture_load": {
+          "count": 3,
+          "p50": 57.555013000000145,
+          "p95": 60.14377699999932,
+          "p99": 60.14377699999932
+        },
+        "session_first_host_to_png": {
+          "count": 3,
+          "p50": 103.82826699999987,
+          "p95": 106.92056800000046,
+          "p99": 106.92056800000046
+        },
+        "session_host_to_png": {
+          "count": 105,
+          "p50": 31.250330999999278,
+          "p95": 37.57234400000016,
+          "p99": 40.52976699999999
+        },
+        "session_frame_round_trip": {
+          "count": 105,
+          "p50": 28.275361999999404,
+          "p95": 33.33217400000012,
+          "p99": 36.518810999999914
+        },
+        "session_host_render": {
+          "count": 105,
+          "p50": 30.25281399999949,
+          "p95": 37.06427600000006,
+          "p99": 39.98888999999963
+        },
+        "surface_prepare": {
+          "count": 105,
+          "p50": 0.08358700014650822,
+          "p95": 0.26012300001457334,
+          "p99": 0.3773710001260042
+        },
+        "sync_render_and_mount": {
+          "count": 105,
+          "p50": 3.9087749999016523,
+          "p95": 7.632759000174701,
+          "p99": 8.21163299982436
+        },
+        "png_encode_and_write": {
+          "count": 105,
+          "p50": 12.409191000042483,
+          "p95": 15.866441000020131,
+          "p99": 17.48813399998471
+        },
+        "surface_teardown": {
+          "count": 105,
+          "p50": 0.7031740001402795,
+          "p95": 1.877108999993652,
+          "p99": 2.9950309998821467
+        },
+        "session_retained_batch": {
+          "count": 3,
+          "p50": 1071.891807,
+          "p95": 1156.4083039999996,
+          "p99": 1156.4083039999996
+        }
+      },
+      "peakRssKiB": {
+        "count": 3,
+        "p50": 372216,
+        "p95": 372508,
+        "p99": 372508
+      }
+    }
+  ],
+  "repeatGroups": 30,
+  "warmRequests": {
+    "timing": 2100,
+    "effectsTiming": 840
+  },
+  "runId": 47606240839,
+  "visualArtifactId": 15969908280,
+  "visualArchiveSha256": "4841b4515cccd8c8035bb3d08a0773fef8b4f8b19e4745e12da1519341a6c0ef",
+  "runtimeArtifactId": 15968432353,
+  "testerSha256": "fb36df8daa6e49f263a768d97f96952b81e10e0cb98c7bbe9d5eb634065f5b28",
+  "flags": {
+    "a-default": {
+      "MIRAGE_TEST_TEXT_POLICY": "0",
+      "MIRAGE_TEST_SKPARAGRAPH": "0"
+    },
+    "b-policy": {
+      "MIRAGE_TEST_TEXT_POLICY": "1",
+      "MIRAGE_TEST_SKPARAGRAPH": "0"
+    },
+    "c-skparagraph": {
+      "MIRAGE_TEST_TEXT_POLICY": "0",
+      "MIRAGE_TEST_SKPARAGRAPH": "1"
+    },
+    "integrated": {
+      "MIRAGE_TEST_TEXT_POLICY": "0",
+      "MIRAGE_TEST_SKPARAGRAPH": "1",
+      "MIRAGE_TEST_SKPARAGRAPH_ANDROID_PADDING": "1",
+      "MIRAGE_TEST_SKPARAGRAPH_NO_FONT_LEADING": "1",
+      "MIRAGE_TEST_SKPARAGRAPH_ROUTE": "complex-or-explicit-font"
+    },
+    "production": {
+      "MIRAGE_TEST_TEXT_POLICY": "0",
+      "MIRAGE_TEST_SKPARAGRAPH": "1",
+      "MIRAGE_TEST_SKPARAGRAPH_ANDROID_PADDING": "1",
+      "MIRAGE_TEST_SKPARAGRAPH_NO_FONT_LEADING": "1",
+      "MIRAGE_TEST_SKPARAGRAPH_ROUTE": "complex-or-explicit-font",
+      "MIRAGE_TEST_IMAGE_PIXEL_COVERAGE": "1"
+    }
+  },
+  "runtimeMetadata": {
+    "react_native_revision": "d1204acd5c8fce70bcb53c76dbf304a78fd22887",
+    "configuration": "Release",
+    "custom_font_weight_patch_sha256": "419aa959e116f3c254db9cdfbbdd856a68bdeea02f9bc82d9796b88cbbc5258d",
+    "text_backend": "skparagraph-capable",
+    "skparagraph_build_patch_sha256": "e44f6669dc412bf275083719de0a77ee89734a78a9bef98cdbcad6c62b09fd40",
+    "native_text_policy_patch_sha256": "829634ccefd642360b7c64d380c1817da2bc9721213eb2aba8ae29b40a1b293d",
+    "skparagraph_backend_patch_sha256": "82997bbcb1779ea0f9c3bbf4e662d6f2042bda647e964bdf0addb8f22f0af64d",
+    "production_effects_patch_sha256": "d433b5c0b028d1dac97e4183ee929ccf8474b51921fb3069501fedb4a1d72516",
+    "icu_package": "libicu-dev 70.1-2ubuntu1.1",
+    "skia_revision": "3f8fc145ba678f3bd47af50f8fb51bcde474ef9c",
+    "harfbuzz_revision": "8d1b000a3edc90c12267b836b4ef3f81c0e53edc",
+    "native_png_patch_sha256": "1e5ac7ad4c68bf0825fdb6695671767157798737dd0e71bb453082ff9fcea98d",
+    "native_runtime_requires": "Ubuntu 22.04 glibc/libstdc++ and libicu70 or ABI-compatible equivalents",
+    "PRETTY_NAME": "\"Ubuntu 22.04.5 LTS\"",
+    "NAME": "\"Ubuntu\"",
+    "VERSION_ID": "\"22.04\"",
+    "VERSION": "\"22.04.5 LTS (Jammy Jellyfish)\"",
+    "VERSION_CODENAME": "jammy",
+    "ID": "ubuntu",
+    "ID_LIKE": "debian",
+    "HOME_URL": "\"https://www.ubuntu.com/\"",
+    "SUPPORT_URL": "\"https://help.ubuntu.com/\"",
+    "BUG_REPORT_URL": "\"https://bugs.launchpad.net/ubuntu/\"",
+    "PRIVACY_POLICY_URL": "\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"",
+    "UBUNTU_CODENAME": "jammy",
+    "\tlibatomic.so.1 ": "> /lib/x86_64-linux-gnu/libatomic.so.1 (0x00007f8199761000)",
+    "\tlibicuuc.so.70 ": "> /lib/x86_64-linux-gnu/libicuuc.so.70 (0x00007f8198805000)",
+    "\tlibhermesvm.so ": "> /home/runner/work/_temp/fantom-runtime/libhermesvm.so (0x00007f8198200000)",
+    "\tlibjsi.so ": "> /home/runner/work/_temp/fantom-runtime/libjsi.so (0x00007f81996e2000)",
+    "\tlibstdc++.so.6 ": "> /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f8197e00000)",
+    "\tlibm.so.6 ": "> /lib/x86_64-linux-gnu/libm.so.6 (0x00007f819871e000)",
+    "\tlibgcc_s.so.1 ": "> /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f81996c0000)",
+    "\tlibc.so.6 ": "> /lib/x86_64-linux-gnu/libc.so.6 (0x00007f8197a00000)",
+    "\tlibicudata.so.70 ": "> /lib/x86_64-linux-gnu/libicudata.so.70 (0x00007f8195c00000)",
+    "\tlibicui18n.so.70 ": "> /lib/x86_64-linux-gnu/libicui18n.so.70 (0x00007f8195800000)"
+  }
+}
