@@ -1,0 +1,50 @@
+{
+  "baseRevision": "d15e32c7dad9ca550672e42c359e6188b53e9151",
+  "experiments": [
+    {
+      "title": "Production component and screen compatibility",
+      "hypothesis": "Unchanged application code can render through reusable adapters with deterministic providers.",
+      "implementation": "Run an isolated private suite against the default and qualified paragraph paths.",
+      "result": "The private report records output, failure reasons, and module limitations per case.",
+      "limitations": "Private source, screenshots, names, and measurements stay outside the public bundle. Native fidelity requires matching local captures.",
+      "recommendation": "Prioritize reproducible blockers and preserve genuine failed cases.",
+      "evidence": ["docs/PRODUCTION_BENCHMARK_PROTOCOL.md"]
+    },
+    {
+      "title": "Rounded clipping and image edge coverage",
+      "hypothesis": "Grouping solves repeated clip blending, while half-open pixel-center coverage explains a contained-image edge mismatch.",
+      "implementation": "Test independent default-off Skia changes on identical native reference crops.",
+      "result": "The frozen control has 239 extra opaque-parent blending pixels and contained-image errors confined to two edge columns. Use the raster scenes for the compiled before and after comparisons.",
+      "limitations": "No matching elevation or shadow references in the raster controls. iOS-only findings do not establish Android parity.",
+      "recommendation": "Evaluate regional and holdout effects before adding a raster policy to defaults.",
+      "evidence": ["docs/RASTER_EFFECTS_EXPERIMENTS.md", "artifacts/effects/frozen-controls.json"]
+    },
+    {
+      "title": "Latin text and static TextInput",
+      "hypothesis": "Registered open-font alternatives and selective paragraph routing improve production text, with static input geometry handled separately.",
+      "implementation": "Compare implicit font, Inter, and Roboto plus entered, placeholder, multiline, and masked static inputs.",
+      "result": "Both modes repeat identically and preserve measured line counts. Selected registered font widths change. Stock Android ignores explicit multiline vertical alignment, and secure input measures plaintext separately from its painted mask.",
+      "limitations": "The synthetic controls have no matched native frame. The separate static input prototype has source-level verification only.",
+      "recommendation": "Keep the selective path opt-in and qualify static input separately with native controls.",
+      "evidence": ["docs/PRODUCTION_TYPOGRAPHY.md", "artifacts/typography/production-latin/summary.json", "artifacts/typography/production-latin/ios-control.png", "artifacts/typography/production-latin/android-control.png"]
+    },
+    {
+      "title": "Provider layout and asset resolution",
+      "hypothesis": "A public SafeAreaProvider should preserve the upstream container and View props while the internal profile context remains layout-neutral.",
+      "implementation": "Compare retained layout and exact-density asset selection in independent synthetic fixtures.",
+      "result": "The provider regression and asset controls are recorded in their public fixture evidence.",
+      "limitations": "The compatibility adapter covers static safe-area behavior. Gesture and animation execution require separate qualification.",
+      "recommendation": "Integrate only the generic behavior validated by layout controls.",
+      "evidence": []
+    },
+    {
+      "title": "Retained PNG publication alternatives",
+      "hypothesis": "Removing a whole-PNG copy can reduce complete host-to-PNG time.",
+      "implementation": "Compare buffered publish, cross-filesystem staging, and direct staging on one machine with 105 requests per mode.",
+      "result": "Direct staging reduced the publication median from 0.249 to 0.048 ms, while host p50 moved from 29.97 to 30.08 ms and tails worsened. All final PNGs matched byte-for-byte.",
+      "limitations": "One public fixture and storage layout. Direct staging also changes crash cleanup.",
+      "recommendation": "Keep the buffered default.",
+      "evidence": ["docs/research/png-publication.md", "artifacts/research/png-publication/summary.json", "artifacts/research/png-publication/output-by-hash.png"]
+    }
+  ]
+}
