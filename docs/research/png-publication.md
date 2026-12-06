@@ -64,3 +64,9 @@ upstream checkout, and a verified Release runtime. Set `MIRAGE_RN_ROOT`,
 the measured cross-device behavior.
 
 [Summary](../../artifacts/research/png-publication/summary.json) · [Raw samples](../../artifacts/research/png-publication/raw.json.gz) · [Exact benchmark configuration](../../artifacts/research/png-publication/config.json)
+
+The timing harness removed its temporary outputs after verification. The
+preserved image below comes from a previous real Linux render of the same
+fixture. Its PNG bytes match all nine timed final-frame SHA-256 values.
+
+[Byte-identical reference output](../../artifacts/research/png-publication/output-by-hash.png)
