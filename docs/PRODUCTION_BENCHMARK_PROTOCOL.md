@@ -31,3 +31,39 @@ has a `label` and `status`, with optional `metrics`, `reason`, and
 relative `png`, `heatmap`, `layout`, and `raw` files. Use explicit
 entries for failed renders and unmeasured native references. Keep private
 manifests and complete report directories outside public worktrees.
+
+## Compiled checkpoint
+
+The Linux Release candidate built from `e72ff56` passed clean consumer
+installation. Its tester SHA-256 is
+`fb36df8daa6e49f263a768d97f96952b81e10e0cb98c7bbe9d5eb634065f5b28`.
+On the same local AMD EPYC 9V74 host, three fresh sessions per arm
+completed 105 measured 3× retained requests per configuration. Runtime
+startup used warm disk caches.
+
+| Configuration | p50 | p95 | p99 |
+| --- | ---: | ---: | ---: |
+| Default control | 30.00 ms | 62.61 ms | 66.49 ms |
+| Qualified paragraph routing | 29.44 ms | 48.35 ms | 58.58 ms |
+| Qualified routing and contained-image coverage | 29.39 ms | 61.53 ms | 63.16 ms |
+
+Peak RSS, startup, throughput and batch timing are preserved alongside these
+percentiles. The combined arm met the local 35 ms median target. Its
+slower tail versus qualified routing merits a longer repeat before any
+default change.
+[Local measurements](../artifacts/production-research/local-timing.json)
+
+The compiled, matched iOS raster replay improved four targeted crops.
+All 19 untargeted holdouts kept identical decoded pixels. Safe-area
+provider regressions are covered on 1× and 3× profiles. A generic SVG
+leaf still misses its expected drawing despite successful PNG output.
+[Raster pairs and raw measurements](../artifacts/effects/paired-release)
+[Experiment registry](../benchmarks/production/registry.json)
+
+Prioritize deterministic generic SVG drawing and Intl support for
+production compatibility. Continue static TextInput geometry work with
+matched native controls. Keep paragraph routing, grouped clipping and
+contained-image coverage opt-in while wider regressions and Android
+effects remain under evaluation. Obtain matching private native
+captures within an approved private environment before quantifying
+production visual fidelity.
