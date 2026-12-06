@@ -1,0 +1,15 @@
+{
+  "scope": "Synthetic capability probe on a CPU-only Linux Release runtime",
+  "rendererRevision": "d15e32c7dad9ca550672e42c359e6188b53e9151",
+  "nativeRuntimeArtifactId": 15957329031,
+  "testerSha256": "f0db90e16b2e034bad570abab3326d968e7d71ea44aabc61829a7b9bf7c89e14",
+  "fixtureSha256": "266fc9d89ee424ad1cdb4a1f8bbc3850b3b6544244608fd0facb3a81ec81c3e9",
+  "pngSha256": "268aeec2b6945230a2430d3454d408af40c52b424b59bc116afc97d827b35db1",
+  "framebuffer": [
+    1206,
+    2622
+  ],
+  "observed": {
+    "status": "unavailable"
+  }
+}
