@@ -23,3 +23,8 @@ A fixture-only formatting adapter can keep a local unsupported host
 experiment runnable. Such an adapter needs a fixed locale and a narrow tested
 contract. It carries no production claim about ICU data, other currencies,
 numbering systems, rounding modes or general internationalization.
+
+On the merged-equivalent CPU Release runtime, the synthetic 3× probe
+rendered a valid framebuffer and reported `unavailable`. This observation
+qualifies the tested host binary.
+[Observed probe record](../artifacts/production-intl/baseline.json)
