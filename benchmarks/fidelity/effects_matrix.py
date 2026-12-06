@@ -189,7 +189,7 @@ def main():
     evidence = {"schemaVersion": 1, "mirageCommit": subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "runtime": check_runtime(runtime), "lpips": "measured" if args.lpips else "unmeasured",
-        "shadowElevation": {"status": "unsupported", "reason": "No matched frozen native controls"}}
+        "shadowElevation": {"status": "unmeasured", "reason": "No matched frozen native controls"}}
     scorer = lpips_scorer() if args.lpips else None
     evidence["suites"] = {suite: render_suite(suite, output, scorer) for suite in SUITES}
     (output / "effects.json").write_text(json.dumps(evidence, indent=2, allow_nan=False) + "\n")
