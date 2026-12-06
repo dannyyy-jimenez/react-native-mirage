@@ -1,0 +1,364 @@
+{
+  "scenarios": [
+    {
+      "name": "1 buffer",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_EXPERIMENT_PNG_PUBLICATION=buffer",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_SESSION_PHASES=1",
+        "MIRAGE_PIXEL_DENSITY=3",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "release"
+      ],
+      "samples": 1,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        1206,
+        2622
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "One startup and one warmup followed by 35 retained renders. Three interleaved runs per variant.",
+      "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+      "requiredPhases": [
+        "session_host_startup",
+        "session_first_host_to_png",
+        "session_host_to_png",
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
+      ]
+    },
+    {
+      "name": "2 link",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_EXPERIMENT_PNG_PUBLICATION=link",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_SESSION_PHASES=1",
+        "MIRAGE_PIXEL_DENSITY=3",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "release"
+      ],
+      "samples": 1,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        1206,
+        2622
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "One startup and one warmup followed by 35 retained renders. Three interleaved runs per variant.",
+      "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+      "requiredPhases": [
+        "session_host_startup",
+        "session_first_host_to_png",
+        "session_host_to_png",
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
+      ]
+    },
+    {
+      "name": "3 direct",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_EXPERIMENT_PNG_PUBLICATION=direct",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_SESSION_PHASES=1",
+        "MIRAGE_PIXEL_DENSITY=3",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "release"
+      ],
+      "samples": 1,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        1206,
+        2622
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "One startup and one warmup followed by 35 retained renders. Three interleaved runs per variant.",
+      "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+      "requiredPhases": [
+        "session_host_startup",
+        "session_first_host_to_png",
+        "session_host_to_png",
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
+      ]
+    },
+    {
+      "name": "4 direct",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_EXPERIMENT_PNG_PUBLICATION=direct",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_SESSION_PHASES=1",
+        "MIRAGE_PIXEL_DENSITY=3",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "release"
+      ],
+      "samples": 1,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        1206,
+        2622
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "One startup and one warmup followed by 35 retained renders. Three interleaved runs per variant.",
+      "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+      "requiredPhases": [
+        "session_host_startup",
+        "session_first_host_to_png",
+        "session_host_to_png",
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
+      ]
+    },
+    {
+      "name": "5 buffer",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_EXPERIMENT_PNG_PUBLICATION=buffer",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_SESSION_PHASES=1",
+        "MIRAGE_PIXEL_DENSITY=3",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "release"
+      ],
+      "samples": 1,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        1206,
+        2622
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "One startup and one warmup followed by 35 retained renders. Three interleaved runs per variant.",
+      "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+      "requiredPhases": [
+        "session_host_startup",
+        "session_first_host_to_png",
+        "session_host_to_png",
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
+      ]
+    },
+    {
+      "name": "6 link",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_EXPERIMENT_PNG_PUBLICATION=link",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_SESSION_PHASES=1",
+        "MIRAGE_PIXEL_DENSITY=3",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "release"
+      ],
+      "samples": 1,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        1206,
+        2622
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "One startup and one warmup followed by 35 retained renders. Three interleaved runs per variant.",
+      "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+      "requiredPhases": [
+        "session_host_startup",
+        "session_first_host_to_png",
+        "session_host_to_png",
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
+      ]
+    },
+    {
+      "name": "7 link",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_EXPERIMENT_PNG_PUBLICATION=link",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_SESSION_PHASES=1",
+        "MIRAGE_PIXEL_DENSITY=3",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "release"
+      ],
+      "samples": 1,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        1206,
+        2622
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "One startup and one warmup followed by 35 retained renders. Three interleaved runs per variant.",
+      "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+      "requiredPhases": [
+        "session_host_startup",
+        "session_first_host_to_png",
+        "session_host_to_png",
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
+      ]
+    },
+    {
+      "name": "8 direct",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_EXPERIMENT_PNG_PUBLICATION=direct",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_SESSION_PHASES=1",
+        "MIRAGE_PIXEL_DENSITY=3",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "release"
+      ],
+      "samples": 1,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        1206,
+        2622
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "One startup and one warmup followed by 35 retained renders. Three interleaved runs per variant.",
+      "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+      "requiredPhases": [
+        "session_host_startup",
+        "session_first_host_to_png",
+        "session_host_to_png",
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
+      ]
+    },
+    {
+      "name": "9 buffer",
+      "argv": [
+        "env",
+        "-u",
+        "MIRAGE_DEVICE_PROFILE",
+        "MIRAGE_EXPERIMENT_PNG_PUBLICATION=buffer",
+        "MIRAGE_RENDER_MODE=device",
+        "MIRAGE_SESSION_PHASES=1",
+        "MIRAGE_PIXEL_DENSITY=3",
+        "node",
+        "benchmarks/session.cjs",
+        "{output}",
+        "device",
+        "35",
+        "release"
+      ],
+      "samples": 1,
+      "concurrency": 1,
+      "timeoutMs": 240000,
+      "expectedOutput": "png",
+      "expectedPngSize": [
+        1206,
+        2622
+      ],
+      "cacheState": "warm",
+      "cacheDetails": "One startup and one warmup followed by 35 retained renders. Three interleaved runs per variant.",
+      "buildConfiguration": "Clean Fantom release CPU tester built with Clang 14.0.0; Mirage profile and Metro fixture transforms",
+      "requiredPhases": [
+        "session_host_startup",
+        "session_first_host_to_png",
+        "session_host_to_png",
+        "runtime_initialization",
+        "surface_prepare",
+        "sync_render_and_mount",
+        "rasterization",
+        "png_encode_and_write",
+        "surface_teardown"
+      ]
+    }
+  ]
+}

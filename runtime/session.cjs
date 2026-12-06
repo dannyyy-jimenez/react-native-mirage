@@ -15,6 +15,7 @@ const {isCI, isOSS} = require(path.join(fantom, 'runner/EnvironmentOptions'));
 const {default: getHostPlatform} = require(path.join(fantom, 'runner/getHostPlatform'));
 const {fixtureSource, stageSource, fixtureBundle} = require('./session-metro.cjs');
 const {resolvePreviewEncoding} = require('./preview-encoding.cjs');
+const {createPngPublisher} = require('./session-png.cjs');
 const nativePhasePrefix = 'MIRAGE_NATIVE_PHASE ';
 const nativeTiming = process.env.MIRAGE_NATIVE_TIMING === '1';
 
@@ -142,17 +143,29 @@ function reply(value) {
   });
 }
 
-async function render(tester, job, outputDirectory, id) {
+async function render(tester, job, outputDirectory, id, publisher) {
   const start = performance.now();
-  const temporary = path.join(job, 'capture.png');
+  const temporary = publisher?.captureFile ?? path.join(job, 'capture.png');
   const output = path.join(outputDirectory, id + '.png');
-  const staged = path.join(outputDirectory, `.mirage-${randomUUID()}`);
+  const staged = publisher ? null : path.join(outputDirectory, `.mirage-${randomUUID()}`);
   await fs.rm(temporary, {force: true});
   try {
     const frameStart = performance.now();
     let phases = await tester.capture(temporary);
     const frameMs = performance.now() - frameStart;
     const readStart = nativeTiming ? performance.now() : 0;
+    if (publisher) {
+      const metadata = await publisher.readHeader(temporary);
+      if (nativeTiming) {
+        phases ??= {};
+        phases.host_png_read_io = performance.now() - readStart;
+      }
+      const publishStart = nativeTiming ? performance.now() : 0;
+      const pngPublication = await publisher.publish(temporary, output);
+      if (nativeTiming) phases.host_png_publish_io = performance.now() - publishStart;
+      return {type: 'rendered', id, output, ...metadata, pngPublication, frameMs,
+        renderMs: performance.now() - start, phases};
+    }
     const png = await fs.readFile(temporary);
     if (nativeTiming) {
       phases ??= {};
@@ -172,7 +185,7 @@ async function render(tester, job, outputDirectory, id) {
       pngBytes: png.length, frameMs, renderMs: performance.now() - start, phases,
     };
   } finally {
-    await fs.rm(staged, {force: true});
+    if (staged) await fs.rm(staged, {force: true});
   }
 }
 
@@ -203,7 +216,9 @@ async function main() {
 
   const phases = {};
   let tester;
+  let publisher;
   try {
+    publisher = await createPngPublisher(process.env.MIRAGE_EXPERIMENT_PNG_PUBLICATION, job, outputDirectory);
     let source = await fixtureSource(sourcePath);
     await stageSource(job, source);
     let start = performance.now();
@@ -262,7 +277,7 @@ async function main() {
             throw new Error('id must contain 1–80 letters, digits, underscores or hyphens');
           }
           switch (request.type ?? 'render') {
-            case 'render': response = await render(tester, job, outputDirectory, id); break;
+            case 'render': response = await render(tester, job, outputDirectory, id, publisher); break;
             case 'reload': response = await reload(id); break;
             default: throw new Error('request type must be render or reload');
           }
@@ -276,8 +291,12 @@ async function main() {
       input.close();
     }
   } finally {
-    if (tester) await tester.close();
-    await stopMetroServer();
+    try {
+      if (tester) await tester.close();
+      await stopMetroServer();
+    } finally {
+      await publisher?.close();
+    }
   }
 }
 
